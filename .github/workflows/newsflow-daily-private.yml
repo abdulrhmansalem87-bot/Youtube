@@ -10,6 +10,8 @@ on:
   schedule:
     - cron: "0 15 * * *"
     - cron: "0 16 * * *"
+    - cron: "20 16 * * *"
+    - cron: "40 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,12 @@ jobs:
           hour=$(TZ=Africa/Cairo date +%H)
           if [ "$hour" != "18" ]; then
             echo "Cairo hour is $hour, not 18; skipping."
+            exit 0
+          fi
+          since=$(date -u -d "3 hours ago" +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh run list --workflow newsflow.yml --repo "$GITHUB_REPOSITORY" --event workflow_dispatch --created ">=$since" --json databaseId --jq length)
+          if [ "${recent:-0}" != "0" ]; then
+            echo "A newsflow run was already started in the last 3 hours; skipping duplicate."
             exit 0
           fi
           gh workflow run newsflow.yml --repo "$GITHUB_REPOSITORY" --ref main -f private_test=true
