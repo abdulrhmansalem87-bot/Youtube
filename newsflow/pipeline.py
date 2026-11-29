@@ -761,6 +761,26 @@ def append_broll_attribution(description, video_path, *, short=False):
     return result
 
 
+AFFILIATE_BLOCK = (
+    "📚 كتب مالية أنصحك بيها:\n"
+    "- الأب الغني والأب الفقير: https://www.amazon.eg/dp/B0C6779GHV?tag=sete08a-21\n"
+    "- Psychology of Money: https://www.amazon.eg/dp/0857197681?tag=sete08a-21\n"
+    "- The Intelligent Investor: https://www.amazon.eg/dp/0063356724?tag=sete08a-21\n"
+    "لينك أفلييت: ممكن آخد عمولة من غير ما تدفع أكتر"
+)
+
+
+def add_affiliate_block(description, *, short=False):
+    """Add the book affiliate block below the body and above the mandatory hashtag footer."""
+    if "tag=sete08a-21" in str(description or ""):
+        return description
+    body, hashtag_line = split_required_hashtags(description, short=short)
+    result = body + "\n\n" + AFFILIATE_BLOCK + "\n\n" + hashtag_line
+    if len(result) > 5000:
+        return description
+    return result
+
+
 def add_private_review_notice(description, *, short=False):
     """Mark a private review copy without dropping any source links or required hashtags."""
     # The notice is opt-in: it must never leak into a description that goes public.
@@ -1448,7 +1468,7 @@ def main():
         short_title, short_description, short_tags = build_short_youtube_metadata(story, short_script)
         make_video(short_title, short_audio, short_video, short=True, stories=[story])
         validate_video(short_video, short_audio, expected_short=True)
-        short_description = append_broll_attribution(short_description, short_video, short=True)
+        short_description = add_affiliate_block(append_broll_attribution(short_description, short_video, short=True), short=True)
         editorial_report["broll_source"] = "pexels"
         if args.private_staging:
             short_description = add_private_review_notice(short_description, short=True)
@@ -1507,7 +1527,7 @@ def main():
     make_video(video_title, audio, long_video, short=False, portrait=main_portrait, stories=stories)
     validate_video(long_video, audio, expected_portrait=main_portrait)
     stories = all_stories  # Shorts below use every planned story; only the long video is verified-only
-    description = append_broll_attribution(description, long_video)
+    description = add_affiliate_block(append_broll_attribution(description, long_video))
     editorial_report["broll_source"] = "pexels"
     if args.private_staging:
         description = add_private_review_notice(description)
@@ -1551,7 +1571,7 @@ def main():
             short_title, short_description, short_tags = build_short_youtube_metadata(story, short_script)
             make_video(short_title, short_audio, short_video, short=True, stories=[story])
             validate_video(short_video, short_audio, expected_short=True)
-            short_description = append_broll_attribution(short_description, short_video, short=True)
+            short_description = add_affiliate_block(append_broll_attribution(short_description, short_video, short=True), short=True)
             if args.private_staging:
                 short_description = add_private_review_notice(short_description, short=True)
             validate_youtube_metadata(short_title, short_description, short=True)
