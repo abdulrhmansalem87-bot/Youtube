@@ -1075,9 +1075,81 @@ def recheck_private_after_upload(youtube, video_id: str) -> None:
         raise RuntimeError(f"Video {video_id} was not private after upload (saw {current}); forced private and stopped.")
 
 
+PUBLIC_OK_STATUSES = {"supported", "supported_single_source", "supported_live_data"}
+
+
+def auto_public_enabled() -> bool:
+    return os.getenv("NEWSFLOW_AUTO_PUBLIC", "false").strip().lower() == "true"
+
+
+def public_title_problem(title: str) -> str:
+    """Return why a title is not clean enough to publish publicly, or an empty string."""
+    t = str(title or "").strip()
+    if not t:
+        return "empty"
+    if "\u2026" in t or t.endswith("..."):
+        return "truncated"
+    arabic = len(re.findall(r"[\u0600-\u06ff]", t))
+    latin = len(re.findall(r"[A-Za-z]", t))
+    if arabic < 8:
+        return "not_arabic"
+    if latin > 0.15 * (arabic + latin):
+        return "too_much_latin"
+    if re.search(r"[A-Za-z]{6,}", t):
+        return "latin_word"
+    return ""
+
+
+def _title_tokens(title: str) -> set:
+    from newsflow.history import normalize_story_title
+    t = re.sub(r"#\w+", " ", str(title or ""))
+    return {w for w in normalize_story_title(t).split() if len(w) > 2}
+
+
+def is_duplicate_title(title: str, public_titles: list) -> bool:
+    a = _title_tokens(title)
+    if not a:
+        return False
+    for other in public_titles:
+        b = _title_tokens(other)
+        if b and len(a & b) / max(1, min(len(a), len(b))) >= 0.6:
+            return True
+    return False
+
+
+def maybe_publish_public(youtube, video_id: str, title: str, verified: bool) -> bool:
+    """Flip ONE already-uploaded private video to public only if every gate passes. Never raises."""
+    try:
+        if not auto_public_enabled() or not verified:
+            print(f"[PUBLIC_SKIP] {video_id} verified={verified} auto_public={auto_public_enabled()}")
+            return False
+        problem = public_title_problem(title)
+        if problem:
+            print(f"[PUBLIC_SKIP] {video_id} title_problem={problem}")
+            return False
+        chans = youtube.channels().list(part="contentDetails", mine=True).execute().get("items", [])
+        uploads = chans[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids = [i["contentDetails"]["videoId"] for i in youtube.playlistItems().list(
+            part="contentDetails", playlistId=uploads, maxResults=50).execute().get("items", [])]
+        vids = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute().get("items", []) if ids else []
+        public_titles = [v["snippet"]["title"] for v in vids
+                         if v.get("status", {}).get("privacyStatus") == "public" and v["id"] != video_id]
+        if is_duplicate_title(title, public_titles):
+            print(f"[PUBLIC_SKIP] {video_id} duplicate_of_public_title")
+            return False
+        youtube.videos().update(part="status", body={"id": video_id, "status": {
+            "privacyStatus": "public", "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True}}).execute()
+        print(f"[PUBLIC_PUBLISHED] {video_id} verified_only title_ok no_duplicate")
+        return True
+    except Exception as exc:
+        print(f"[PUBLIC_FAILED] {video_id} {type(exc).__name__}: stays private")
+        return False
+
+
 def youtube_upload(
     video_path: Path, title: str, description: str, tags: list[str],
-    privacy_override: str | None = None, credentials=None
+    privacy_override: str | None = None, credentials=None, publish_if_verified: bool = False
 ):
     if os.getenv("YOUTUBE_UPLOAD_ENABLED", "false").lower() != "true":
         print("[SAFE] رفع يوتيوب معطل. الفيديو محفوظ كـ Artifact.")
@@ -1111,6 +1183,8 @@ def youtube_upload(
     video_url = f"https://youtu.be/{video_id}"
     print(f"[UPLOAD_VERIFIED] {video_url} privacy={status} channel={target_channel_id}")
     recheck_private_after_upload(youtube, video_id)
+    if publish_if_verified:
+        maybe_publish_public(youtube, video_id, title, True)
     return video_url
 
 def main():
@@ -1560,6 +1634,7 @@ def main():
     # Render and validate every companion Short before uploading anything. This avoids
     # a partial private set if one of the Short renders or source manifests fails.
     staged_shorts = []
+    short_verified = {}
     if not single_long_upload:
         shorts_dir = bulletin / "shorts"
         shorts_dir.mkdir(exist_ok=True)
@@ -1590,6 +1665,7 @@ def main():
                     f"مدة Short يجب أن تكون بين 35 و45 ثانية؛ المدة الحالية {short_duration:.1f} ثانية."
                 )
             staged_shorts.append((short_video, short_title, short_description, short_tags))
+            short_verified[str(short_video)] = story.get("fact_check_status") in PUBLIC_OK_STATUSES
             print(f"[SHORT_READY] {short_video} duration={short_duration:.1f}s story={story['id']}")
 
     final_blockers = upload_review_blockers(
@@ -1605,6 +1681,7 @@ def main():
         long_video_url = youtube_upload(
             long_video, video_title, description, tags,
             privacy_override="private", credentials=auth_credentials,
+            publish_if_verified=(os.getenv("NEWSFLOW_LONG_VERIFIED_ONLY", "false").strip().lower() == "true"),
         )
         related_links = []
         for short_video, short_title, short_description, short_tags in staged_shorts:
@@ -1613,6 +1690,7 @@ def main():
             short_url = youtube_upload(
                 short_video, short_title, linked_description, short_tags,
                 privacy_override="private", credentials=auth_credentials,
+                publish_if_verified=bool(short_verified.get(str(short_video))),
             )
             related_links.append({"short": short_url, "long": long_video_url})
         # The YouTube Data API cannot set a Short's "Related video"; record the pairs so that single
