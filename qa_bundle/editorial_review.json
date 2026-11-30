@@ -1,0 +1,843 @@
+{
+  "status": "ready_for_production",
+  "accepted_count": 3,
+  "rejected_count": 21,
+  "warning_count": 0,
+  "human_approval_required": false,
+  "fact_checking": "verified",
+  "accepted": [
+    {
+      "id": "f3c71c7531b0",
+      "title": "GTA VI just got a gigantic update with all kinds of fixes",
+      "link": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30",
+      "published": "2026-11-30T08:40:28-05:00",
+      "summary": "A little over a week after launch, Rockstar has put out a huge update for Grand Theft Auto VI that includes important fixes and smaller tweaks that cover just about every aspect of the game. Perhaps most notable is an update for a glitch that unlocked the game’s frame rate on Xbox consoles; Rockstar says that it has “fixed an issue that resulted in incorrect framerate on Xbox Series X and S consoles after resuming the game.” Other changes include fixes for some game-breaking bugs, glitches that made it impossible to switch between characters, and autosave issues. This isn’t the first update for GTA VI. Rockstar issued a smaller one a few days after launch, which, among other things, fixed issues with the game’s weather system. But today’s update is notable for just how big it is. In addition to the headline changes, it covers everything from animation issues to odd NPC behavior to some “incorrect police behavior and dialogue” that should hopefully mean the cops chill out a little bit. In the grand tradition of these updates, there are also fixes for some very goofy problems like “the player getting stuck permanently sweaty” and “NPCs in kayaks fleeing at very high speeds.” GTA VI launched on the PS5 and Xbox on November 19th, and it’s already a massive hit. Rockstar says that the game pulled in $3.79 billion in just one day, selling 32.5 million copies.",
+      "source": "The Verge",
+      "category": "تقنية",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة",
+      "rss_summary": "A little over a week after launch, Rockstar has put out a huge update for Grand Theft Auto VI that includes important fixes and smaller tweaks that cover just about every aspect of the game. Perhaps most notable is an update for a glitch that unlocked the game's frame rate on Xbo",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "supported_single_source",
+      "fact_check_sources": [
+        {
+          "url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30",
+          "title": "GTA VI just got a gigantic update with all kinds of fixes",
+          "domain": "theverge.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/IU9lCXg17uld",
+          "title": "Rockstar Energy",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/jWpA3YWHJyGd",
+          "title": "Rockstar",
+          "domain": "tavily.com"
+        }
+      ],
+      "attribution_source": {
+        "domain": "theverge.com",
+        "name": "ذا فيرج",
+        "url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30"
+      },
+      "source_url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30",
+      "plan": {
+        "headline_ar": "تحديث ضخم لـ GTA VI من روكستار يصلح مشكلة الإطارات على إكس بوكس",
+        "narration_ar": "بعد أكثر من أسبوع من إطلاق GTA VI، أصدرت روكستار تحديثاً ضخماً يشمل إصلاحاً لمشكلة الإطارات على أجهزة إكس بوكس سيريز X و S، بالإضافة إلى تصحيح أخطاء كانت تمنع تبديل الشخصيات وتسبب مشاكل في الحفظ التلقائي. التحديث يغطي أيضاً سلوكيات غير صحيحة للشرطة وشخصيات غير اللاعبين. اللعبة التي أطلقت في 19 نوفمبر حققت مبيعات بلغت 3.79 مليار دولار في اليوم الأول، أي 32.5 مليون نسخة.",
+        "why_it_matters_ar": "التحديث يحسن استقرار اللعبة ويقلل الأعطال، ما يتيح للاعبين تجربة أكثر سلاسة دون انقطاع.",
+        "short_hook_ar": "روكستار يعلن أن GTA VI حقق مبيعات 3.79 مليار دولار في اليوم الأول",
+        "short_body_ar": "التحديث الضخم من روكستار يصلح مشكلة الإطارات على إكس بوكس، ويعالج أخطاء توقف اللعبة وتبديل الشخصيات، بالإضافة إلى تحسين سلوك الشرطة والشخصيات. اللعبة سجلت مبيعات 3.79 مليار دولار في أول يوم، أي 32.5 مليون نسخة.",
+        "key_number_ar": "3.79 مليار دولار",
+        "hashtags": [
+          "روكستار",
+          "GTA"
+        ]
+      }
+    },
+    {
+      "id": "be3ee07788a0",
+      "title": "Apple’s latest Product Red lineup includes HomePod Mini 2, AirPods, and an AirTag",
+      "link": "https://www.theverge.com/tech/1046299/apple-red-homepod-mini-2-airpods-max-apple-watch-airtag",
+      "published": "2026-11-30T08:27:12-05:00",
+      "summary": "Apple has taken the wraps off a new lineup of Product Red devices, including a new HomePod Mini 2 with red mesh and a matching power cable, as well as AirPods Max 2 in silver with red accents. There’s also a new Watch Series 12 with a titanium case, a custom red band, and a “Red” engraving on the back. The company showed off a special edition of its AirPods Pro 3 with a “Red” engraving on the back of the charging case and a red wrist strap, as well as an AirTag with a similar engraving and exclusive Red keyring. The specs of all Apple’s new Red devices remain the same. [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-HomePod-mini-2.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-AirPods-Max-2-01.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-Apple-Watch-Series-12.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-AirPods-Pro-3-wrist-strap.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-FineWoven-Key-Ring-01.jpg?quality=90&strip=all] Here’s a rundown of pricing: * HomePod Mini 2 Red: $149 * Apple Watch Series 12 with Sport Band Red: $699 * AirPods Pro 3 with Wrist Strap Red: $269 * AirPods Max 2 Red: $549 * AirTag with FineWoven Key Ring Red: $59 In the US and 39 other countries, you can order the devices starting today on Apple.com or via the Apple Store app, with availability in stores starting December 1st. Apple has partnered with Product Red to raise money for the fight against HIV/AIDS in Africa since 2006. The company last revealed a new Product Red variant of its Watch Series 9 in 2023.",
+      "source": "The Verge",
+      "category": "تقنية",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة",
+      "rss_summary": "Apple has taken the wraps off a new lineup of Product Red devices, including a new HomePod Mini 2 with red mesh and a matching power cable, as well as AirPods Max 2 in silver with red accents. There's also a new Watch Series 12 with a titanium case, a custom red band, and a [&#82",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.theverge.com/tech/1046299/apple-red-homepod-mini-2-airpods-max-apple-watch-airtag",
+          "title": "Apple’s latest Product Red lineup includes HomePod Mini 2, AirPods, and an AirTag",
+          "domain": "theverge.com"
+        },
+        {
+          "url": "https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products",
+          "title": "Apple unveils all-new (RED) collection of products - Apple",
+          "domain": "apple.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+          "title": "Apple",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://www.theverge.com/tech/1046299/apple-red-homepod-mini-2-airpods-max-apple-watch-airtag"
+    },
+    {
+      "id": "4f509d600700",
+      "title": "How does Apple iCloud Keychain keep your logins and passkeys secure?",
+      "link": "https://www.engadget.com/2319602/apple-icloud-keychain-how-keeps-logins-passwords-secure/",
+      "published": "Mon, 30 Nov 2026 13:15:00 +0000",
+      "summary": "How does Apple iCloud Keychain keep your logins and passkeys secure?\n\nTwo-factor authentication is your friend.\n\nApple asks you to put a lot of trust in its security practices, no doubt. Just consider what your iPhone 18 Pro is capable of. If it were compromised by spy-grade malware like Pegasus , an attacker might literally be able to see and hear everything you do. Consciously or not, then, you're working on the assumption that Apple's defenses can keep that sort of threat at bay.\n\nThat brings us to iCloud Keychain. It's a convenient way of stashing passwords, passkeys and credit card info in a way you can access from any Apple device, but you are putting all that data in one corporation's hands. If it were able to access that info directly, or it was lax about protecting it, the results could be disastrous.\n\nWhile we do have to take Apple's word to a degree, Keychain does seem well-built to safeguard private data. There are a variety of measures in place, from tough encryption standards to two-factor authentication.\n\nHow Apple locks up iCloud Keychain\n\nApple uses 256-bit encryption for Keychain, but more significant is how that encryption is structured. It's end-to-end, meaning that even Apple can't access your data at will. Decryption keys are stored locally in a device's Secure Enclave chip, which is in theory so secure that even if the rest of your hardware was compromised, it wouldn't be accessible. Those keys can only be activated once you've authenticated via Face ID, Touch ID or your passcode.\n\nNotably, you're asked to authenticate whenever you autofill data with Keychain, or whenever you open the Passwords app, even if you've already unlocked a device. If you're particularly concerned about snooping, iPhones support a feature called Stolen Device Protection .",
+      "source": "Engadget",
+      "category": "تقنية",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة",
+      "rss_summary": "Keychain employs end-to-end encryption, two-factor authentication and more.",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.engadget.com/2319602/apple-icloud-keychain-how-keeps-logins-passwords-secure",
+          "title": "How does Apple iCloud Keychain keep your logins and passkeys secure?",
+          "domain": "engadget.com"
+        },
+        {
+          "url": "https://randomkeygen.com/guides/apple-passwords-vs-1password",
+          "title": "Apple Passwords vs 1Password (2026): Can You Cancel ...",
+          "domain": "randomkeygen.com"
+        },
+        {
+          "url": "https://www.kolide.com/blog/apple-s-passkeys-are-a-big-step-to-a-passwordless-future",
+          "title": "Apple's Passkeys Are a Big Step to a Passwordless Future",
+          "domain": "kolide.com"
+        },
+        {
+          "url": "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives",
+          "title": "How Secure Is iCloud Keychain Compared To The Alternatives?",
+          "domain": "bgr.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+          "title": "Apple",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://www.engadget.com/2319602/apple-icloud-keychain-how-keeps-logins-passwords-secure/",
+      "plan": {
+        "headline_ar": "iCloud Keychain من آبل يستخدم تشفير 256‑bit وحماية عبر المصادقة الثنائية",
+        "narration_ar": "توضح آبل أن iCloud Keychain يحفظ كلمات المرور ومفاتيح الدخول ومعلومات البطاقات الائتمانية باستخدام تشفير 256‑bit من نوع end‑to‑end، ما يعني أن آبل لا يمكنها الوصول إلى البيانات. تُخزن مفاتيح فك التشفير في شريحة Secure Enclave داخل الجهاز، ولا تُفعل إلا بعد المصادقة عبر Face ID أو Touch ID أو رمز المرور. يُطلب من المستخدم المصادقة كل مرة يُملأ فيها نموذج أو يفتح تطبيق Passwords، وتتوفر ميزة حماية الجهاز المسروق لتعزيز الأمان.",
+        "why_it_matters_ar": "يعزز ذلك أمان بيانات الدخول للمستخدمين، ويقلل مخاطر الاختراق حتى إذا سُرقت أجهزتهم.",
+        "short_hook_ar": "آبل توضح أن iCloud Keychain يحمي بياناتك بتشفير 256‑bit",
+        "short_body_ar": "iCloud Keychain من آبل يستخدم تشفير 256‑bit end‑to‑end وتخزين المفاتيح في شريحة Secure Enclave. يتطلب المصادقة عبر Face ID أو Touch ID أو الرمز لكل عملية تعبئة أو فتح تطبيق Passwords، مع خيار حماية الجهاز المسروق.",
+        "key_number_ar": "256‑bit تشفير",
+        "hashtags": [
+          "آبل",
+          "iCloud"
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "id": "4c348f00339e",
+      "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "source": "Ars Technica",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "لم تُستخرج ادعاءات جوهرية قابلة للتحقق."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "d4309a9250e5",
+      "title": "Inside the Amazon warehouse where 4,000 robots are stress-testing your Eeros",
+      "source": "The Verge",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "84dca08f2a17",
+      "title": "Google is expanding SMS verification to prevent automated account bans",
+      "source": "Engadget",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "6e1736836ea0",
+      "title": "The best Cyber Monday deals we’ve found so far",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "b7c219176202",
+      "title": "Six questions Jensen Huang will be grilled on by Congress tomorrow",
+      "source": "The Verge",
+      "reasons": [
+        "عنوان سياسي عام دون زاوية تقنية واضحة"
+      ]
+    },
+    {
+      "id": "302cc2a92b0c",
+      "title": "Best Cyber Monday Espresso Machine Deals: Up to 38% Off (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "8de57e84c433",
+      "title": "30 Best Cyber Monday Deals Under $100 (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "0a16f0a1a513",
+      "title": "17 Best Cyber Monday Headphone Deals (2026): Up to 57% Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "34e28d5dbaf6",
+      "title": "The Project Hail Mary Lego set is $30 off and I can’t wait to build it with my son",
+      "source": "The Verge",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "0d7e4362cf51",
+      "title": "The Verge’s guide to Cyber Monday 2026",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "94e412345bc1",
+      "title": "The 36 Best REI Holiday Sale Outdoor Deals (2026)",
+      "source": "Wired",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "7dfd576e8e1b",
+      "title": "The 7 Best Cyber Monday Deals on Expert-Tested Laptops (2026): Up to $470 Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "4383b9d496db",
+      "title": "How to back up your iPhone or iPad files to a USB flash drive",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "4383b9d496db",
+      "previously_prepared_at": "2026-11-30T14:33:26Z"
+    },
+    {
+      "id": "3a9934dc5cfe",
+      "title": "The 18 Best Cyber Monday TV Deals (2026): Up to 60% Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "aa310dff4351",
+      "title": "5 web browser alternatives for those looking to ditch Google Chrome",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "aa310dff4351",
+      "previously_prepared_at": "2026-11-30T14:01:59Z"
+    },
+    {
+      "id": "93e4835a21d0",
+      "title": "The OLED gaming monitor deals are plentiful during Cyber Monday",
+      "source": "The Verge",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "93e4835a21d0",
+      "previously_prepared_at": "2026-11-30T13:31:30Z"
+    },
+    {
+      "id": "137e9670a549",
+      "title": "Amazon launches AI office apps to challenge Microsoft and Google",
+      "source": "The Verge",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "137e9670a549",
+      "previously_prepared_at": "2026-11-30T13:31:30Z"
+    },
+    {
+      "id": "1c9326978829",
+      "title": "After 15 months with GrapheneOS, I won't go back to stock Android",
+      "source": "Ars Technica",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "1c9326978829",
+      "previously_prepared_at": "2026-11-30T13:31:30Z"
+    },
+    {
+      "id": "8085d38ed1eb",
+      "title": "Best Cyber Monday Nintendo Switch 2 Deals (2026): Up to $50 Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "6422a1f818dc",
+      "title": "I Found the Best Cyber Monday Phone Deals (2026): Up to 50% Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "10a6ac714f70",
+      "title": "The Best Hatch Black Friday Deals (2026)",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "862f04c2f7ff",
+      "previously_prepared_at": ""
+    }
+  ],
+  "warnings": [],
+  "reviewed_at": "2026-11-30T14:49:40.747931+00:00",
+  "source_evidence": [
+    {
+      "story_id": "4c348f00339e",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "final_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "publisher_domain": "arstechnica.com",
+      "fetched_at": "2026-11-30T14:49:40.750098+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "meta_description": "The former AI partners are trading accusations as they prepare to compete in hardware.",
+      "article_text": "OpenAI has launched a new legal action against Apple, accusing the Big Tech giant of stealing its trade secrets and blocking its access to hardware suppliers, in an effort to “compete unfairly by any means available.”\n\nThe ChatGPT maker filed the lawsuit in a California court on Friday, striking back after the iPhone maker accused the AI lab of stealing top-secret information this summer.\n\nThe escalating legal battle will further sour the relationship between the two Silicon Valley companies, which just two years ago struck a partnership to embed ChatGPT into the iPhone.\n\nThe new legal action comes after OpenAI acquired io, the studio led by Apple’s former design chief Sir Jony Ive, for $6.4 billion in May last year.\n\nThe AI company is preparing to launch a range of new personal devices that it says could “outcompete Apple on what Apple views as its own turf.”\n\nOpenAI claims that Apple is using its “size and wealth to forestall competition,” including threatening suppliers that might work on its new devices, alleging a “wide variety of unlawful, unfair, and tortious conduct.”\n\nThe iPhone maker has long used its supply chain might to its advantage, paying upfront to lock in capacity of key components or manufacturing resources to ensure its products have the latest chips.\n\nBut OpenAI accused Apple of going further by “coercing and threatening” suppliers that are also working with the ChatGPT maker.\n\nOpenAI also said that one of its former employees who returned to Apple shared details about its product plans and suppliers.\n\nApple in July accused several of its former employees, including OpenAI’s chief hardware officer Tang Tan, of sharing confidential information with their new employer about Apple’s product development and supply chain.\n\nAnother former Apple engineer exploited a “vulnerability” in Apple’s network storage to steal confidential files after he left the company, the iPhone maker claimed.\n\nOpenAI in August denied taking Apple’s trade secrets, describing the lawsuit as an attempt to stop the AI lab from hiring its staff.\n\nOn Friday, OpenAI claimed that Apple encouraged its employees to store corporate files on their personal devices and cloud storage accounts.\n\n“Apple set quite a trap for employees,” the complaint said. “Bright young minds thought they would work in Cupertino. Instead they were joining Hotel California: you can check out any time you like, but you can never leave.”\n\nApple said: “OpenAI’s counterclaims are a transparent attempt to distract from the substance of Apple’s lawsuit, in which OpenAI has already been ordered to stop using Apple’s confidential information.”\n\n© 2026 The Financial Times Ltd . All rights reserved. Not to be redistributed, copied, or modified in any way.\n\n1. Review: VisionQuest is a satisfying end to WandaVision trilogy\n\n2. 2026 Kindle Paperwhite review: Page-turn buttons are back, for a price\n\n3. Intel faced a choice: Give Trump 10% or face the consequences\n\n4. After 15 months with GrapheneOS, I won't go back to stock Android\n\n5. The best Black Friday deals Ars could find\n\nHowdy, Account Account Edit Profile",
+      "extracted_chars": 3114,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "d4309a9250e5",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/report/1045994/eero-enterprise-amazon-warehouse-robots-wifi",
+      "final_url": "https://www.theverge.com/report/1045994/eero-enterprise-amazon-warehouse-robots-wifi",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T14:49:40.750440+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Eero CEO Nick Weaver explains what’s next for the mesh Wi-Fi company",
+      "meta_description": "Eero is launching Eero Enterprise and its first network switches. We visited an Amazon warehouse running 4,000 robots on Eero to see what it means for your home Wi-Fi.",
+      "article_text": "On a rainy November morning, I find myself back in the New York area for yet another Amazon launch event. But instead of dropping me off at a Tribeca showroom, my Uber pulls up to a vast expanse of gray buildings. “Is it a mall?” the driver asks. “No,” I reply. “It’s an Amazon warehouse. And I’m here to meet some robots.” Inside Amazon’s EWR9, a 1.3-million-square-foot fulfillment center in Carteret, New Jersey, 4,000 Atlas Drive robots slide under towering shelves stuffed with the everyday items you buy from Amazon. As I walk through the massive facility, I see everything from bottles of shampoo and charging cables to diapers, vitamins, and even the occasional book, tucked into shelves called pods or gliding past in yellow totes. The 300-pound orange robots look like oversized Roombas. Fenced into a space about the size of seven football fields, they drive the pods to Amazon associates standing safely outside the fence. There, the worker picks out the ordered item, places it in a yellow tote, and sends it along 40 miles of conveyor belts on the first leg of its trip to your door. [Image: The Atlas Drive is a 300-pound robot that can lift “more than an adult hippo,” Ankur Jain, EWR9’s site leader, tells me. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0956.jpg?quality=90&strip=all] From my vantage point high above the floor, the shuffling pods look like they’re playing a game of autonomous Jenga, with invisible fingers pushing the bricks every time someone hits the buy button on Amazon.com. A central Amazon system orchestrates the scene, telling each robot which pod to collect and which route to take across the crowded floor, sending these commands over Wi-Fi. Hundreds of white Eero access points dangle above the massive robotics field, whizzing commands to the robots. As each robot moves, navigating via QR codes on the floor, it sends a constant “safety heartbeat” over the network. If a beat is missed, the floor stops. [Image: The robots lift the metal-and-fabric pods filled with inventory and carry them to the workers. Before Amazon purchased Kiva Systems in 2012 and brought robots to its warehouses, employees walked the aisles to retrieve items. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0295.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0318.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0029.jpg?quality=90&strip=all] This is what Amazon invited me here to see. Eero, the company’s consumer mesh Wi-Fi brand, is moving into enterprise Wi-Fi with the launch of Eero Enterprise this week. Eero says this new subscription-based, cloud-managed network service is designed for medium and large businesses and is simple enough that IT teams don’t need special certifications to run it, while still giving them powerful tools. [Image: About 500 Eero PoE 7 access points line the ceiling of the EWR9 fulfillment center, delivering 5GHz Wi-Fi to the robots. Powered and connected by PoE switches, the network supports about 4,000 robots and 6,000 clients total. All of their traffic tunnels back to four eero PoE Gateways, which retail for $499.99. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0231.jpg?quality=90&strip=all] To support larger, more advanced power-over-Ethernet deployments, Eero is also debuting its first network switches, along with a directional access point built for narrow warehouse aisles lined with towering shelves. Today marks the official launch, but Eero Enterprise has been running with early customers for the past year and already supplies connectivity to 12 Amazon fulfillment centers, including EWR9, plus the Boston Celtics, several Five Guys restaurants, and some Whole Foods stores. [Image: The robots navigate by scanning QR codes laid out on the floor like a chessboard, with “highways” for faster travel and slower lanes. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0130.jpg?quality=90&strip=all] Of course, Wi-Fi has been a business technology since long before Eero pioneered mesh Wi-Fi for the home. When Eero launched in 2016, it even billed itself as “enterprise-grade” Wi-Fi for the home. In that sense, this announcement isn’t anything unique. Eero believes what sets its new service apart is that it’s running the network for 4,000 robots on the same software that runs on its home routers — and according to Eero CEO and co-founder Nick Weaver, this approach is already making your home router a lot more capable. The bet on one OS [Image: Eero co-founder and CEO Nick Weaver in the Amazon fulfillment center in Carteret, New Jersey https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0881.jpg?quality=90&strip=all] “We’ve been pretty obstinate in having it just be one OS,” says Weaver. Along with Google’s OnHub, Eero was one of the first generation of routers to get over-the-air updates designed not only to fix bugs but to improve the product. That same OS now handles these more advanced environments. “It’s the same version of the operating system running in both places,” says Ryan Thompson, Eero’s chief technology officer. \"“We’ve been pretty obstinate in having it just be one OS.”\" - Nick Weaver One OS is not the norm. Most rivals, from enterprise-level Cisco to consumer-level TP-Link, run different software for different product lines. Ubiquiti comes closest, the difference being that it’s built around a central on-site console that relies on the cloud for remote access, while Eero is designed cloud-first. The decision to maintain a single operating system across Eero’s products since day one has been “really painful,” Weaver says. And Eero’s software is far from flawless. In my 2022 review of the Eero Pro 6E, Wi-Fi was significantly faster, but the software seriously struggled to manage my extensive network. Eero even sent a team to my house to troubleshoot and built a digital twin of my network to stress-test future updates. Software updates and the newest hardware, Eero 7, have brought significant improvements. So, has that bet finally paid off? Weaver says it has “in such a big way,” and enterprise is where Eero is testing that claim. Enterprise Wi-Fi for your home [Image: Amazon’s EWR9 facility, named after the nearby Newark Airport, employs 2,500 associates and 100 managers. During our visit they were enjoying an early Thanksgiving holiday meal. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0730.jpg?quality=90&strip=all] “You could take an Eero off the ceiling here, reset it, take it home and set it up,” Gabe Kassel, EVP of product at Eero, tells me, gesturing above us. All traffic at EWR9 tunnels back to four Eero PoE Gateways, which you can buy on Amazon for $499.99. The team tells me they’ve “shipped hundreds of changes from our enterprise work that are running in homes today,” resulting in smarter channel planning, more stable large networks, and fixes for rare Wi-Fi issues. “We’ve been able to root-cause and fix multiple issues in the firmware source that show up maybe 0.1 percent of the time [in homes],” says Eero EVP of software engineering Rowan Chakoumakos. “Because the robots roam at such a high volume, we see those issues in the warehouse every minute, while a home might hit them once every few months.” Weaver says those fixes are already deployed in the Eero OS on your home router, improving how your phone or laptop roams from node to node in your house. [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0546.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0576.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0653.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0648.jpg?quality=90&strip=all] Large-network testing also helped the team reproduce a rare issue where the radio could freeze and drop clients. Fixes shipped to consumers in July, and since August, the number of devices seeing this bug is 70 percent lower than prior months. In homes with eight or more Eeros, they claim it’s down close to 90 percent. Another notable fix is around bandwidth hogs: One warehouse device was streaming 4K video and eating 60 to 70 percent of a channel; after tracking it down, Eero developed an automatic “high bandwidth” alert for enterprise customers, which it plans to bring to the Eero app. [Image: A sea of pods. The robots can maneuver the shelves to precise locations, leaving only a few inches of gap between them to maximize space. No people work in the robotics field. If a worker needs to go onto the floor, they wear a Wi-Fi-connected vest nicknamed the “Moses vest,” which creates a sort of Wi-Fi force field around them that tells the robots to keep clear. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0214.jpg?quality=90&strip=all] Eero also developed new hardware for this enterprise push. The Eero Switch is a cloud-managed standard rackmount network switch, and Eero Directional 7 is a directional version of the Eero PoE 7 designed for fulfillment centers, focusing coverage down warehouse aisles. The Switch comes in four configurations and two sizes: 24- and 48-port, with or without PoE, and will go on sale on Amazon early next year starting at $1,300. They’re designed for enterprise but available to all. “Anybody who has a high-end AV system, they’ve got a switch like this in an equipment closet,” says Weaver. In his own home, Weaver uses an Eero Max 7 router as the brains, with Eero switches powering his cameras, PoE doorbells, and access points. Eero’s biggest customer is its boss [Image: Atlas Drives launched in 2014 and have operated in EWR9 since the facility opened. Amazon Robotics has since developed newer generations of Drive robots, including Hercules. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0390.jpg?quality=90&strip=all] So, what’s in this for Amazon besides nepotism? Amazon bought Eero in 2019, reportedly spending $97 million on the then-struggling startup. Deploying Eero Wi-Fi in its warehouses is an obvious symbiotic business move; Amazon is both owner and customer and provides Eero with an unusually friendly first client in the enterprise world. Andrew Johnson, principal network engineer at Amazon, says that Amazon warehouses were looking to replace aging Wi-Fi 5 gear with Wi-Fi 7 hardware at a lower total cost. On the floor, the swap was straightforward; they switched out older access points for Eero APs. “Our network is designed to be agnostic so that we can swap out vendors and make sure that we’re not creating dependencies,” Johnson says. [Image: Picked items ride in yellow totes over 40 miles of conveyor to a “sortation” area, where each customer’s items collect in a tray that lights up when the order is complete. “Until this time no one knows who the shipment is for,” says Jain. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0457.jpg?quality=90&strip=all] [Image: “On an average day, we move 1 million units of product in and out of the building,” says Jain. https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0078.jpg?quali",
+      "extracted_chars": 12000,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "84dca08f2a17",
+      "source_name": "Engadget",
+      "source_url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans/",
+      "final_url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans/",
+      "publisher_domain": "www.engadget.com",
+      "fetched_at": "2026-11-30T14:49:40.750925+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Google is expanding SMS verification to prevent automated account bans - Engadget",
+      "meta_description": "This error had nothing to do with AI use, the company claims.",
+      "article_text": "Google is expanding SMS verification to prevent automated account bans\n\nThis error had nothing to do with AI use, the company claims.\n\nGoogle has announced that it's \"significantly expanding\" the use of SMS verification so that users are less likely to be swept up in automated account bans.\n\nThis change appears to stem from an episode when support engineer @itsnoahd posted yesterday on X that his Google account had been banned by an automated process. His post went viral with 4.9 million views, along with numerous comments and retweets, mainly due to fears that the ban was somehow related to the @itsnoahd's use of Google's own agentic AI product Antigravity.\n\nSigh... my google account got banned. pic.twitter.com/XuL12jcYjO — Noah (@itsnoahd) November 28, 2026\n\nAmong those noticing were Google DeepMind employees, who restored his account the next day. The News from Google X account also posted a detailed message explaining how the ban happened and how the engineers will try to prevent and fix similar account lockouts in the future.\n\nEffectively, Google's automated systems triggered a false positive based on certain signals. The error, the company claims, had nothing to do with AI usage as some commenters initially posited. As @itsnoahd explained in a subsequent post, it likely happened because of an unfortunate combination of actions. \"I didn't use the account for awhile. On top of that, I activated a gift which was a trial period. The combination of these two things tripped a few fraud signals and understandably disabled the account.\"\n\nTo ensure it doesn't happen again, Google is \"looking across our entire system and rolling out improvements to ensure fewer false positives and to improve the process for addressing them if they occur,\" the engineers said. Moreover, \"we are significantly expanding the use of SMS verification in situations like this, so that even more suspensions can be resolved by the user directly. This change will start rolling out tomorrow.\"",
+      "extracted_chars": 1993,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "f3c71c7531b0",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30",
+      "final_url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T14:49:40.751546+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "GTA VI just got a gigantic update with all kinds of fixes",
+      "meta_description": "Rockstar has issued the first major update for GTA 6, and includes a number of bug fixes along with a patch for the unlocked frame rate glitch on Xbox.",
+      "article_text": "A little over a week after launch, Rockstar has put out a huge update for Grand Theft Auto VI that includes important fixes and smaller tweaks that cover just about every aspect of the game. Perhaps most notable is an update for a glitch that unlocked the game’s frame rate on Xbox consoles; Rockstar says that it has “fixed an issue that resulted in incorrect framerate on Xbox Series X and S consoles after resuming the game.” Other changes include fixes for some game-breaking bugs, glitches that made it impossible to switch between characters, and autosave issues. This isn’t the first update for GTA VI. Rockstar issued a smaller one a few days after launch, which, among other things, fixed issues with the game’s weather system. But today’s update is notable for just how big it is. In addition to the headline changes, it covers everything from animation issues to odd NPC behavior to some “incorrect police behavior and dialogue” that should hopefully mean the cops chill out a little bit. In the grand tradition of these updates, there are also fixes for some very goofy problems like “the player getting stuck permanently sweaty” and “NPCs in kayaks fleeing at very high speeds.” GTA VI launched on the PS5 and Xbox on November 19th, and it’s already a massive hit. Rockstar says that the game pulled in $3.79 billion in just one day, selling 32.5 million copies.",
+      "extracted_chars": 1375,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "be3ee07788a0",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1046299/apple-red-homepod-mini-2-airpods-max-apple-watch-airtag",
+      "final_url": "https://www.theverge.com/tech/1046299/apple-red-homepod-mini-2-airpods-max-apple-watch-airtag",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T14:49:40.922382+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Apple’s latest Product Red lineup includes HomePod Mini 2, AirPods, and an AirTag",
+      "meta_description": "The all-red lineup of Apple devices raising money to fight HIV/AIDS includes special edition HomePod Mini 2, AirPods Max 2, and more.",
+      "article_text": "Apple has taken the wraps off a new lineup of Product Red devices, including a new HomePod Mini 2 with red mesh and a matching power cable, as well as AirPods Max 2 in silver with red accents. There’s also a new Watch Series 12 with a titanium case, a custom red band, and a “Red” engraving on the back. The company showed off a special edition of its AirPods Pro 3 with a “Red” engraving on the back of the charging case and a red wrist strap, as well as an AirTag with a similar engraving and exclusive Red keyring. The specs of all Apple’s new Red devices remain the same. [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-HomePod-mini-2.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-AirPods-Max-2-01.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-Apple-Watch-Series-12.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-AirPods-Pro-3-wrist-strap.jpg?quality=90&strip=all] [Image: https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Apple-RED-FineWoven-Key-Ring-01.jpg?quality=90&strip=all] Here’s a rundown of pricing: * HomePod Mini 2 Red: $149 * Apple Watch Series 12 with Sport Band Red: $699 * AirPods Pro 3 with Wrist Strap Red: $269 * AirPods Max 2 Red: $549 * AirTag with FineWoven Key Ring Red: $59 In the US and 39 other countries, you can order the devices starting today on Apple.com or via the Apple Store app, with availability in stores starting December 1st. Apple has partnered with Product Red to raise money for the fight against HIV/AIDS in Africa since 2006. The company last revealed a new Product Red variant of its Watch Series 9 in 2023.",
+      "extracted_chars": 1794,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "4f509d600700",
+      "source_name": "Engadget",
+      "source_url": "https://www.engadget.com/2319602/apple-icloud-keychain-how-keeps-logins-passwords-secure/",
+      "final_url": "https://www.engadget.com/2319602/apple-icloud-keychain-how-keeps-logins-passwords-secure/",
+      "publisher_domain": "www.engadget.com",
+      "fetched_at": "2026-11-30T14:49:40.955765+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "How does Apple iCloud Keychain keep your logins and passkeys secure? - Engadget",
+      "meta_description": "Keychain employs end-to-end encryption, two-factor authentication and more.",
+      "article_text": "How does Apple iCloud Keychain keep your logins and passkeys secure?\n\nTwo-factor authentication is your friend.\n\nApple asks you to put a lot of trust in its security practices, no doubt. Just consider what your iPhone 18 Pro is capable of. If it were compromised by spy-grade malware like Pegasus , an attacker might literally be able to see and hear everything you do. Consciously or not, then, you're working on the assumption that Apple's defenses can keep that sort of threat at bay.\n\nThat brings us to iCloud Keychain. It's a convenient way of stashing passwords, passkeys and credit card info in a way you can access from any Apple device, but you are putting all that data in one corporation's hands. If it were able to access that info directly, or it was lax about protecting it, the results could be disastrous.\n\nWhile we do have to take Apple's word to a degree, Keychain does seem well-built to safeguard private data. There are a variety of measures in place, from tough encryption standards to two-factor authentication.\n\nHow Apple locks up iCloud Keychain\n\nApple uses 256-bit encryption for Keychain, but more significant is how that encryption is structured. It's end-to-end, meaning that even Apple can't access your data at will. Decryption keys are stored locally in a device's Secure Enclave chip, which is in theory so secure that even if the rest of your hardware was compromised, it wouldn't be accessible. Those keys can only be activated once you've authenticated via Face ID, Touch ID or your passcode.\n\nNotably, you're asked to authenticate whenever you autofill data with Keychain, or whenever you open the Passwords app, even if you've already unlocked a device. If you're particularly concerned about snooping, iPhones support a feature called Stolen Device Protection . When you're away from familiar places like home or work, this temporarily disables passcode logins as an option, and imposes a delay on actions like changing your Apple Account login. You can switch it on by going to Settings > Face ID & Passcode > Stolen Device Protection .\n\nBoth Stolen Device Protection and iCloud Keychain in general require enabling two-factor authentication (2FA) on your Apple Account. Once it's on, someone trying to sign into your account on a new (or newly-updated) device will be prompted to enter a code from another signed-in device associated with your login. That's saved my bacon at least once, since while my Apple Account login was apparently compromised, it was useless to the attacker without one of my devices giving it the nod.\n\nWhere you need to be careful about Keychain\n\nIn iOS 27, iPadOS 27 and macOS 27, the Passwords app can not only suggest strong passwords but attempt to automatically fix compromised ones, running through a website's account interface for you. As helpful as this is, one problem is that these generated passwords tend not to be very memorable. If you don't write them down somewhere else, you can become dependent on Passwords and Keychain for your login life.\n\nIndeed, Keychain is arguably meant to tie you close to the Apple ecosystem. You can technically access your data on Windows PCs via the iCloud app for Windows — but Keychain is integrated directly into Apple's software, and easily unlocked via Face ID or Touch ID. When you combine that with the potential of not having some passwords and passkeys stored anywhere else, it can discourage you from adopting multi-platform alternatives like 1Password or Google Password Manager.\n\nAnother point is that while the Passwords app can flag leaked, reused or easily-guessed passwords, it doesn't provide more detail than that. If a leak does occur, you won't know the entirety of what was exposed and when it happened, unless a website reaches out to you directly. It's incumbent on you to do your homework.",
+      "extracted_chars": 3828,
+      "evidence_level": "article_text",
+      "warnings": []
+    }
+  ],
+  "source_evidence_summary": {
+    "total": 6,
+    "readable": 6,
+    "partial": 0,
+    "thin": 0,
+    "unavailable": 0,
+    "meaning": "إتاحة النص الأصلي لا تعني اكتمال التحقق من الوقائع."
+  },
+  "deferred_verified_stories": [],
+  "deferred_verified_count": 0,
+  "fact_check_report": {
+    "status": "partial",
+    "verified_count": 2,
+    "rejected_count": 4,
+    "results": [
+      {
+        "story_id": "4c348f00339e",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "No independent source in the provided search results confirms OpenAI’s alleged statement that Apple is trying to crush its hardware ambitions or that former AI partners are trading accusations about hardware competition. The available results are only the original article and company profiles, which do not substantiate the claim.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "لم تُستخرج ادعاءات جوهرية قابلة للتحقق."
+        ],
+        "claims": [],
+        "sources": [
+          {
+            "url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions",
+            "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+            "domain": "arstechnica.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T14:49:49.595765+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "d4309a9250e5",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article claims that an Amazon warehouse uses 4,000 robots to stress‑test Eero Wi‑Fi devices, that the visit occurred on a rainy November morning in the New York area, and that the author arrived via Uber. No independent, trusted sources (e.g., Reuters, Bloomberg, government) were found to confirm any of these details; the only available source is the article itself, which does not meet the required independence criteria. Consequently, the claims cannot be verified with the provided evidence.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "An Amazon warehouse uses 4,000 robots to stress‑test Eero Wi‑Fi devices",
+            "verdict": "uncertain",
+            "explanation": "The only source mentioning this is the article itself; no independent reputable source was found to corroborate the number of robots or the testing activity.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "The visit took place on a rainy November morning in the New York area",
+            "verdict": "uncertain",
+            "explanation": "The article’s narrative describes the setting, but no external source confirms the date, weather, or location of the event.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "The author arrived at the warehouse via Uber",
+            "verdict": "uncertain",
+            "explanation": "The article states the author used Uber, but no independent verification of this detail is available.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/report/1045994/eero-enterprise-amazon-warehouse-robots-wifi",
+            "title": "Inside the Amazon warehouse where 4,000 robots are stress-testing your Eeros",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/f2YvaDaDFHfm",
+            "title": "Amazon Fulfillment Technologies & Robotics",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/K3Dv448R4Obk",
+            "title": "Amazon",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/tU4a44V7jqK3",
+            "title": "Uber",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T14:49:58.649941+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "84dca08f2a17",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "No independent source was found to confirm that Google is expanding SMS verification to prevent automated account bans or that a specific error was unrelated to AI use, so the claims cannot be verified.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Google is expanding SMS verification to prevent automated account bans",
+            "verdict": "uncertain",
+            "explanation": "The only source mentioning this claim is the Engadget article itself; no independent reputable source was found to corroborate the statement.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "The error had nothing to do with AI use, according to the company",
+            "verdict": "uncertain",
+            "explanation": "No independent source was located that confirms the company's statement that the error was unrelated to AI use.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans",
+            "title": "Google is expanding SMS verification to prevent automated account bans",
+            "domain": "engadget.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/G3cVIaB2LvXb",
+            "title": "Google",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T14:50:07.911374+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "f3c71c7531b0",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The Verge article confirms that Rockstar released a large update for Grand Theft Auto VI a little over a week after launch, containing extensive fixes and tweaks across the game, and specifically addresses a glitch that unlocked the frame rate on Xbox.",
+        "single_source": {
+          "domain": "theverge.com",
+          "name": "ذا فيرج",
+          "url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30"
+        },
+        "decision": "needs_review",
+        "blockers": [
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Rockstar released a huge update for Grand Theft Auto VI a little over a week after launch, covering important fixes and smaller tweaks across almost every aspect of the game.",
+            "verdict": "supported",
+            "explanation": "The Verge article states, \"A little over a week after launch, Rockstar has put out a huge update for Grand Theft Auto VI that includes important fixes and smaller tweaks that cover just about every aspect of the game.\"",
+            "evidence_urls": [
+              "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30"
+            ],
+            "independent_domains": []
+          },
+          {
+            "claim": "The update includes a fix for a glitch that unlocked the game's frame rate on Xbox.",
+            "verdict": "supported",
+            "explanation": "The same Verge article notes, \"Perhaps most notable is an update for a glitch that unlocked the game's frame rate on Xbo,\" indicating the update addresses that specific issue.",
+            "evidence_urls": [
+              "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30"
+            ],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/entertainment/1046322/gta-6-update-november-30",
+            "title": "GTA VI just got a gigantic update with all kinds of fixes",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/IU9lCXg17uld",
+            "title": "Rockstar Energy",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/jWpA3YWHJyGd",
+            "title": "Rockstar",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T14:50:33.009787+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "be3ee07788a0",
+        "status": "verified",
+        "verified": true,
+        "summary": "Apple announced a new (RED) product lineup on November 30, 2026, including HomePod mini 2, Apple Watch Series 12, AirTag with FineWoven Key Ring, AirPods Pro 3 with Wrist Strap, and AirPods Max 2, marking World AIDS Day and 20 years of partnership with (RED).",
+        "single_source": {
+          "domain": "apple.com",
+          "name": "Apple",
+          "url": "https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products"
+        },
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "Apple announced an all-new (RED) collection on November 30, 2026, featuring HomePod mini 2, Apple Watch Series 12, AirTag with FineWoven Key Ring, AirPods Pro 3 with Wrist Strap, and AirPods Max 2.",
+            "verdict": "supported",
+            "explanation": "The Apple press release dated November 30, 2026 lists these exact products as part of the new (RED) collection.",
+            "evidence_urls": [
+              "https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products"
+            ],
+            "independent_domains": [
+              "apple.com"
+            ]
+          },
+          {
+            "claim": "The (RED) collection was announced to mark World AIDS Day and 20 years of partnership with (RED).",
+            "verdict": "supported",
+            "explanation": "The press release states the collection was unveiled to mark World AIDS Day and celebrate 20 years of partnership with (RED).",
+            "evidence_urls": [
+              "https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products"
+            ],
+            "independent_domains": [
+              "apple.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/tech/1046299/apple-red-homepod-mini-2-airpods-max-apple-watch-airtag",
+            "title": "Apple’s latest Product Red lineup includes HomePod Mini 2, AirPods, and an AirTag",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://www.apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products",
+            "title": "Apple unveils all-new (RED) collection of products - Apple",
+            "domain": "apple.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T14:51:01.574903+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "4f509d600700",
+        "status": "verified",
+        "verified": true,
+        "summary": "All core technical claims about iCloud Keychain’s security—end‑to‑end encryption, requirement of two‑factor authentication, use of AES‑256, local storage of decryption keys in the Secure Enclave, autofill via biometric or passcode, and Apple’s lack of access to the keys—are supported by independent tech‑site sources (randomkeygen.com and BGR.com).",
+        "single_source": null,
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "iCloud Keychain is end‑to‑end encrypted",
+            "verdict": "supported",
+            "explanation": "Both randomkeygen.com and BGR.com state that iCloud Keychain uses end‑to‑end encryption for data stored and synced across devices.",
+            "evidence_urls": [
+              "https://randomkeygen.com/guides/apple-passwords-vs-1password",
+              "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives"
+            ],
+            "independent_domains": [
+              "bgr.com",
+              "randomkeygen.com"
+            ]
+          },
+          {
+            "claim": "iCloud Keychain requires two‑factor authentication to be enabled for its encryption",
+            "verdict": "supported",
+            "explanation": "randomkeygen.com notes that iCloud Keychain is end‑to‑end encrypted by default on Apple accounts with two‑factor authentication enabled, and BGR.com confirms 2FA is a requirement when using iCloud Keychain.",
+            "evidence_urls": [
+              "https://randomkeygen.com/guides/apple-passwords-vs-1password",
+              "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives"
+            ],
+            "independent_domains": [
+              "bgr.com",
+              "randomkeygen.com"
+            ]
+          },
+          {
+            "claim": "iCloud Keychain uses AES‑256 encryption",
+            "verdict": "supported",
+            "explanation": "BGR.com explicitly says that Keychain uses AES‑256 encryption, describing it as the gold‑standard algorithm.",
+            "evidence_urls": [
+              "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives"
+            ],
+            "independent_domains": [
+              "bgr.com"
+            ]
+          },
+          {
+            "claim": "Decryption keys for iCloud Keychain are stored locally in the device’s Secure Enclave, not in iCloud",
+            "verdict": "supported",
+            "explanation": "BGR.com explains that Keychain does not store decryption keys in iCloud; they are kept locally in the Secure Enclave on the device.",
+            "evidence_urls": [
+              "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives"
+            ],
+            "independent_domains": [
+              "bgr.com"
+            ]
+          },
+          {
+            "claim": "iCloud Keychain can autofill passwords using Face ID, Touch ID, or the device passcode",
+            "verdict": "supported",
+            "explanation": "BGR.com notes that iCloud Keychain uses Face ID, Touch ID, or the passcode for autofilling passwords and other information.",
+            "evidence_urls": [
+              "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives"
+            ],
+            "independent_domains": [
+              "bgr.com"
+            ]
+          },
+          {
+            "claim": "Apple cannot read iCloud Keychain data because it does not have the decryption keys",
+            "verdict": "supported",
+            "explanation": "BGR.com states that, due to end‑to‑end encryption and local key storage, not even Apple can access the Keychain data.",
+            "evidence_urls": [
+              "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives"
+            ],
+            "independent_domains": [
+              "bgr.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.engadget.com/2319602/apple-icloud-keychain-how-keeps-logins-passwords-secure",
+            "title": "How does Apple iCloud Keychain keep your logins and passkeys secure?",
+            "domain": "engadget.com"
+          },
+          {
+            "url": "https://randomkeygen.com/guides/apple-passwords-vs-1password",
+            "title": "Apple Passwords vs 1Password (2026): Can You Cancel ...",
+            "domain": "randomkeygen.com"
+          },
+          {
+            "url": "https://www.kolide.com/blog/apple-s-passkeys-are-a-big-step-to-a-passwordless-future",
+            "title": "Apple's Passkeys Are a Big Step to a Passwordless Future",
+            "domain": "kolide.com"
+          },
+          {
+            "url": "https://www.bgr.com/2300495/icloud-keychain-secure-compared-to-alternatives",
+            "title": "How Secure Is iCloud Keychain Compared To The Alternatives?",
+            "domain": "bgr.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T14:51:42.131238+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      }
+    ],
+    "model": "openai/gpt-oss-120b",
+    "method": "groq_tavily_search",
+    "provider": "groq_tavily",
+    "checked_at": "2026-11-30T14:51:42.131431+00:00"
+  },
+  "voice_source": "neural_tts",
+  "presenter_source": "none",
+  "broll_source": "pexels",
+  "publication_review": "private_owner_review_pending"
+}
