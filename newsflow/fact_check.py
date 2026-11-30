@@ -717,8 +717,12 @@ def _request_groq_tavily_fact_check(
             "domain": domain,
             "snippet": str(item.get("raw_content") or item.get("content") or "")[:2800],
         })
-    if not sources and _feed_fallback_enabled():
-        sources = _pool_sources(story)
+    if _feed_fallback_enabled() and (not sources or _IS_TECH):
+        # Tech: always add the publisher's own RSS item (already fetched directly) so a named reputable
+        # source can support the claim under single-source attribution.
+        for extra in _pool_sources(story):
+            if not any(s["url"] == extra["url"] for s in sources):
+                sources.insert(0, extra)
     if not sources:
         raise RuntimeError("لم يعثر البحث على صفحات مصادر قابلة للتحقق.")
 
