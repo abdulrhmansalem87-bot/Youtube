@@ -156,6 +156,8 @@ def _bytewatch_relevance(story: dict) -> tuple[bool, str]:
         return False, "عنوان رياضي لا علاقة له بالتقنية"
     if _has_term(title, POLITICAL_TITLE_TERMS) and not title_hit:
         return False, "عنوان سياسي عام دون زاوية تقنية واضحة"
+    if _has_term(title, ("best deals", "deals on", "sale on", "discount", "cyber monday", "black friday", "coupon", "% off")):
+        return False, "عروض وخصومات تسوق وليست خبراً تقنياً"
     if title_hit:
         return True, "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة"
     if category in BYTEWATCH_CATEGORIES and summary_hit:
