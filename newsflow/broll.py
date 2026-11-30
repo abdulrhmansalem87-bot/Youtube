@@ -127,6 +127,13 @@ def _english_query(card: dict) -> str:
     return "finance economy business office"
 
 
+_PEOPLE_OR_CITY_WORDS = (
+    "man", "woman", "men", "people", "person", "girl", "boy", "hacker", "hoodie", "worker", "engineer",
+    "businessman", "team", "office", "meeting", "city", "aerial", "skyline", "street", "building", "factory",
+    "industrial", "white", "sky", "road", "traffic", "drone", "hand", "hands", "face", "student", "family",
+)
+
+
 def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
     params = urllib.parse.urlencode({
         "query": query,
@@ -154,6 +161,10 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
             matching.append((width * height, link))
         if not matching:
             continue
+        if P["name"] == "bytewatch":
+            slug = str(video.get("url", "")).casefold()
+            if set(re.split(r"[^a-z0-9]+", slug.rstrip("/").rsplit("/", 1)[-1])) & set(_PEOPLE_OR_CITY_WORDS):
+                continue  # QA: only dark chip/server/code footage, no people, cities or bright scenes
         matching.sort(reverse=True)
         candidates.append({
             "id": video.get("id"),
@@ -310,9 +321,9 @@ def _layout(width: int, height: int) -> dict:
         "margin": int(width * (0.065 if portrait else 0.05)),
         "top": int(height * (0.05 if portrait else 0.055)),
         # Text sits above the Shorts player controls (bottom ~20%); the gradient band runs to the screen edge.
-        "text_bottom": int(height * ((0.84 if P["name"] == "bytewatch" else 0.79) if portrait else 0.90)),
+        "text_bottom": int(height * ((0.78 if P["name"] == "bytewatch" else 0.79) if portrait else 0.90)),
         "head": int(width * (0.041 if portrait else (0.026 if P["name"] == "bytewatch" else 0.021))),
-        "body": int(width * (0.034 if portrait else (0.024 if P["name"] == "bytewatch" else 0.0175))),
+        "body": int(width * ((0.042 if P["name"] == "bytewatch" else 0.034) if portrait else (0.024 if P["name"] == "bytewatch" else 0.0175))),
         "small": int(width * (0.024 if portrait else 0.0125)),
         "fade": int(height * (0.085 if portrait else 0.16)),
         "gap": int(height * (0.014 if portrait else 0.02)),
@@ -455,7 +466,7 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     head_step, body_step = int(head_size * 1.42), int(grid["body"] * 1.55)
     strap_pad = int(head_size * 0.42)
     strap_h = head_step * len(head_rows) + strap_pad * 2 if head_rows else 0
-    body_h = body_step * 2  # always reserve two caption rows so the strap never moves between shots
+    body_h = body_step * (2 if (head_rows or P['name'] != 'bytewatch') else max(1, len(body_rows)))  # strap stays put; no empty band
     body_gap = int(grid["small"] * 0.7) if head_rows and body_rows else 0
     body_gap = int(grid["small"] * 0.7) if head_rows else 0
     block_h = strap_h + body_gap + body_h
