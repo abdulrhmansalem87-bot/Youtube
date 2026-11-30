@@ -120,11 +120,14 @@ jobs:
         if: always() && inputs.private_test
         continue-on-error: true
         run: |
+          set +e
           Q=qa_bundle; mkdir -p "$Q"
           i=0
+          find output -not -path '*broll-cache*' \( -type f -o -type l \) -ls > "$Q/files.txt" 2>&1
           find output -name '*.mp4' -not -path '*broll-cache*' | sort | while read -r f; do
+            [ -f "$f" ] || { echo "skip $f" >> "$Q/index.txt"; continue; }
             i=$((i+1)); d=$(dirname "$f"); n="v$i"; mkdir -p "$Q/$n"
-            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" || echo 30)
             echo "$f dur=$dur" >> "$Q/index.txt"
             for t in 0 2 $(python3 -c "d=float('$dur');print(round(d*.25,2),round(d*.5,2),round(d*.75,2),round(max(d-0.6,0),2))"); do
               ffmpeg -loglevel error -y -ss "$t" -i "$f" -frames:v 1 -vf scale=720:-2 "$Q/$n/still_$t.jpg" || true
