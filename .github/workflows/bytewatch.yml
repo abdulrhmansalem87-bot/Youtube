@@ -12,7 +12,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: bytewatch-manual
@@ -116,6 +116,31 @@ jobs:
         with:
           path: output/history
           key: bytewatch-story-history-${{ runner.os }}-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Build QA bundle (stills, script, small preview) on a temporary branch
+        if: always() && inputs.private_test
+        continue-on-error: true
+        run: |
+          set -e
+          Q=qa_bundle; mkdir -p "$Q"
+          i=0
+          find output -name '*.mp4' ! -name '*broll*' | sort | while read -r f; do
+            i=$((i+1)); d=$(dirname "$f"); n="v$i"; mkdir -p "$Q/$n"
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            echo "$f dur=$dur" >> "$Q/index.txt"
+            for t in 0 2 $(python3 -c "d=float('$dur');print(round(d*.25,2),round(d*.5,2),round(d*.75,2),round(max(d-0.6,0),2))"); do
+              ffmpeg -loglevel error -y -ss "$t" -i "$f" -frames:v 1 -vf scale=720:-2 "$Q/$n/still_$t.jpg" || true
+            done
+            ffmpeg -loglevel error -y -i "$f" -vf scale=-2:360 -crf 30 -preset veryfast -c:a aac -b:a 64k "$Q/$n/preview.mp4" || true
+            for x in script.txt metadata.json upload_kit.txt; do [ -f "$d/$x" ] && cp "$d/$x" "$Q/$n/$x" || true; done
+          done
+          cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
+          find output -name 'script.txt' | sort | while read -r f; do cp "$f" "$Q/script_$(echo "$f" | tr '/' '_')"; done
+          git config user.name "bytewatch-qa"; git config user.email "qa@users.noreply.github.com"
+          git checkout --orphan bw-qa-${{ github.run_number }}
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f "$Q"
+          git commit -m "QA bundle run ${{ github.run_number }}" >/dev/null
+          git push origin HEAD:bw-qa-${{ github.run_number }}
       - name: Upload generated files
         if: always()
         continue-on-error: true
