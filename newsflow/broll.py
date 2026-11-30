@@ -13,6 +13,8 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+
+from newsflow.profile import P
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, features
@@ -71,7 +73,7 @@ def _request_json(url: str, api_key: str) -> dict:
     request = urllib.request.Request(
         url,
         headers={"Authorization": api_key, "Accept": "application/json",
-                 "User-Agent": "WealthRadar-NewsFlow/1.0"},
+                 "User-Agent": P["user_agent"]},
     )
     for attempt in range(3):
         try:
@@ -168,7 +170,7 @@ def _download(url: str, destination: Path) -> None:
         print("[BROLL_CACHE_HIT] reused licensed clip")
         return
 
-    request = urllib.request.Request(url, headers={"User-Agent": "WealthRadar-NewsFlow/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": P["user_agent"]})
     last_error = None
     for attempt in range(3):
         temporary = destination.with_suffix(destination.suffix + ".part")
@@ -225,6 +227,9 @@ def clean_visual_text(value: str) -> str:
 
 INK = (4, 12, 22)               # the one dark colour: bands, bug and chip are all this ink at different opacity
 GOLD = (212, 175, 98, 255)   # brand accent: muted metallic gold
+if P["name"] == "bytewatch":
+    GOLD = (0, 224, 255, 255)   # ByteWatch accent: cyan, accent only
+    INK = (6, 12, 36)
 HIT_GREEN = (120, 200, 150, 255)   # semantic only: verdict hit
 MISS_CLAY = (222, 128, 108, 255)   # semantic only: verdict miss (not gold, not alarm red)
 WHITE = (255, 255, 255, 255)
@@ -391,7 +396,7 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     grid = _layout(width, height)
     image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    _corner_tag(image, draw, "WealthRadar", _brand_font(grid["small"], True), "left", grid, solid=True)
+    _corner_tag(image, draw, P["brand"], _brand_font(grid["small"], True), "left", grid, solid=True)
 
     receipt = card.get("receipt")
     if isinstance(receipt, dict):
@@ -738,4 +743,3 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
         f"orientation={manifest['orientation']}"
     )
     return output
-
