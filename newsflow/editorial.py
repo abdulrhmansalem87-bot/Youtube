@@ -146,10 +146,28 @@ BYTEWATCH_TERMS = (
 BYTEWATCH_CATEGORIES = {"تقنية", "ذكاء اصطناعي", "تكنولوجيا", "technology", "tech", "ai"}
 
 
+BYTEWATCH_WEAK_TERMS = (
+    "app", "apps", "launch", "launches", "release", "releases", "update", "model", "models", "agent",
+    "agents", "security", "device", "tech", "technology", "startup", "meta", "cloud", "google", "apple",
+    "amazon", "tecnologia", "تقنية", "تكنولوجيا",
+)
+BYTEWATCH_STRONG_TERMS = tuple(t for t in BYTEWATCH_TERMS if t not in BYTEWATCH_WEAK_TERMS)
+BYTEWATCH_OFFTOPIC_TERMS = (
+    "dating", "grindr", "tinder", "hinge", "bumble", "celebrity", "kardashian", "gossip", "horoscope",
+    "recipe", "fashion", "royal family", "box office", "movie review", "tv show", "netflix series",
+    "election", "senate", "congress", "republican", "democrat", "lawsuit over", "murder", "arrest",
+    "مواعدة", "مشاهير", "انتخابات", "جريمة",
+)
+
+
 def _bytewatch_relevance(story: dict) -> tuple[bool, str]:
     title = _headline_for_relevance(str(story.get("title", "")).strip())
     summary = str(story.get("summary", "")).strip()
     category = str(story.get("category", "")).strip().casefold()
+    if _has_term(f"{title} {summary[:300]}", BYTEWATCH_OFFTOPIC_TERMS):
+        return False, "خبر خارج نطاق التقنية والذكاء الاصطناعي (مواعدة أو مشاهير أو سياسة أو جريمة)"
+    if not _has_term(f"{title} {summary[:400]}", BYTEWATCH_STRONG_TERMS):
+        return False, "لا توجد كلمة تقنية أساسية (شرائح، ذكاء اصطناعي، برمجيات، أمن سيبراني...) في العنوان أو الملخص"
     title_hit = _has_term(title, BYTEWATCH_TERMS)
     summary_hit = _has_term(summary, BYTEWATCH_TERMS)
     if _has_term(title, SPORT_TERMS) and not title_hit:
