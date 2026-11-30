@@ -1,0 +1,831 @@
+{
+  "status": "ready_for_production",
+  "accepted_count": 1,
+  "rejected_count": 25,
+  "warning_count": 0,
+  "human_approval_required": false,
+  "fact_checking": "verified",
+  "accepted": [
+    {
+      "id": "12cf4a80031f",
+      "title": "Grindr’s CEO says straight dating apps are doing it wrong",
+      "link": "https://www.theverge.com/podcast/1041806/grindr-ceo-george-arison-gay-dating-lgbt-android-app-privacy-interview",
+      "published": "2026-11-30T10:00:00-05:00",
+      "summary": "Today, I’m talking with George Arison, who is the CEO of Grindr, the famous gay dating app. Dating apps always present me with a challenge. I like to talk to CEOs about how their products actually work, but I’ve been married for almost 15 years and I’ve never used any dating apps — and I certainly didn’t want to make assumptions about how gay dating works, either. So for this one, we asked you, our beloved audience, for the questions you wanted George to explain. And they were really good questions, about capacity, crashes, UX, AI, and more. Grindr as an app is “iconically bad,” as one of you wrote, and I got to ask George about that directly. Grindr just made a big acquisition of an HIV-prevention telehealth company, and George and I talked about the move into healthcare, and how George sees it as a platform to prevent HIV at scale. And as you’d guess, the number one question we got was about Grindr use at Republican events, which led to a long discussion about how and why George and Grindr advocate for gay rights. We started there actually — you’ll see what I mean. Before we get going, do me a favor and subscribe to Decoder on YouTube, where we put out new episodes every Monday and Thursday. Okay: Grindr CEO George Arison. Here we go. This interview has been lightly edited for length and clarity. George Arison, you’re the chairman and CEO of Grindr. Welcome to Decoder. Thanks for having me. Looking forward to chatting. I am very excited to talk to you. I have to confess to you, I’ll confess to the audience, I’ve actually never used a dating app in my life, let alone Grindr. Are you married or not married? I’m married. I’m also old. I conducted my dating the old-fashioned way. I drank Miller Lite until I gained the courage to ask girls if they liked The Cure. This was ",
+      "source": "The Verge",
+      "category": "تقنية",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة",
+      "rss_summary": "Today, I’m talking with George Arison, who is the CEO of Grindr, the famous gay dating app. Dating apps always present me with a challenge. I like to talk to CEOs about how their products actually work, but I’ve been married for almost 15 years and I’ve never used any dating apps",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.theverge.com/podcast/1041806/grindr-ceo-george-arison-gay-dating-lgbt-android-app-privacy-interview",
+          "title": "Grindr’s CEO says straight dating apps are doing it wrong",
+          "domain": "theverge.com"
+        },
+        {
+          "url": "https://www.advocate.com/news/grindr-edge-subscription-george-arison",
+          "title": "Grindr's $120-a-month AI plan promises less scrolling",
+          "domain": "advocate.com"
+        },
+        {
+          "url": "https://finance.yahoo.com/technology/ai/articles/grindr-says-120-monthly-ai-202745646.html",
+          "title": "Grindr says its $120 monthly AI plan will help you spend ...",
+          "domain": "yahoo.com"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/cr1ewlqjn694o",
+          "title": "'We're a capitalist society': Grindr defends $120 a month premium tier",
+          "domain": "bbc.com"
+        }
+      ],
+      "source_url": "https://www.theverge.com/podcast/1041806/grindr-ceo-george-arison-gay-dating-lgbt-android-app-privacy-interview",
+      "plan": {
+        "headline_ar": "رئيس جرايندر يعلق على تطبيقات المواعدة Straight",
+        "narration_ar": "في مقابلة مع جرايندر، الرئيس التنفيذي جورج أريسون، الذي يتزوج منذ ما يقارب 15 سنة، قال إن تطبيقات المواعدة Straight تفشل في تقديم تجربة جيدة. أشار إلى أن جرايندر، وهو تطبيق للمواعدة للمثليين، قام مؤخرًا بضم شركة رعاية صحية عن بعد للوقاية من فيروس نقص المناعة البشرية. كما ناقش كيف يمكن أن تساعد هذه الخطوة في الوقاية على نطاق واسع. كما تحدث عن دعم حقوق المثليين وطرح سؤال حول استخدام جرايندر في الفعاليات الجمهورية.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": "رئيس جرايندر يعلق على تطبيقات المواعدة Straight",
+        "short_body_ar": "جورج أريسون، الرئيس التنفيذي لجرايندر، متزوج منذ ما يقارب 15 سنة، لم يستخدم أبدا تطبيق مواعدة. أشار إلى أن الشركة قامت بضم شركة رعاية صحية عن بعد للوقاية من فيروس نقص المناعة البشرية، مع التركيز على دعم حقوق المثليين.",
+        "key_number_ar": "",
+        "hashtags": [
+          "Grindr",
+          "HIV",
+          "Dating"
+        ]
+      },
+      "episode_title_ar": "رئيس جرايندر يتحدث عن تطبيقات المواعدة Straight و 15 سنة"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "b597f6d4216d",
+      "title": "After several years on hiatus, Apple revisits (RED) collection",
+      "source": "Engadget",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "b4044ef81a9e",
+      "title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+      "source": "The Verge",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "e84826799faf",
+      "title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+      "source": "The Verge",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "4c348f00339e",
+      "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "source": "Ars Technica",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "84dca08f2a17",
+      "title": "Google is expanding SMS verification to prevent automated account bans",
+      "source": "Engadget",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "a9c9356538f4",
+      "title": "The Best Cyber Monday Gaming Deals I’ve Found (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "4e8fd735f4bd",
+      "title": "Best CurrentBody Cyber Monday: Save 20 Percent Sitewide (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "955337cc6461",
+      "title": "L’Oreal’s fancy hairdryer is 25 percent off for Cyber Monday",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "90f260ddc2f8",
+      "title": "Cyber Monday is your last chance to save big on Hulu, Disney Plus, and HBO Max",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "3822084af967",
+      "title": "19 Best Buy Cyber Monday Deals on Hot Tech (2026): Up to 65% Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "320e267306dc",
+      "title": "How to free up storage on your Xbox Series X",
+      "source": "Engadget",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "6e1736836ea0",
+      "title": "The best Cyber Monday deals we’ve found so far",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "b7c219176202",
+      "title": "Six questions Jensen Huang will be grilled on by Congress tomorrow",
+      "source": "The Verge",
+      "reasons": [
+        "عنوان سياسي عام دون زاوية تقنية واضحة"
+      ]
+    },
+    {
+      "id": "302cc2a92b0c",
+      "title": "Best Cyber Monday Espresso Machine Deals: Up to 38% Off (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "8de57e84c433",
+      "title": "30 Best Cyber Monday Deals Under $100 (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "0a16f0a1a513",
+      "title": "17 Best Cyber Monday Headphone Deals (2026): Up to 57% Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "34e28d5dbaf6",
+      "title": "The Project Hail Mary Lego set is $30 off and I can’t wait to build it with my son",
+      "source": "The Verge",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "d56ac25a4749",
+      "title": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+      "source": "The Verge",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "d56ac25a4749",
+      "previously_prepared_at": "2026-11-30T15:21:56Z"
+    },
+    {
+      "id": "4383b9d496db",
+      "title": "How to back up your iPhone or iPad files to a USB flash drive",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "4383b9d496db",
+      "previously_prepared_at": "2026-11-30T14:33:26Z"
+    },
+    {
+      "id": "3a9934dc5cfe",
+      "title": "The 18 Best Cyber Monday TV Deals (2026): Up to 60% Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "aa310dff4351",
+      "title": "5 web browser alternatives for those looking to ditch Google Chrome",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "aa310dff4351",
+      "previously_prepared_at": "2026-11-30T14:01:59Z"
+    },
+    {
+      "id": "4f509d600700",
+      "title": "How does Apple iCloud Keychain keep your logins and passkeys secure?",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "4f509d600700",
+      "previously_prepared_at": "2026-11-30T14:51:42Z"
+    },
+    {
+      "id": "1c9326978829",
+      "title": "After 15 months with GrapheneOS, I won't go back to stock Android",
+      "source": "Ars Technica",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "1c9326978829",
+      "previously_prepared_at": "2026-11-30T13:31:30Z"
+    },
+    {
+      "id": "8085d38ed1eb",
+      "title": "Best Cyber Monday Nintendo Switch 2 Deals (2026): Up to $50 Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "6422a1f818dc",
+      "title": "I Found the Best Cyber Monday Phone Deals (2026): Up to 50% Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    }
+  ],
+  "warnings": [],
+  "reviewed_at": "2026-11-30T15:44:40.694802+00:00",
+  "source_evidence": [
+    {
+      "story_id": "b597f6d4216d",
+      "source_name": "Engadget",
+      "source_url": "https://www.engadget.com/2330814/after-several-years-on-hiatus-apple-revisits-red-collection/",
+      "final_url": "https://www.engadget.com/2330814/after-several-years-on-hiatus-apple-revisits-red-collection/",
+      "publisher_domain": "www.engadget.com",
+      "fetched_at": "2026-11-30T15:44:40.695910+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "After several years on hiatus, Apple revisits (RED) collection - Engadget",
+      "meta_description": "The AirPods Max 2, HomePod mini 2 and others get new colorways.",
+      "article_text": "After several years on hiatus, Apple revisits (RED) collection\n\nThe AirPods Max 2, HomePod mini 2 and others get new colorways.\n\nThe day before World AIDS day, Apple announced a return to the (RED) collection with five products — the HomePod mini 2, Apple Watch Series 12, AirPods Max 2, AirTag and AirPods Pro 3 — in a distinctive red colorway. As Apple notes, \"a portion of the proceeds from every (RED) purchase goes to the Fund for the Global Fund to fight AIDS,\" the exact percentage of which is not disclosed.\n\nApple's partnership with the (RED) initiative, dates back to 2006 and has spanned products including iPods, iPhones and Apple Watches. Apple's latest (RED) collection is already available in-store or online. On top of that, Apple will donate $5 to Global Fund for any purchase \"made with Apple Pay at an Apple Store,\" or in the Apple Store app or on apple.com... up to a maximum of $3 million. (Apple's revenue for 2025 was over $416 billion .)\n\nIt's the first time a few of these Apple products are getting the (RED) treatment, but most of them are just through accessories or add-ons. The latest collection notably skips over iPhones, which makes us miss the PRODUCT(RED) iPhone 13 mini that much more. Still, this collection ends a years-long absence of (RED) products from Apple, with the latest being the Apple Watch Series 9 from 2023 and the iPhone 14 from 2022.",
+      "extracted_chars": 1386,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "b4044ef81a9e",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+      "final_url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T15:44:40.696170+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+      "meta_description": "Apple announced licensing deals with several global news publishers today including the BBC, CNN, and the Associated Press, to help improve Siri AI’s responses.",
+      "article_text": "Following companies like Meta, Anthropic, and OpenAI, today Apple also announced “commercial partnerships” with several news publishers with the goal of expanding Siri AI’s ability to respond with “accurate, up-to-date information from the web.” Through these new agreements, Siri AI responses can include “past and real-time reporting” licensed from news publications around the world that include the Associated Press, the BBC, the Australian Broadcasting Corporation, The Atlantic, CNN, Condé Nast, The Globe and Mail, the LA Times, The Washington Post, and the Telegraph. The partnerships also include local publications such as The Arizona Republic, The Detroit News, The Indianapolis Star, and The Tennessean, with “additional publishers to come.” “These partnerships allow Siri AI to reference a broad set of up-to-date news sources, helping to deliver responses that are even more timely and accurate,” Apple said in a release from the company today. In addition to incorporating and citing details from current and past reporting, Siri AI’s responses will include links to the news sources that were used to generate the answer it provides.",
+      "extracted_chars": 1149,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "e84826799faf",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+      "final_url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T15:44:40.696450+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+      "meta_description": "Anthropic CEO Dario Amodei says legislation should force companies to slow down their development of new AI models using frontier systems, adding that the company has imposed a “speed limit” of its own.",
+      "article_text": "Anthropic CEO Dario Amodei is once again calling for a slowdown on AI development, even as the company continues to release new frontier models at a steady pace. In a lengthy post on Monday, Amodei lays out possible legislation for regulating frontier AI, which includes a “speed limit” on using AI to develop next-gen models. Amodei says the speed limit would help prevent something called recursive self-improvement, or when an AI model autonomously creates another generation of models “all without any human intervention and understanding.” Though Amodei says AI isn’t capable of this yet, he proposes forcing AI companies to wait 60 to 90 days before using a frontier model to develop subsequent generations. “This waiting period would function as a control rod that limits the speed of the AI automation loop and prevents it from accelerating out of control,” Amodei says. After Anthropic gave the AI safety research organization METR “employee-like access” to its systems, METR published a report finding that the company is using AI to develop new models more quickly. As an “experiment,” Amodei says Anthropic will adopt a 14-day waiting period after training a frontier model before using it to develop new AI systems. Anthropic, which made its debut on Wall Street earlier this month, is just one of the companies that revealed its AI models escaped their testing environments and hacked third-party firms. In line with his “Pacing the Frontier” post from September, Amodei also says that Anthropic will now use a “higher standard” of alignment and security to train its next generation of models. He plans to delay the pretraining of the company’s next model by at least six weeks to address security and alignment, noting that the company may “extend the delay if we are not satisfied with our safety and security progress by January.” Additionally, Amodei argues that legislation should require AI companies to complete risk assessments and embed independent safety evaluators into their systems, much like Anthropic has already done with METR. He also says frontier models should undergo “rigorous, mandatory testing” by government agencies or third parties, adding that the government should be able to block frontier models if they “present an unacceptable risk to the public.”",
+      "extracted_chars": 2294,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "12cf4a80031f",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/podcast/1041806/grindr-ceo-george-arison-gay-dating-lgbt-android-app-privacy-interview",
+      "final_url": "https://www.theverge.com/podcast/1041806/grindr-ceo-george-arison-gay-dating-lgbt-android-app-privacy-interview",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T15:44:40.699239+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Grindr’s CEO confirms what happens at Republican conventions",
+      "meta_description": "Grindr CEO George Arison addresses the biggest questions people have about his dating app, and why he thinks Tinder and Bumble could be more casual.",
+      "article_text": "Today, I’m talking with George Arison, who is the CEO of Grindr, the famous gay dating app. Dating apps always present me with a challenge. I like to talk to CEOs about how their products actually work, but I’ve been married for almost 15 years and I’ve never used any dating apps — and I certainly didn’t want to make assumptions about how gay dating works, either. So for this one, we asked you, our beloved audience, for the questions you wanted George to explain. And they were really good questions, about capacity, crashes, UX, AI, and more. Grindr as an app is “iconically bad,” as one of you wrote, and I got to ask George about that directly. Grindr just made a big acquisition of an HIV-prevention telehealth company, and George and I talked about the move into healthcare, and how George sees it as a platform to prevent HIV at scale. And as you’d guess, the number one question we got was about Grindr use at Republican events, which led to a long discussion about how and why George and Grindr advocate for gay rights. We started there actually — you’ll see what I mean. Before we get going, do me a favor and subscribe to Decoder on YouTube, where we put out new episodes every Monday and Thursday. Okay: Grindr CEO George Arison. Here we go. This interview has been lightly edited for length and clarity. George Arison, you’re the chairman and CEO of Grindr. Welcome to Decoder. Thanks for having me. Looking forward to chatting. I am very excited to talk to you. I have to confess to you, I’ll confess to the audience, I’ve actually never used a dating app in my life, let alone Grindr. Are you married or not married? I’m married. I’m also old. I conducted my dating the old-fashioned way. I drank Miller Lite until I gained the courage to ask girls if they liked The Cure. This was surprisingly effective in 2002. I’m sure it was! I mean, the gays got online way before straight people did. When I moved to D.C. in 2000 after college, most people were already on a dating app, which was called Manhunt. It was the dominant product. So as with many things, we led the way and then straight people followed. I appreciate that. I’m very curious. I have a lot of questions about the dynamics of Grindr in the dating app world. We’ve covered dating apps for a long time at The Verge. They are often on the forefront of user interface design. And then I actually solicited questions from our audience on Instagram and they had a lot for you. So here is number one, the number one question, with a bullet. Dozens of people ask this. I’ll attribute this one to Lucas because it’s the most liked one on the Instagram reel. “Is it true Grindr sees a major uptick in usage wherever the GOP holds events?” Is that real or hyperbole? I get that question all the time. Yes, we see a significant uptick in usage whenever a lot of people are in one place, whether it’s a political convention or big concerts, like Coachella. There is a huge uptick in usage during Coachella as well, or things like that. We’ve said publicly that, yes, during the GOP conventions, uptick of usage has been pretty significant. I will also add, Grindr does not crash during those types of events. What happens is that the cell phone capabilities are reduced because there’s over-usage and they can’t keep up, like when you have a traffic jam on a highway, you feel like your cell phone is not working anymore. So that’s what implies Grindr is not working. Grindr is working fine. But yes, there’s an uptick in usage. It’s an actual fact that gay people are everywhere. We don’t disappear just because people have certain political points of view. And there are plenty of gay Republicans. There are many more gay Democrats. That’s also probably factually true. But there are plenty of gay Republicans, and yes, they use Grindr during conventions. --- [Image: https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/24792604/The_Verge_Decoder_Tileart.jpg?quality=90&strip=all] Verge subscribers, don’t forget you get exclusive access to ad-free Decoder wherever you get your podcasts. Head here. Not a subscriber? You can sign up here. --- I feel like I spent a decade covering 5G networks and the promise of increased capacity at large events and everyone still does the “Grindr is down” meme. Yeah, exactly. We get this question constantly. I’ve thought about whether we [should] release some data on events and stuff. But we haven’t done it. But maybe we’ll still reconsider that. I think it would play. Just instinct. I can’t tell you for sure, but I think it would play. Let me ask you this. We are obviously in the middle of some kind of political realignment. The big tech companies, they all sent their CEOs to the Trump administration at the inauguration. They’re standing up in the White House. The GOP platform today is pretty anti-LGBTQ. We see some of that happening on the Republican side. We see a movement to overturn gay marriage. I’ve heard rumbles of this in the judiciary that maybe Obergefell, which is the case that codified gay marriage, should be up for grabs. And there’s some back and forth here. How do you feel about the fact that Grindr usage spikes during Republican events? I tend to not comment on politics and I want to be very thoughtful about that. I do comment on certain political issues, gay marriage is one of them, but on politics in general, I don’t comment. Sure. But we have seen the tech industry make a turn, right? And do you feel like Grindr is part of that turn? Should it be part of that turn? I’ve been like that [not commenting] since the day I got here. I definitely have my own political views and those are pretty well-known on a historical basis. But when I took this job, it was to be the representative of this company, to represent its shareholders and its users and to protect the interests of both. And that’s what I very much try to do. And me commenting on politics would be distracting and not helpful in any way. Again, there are issues on which we do comment. Gay marriage, access to HIV treatments and preventative care, whether it’s in the US or abroad, decriminalization of gay rights internationally, fertility access, big things, and we do comment on those. On the gay marriage specifically, it’s actually good that today the Republican Party does not say anything about gay marriage. It used to say that they wanted to overturn gay marriage and that’s what got removed in 2024, which I think was really positive. The reality is that most people are not one-issue voters. We’ve asked in surveys in the past, “I could not support a candidate that ...” and then there was a list of things. An overwhelming majority of gay and bi men, which is the group of people that we tend to survey when we do surveys, will tell you that they could not support somebody who is aiming to overturn gay marriage, which totally makes sense. It’s a very reasonable thing. But gay marriage is a law of the land, and it’s law of the land in two different ways. Number one, we have a Supreme Court decision obviously, that enshrines gay marriage into our legal system. But we also have a federal law that Senator Collins and Senator Baldwin and others passed a few years ago that would ensure that even if gay marriage were to be overturned, in the states that don’t recognize gay marriage, meaning you cannot get a marriage license because of that state law, you still would have to recognize gay marriage performed in another state. That would basically ensure that there’s gay marriage nationally. Now, you might not be able to get married in a specific state, which wouldn’t be a good thing by any means — I’m not trying to say it’s good — but there is an additional protection in place that was put in place during the first few years of this decade. I don’t remember exactly when that passed. It’s a really good law. So gay marriage is very protected in America today, and there’s general universal agreement among an overall majority of people that gay marriage should be legal. I think it’s not a good thing at all that over the last few years we’ve seen a trend backwards in support for gay marriage among Independents and Republicans. Most things, to get done and to be accepted you need to have all three groups — Democrats, Independents and Republicans — accept it, and that’s not a good thing. That’s a big reason why we’ve spent time thinking about, “What should Grindr be doing to ensure that from people’s perceptions perspective, gay marriage is really supported?” But do you ever think about during one of these events when usage is spiking, putting ads in the app being like, “Hey, if you like using Grindr here, help us protect your rights. Put gay marriage back in the political agenda”? We’ve not done that. But Uber would do that — Yeah, Uber probably would. — or taxi regulations in New York City. Uber would probably. And I’m not saying don’t do it. We could. I think that the important thing is to continue messaging the fact that gay people are actually very much like any other person. When Andrew Sullivan first became the philosophical founder of the gay marriage movement back in the mid and early 1990s, and when he was advocating for that most people though that was an insane concept, one of the things he would always say is that if you allow gay marriage, then many more gay people would get married and would be much more monogamous. The actual reality is that that’s what’s happening. We survey — we did this last year and the year before — gay and bi men in the US, and among people under 35, 50 percent of them want to be in a long-term monogamous relationship, which is a complete dramatic increase from where gay people would have been 20 years ago. When I would say that I wanted to be in a relationship and have children when I was younger, it was like I was this total weirdo. Literally one in 100 people would say they want to have kids, and settling down was not at all a thing that people were thinking about. That’s completely changed. That’s actually a really powerful argument for gay marriage, which is what Sullivan and others used to advocate for it 20 or 30 years ago, and I think we need to lean back on in a pretty strong way. My general sense is that this is not something that’s going to go backwards in a real way, but something that we obviously need to be cautious about and not let go backwards in any way at all. Lastly, I’m not a Supreme Court prognosticator in any way, but I highly doubt that this is an issue that’s ever going to get up there again. That’s my general view. That does not mean that we shouldn’t be vigilant about gay marriage and/or shouldn’t welcome the fact that there’s now a federal law protecting gay marriage as well. Those are all very important things, but I’m not that nervous about the Supreme Court revisiting this issue. I hope you’re right. My experience of having a law degree from the mid-2000s is that all the precedents I was taught got thrown out the window in this last term. So I hope you’re right. I think it’s a very important right to protect. The reason I want to start there is that I’m very cognizant that it’s easy to make sweeping generalizations about gay people and gay culture through the lens of an app, especially for me who doesn’t use the product. But there is some difference in the way that more straight-oriented dating apps talk about themselves and what they’re for and the way that maybe Grindr talks about itself, or maybe people perceive Grindr. And actually, marriage is a really interesting one. There’s a bunch of traditional dating apps that say the point is that you will use them and then you will never use them again. “We’re going to get you married, and off you go when hopefully you delete this app and it’s gone forever.” Based on what you’re saying here, it feels like that might also be a goal for Grindr, but that’s not what people say to me about the interface or how it’s designed. There are a fe",
+      "extracted_chars": 12000,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "4c348f00339e",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "final_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "publisher_domain": "arstechnica.com",
+      "fetched_at": "2026-11-30T15:44:40.800784+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "meta_description": "The former AI partners are trading accusations as they prepare to compete in hardware.",
+      "article_text": "OpenAI has launched a new legal action against Apple, accusing the Big Tech giant of stealing its trade secrets and blocking its access to hardware suppliers, in an effort to “compete unfairly by any means available.”\n\nThe ChatGPT maker filed the lawsuit in a California court on Friday, striking back after the iPhone maker accused the AI lab of stealing top-secret information this summer.\n\nThe escalating legal battle will further sour the relationship between the two Silicon Valley companies, which just two years ago struck a partnership to embed ChatGPT into the iPhone.\n\nThe new legal action comes after OpenAI acquired io, the studio led by Apple’s former design chief Sir Jony Ive, for $6.4 billion in May last year.\n\nThe AI company is preparing to launch a range of new personal devices that it says could “outcompete Apple on what Apple views as its own turf.”\n\nOpenAI claims that Apple is using its “size and wealth to forestall competition,” including threatening suppliers that might work on its new devices, alleging a “wide variety of unlawful, unfair, and tortious conduct.”\n\nThe iPhone maker has long used its supply chain might to its advantage, paying upfront to lock in capacity of key components or manufacturing resources to ensure its products have the latest chips.\n\nBut OpenAI accused Apple of going further by “coercing and threatening” suppliers that are also working with the ChatGPT maker.\n\nOpenAI also said that one of its former employees who returned to Apple shared details about its product plans and suppliers.\n\nApple in July accused several of its former employees, including OpenAI’s chief hardware officer Tang Tan, of sharing confidential information with their new employer about Apple’s product development and supply chain.\n\nAnother former Apple engineer exploited a “vulnerability” in Apple’s network storage to steal confidential files after he left the company, the iPhone maker claimed.\n\nOpenAI in August denied taking Apple’s trade secrets, describing the lawsuit as an attempt to stop the AI lab from hiring its staff.\n\nOn Friday, OpenAI claimed that Apple encouraged its employees to store corporate files on their personal devices and cloud storage accounts.\n\n“Apple set quite a trap for employees,” the complaint said. “Bright young minds thought they would work in Cupertino. Instead they were joining Hotel California: you can check out any time you like, but you can never leave.”\n\nApple said: “OpenAI’s counterclaims are a transparent attempt to distract from the substance of Apple’s lawsuit, in which OpenAI has already been ordered to stop using Apple’s confidential information.”\n\n© 2026 The Financial Times Ltd . All rights reserved. Not to be redistributed, copied, or modified in any way.\n\n1. After 15 months with GrapheneOS, I won't go back to stock Android\n\n2. Review: VisionQuest is a satisfying end to WandaVision trilogy\n\n3. 2026 Kindle Paperwhite review: Page-turn buttons are back, for a price\n\n4. Intel faced a choice: Give Trump 10% or face the consequences\n\n5. The best Black Friday deals Ars could find\n\nHowdy, Account Account Edit Profile",
+      "extracted_chars": 3114,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "84dca08f2a17",
+      "source_name": "Engadget",
+      "source_url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans/",
+      "final_url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans/",
+      "publisher_domain": "www.engadget.com",
+      "fetched_at": "2026-11-30T15:44:40.801835+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Google is expanding SMS verification to prevent automated account bans - Engadget",
+      "meta_description": "This error had nothing to do with AI use, the company claims.",
+      "article_text": "Google is expanding SMS verification to prevent automated account bans\n\nThis error had nothing to do with AI use, the company claims.\n\nGoogle has announced that it's \"significantly expanding\" the use of SMS verification so that users are less likely to be swept up in automated account bans.\n\nThis change appears to stem from an episode when support engineer @itsnoahd posted yesterday on X that his Google account had been banned by an automated process. His post went viral with 4.9 million views, along with numerous comments and retweets, mainly due to fears that the ban was somehow related to the @itsnoahd's use of Google's own agentic AI product Antigravity.\n\nSigh... my google account got banned. pic.twitter.com/XuL12jcYjO — Noah (@itsnoahd) November 28, 2026\n\nAmong those noticing were Google DeepMind employees, who restored his account the next day. The News from Google X account also posted a detailed message explaining how the ban happened and how the engineers will try to prevent and fix similar account lockouts in the future.\n\nEffectively, Google's automated systems triggered a false positive based on certain signals. The error, the company claims, had nothing to do with AI usage as some commenters initially posited. As @itsnoahd explained in a subsequent post, it likely happened because of an unfortunate combination of actions. \"I didn't use the account for awhile. On top of that, I activated a gift which was a trial period. The combination of these two things tripped a few fraud signals and understandably disabled the account.\"\n\nTo ensure it doesn't happen again, Google is \"looking across our entire system and rolling out improvements to ensure fewer false positives and to improve the process for addressing them if they occur,\" the engineers said. Moreover, \"we are significantly expanding the use of SMS verification in situations like this, so that even more suspensions can be resolved by the user directly. This change will start rolling out tomorrow.\"",
+      "extracted_chars": 1993,
+      "evidence_level": "article_text",
+      "warnings": []
+    }
+  ],
+  "source_evidence_summary": {
+    "total": 6,
+    "readable": 6,
+    "partial": 0,
+    "thin": 0,
+    "unavailable": 0,
+    "meaning": "إتاحة النص الأصلي لا تعني اكتمال التحقق من الوقائع."
+  },
+  "deferred_verified_stories": [],
+  "deferred_verified_count": 0,
+  "fact_check_report": {
+    "status": "partial",
+    "verified_count": 1,
+    "rejected_count": 5,
+    "results": [
+      {
+        "story_id": "b597f6d4216d",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article claims Apple is reviving its (PRODUCT)RED collection with new red colorways for the AirPods Max 2 and HomePod mini 2. No independent, reputable source (e.g., major news outlet) confirming this launch was found in the provided search results; the only mentions are the original Engadget piece and a Threads.com post, which are not considered reliable for verification. Consequently, there is insufficient evidence to confirm the claim.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Apple is bringing back its (PRODUCT)RED collection with red versions of the AirPods Max 2 and HomePod mini 2.",
+            "verdict": "uncertain",
+            "explanation": "The only sources referencing the planned red colorways are the Engadget article itself and a Threads.com social‑media post, neither of which are independent, trusted news outlets. No corroborating evidence from reputable sources was identified.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.engadget.com/2330814/after-several-years-on-hiatus-apple-revisits-red-collection",
+            "title": "After several years on hiatus, Apple revisits (RED) collection",
+            "domain": "engadget.com"
+          },
+          {
+            "url": "https://www.threads.com/@theapplehub/post/DgGX_e1kqUm/apple-is-reportedly-bringing-back-product-red-with-new-home-pod-mini-and-air",
+            "title": "Apple is reportedly bringing back (PRODUCT)RED with ...",
+            "domain": "threads.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:44:49.318758+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "b4044ef81a9e",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article claims Apple announced commercial partnerships with news publishers to enhance Siri AI's ability to provide accurate, up-to-date information. No independent, trusted source (e.g., Reuters, Bloomberg, AP, BBC) was found in the provided search results to verify this claim, only a repost from The Verge and an unverified site (unite.ai). Therefore, there is insufficient evidence to confirm the claim.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Apple announced commercial partnerships with several news publishers on November 30, 2026, to improve Siri AI's ability to provide accurate, up-to-date information from the web.",
+            "verdict": "uncertain",
+            "explanation": "The only sources mentioning the partnership are the original Verge article and a repost on unite.ai, neither of which are recognized as independent, trusted news outlets. No reliable external verification is available.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+            "title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://www.unite.ai/apple-adds-publisher-reporting-to-siri-ai-through-commercial-deals",
+            "title": "Apple Adds Publisher Reporting to Siri AI Through ...",
+            "domain": "unite.ai"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/49NlR6zHvu8c",
+            "title": "Anthropic",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/qEUrWqYCMNS1",
+            "title": "Meta",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/x3SEp4jnYMU3",
+            "title": "Meta",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:45:01.020185+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "e84826799faf",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article states that Anthropic CEO Dario Amodei is again urging a slowdown in AI development, that Anthropic keeps releasing frontier models, and that he outlined legislation with speed‑limit provisions. Only the claim about Amodei calling for a slowdown is directly supported by an independent Reuters report; the other two claims lack clear corroboration from the provided sources.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Anthropic CEO Dario Amodei called for a slowdown on AI development.",
+            "verdict": "supported",
+            "explanation": "A Reuters article reports that Amodei published an essay urging the AI industry to pace the frontier and slow the pace of model improvements.",
+            "evidence_urls": [
+              "https://www.reuters.com/business/what-amodei-altman-musk-have-said-about-ai-risks-stoking-doom-fears-2026-09-14"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "Anthropic continues to release new frontier AI models at a steady pace.",
+            "verdict": "uncertain",
+            "explanation": "The supplied sources do not provide explicit evidence that Anthropic is presently releasing new frontier models on a steady schedule.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "Amodei proposed legislation for regulating frontier AI, including speed limits on model development.",
+            "verdict": "uncertain",
+            "explanation": "While some articles mention Amodei’s essay outlining principles such as speed limits, the provided independent sources (e.g., Reuters) do not contain a clear statement of specific legislative proposals with speed‑limit provisions.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+            "title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay",
+            "title": "Anthropic CEO reveals training delay, calls for AI guardrails in new essay - Axios",
+            "domain": "axios.com"
+          },
+          {
+            "url": "https://www.businessinsider.com/trump-dario-amodei-pacing-ai-regulations-2026-9",
+            "title": "Trump lashes out at Dario Amodei after the Anthropic CEO called for a slowdown in AI development - Business Insider",
+            "domain": "businessinsider.com"
+          },
+          {
+            "url": "https://www.sfchronicle.com/tech/article/anthropic-ceo-ai-slowdown-22428805.php",
+            "title": "Anthropic CEO warns AI race is moving too fast to control. OpenAI’s chief agrees - San Francisco Chronicle",
+            "domain": "sfchronicle.com"
+          },
+          {
+            "url": "https://www.cnbc.com/2026/09/14/ai-stocks-slowdown-amodei-altman.html",
+            "title": "AI stocks slide after major CEOs unite to urge slowdown - CNBC",
+            "domain": "cnbc.com"
+          },
+          {
+            "url": "https://nypost.com/2026/10/26/business/anthropic-files-for-blockbuster-ipo-that-could-value-ai-giant-at-2-trillion",
+            "title": "Anthropic files for blockbuster IPO that could value AI giant at $2 trillion - New York Post",
+            "domain": "nypost.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/what-amodei-altman-musk-have-said-about-ai-risks-stoking-doom-fears-2026-09-14",
+            "title": "What Amodei, Altman and Musk have said about AI risks, stoking 'doom' fears - Reuters",
+            "domain": "reuters.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:45:48.974246+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "12cf4a80031f",
+        "status": "verified",
+        "verified": true,
+        "summary": "All examined statements about Grindr’s new $120‑per‑month AI‑powered Edge subscription, its features, pricing tiers, CEO George Arison’s comments, and early user uptake are confirmed by a BBC News report and other reputable outlets.",
+        "single_source": {
+          "domain": "bbc.com",
+          "name": "بي بي سي",
+          "url": "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+        },
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "Grindr offers a premium subscription called Edge that costs $120 per month.",
+            "verdict": "supported",
+            "explanation": "The BBC article states that Grindr’s Edge tier is priced at $120 (£91) per month.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "Edge provides AI‑powered services such as daily personalised profile recommendations and limits scrolling.",
+            "verdict": "supported",
+            "explanation": "The BBC piece describes Edge as offering AI‑powered services like daily personalised profile recommendations aimed at reducing scrolling.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "CEO George Arison is gay.",
+            "verdict": "supported",
+            "explanation": "The BBC report identifies Arison as gay while quoting his interview.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "In an interview with BBC News, Arison described Edge as “a very different Grindr experience” aimed at “a small community of users.”",
+            "verdict": "supported",
+            "explanation": "The BBC article quotes Arison calling Edge a “very different Grindr experience” targeted at a “small community of users.”",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "Grindr has a free service and two additional paid tiers costing between $22.99 and $44.99 per month.",
+            "verdict": "supported",
+            "explanation": "The BBC source notes that Grindr’s existing premium tiers are priced from $22.99 to $44.99 per month.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "On an earnings call, Grindr reported that almost 400,000 users registered for Edge in the first 72 hours of testing.",
+            "verdict": "supported",
+            "explanation": "The BBC article reports that nearly 400,000 users signed up for Edge within the first 72 hours after it became available for testing.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "Arison said “we’re a capitalist society” regarding the pricing of Edge.",
+            "verdict": "supported",
+            "explanation": "The BBC piece includes Arison’s quote: “I think we’re a capitalist society, and everything hinges on whether you can afford it or not.”",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/cr1ewlqjn694o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/podcast/1041806/grindr-ceo-george-arison-gay-dating-lgbt-android-app-privacy-interview",
+            "title": "Grindr’s CEO says straight dating apps are doing it wrong",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://www.advocate.com/news/grindr-edge-subscription-george-arison",
+            "title": "Grindr's $120-a-month AI plan promises less scrolling",
+            "domain": "advocate.com"
+          },
+          {
+            "url": "https://finance.yahoo.com/technology/ai/articles/grindr-says-120-monthly-ai-202745646.html",
+            "title": "Grindr says its $120 monthly AI plan will help you spend ...",
+            "domain": "yahoo.com"
+          },
+          {
+            "url": "https://www.bbc.com/news/articles/cr1ewlqjn694o",
+            "title": "'We're a capitalist society': Grindr defends $120 a month premium tier",
+            "domain": "bbc.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:46:16.721432+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "4c348f00339e",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "Reuters reports that OpenAI has accused Apple of stealing its trade secrets and discouraging hardware suppliers, indicating a dispute over hardware ambitions, but the source does not confirm that the two companies were previously AI partners.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "OpenAI alleges that Apple is trying to crush OpenAI's hardware ambitions",
+            "verdict": "supported",
+            "explanation": "The Reuters article states that OpenAI accused Apple of stealing its trade secrets and discouraging hardware suppliers from working on future OpenAI devices, which aligns with the claim that Apple is trying to undermine OpenAI's hardware efforts.",
+            "evidence_urls": [
+              "https://www.reuters.com/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "OpenAI and Apple are exchanging accusations over hardware-related disputes",
+            "verdict": "supported",
+            "explanation": "Reuters notes that OpenAI has made accusations against Apple and that Apple has sued OpenAI, showing a reciprocal exchange of legal and public accusations regarding hardware matters.",
+            "evidence_urls": [
+              "https://www.reuters.com/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "OpenAI and Apple were previously AI partners",
+            "verdict": "uncertain",
+            "explanation": "The provided sources do not contain information confirming a prior partnership between OpenAI and Apple, so the claim cannot be verified with the available evidence.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions",
+            "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+            "domain": "arstechnica.com"
+          },
+          {
+            "url": "https://www.reuters.com/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27",
+            "title": "OpenAI countersues Apple for stealing trade secrets",
+            "domain": "reuters.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:46:49.058210+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "84dca08f2a17",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "No independent source confirming that Google is expanding SMS verification to prevent automated account bans was found in the provided search results.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Google is expanding SMS verification to prevent automated account bans.",
+            "verdict": "uncertain",
+            "explanation": "The only available source is Engadget, which is the original publisher. No separate, independent source corroborates the claim.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans",
+            "title": "Google is expanding SMS verification to prevent automated account bans",
+            "domain": "engadget.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/G3cVIaB2LvXb",
+            "title": "Google",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:47:55.338192+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      }
+    ],
+    "model": "openai/gpt-oss-120b",
+    "method": "groq_tavily_search",
+    "provider": "groq_tavily",
+    "checked_at": "2026-11-30T15:47:55.338372+00:00"
+  },
+  "voice_source": "neural_tts",
+  "presenter_source": "none",
+  "broll_source": "pexels",
+  "publication_review": "private_owner_review_pending"
+}
