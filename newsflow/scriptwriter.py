@@ -47,7 +47,7 @@ TECH_SYSTEM_PROMPT = (
     "3) في headline_ar وkey_number_ar وhashtags اكتب أسماء الشركات والمنتجات بحروف لاتينية وبالإملاء الصحيح (OpenAI، Nvidia، Google، Gemini) وباقي العنوان بالعربية. "
     "في narration_ar وshort_hook_ar وshort_body_ar وwhy_it_matters_ar اكتب الأسماء بحروف عربية كما تُنطق (أوبن إيه آي، إنفيديا، جوجل) لأن الصوت عربي. "
     "4) اكتب الأرقام بالأرقام الغربية مع الوحدة بالكلمات. "
-    "5) في why_it_matters_ar جملة أو جملتان عن الأثر العملي على المستخدم العادي فقط (الاستخدام، الخصوصية، الأمان، التكلفة)، دون وعود بالأداء ودون نصيحة شراء أو استثمار. "
+    "5) في why_it_matters_ar جملة واحدة تنقل فقط أثراً عملياً ذكره المصدر صراحة (الاستخدام، الخصوصية، الأمان، التكلفة). ممنوع أي استنتاج أو رأي أو تقييم من عندك (مثل: يعزز الأمان، يقلل المخاطر) ما لم يقله المصدر بنصه؛ وإن لم يذكر المصدر أثراً على المستخدم فاكتب: لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين. دون وعود بالأداء ودون نصيحة شراء أو استثمار. راجع الإملاء وتوافق العدد والمعدود (ثلاثة مناصب، ثلاث شرائح). "
     "6) لا تكرر نفس الجملة بين الأخبار ولا تستخدم حشواً عاماً. "
     "7) short_hook_ar أقل من 18 كلمة وتبدأ بالواقعة الأهم مباشرة. "
     "8) hashtags: من 2 إلى 3 كلمات قصيرة من موضوع الخبر (عربية أو اسم شركة لاتيني)، بدون علامة # ولا مسافات. "
@@ -116,10 +116,28 @@ def _unsupported_numbers(text: str, source_numbers: set[str]) -> list[str]:
     return bad
 
 
+_MASC_NOUNS = ("مناصب", "مديرين", "أشخاص", "رجال", "أيام", "أسابيع", "أشهر", "شهور", "ملفات", "أجهزة", "مشاريع",
+               "عملاء", "خيارات", "مستويات", "برامج", "تحديثات", "مستخدمين", "موظفين", "مطورين", "نماذج", "أنظمة",
+               "إصدارات", "تطبيقات", "متاجر", "مراكز", "مصانع", "ملايين", "مليارات")
+_FEM_TO_MASC = {"ثلاث": "ثلاثة", "أربع": "أربعة", "خمس": "خمسة", "ست": "ستة", "سبع": "سبعة", "تسع": "تسعة", "عشر": "عشرة"}
+
+
+def fix_arabic_text(text: str) -> str:
+    """Final spell/agreement pass for narration, captions and titles (known slips only; never changes facts)."""
+    out = str(text or "")
+    out = re.sub(r"\bثلات\b", "ثلاث", out)
+    out = re.sub(r"\bثلاثه\b", "ثلاثة", out)
+    nouns = "|".join(_MASC_NOUNS)
+    def _agree(m):
+        return _FEM_TO_MASC[m.group(1)] + " " + m.group(2)
+    out = re.sub(r"\b(" + "|".join(_FEM_TO_MASC) + r")\s+(" + nouns + r")\b", _agree, out)
+    return out
+
+
 def validate_story_plan(plan: dict, story: dict) -> dict | None:
     """Return a cleaned plan for one story, or None if it is unusable or invents numbers."""
     required = ("headline_ar", "narration_ar", "why_it_matters_ar", "short_hook_ar", "short_body_ar")
-    cleaned = {key: re.sub(r"\s+", " ", str(plan.get(key) or "")).strip() for key in required}
+    cleaned = {key: fix_arabic_text(re.sub(r"\s+", " ", str(plan.get(key) or "")).strip()) for key in required}
     if any(len(cleaned[key]) < 12 for key in required):
         return None
     for key in required:
