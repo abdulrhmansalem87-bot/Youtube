@@ -120,10 +120,9 @@ jobs:
         if: always() && inputs.private_test
         continue-on-error: true
         run: |
-          set -e
           Q=qa_bundle; mkdir -p "$Q"
           i=0
-          find output -name '*.mp4' ! -name '*broll*' | sort | while read -r f; do
+          find output -name '*.mp4' -not -path '*broll-cache*' | sort | while read -r f; do
             i=$((i+1)); d=$(dirname "$f"); n="v$i"; mkdir -p "$Q/$n"
             dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
             echo "$f dur=$dur" >> "$Q/index.txt"
