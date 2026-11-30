@@ -14,6 +14,7 @@ import re
 import unicodedata
 
 from . import hook_rule
+from .profile import IS_TECH
 
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫", "01234567890123456789.")
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?")
@@ -35,6 +36,25 @@ SYSTEM_PROMPT = (
     "8) hashtags: من 2 إلى 3 كلمات عربية قصيرة مستمدة من موضوع الخبر نفسه (مثل الذهب، الفائدة، الناتج_المحلي)، بدون علامة # ولا مسافات. "
     "9) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
 )
+
+TECH_SYSTEM_PROMPT = (
+    "أنت محرر أخبار تقنية وذكاء اصطناعي لقناة عربية على يوتيوب اسمها ByteWatch. "
+    "تكتب بالعربية المبسطة الواضحة، بنبرة هادئة ودقيقة، من غير مبالغة ولا إثارة. "
+    "القواعد: "
+    "1) استخدم فقط الوقائع والأرقام الموجودة في نص كل خبر المرفق. لا تخترع رقماً ولا تاريخاً ولا اسماً. "
+    "لا تذكر نتائج اختبارات أداء (benchmarks) ولا مواعيد إصدار ولا أسعاراً إلا إذا كانت مكتوبة في النص نفسه. "
+    "2) ابدأ كل خبر بأهم واقعة أو رقم موجود في المصدر. لا تستخدم كلمات مثل صادم أو عاجل أو ثورة إلا إذا قالها المصدر نفسه. "
+    "3) في headline_ar وkey_number_ar وhashtags اكتب أسماء الشركات والمنتجات بحروف لاتينية وبالإملاء الصحيح (OpenAI، Nvidia، Google، Gemini) وباقي العنوان بالعربية. "
+    "في narration_ar وshort_hook_ar وshort_body_ar وwhy_it_matters_ar اكتب الأسماء بحروف عربية كما تُنطق (أوبن إيه آي، إنفيديا، جوجل) لأن الصوت عربي. "
+    "4) اكتب الأرقام بالأرقام الغربية مع الوحدة بالكلمات. "
+    "5) في why_it_matters_ar جملة أو جملتان عن الأثر العملي على المستخدم العادي فقط (الاستخدام، الخصوصية، الأمان، التكلفة)، دون وعود بالأداء ودون نصيحة شراء أو استثمار. "
+    "6) لا تكرر نفس الجملة بين الأخبار ولا تستخدم حشواً عاماً. "
+    "7) short_hook_ar أقل من 18 كلمة وتبدأ بالواقعة الأهم مباشرة. "
+    "8) hashtags: من 2 إلى 3 كلمات قصيرة من موضوع الخبر (عربية أو اسم شركة لاتيني)، بدون علامة # ولا مسافات. "
+    "9) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
+)
+if IS_TECH:
+    SYSTEM_PROMPT = TECH_SYSTEM_PROMPT
 
 SCHEMA_HINT = {
     "episode_title_ar": "عنوان عربي للحلقة، أقل من 70 حرفاً، يحتوي أهم رقم إن وُجد",
@@ -103,7 +123,7 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     if any(len(cleaned[key]) < 12 for key in required):
         return None
     for key in required:
-        if not is_arabic_text(cleaned[key], 0.8):
+        if not is_arabic_text(cleaned[key], 0.55 if IS_TECH else 0.8):
             return None
     source_numbers = numbers_in(f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}")
     key_number = re.sub(r"\s+", " ", str(plan.get("key_number_ar") or "")).strip()[:30]
@@ -118,7 +138,7 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     tags = []
     for raw in plan.get("hashtags") or []:
         tag = _clean_hashtag(raw)
-        if tag and tag not in tags and tag.lower() != "wealthradar":
+        if tag and tag not in tags and tag.lower() not in {"wealthradar", "bytewatch"}:
             tags.append(tag)
     cleaned["hashtags"] = tags[:3]
     return cleaned
