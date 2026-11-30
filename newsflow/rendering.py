@@ -11,7 +11,9 @@ from typing import Callable
 
 from PIL import Image, ImageDraw, ImageFont, features
 
-RENDERER_VERSION = "wealthradar-mobile-safe-v3"
+from newsflow.profile import P
+
+RENDERER_VERSION = P["renderer_version"]
 _LINUX_FONTS = "/usr/share/fonts/truetype"
 _WIN_FONTS = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
 # Search order: owner-provided folder (NEWSFLOW_FONT_DIR or ./fonts), Linux (Actions), Windows, macOS.
@@ -176,9 +178,9 @@ def render_card_image(
 ) -> dict:
     _require_arabic_shaping()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    image = Image.new("RGB", (width, height), (7, 16, 31))
+    image = Image.new("RGB", (width, height), P["bg"])
     draw = ImageDraw.Draw(image)
-    accent = (45, 218, 195) if index % 2 == 0 else (245, 183, 83)
+    accent = ((45, 218, 195) if index % 2 == 0 else (245, 183, 83)) if P["accent_alternate"] else (0, 224, 255)
 
     # Soft geometric background, with a strong central safe area for phone screens.
     draw.ellipse((int(width * .70), -int(height * .24), int(width * 1.12), int(height * .18)), fill=(13, 45, 64))
@@ -198,8 +200,8 @@ def render_card_image(
         brand_path = _font_path(True)
     brand_font = ImageFont.truetype(brand_path, 52 if width > height else 62)
     small_ar_font = ImageFont.truetype(_font_path(True), 34 if width > height else 42)
-    draw.text((width // 2, int(height * .12)), "WealthRadar", font=brand_font, fill=(248, 251, 255), anchor="mm")
-    tagline = "أهم الأخبار المالية والاقتصادية"
+    draw.text((width // 2, int(height * .12)), P["brand"], font=brand_font, fill=(248, 251, 255), anchor="mm")
+    tagline = P["tagline"]
     draw.text((width // 2, int(height * .18)), tagline, font=small_ar_font, fill=accent, anchor="mm", **_text_kwargs(tagline))
 
     if width > height:
@@ -259,7 +261,7 @@ def render_card_image(
         draw.text((width // 2, y), line, font=body_font, fill=(190, 211, 227),
                   anchor="mm", **_text_kwargs(line))
 
-    footer = "المال والاقتصاد ببساطة"
+    footer = P["footer"]
     footer_font = ImageFont.truetype(_font_path(True), 32 if width > height else 40)
     draw.line((int(width * .28), footer_y - 48, int(width * .72), footer_y - 48), fill=(48, 82, 103), width=2)
     draw.text((width // 2, footer_y), footer, font=footer_font, fill=(225, 236, 245),
