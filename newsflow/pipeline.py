@@ -763,6 +763,7 @@ def append_broll_attribution(description, video_path, *, short=False):
 
 AFFILIATE_BLOCK = (
     "📚 كتب مالية أنصحك بيها:\n"
+    "As an Amazon Associate I earn from qualifying purchases.\n"
     "- الأب الغني والأب الفقير: https://www.amazon.eg/dp/B0C6779GHV?tag=sete08a-21\n"
     "- Psychology of Money: https://www.amazon.eg/dp/0857197681?tag=sete08a-21\n"
     "- The Intelligent Investor: https://www.amazon.eg/dp/0063356724?tag=sete08a-21\n"
@@ -1084,7 +1085,7 @@ def auto_public_enabled() -> bool:
 
 def public_title_problem(title: str) -> str:
     """Return why a title is not clean enough to publish publicly, or an empty string."""
-    t = str(title or "").strip()
+    t = re.sub(r"#\w+", " ", str(title or "")).strip(" |")
     if not t:
         return "empty"
     if "\u2026" in t or t.endswith("..."):
@@ -1705,4 +1706,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
