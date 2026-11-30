@@ -773,6 +773,9 @@ AFFILIATE_BLOCK = (
 
 def add_affiliate_block(description, *, short=False):
     """Add the book affiliate block below the body and above the mandatory hashtag footer."""
+    # Paused until the affiliate category / Associates Store ID is settled: opt-in only.
+    if os.getenv("NEWSFLOW_AFFILIATE_ENABLED", "false").strip().lower() != "true":
+        return description
     if "tag=sete08a-21" in str(description or ""):
         return description
     body, hashtag_line = split_required_hashtags(description, short=short)
