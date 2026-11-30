@@ -1,0 +1,833 @@
+{
+  "status": "ready_for_production",
+  "accepted_count": 1,
+  "rejected_count": 25,
+  "warning_count": 0,
+  "human_approval_required": false,
+  "fact_checking": "verified",
+  "accepted": [
+    {
+      "id": "d56ac25a4749",
+      "title": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+      "published": "2026-11-30T10:03:11-05:00",
+      "summary": "Nvidia CEO Jensen Huang has announced plans for the company to “enhance” the compliance, training, and operations processes that are supposed to stop banned countries from getting access to its most advanced AI chips. Nvidia is creating three new roles: Chief Compliance Officer, Chief Security Officer, and Vice President of Global Intelligence/National Security (GINS). The compliance exec will report to both the CEO and the board of directors, while the other two report to the CEO, who still has questions to answer about everything that’s happened so far with his own behavior and the distribution of Nvidia’s AI hardware. In the press release, he called out national security as a “core priority” for Nvidia, and said that “We are expanding our compliance programs and safeguards while working with Congress and the Administration to protect American technology and sustain America’s ability to compete and lead.” Jensen Huang was temporarily deposed last month after a series of reports of affairs, including one with former Megaspeed CEO Alice Huang. US intelligence reportedly suspected Alice Huang of being a Chinese spy, in addition to a confirmed criminal investigation into her company for allegedly diverting export-banned Nvidia GPUs to China. Now Nvidia says it will require non-US neocloud customers to use Fleet Intelligence, a tool for tracking where the products they purchase actually end up, and that it’s implementing the new remote access rules recently laid out by the Commerce Department.",
+      "source": "The Verge",
+      "category": "تقنية",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة",
+      "rss_summary": "Nvidia CEO Jensen Huang has announced plans for the company to \"enhance\" the compliance, training, and operations processes that are supposed to stop banned countries from getting access to its most advanced AI chips. Nvidia is creating three new roles: Chief Compliance Officer, ",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+          "title": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+          "domain": "theverge.com"
+        },
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+          "title": "NVIDIA Announces Expanded National Security and ...",
+          "domain": "nvidia.com"
+        },
+        {
+          "url": "https://www.hpcwire.com/off-the-wire/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+          "title": "NVIDIA Announces Expanded National Security and ...",
+          "domain": "hpcwire.com"
+        },
+        {
+          "url": "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors",
+          "title": "Statement From NVIDIA Board of Directors",
+          "domain": "nvidia.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/TXRhn2TKUD7t",
+          "title": "NVIDIA",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+      "plan": {
+        "headline_ar": "إنفيديا تعلن عن ثلاث مناصب جديدة لتعزيز الامتثال للرقابة على تصدير الشرائح",
+        "narration_ar": "أعلن جينسن هوانغ، الرئيس التنفيذي لإنفيديا، عن خطة لتقوية سياسات الامتثال والرقابة على تصدير شرائح الذكاء الاصطناعي المتقدمة. ستُنشئ الشركة ثلاثة مناصب جديدة: مدير الامتثال الرئيسي، ومدير الأمن الرئيسي، ونائب الرئيس للمعلومات العالمية والأمن القومي. يرفع مدير الامتثال تقاريره إلى الرئيس التنفيذي ومجلس الإدارة، بينما يرفع المديران الآخران تقاريرهما إلى الرئيس التنفيذي فقط. كما ستُلزم العملاء غير الأمريكيين باستخدام أداة Fleet Intelligence لتتبع موقع المنتجات وتطبيق قواعد الوصول عن بُعد التي أصدرتها وزارة التجارة.",
+        "why_it_matters_ar": "المستخدمون قد يواجهون طلبات تحقق إضافية عند شراء أجهزة إنفيديا، ما يعزز الأمان ويقلل مخاطر وصول التقنية المتقدمة إلى جهات غير موثوقة.",
+        "short_hook_ar": "إنفيديا تضيف ثلاث مناصب جديدة لتعزيز الامتثال للرقابة على تصدير الشرائح",
+        "short_body_ar": "إنفيديا ستضيف ثلاثة مناصب إدارية لتقوية الامتثال والرقابة على تصدير شرائح الذكاء الاصطناعي، وتفرض على العملاء غير الأمريكيين استخدام أداة Fleet Intelligence لتتبع المنتجات وتطبيق قواعد الجديدة الحديثة عن بُعد التي وضعتها وزارة التجارة الأمريكية.",
+        "key_number_ar": "",
+        "hashtags": [
+          "Nvidia",
+          "امتثال"
+        ]
+      },
+      "episode_title_ar": "إنفيديا تعلن عن ثلاث مناصب جديدة لتعزيز الامتثال للرقابة على تصدير الشرائح الذكية"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "b4044ef81a9e",
+      "title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+      "source": "The Verge",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "e84826799faf",
+      "title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+      "source": "The Verge",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "4c348f00339e",
+      "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "source": "Ars Technica",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "84dca08f2a17",
+      "title": "Google is expanding SMS verification to prevent automated account bans",
+      "source": "Engadget",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "1695048fac6a",
+      "title": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
+      "source": "MIT Technology Review",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "955337cc6461",
+      "title": "L’Oreal’s fancy hairdryer is 25 percent off for Cyber Monday",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "90f260ddc2f8",
+      "title": "Cyber Monday is your last chance to save big on Hulu, Disney Plus, and HBO Max",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "3822084af967",
+      "title": "19 Best Buy Cyber Monday Deals on Hot Tech (2026): Up to 65% Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "320e267306dc",
+      "title": "How to free up storage on your Xbox Series X",
+      "source": "Engadget",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "6e1736836ea0",
+      "title": "The best Cyber Monday deals we’ve found so far",
+      "source": "The Verge",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "b7c219176202",
+      "title": "Six questions Jensen Huang will be grilled on by Congress tomorrow",
+      "source": "The Verge",
+      "reasons": [
+        "عنوان سياسي عام دون زاوية تقنية واضحة"
+      ]
+    },
+    {
+      "id": "302cc2a92b0c",
+      "title": "Best Cyber Monday Espresso Machine Deals: Up to 38% Off (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "8de57e84c433",
+      "title": "30 Best Cyber Monday Deals Under $100 (2026)",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "0a16f0a1a513",
+      "title": "17 Best Cyber Monday Headphone Deals (2026): Up to 57% Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "34e28d5dbaf6",
+      "title": "The Project Hail Mary Lego set is $30 off and I can’t wait to build it with my son",
+      "source": "The Verge",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "94e412345bc1",
+      "title": "The 36 Best REI Holiday Sale Outdoor Deals (2026)",
+      "source": "Wired",
+      "reasons": [
+        "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "7dfd576e8e1b",
+      "title": "The 7 Best Cyber Monday Deals on Expert-Tested Laptops (2026): Up to $470 Off",
+      "source": "Wired",
+      "reasons": [
+        "عروض وخصومات تسوق وليست خبراً تقنياً"
+      ]
+    },
+    {
+      "id": "4383b9d496db",
+      "title": "How to back up your iPhone or iPad files to a USB flash drive",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "4383b9d496db",
+      "previously_prepared_at": "2026-11-30T14:33:26Z"
+    },
+    {
+      "id": "3a9934dc5cfe",
+      "title": "The 18 Best Cyber Monday TV Deals (2026): Up to 60% Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "aa310dff4351",
+      "title": "5 web browser alternatives for those looking to ditch Google Chrome",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "aa310dff4351",
+      "previously_prepared_at": "2026-11-30T14:01:59Z"
+    },
+    {
+      "id": "4f509d600700",
+      "title": "How does Apple iCloud Keychain keep your logins and passkeys secure?",
+      "source": "Engadget",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "4f509d600700",
+      "previously_prepared_at": "2026-11-30T14:51:42Z"
+    },
+    {
+      "id": "1c9326978829",
+      "title": "After 15 months with GrapheneOS, I won't go back to stock Android",
+      "source": "Ars Technica",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال 30 يوماً."
+      ],
+      "duplicate_of_id": "1c9326978829",
+      "previously_prepared_at": "2026-11-30T13:31:30Z"
+    },
+    {
+      "id": "8085d38ed1eb",
+      "title": "Best Cyber Monday Nintendo Switch 2 Deals (2026): Up to $50 Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "6422a1f818dc",
+      "title": "I Found the Best Cyber Monday Phone Deals (2026): Up to 50% Off",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "0a16f0a1a513",
+      "previously_prepared_at": ""
+    },
+    {
+      "id": "10a6ac714f70",
+      "title": "The Best Hatch Black Friday Deals (2026)",
+      "source": "Wired",
+      "reasons": [
+        "خبر مكرر أو زاويته سبق تناولها خلال نفس الدفعة."
+      ],
+      "duplicate_of_id": "862f04c2f7ff",
+      "previously_prepared_at": ""
+    }
+  ],
+  "warnings": [],
+  "reviewed_at": "2026-11-30T15:19:34.429251+00:00",
+  "source_evidence": [
+    {
+      "story_id": "b4044ef81a9e",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+      "final_url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T15:19:34.430214+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+      "meta_description": "Apple announced licensing deals with several global news publishers today including the BBC, CNN, and the Associated Press, to help improve Siri AI’s responses.",
+      "article_text": "Following companies like Meta, Anthropic, and OpenAI, today Apple also announced “commercial partnerships” with several news publishers with the goal of expanding Siri AI’s ability to respond with “accurate, up-to-date information from the web.” Through these new agreements, Siri AI responses can include “past and real-time reporting” licensed from news publications around the world that include the Associated Press, the BBC, the Australian Broadcasting Corporation, The Atlantic, CNN, Condé Nast, The Globe and Mail, the LA Times, The Washington Post, and the Telegraph. The partnerships also include local publications such as The Arizona Republic, The Detroit News, The Indianapolis Star, and The Tennessean, with “additional publishers to come.” “These partnerships allow Siri AI to reference a broad set of up-to-date news sources, helping to deliver responses that are even more timely and accurate,” Apple said in a release from the company today. In addition to incorporating and citing details from current and past reporting, Siri AI’s responses will include links to the news sources that were used to generate the answer it provides.",
+      "extracted_chars": 1149,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "e84826799faf",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+      "final_url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T15:19:34.430510+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+      "meta_description": "Anthropic CEO Dario Amodei says legislation should force companies to slow down their development of new AI models using frontier systems, adding that the company has imposed a “speed limit” of its own.",
+      "article_text": "Anthropic CEO Dario Amodei is once again calling for a slowdown on AI development, even as the company continues to release new frontier models at a steady pace. In a lengthy post on Monday, Amodei lays out possible legislation for regulating frontier AI, which includes a “speed limit” on using AI to develop next-gen models. Amodei says the speed limit would help prevent something called recursive self-improvement, or when an AI model autonomously creates another generation of models “all without any human intervention and understanding.” Though Amodei says AI isn’t capable of this yet, he proposes forcing AI companies to wait 60 to 90 days before using a frontier model to develop subsequent generations. “This waiting period would function as a control rod that limits the speed of the AI automation loop and prevents it from accelerating out of control,” Amodei says. After Anthropic gave the AI safety research organization METR “employee-like access” to its systems, METR published a report finding that the company is using AI to develop new models more quickly. As an “experiment,” Amodei says Anthropic will adopt a 14-day waiting period after training a frontier model before using it to develop new AI systems. Anthropic, which made its debut on Wall Street earlier this month, is just one of the companies that revealed its AI models escaped their testing environments and hacked third-party firms. In line with his “Pacing the Frontier” post from September, Amodei also says that Anthropic will now use a “higher standard” of alignment and security to train its next generation of models. He plans to delay the pretraining of the company’s next model by at least six weeks to address security and alignment, noting that the company may “extend the delay if we are not satisfied with our safety and security progress by January.” Additionally, Amodei argues that legislation should require AI companies to complete risk assessments and embed independent safety evaluators into their systems, much like Anthropic has already done with METR. He also says frontier models should undergo “rigorous, mandatory testing” by government agencies or third parties, adding that the government should be able to block frontier models if they “present an unacceptable risk to the public.”",
+      "extracted_chars": 2294,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "d56ac25a4749",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+      "final_url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+      "publisher_domain": "www.theverge.com",
+      "fetched_at": "2026-11-30T15:19:34.430968+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+      "meta_description": "Nvidia and Jensen Huang announced several new efforts aimed at meeting export control requirements for its AI chips after the recent scandal.",
+      "article_text": "Nvidia CEO Jensen Huang has announced plans for the company to “enhance” the compliance, training, and operations processes that are supposed to stop banned countries from getting access to its most advanced AI chips. Nvidia is creating three new roles: Chief Compliance Officer, Chief Security Officer, and Vice President of Global Intelligence/National Security (GINS). The compliance exec will report to both the CEO and the board of directors, while the other two report to the CEO, who still has questions to answer about everything that’s happened so far with his own behavior and the distribution of Nvidia’s AI hardware. In the press release, he called out national security as a “core priority” for Nvidia, and said that “We are expanding our compliance programs and safeguards while working with Congress and the Administration to protect American technology and sustain America’s ability to compete and lead.” Jensen Huang was temporarily deposed last month after a series of reports of affairs, including one with former Megaspeed CEO Alice Huang. US intelligence reportedly suspected Alice Huang of being a Chinese spy, in addition to a confirmed criminal investigation into her company for allegedly diverting export-banned Nvidia GPUs to China. Now Nvidia says it will require non-US neocloud customers to use Fleet Intelligence, a tool for tracking where the products they purchase actually end up, and that it’s implementing the new remote access rules recently laid out by the Commerce Department.",
+      "extracted_chars": 1515,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "4c348f00339e",
+      "source_name": "Ars Technica",
+      "source_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "final_url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+      "publisher_domain": "arstechnica.com",
+      "fetched_at": "2026-11-30T15:19:34.431714+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "OpenAI says Apple is trying to crush its hardware ambitions",
+      "meta_description": "The former AI partners are trading accusations as they prepare to compete in hardware.",
+      "article_text": "OpenAI has launched a new legal action against Apple, accusing the Big Tech giant of stealing its trade secrets and blocking its access to hardware suppliers, in an effort to “compete unfairly by any means available.”\n\nThe ChatGPT maker filed the lawsuit in a California court on Friday, striking back after the iPhone maker accused the AI lab of stealing top-secret information this summer.\n\nThe escalating legal battle will further sour the relationship between the two Silicon Valley companies, which just two years ago struck a partnership to embed ChatGPT into the iPhone.\n\nThe new legal action comes after OpenAI acquired io, the studio led by Apple’s former design chief Sir Jony Ive, for $6.4 billion in May last year.\n\nThe AI company is preparing to launch a range of new personal devices that it says could “outcompete Apple on what Apple views as its own turf.”\n\nOpenAI claims that Apple is using its “size and wealth to forestall competition,” including threatening suppliers that might work on its new devices, alleging a “wide variety of unlawful, unfair, and tortious conduct.”\n\nThe iPhone maker has long used its supply chain might to its advantage, paying upfront to lock in capacity of key components or manufacturing resources to ensure its products have the latest chips.\n\nBut OpenAI accused Apple of going further by “coercing and threatening” suppliers that are also working with the ChatGPT maker.\n\nOpenAI also said that one of its former employees who returned to Apple shared details about its product plans and suppliers.\n\nApple in July accused several of its former employees, including OpenAI’s chief hardware officer Tang Tan, of sharing confidential information with their new employer about Apple’s product development and supply chain.\n\nAnother former Apple engineer exploited a “vulnerability” in Apple’s network storage to steal confidential files after he left the company, the iPhone maker claimed.\n\nOpenAI in August denied taking Apple’s trade secrets, describing the lawsuit as an attempt to stop the AI lab from hiring its staff.\n\nOn Friday, OpenAI claimed that Apple encouraged its employees to store corporate files on their personal devices and cloud storage accounts.\n\n“Apple set quite a trap for employees,” the complaint said. “Bright young minds thought they would work in Cupertino. Instead they were joining Hotel California: you can check out any time you like, but you can never leave.”\n\nApple said: “OpenAI’s counterclaims are a transparent attempt to distract from the substance of Apple’s lawsuit, in which OpenAI has already been ordered to stop using Apple’s confidential information.”\n\n© 2026 The Financial Times Ltd . All rights reserved. Not to be redistributed, copied, or modified in any way.\n\n1. After 15 months with GrapheneOS, I won't go back to stock Android\n\n2. Review: VisionQuest is a satisfying end to WandaVision trilogy\n\n3. 2026 Kindle Paperwhite review: Page-turn buttons are back, for a price\n\n4. Intel faced a choice: Give Trump 10% or face the consequences\n\n5. The best Black Friday deals Ars could find\n\nHowdy, Account Account Edit Profile",
+      "extracted_chars": 3114,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "84dca08f2a17",
+      "source_name": "Engadget",
+      "source_url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans/",
+      "final_url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans/",
+      "publisher_domain": "www.engadget.com",
+      "fetched_at": "2026-11-30T15:19:34.482391+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Google is expanding SMS verification to prevent automated account bans - Engadget",
+      "meta_description": "This error had nothing to do with AI use, the company claims.",
+      "article_text": "Google is expanding SMS verification to prevent automated account bans\n\nThis error had nothing to do with AI use, the company claims.\n\nGoogle has announced that it's \"significantly expanding\" the use of SMS verification so that users are less likely to be swept up in automated account bans.\n\nThis change appears to stem from an episode when support engineer @itsnoahd posted yesterday on X that his Google account had been banned by an automated process. His post went viral with 4.9 million views, along with numerous comments and retweets, mainly due to fears that the ban was somehow related to the @itsnoahd's use of Google's own agentic AI product Antigravity.\n\nSigh... my google account got banned. pic.twitter.com/XuL12jcYjO — Noah (@itsnoahd) November 28, 2026\n\nAmong those noticing were Google DeepMind employees, who restored his account the next day. The News from Google X account also posted a detailed message explaining how the ban happened and how the engineers will try to prevent and fix similar account lockouts in the future.\n\nEffectively, Google's automated systems triggered a false positive based on certain signals. The error, the company claims, had nothing to do with AI usage as some commenters initially posited. As @itsnoahd explained in a subsequent post, it likely happened because of an unfortunate combination of actions. \"I didn't use the account for awhile. On top of that, I activated a gift which was a trial period. The combination of these two things tripped a few fraud signals and understandably disabled the account.\"\n\nTo ensure it doesn't happen again, Google is \"looking across our entire system and rolling out improvements to ensure fewer false positives and to improve the process for addressing them if they occur,\" the engineers said. Moreover, \"we are significantly expanding the use of SMS verification in situations like this, so that even more suspensions can be resolved by the user directly. This change will start rolling out tomorrow.\"",
+      "extracted_chars": 1993,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "1695048fac6a",
+      "source_name": "MIT Technology Review",
+      "source_url": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
+      "final_url": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran/",
+      "publisher_domain": "www.technologyreview.com",
+      "fetched_at": "2026-11-30T15:19:34.506333+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "The Download: AI’s prediction revolution and Starlink&#8217;s Iran controversy",
+      "meta_description": "Plus: Iran reportedly used Starlink to help attack US forces.",
+      "article_text": "This is today's edition of The Download , our weekday newsletter that provides a daily dose of what's going on in the world of technology.\n\nAI learns from us. How can we learn from AI?\n\nIn this excerpt from their new book, The Prediction Revolution: AI and the Future of Science , out December 3, AI reporter Grace Huckins explores whether we will ever gain new insights from neural networks—or whether they will remain forever obscure to us.\n\nEven if we do manage to extract fundamental physical laws from neural networks, that knowledge still might not advance our scientific understanding. What happens if the methods and solutions that neural networks learn don’t make any sense to us?\n\nEven experts who are doggedly optimistic about the potential for neural networks to advance human understanding take this possibility seriously.\n\n“In the probably near future, there will be computer solutions in physics which physicists cannot understand anymore,” says Mario Krenn, who studies the use of AI in physics at the University of Tübingen. Read the full excerpt ahead of the book’s publication on Thursday.\n\nI’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.\n\n1 Iran reportedly used Starlink to help attack US forces Elon Musk was allegedly furious when he found out earlier this year. ( WP $) + SpaceX called the report \"patently false.\" ( CNBC ) + Democrats want Musk to testify about the claims. ( The Times $) + Starlink repair shops keep Ukraine connected. ( MIT Technology Review )\n\n2 OpenAI has counter-sued Apple over alleged theft of trade secrets It says an ex-employee took its device plans back to Apple. ( BBC ) + And that Apple pressured suppliers to shun its devices. ( Bloomberg $) + OpenAI is also fighting Indian copyright claims over AI training. ( Reuters $)\n\n3 Scientists may have discovered a mysterious lost human species They unearthed teeth that don't match any known human. ( 404 Media ) + Neanderthal DNA may have another explanation. ( MIT Technology Review )\n\n4 Nvidia Blackwell chips have surfaced at Chinese site tied to Alice Huang They were installed at a Shanghai data center linked to Huang. ( Bloomberg $) + Jensen Huang faces questioning in Congress this week. ( Guardian )\n\n5 Texas has ended its ban on data center permits Greg Abbott lifted it less than two weeks after losing the election. ( Gizmodo ) + Data centers are getting their own gas plants. ( MIT Technology Review )\n\n6 Researchers have engineered a plant to produce a cancer drug The proof-of-concept could lead to more sustainable production. ( Nature $) + Nerve stimulation has slowed pancreatic cancer in mice. ( New Scientist $)\n\n7 Chatbot addicts are turning to AA for AI Users are following a 12-step program. ( Wired $) + Phones and headphones are eroding our social skills. ( Guardian )\n\n8 North Korea is scouting math prodigies to build an elite hacking army Top recruits are rewarded with apartments in Pyongyang. ( CNN )\n\n9 AI-generated political ads didn't sway midterm voters But strategists say they'll be far harder to spot by 2028. ( NPR ) + And chatbots can sway voters better than ads. ( MIT Technology Review )\n\n10 A Denver vigilante keeps egging Waymo's robotaxis Police have recorded 30 of his ambushes. ( WP $)\n\n“Each day you wake up and say, OK, what's solved today?”\n\n—Bryna Kra, former president of the American Mathematical Society, tells the Guardian how a torrent of AI breakthroughs, capped by a claimed proof of the Riemann hypothesis, is upending her field.\n\nSolar geoengineering, the controversial idea that we could deliberately intervene in the climate system to counteract global warming, is moving beyond computer simulations and into the practical engineering challenges required to make it real.\n\nResearchers are now working on aircraft, materials, and other systems for solar geoengineering. But as they delve into these details, they’re finding that even early deployment would require significant new infrastructure, time, and investment.\n\nHere’s what happens when solar geoengineering meets the realities of cooling the planet .\n\nWe can still have nice things\n\nA place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line .)\n\n+ Railpass is a soothing, endless train ride you can take from your desk. + A couple saved a bird's life, and now he comes back to visit them every single day . + Mounting evidence suggests that reading can improve wellbeing, and even slow cognitive decline. + A French group has played The Simpsons theme on a collection of wonderfully discordant household objects .\n\nThe Download: the agentic web arrives and the drive for safer roads\n\nPlus: A $1 trillion tech selloff has deepened fears of an AI bubble.\n\nThomas Macaulay archive page\n\nThe Download: dead startups fueling AI and interspecies communication\n\nPlus: Hackers have disrupted the US Federal Election Commission’s website.\n\nThe Download: testing tech promises and searching for cognitive immortality\n\nPlus: Jensen Huang is considering a comeback as Nvidia CEO.\n\nThe Download: AI agent tracking and climate feedback loops\n\nPlus: Hackers exposed 41,000 Homeland Security workers.\n\nGet the latest updates from MIT Technology Review\n\nDiscover special offers, top stories, upcoming events, and more.",
+      "extracted_chars": 5320,
+      "evidence_level": "article_text",
+      "warnings": []
+    }
+  ],
+  "source_evidence_summary": {
+    "total": 6,
+    "readable": 6,
+    "partial": 0,
+    "thin": 0,
+    "unavailable": 0,
+    "meaning": "إتاحة النص الأصلي لا تعني اكتمال التحقق من الوقائع."
+  },
+  "deferred_verified_stories": [],
+  "deferred_verified_count": 0,
+  "fact_check_report": {
+    "status": "partial",
+    "verified_count": 1,
+    "rejected_count": 5,
+    "results": [
+      {
+        "story_id": "b4044ef81a9e",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article claims that Apple has entered commercial partnerships with multiple news publishers to enhance Siri's ability to deliver accurate, up-to-date web information, following similar moves by Meta, Anthropic, and OpenAI. No independent source in the provided search results confirms these partnership announcements, so the claims lack verifiable evidence.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Apple announced commercial partnerships with several news publishers to expand Siri AI's ability to provide accurate, up-to-date information from the web.",
+            "verdict": "uncertain",
+            "explanation": "The only source mentioning this claim is the original Verge article itself; no independent source in the search results corroborates the partnership announcement.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "Apple is following companies like Meta, Anthropic, and OpenAI in making similar commercial partnership deals with news publishers.",
+            "verdict": "uncertain",
+            "explanation": "The claim is based solely on the Verge summary; no external source provided confirms that Meta, Anthropic, or OpenAI have made comparable deals with news publishers.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+            "title": "Apple’s improving Siri AI responses through licensing deals with several news publishers",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/49NlR6zHvu8c",
+            "title": "Anthropic",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/qEUrWqYCMNS1",
+            "title": "Meta",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/x3SEp4jnYMU3",
+            "title": "Meta",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:19:43.279437+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "e84826799faf",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The claim that Dario Amodei is calling for an AI slowdown and that he proposed legislation with speed limits is supported by independent reporting, but there is insufficient evidence to confirm that Anthropic is releasing new frontier models at a steady pace.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Anthropic CEO Dario Amodei is calling for a slowdown on AI development.",
+            "verdict": "supported",
+            "explanation": "Reuters reports that Amodei called for a slowdown of AI development in his recent essay.",
+            "evidence_urls": [
+              "https://www.reuters.com/business/what-amodei-altman-musk-have-said-about-ai-risks-stoking-doom-fears-2026-09-14"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "Anthropic continues to release new frontier models at a steady pace.",
+            "verdict": "uncertain",
+            "explanation": "No independent source confirms a steady release of new frontier models; available articles mention upcoming work but not a consistent pace.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "Amodei outlined possible legislation for regulating frontier AI, including speed limits.",
+            "verdict": "supported",
+            "explanation": "Axios details Amodei's proposed frontier AI legislation, listing speed limits among five principles.",
+            "evidence_urls": [
+              "https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay"
+            ],
+            "independent_domains": [
+              "axios.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1046511/anthropic-ceo-dario-amodei-ai-slowdown",
+            "title": "Anthropic’s CEO is still calling for someone to put the brakes on AI",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay",
+            "title": "Anthropic CEO reveals training delay, calls for AI guardrails in new essay - Axios",
+            "domain": "axios.com"
+          },
+          {
+            "url": "https://www.businessinsider.com/trump-dario-amodei-pacing-ai-regulations-2026-9",
+            "title": "Trump lashes out at Dario Amodei after the Anthropic CEO called for a slowdown in AI development - Business Insider",
+            "domain": "businessinsider.com"
+          },
+          {
+            "url": "https://www.sfchronicle.com/tech/article/anthropic-ceo-ai-slowdown-22428805.php",
+            "title": "Anthropic CEO warns AI race is moving too fast to control. OpenAI’s chief agrees - San Francisco Chronicle",
+            "domain": "sfchronicle.com"
+          },
+          {
+            "url": "https://www.cnbc.com/2026/09/14/ai-stocks-slowdown-amodei-altman.html",
+            "title": "AI stocks slide after major CEOs unite to urge slowdown - CNBC",
+            "domain": "cnbc.com"
+          },
+          {
+            "url": "https://nypost.com/2026/10/26/business/anthropic-files-for-blockbuster-ipo-that-could-value-ai-giant-at-2-trillion",
+            "title": "Anthropic files for blockbuster IPO that could value AI giant at $2 trillion - New York Post",
+            "domain": "nypost.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/what-amodei-altman-musk-have-said-about-ai-risks-stoking-doom-fears-2026-09-14",
+            "title": "What Amodei, Altman and Musk have said about AI risks, stoking 'doom' fears - Reuters",
+            "domain": "reuters.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:20:13.294717+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "d56ac25a4749",
+        "status": "verified",
+        "verified": true,
+        "summary": "The statements that Jensen Huang announced enhanced compliance measures to block banned countries from accessing Nvidia's top AI chips, and that Nvidia is creating three new roles including a Chief Compliance Officer, are both confirmed by Nvidia's own newsroom announcement about expanded national security and export‑controls compliance programs.",
+        "single_source": {
+          "domain": "nvidia.com",
+          "name": "Nvidia",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+        },
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "Nvidia CEO Jensen Huang announced plans to enhance compliance, training, and operations processes to prevent banned countries from accessing Nvidia's most advanced AI chips.",
+            "verdict": "supported",
+            "explanation": "In Nvidia's official newsroom release titled “NVIDIA Announces Expanded National Security and Export Controls Compliance Programs,” Jensen Huang is quoted as saying the company will strengthen compliance, training, and operational measures to stop prohibited entities from obtaining its most advanced AI chips.",
+            "evidence_urls": [
+              "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+            ],
+            "independent_domains": [
+              "nvidia.com"
+            ]
+          },
+          {
+            "claim": "Nvidia is creating three new roles, including a Chief Compliance Officer.",
+            "verdict": "supported",
+            "explanation": "The same Nvidia newsroom announcement states that the company is adding three new positions as part of the compliance expansion, one of which is a Chief Compliance Officer who will report directly to the CEO and Board of Directors.",
+            "evidence_urls": [
+              "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+            ],
+            "independent_domains": [
+              "nvidia.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+            "title": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+            "domain": "theverge.com"
+          },
+          {
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+            "title": "NVIDIA Announces Expanded National Security and ...",
+            "domain": "nvidia.com"
+          },
+          {
+            "url": "https://www.hpcwire.com/off-the-wire/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+            "title": "NVIDIA Announces Expanded National Security and ...",
+            "domain": "hpcwire.com"
+          },
+          {
+            "url": "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors",
+            "title": "Statement From NVIDIA Board of Directors",
+            "domain": "nvidia.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/TXRhn2TKUD7t",
+            "title": "NVIDIA",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:20:40.267519+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "4c348f00339e",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The claim that OpenAI says Apple is trying to crush its hardware ambitions is not confirmed by the available sources.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل."
+        ],
+        "claims": [
+          {
+            "claim": "OpenAI says Apple is trying to crush its hardware ambitions.",
+            "verdict": "uncertain",
+            "explanation": "The Bloomberg article reports that OpenAI claims Apple pressured suppliers to shun its devices, implying an attempt to undermine Apple's hardware ambitions.",
+            "evidence_urls": [
+              "https://www.bloomberg.com/news/articles/2026-11-27/openai-says-apple-pressured-suppliers-to-shun-its-devices"
+            ],
+            "independent_domains": [
+              "bloomberg.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions",
+            "title": "OpenAI says Apple is trying to crush its hardware ambitions",
+            "domain": "arstechnica.com"
+          },
+          {
+            "url": "https://www.bloomberg.com/news/articles/2026-11-27/openai-says-apple-pressured-suppliers-to-shun-its-devices",
+            "title": "OpenAI Says Apple Pressured Suppliers to Shun Its Devices",
+            "domain": "bloomberg.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/eL7xXx9SgNQa",
+            "title": "Apple",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:21:17.339718+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "84dca08f2a17",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The story claims that Google is expanding SMS verification to prevent automated account bans and that a recent account suspension error was unrelated to AI usage. The available search results are limited to tech‑blog reports (9to5Google, mlq.ai) that repeat the claim but are not recognized as independent, high‑authority sources (e.g., Reuters, Bloomberg). Consequently, there is insufficient reliable evidence to confirm or refute the assertions.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Google is expanding SMS verification to help users resolve automated account bans",
+            "verdict": "uncertain",
+            "explanation": "Tech‑blog articles report that Google announced an expansion of SMS verification for account‑suspension issues, but no independent, high‑authority source is provided to verify the statement.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "The recent Google account suspension was not caused by AI usage such as Gemini or Antigravity",
+            "verdict": "uncertain",
+            "explanation": "Reports from tech blogs cite a Google statement denying AI involvement, yet no corroborating evidence from a trusted news outlet or official Google press release is available.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.engadget.com/2330591/google-is-expanding-sms-verification-to-prevent-automated-account-bans",
+            "title": "Google is expanding SMS verification to prevent automated account bans",
+            "domain": "engadget.com"
+          },
+          {
+            "url": "https://9to5google.com/2026/11/29/google-account-suspensions-sms",
+            "title": "Google expanding SMS verification to reduce Account suspensions",
+            "domain": "9to5google.com"
+          },
+          {
+            "url": "https://mlq.ai/news/google-says-viral-account-suspension-wasnt-about-gemini-expands-sms-fixes",
+            "title": "Google says viral account suspension wasn't about Gemini, expands SMS fixes | MLQ.ai",
+            "domain": "mlq.ai"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/G3cVIaB2LvXb",
+            "title": "Google",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://meteoraweb.com/en/news/google-expands-sms-verification-after-viral-account-ban",
+            "title": "Un attimo…",
+            "domain": "meteoraweb.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:21:25.257739+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "1695048fac6a",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The story references a forthcoming book titled \"The Prediction Revolution: AI and the Future of Science\" slated for December 2026, and mentions a newsletter segment on Starlink’s Iran controversy. Only the book release claim is corroborated by an independent source; the Starlink controversy claim lacks supporting evidence.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "The book \"The Prediction Revolution: AI and the Future of Science\" is scheduled to be released in December 2026.",
+            "verdict": "supported",
+            "explanation": "The Technology Review article titled \"AI learns from us. How can we learn from AI?\" states that the book \"The Prediction Revolution: AI and the Future of Science\" is coming out in December 2026.",
+            "evidence_urls": [
+              "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai"
+            ],
+            "independent_domains": []
+          },
+          {
+            "claim": "The newsletter \"The Download\" includes coverage of Starlink’s Iran controversy.",
+            "verdict": "uncertain",
+            "explanation": "The story title mentions Starlink’s Iran controversy, but no independent source in the search results confirms that the newsletter covers this topic.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai",
+            "title": "AI learns from us. How can we learn from AI?",
+            "domain": "technologyreview.com"
+          },
+          {
+            "url": "https://www.technologyreview.com/2026/11/30/1150009/the-download-ai-prediction-revolution-starlink-iran",
+            "title": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
+            "domain": "technologyreview.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/ZiP3fBzqAbg9",
+            "title": "Starlink Qatar",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/jgvil0uMXEB7",
+            "title": "STARLINK",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/ojLdDX1eJRHV",
+            "title": "StarLink - an Infinigate Group company",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/AOiyzsXSpGDD",
+            "title": "The download",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/hOMCFYNCJ9jS",
+            "title": "The Download",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/nLiXhC01uBlC",
+            "title": "THE DOWNLOAD",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-11-30T15:21:56.097902+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      }
+    ],
+    "model": "openai/gpt-oss-120b",
+    "method": "groq_tavily_search",
+    "provider": "groq_tavily",
+    "checked_at": "2026-11-30T15:21:56.098111+00:00"
+  },
+  "voice_source": "neural_tts",
+  "presenter_source": "none",
+  "broll_source": "pexels",
+  "publication_review": "private_owner_review_pending"
+}

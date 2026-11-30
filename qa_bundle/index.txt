@@ -1,0 +1,2 @@
+output/bulletin/long.mp4 dur=19.560000
+output/bulletin/shorts/short-1.mp4 dur=29.976000
