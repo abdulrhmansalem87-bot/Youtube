@@ -228,10 +228,15 @@ def make_planned_script(stories):
     count = len(stories)
     first = stories[0]["plan"]
     lead_number = f" وأولها: {first['headline_ar']}" if first.get("headline_ar") else ""
-    parts = [
+    if IS_TECH:
+        hl = first["headline_ar"]
+        tail = f"أهلاً بكم في {P['spoken']}، {count} أخبار تقنية اليوم." if count > 1 else f"أهلاً بكم في {P['spoken']}."
+        parts = [f"{hl}. {tail}"]
+    else:
+      parts = [
         P["intro_many"].format(spoken=P["spoken"], count=count, lead_number=lead_number)
         if count > 1 else P["intro_one"].format(spoken=P["spoken"], headline=first['headline_ar'])
-    ]
+      ]
     for index, story in enumerate(stories):
         plan = story["plan"]
         ordinal = ORDINALS[index] if index < len(ORDINALS) else str(index + 1)
@@ -849,8 +854,8 @@ def planned_cards(story_list, *, short=False):
         spoken = make_short_script(story)
         card = {
             "heading": "", "title": plan["headline_ar"], "body": "",
-            "headline": "", "key_number": plan.get("key_number_ar", ""),
-            "captions": caption_phrases(spoken, words_per_caption=6),
+            "headline": plan["headline_ar"] if IS_TECH else "", "key_number": plan.get("key_number_ar", ""),
+            "captions": caption_phrases(spoken.replace(plan["headline_ar"], "", 1).lstrip(" .،:؛") if IS_TECH else spoken, words_per_caption=6),
         }
         return [card], [spoken]
     script = make_planned_script(story_list)
@@ -860,7 +865,9 @@ def planned_cards(story_list, *, short=False):
     _lead_headline = story_list[0]["plan"]["headline_ar"] if P["name"] == "bytewatch" else ""
     cards.append({
         "heading": "", "title": _lead_headline, "body": "", "headline": _lead_headline, "key_number": "",
-        "captions": caption_phrases(intro_text, words_per_caption=6),
+        "captions": caption_phrases(
+            intro_text.replace(_lead_headline, "", 1).lstrip(" .،:؛") if _lead_headline else intro_text,
+            words_per_caption=6),
     })
     spoken.append(intro_text)
     for story, text in zip(story_list, paragraphs[1:1 + len(story_list)]):
