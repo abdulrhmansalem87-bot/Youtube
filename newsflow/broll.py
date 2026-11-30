@@ -95,7 +95,7 @@ def _request_json(url: str, api_key: str) -> dict:
 def _english_query(card: dict) -> str:
     text = f"{card.get('title', '')} {card.get('body', '')}".casefold()
     terms = (
-        (("إنفيديا", "رقائق", "أشباه الموصلات", "الذكاء الاصطناعي", "معالجات", "nvidia", "semiconductor", "chip", "artificial intelligence"), "semiconductor chip manufacturing data center"),
+        (("إنفيديا", "رقائق", "أشباه الموصلات", "الذكاء الاصطناعي", "معالجات", "nvidia", "semiconductor", "chip", "artificial intelligence"), "dark circuit board microchip macro"),
         (("ماير", "سفن", "السفن", "أحواض", "بناء السفن", "shipyard", "shipbuilding", "cruise ship"), "shipbuilding shipyard industrial"),
         (("باينانس", "عملات مشفرة", "اختراق", "بيتكوين", "بلوك تشين", "binance", "crypto", "bitcoin", "blockchain", "cybersecurity"), "cryptocurrency cybersecurity bitcoin"),
         (("ذهب", "gold"), "gold bullion trading"),
@@ -108,19 +108,19 @@ def _english_query(card: dict) -> str:
     )
     if P["name"] == "bytewatch":
         tech_terms = (
-            (("ألعاب", "لعبة", "إكس بوكس", "بلايستيشن", "gta", "xbox", "playstation", "nintendo", "game"), "video game console gaming controller"),
-            (("تشفير", "كلمات المرور", "مصادقة", "أمان", "اختراق", "encryption", "password", "security", "breach", "keychain", "cybersecurity"), "cybersecurity padlock laptop code"),
-            (("آبل", "ايفون", "آيفون", "هاتف", "apple", "iphone", "smartphone", "android", "samsung"), "smartphone technology hands"),
-            (("إنفيديا", "رقائق", "معالج", "nvidia", "chip", "semiconductor"), "semiconductor chip manufacturing data center"),
-            (("ذكاء اصطناعي", "الذكاء الاصطناعي", "openai", "chatgpt", "model", "agent", "وكلاء"), "artificial intelligence data center servers"),
-            (("سحابة", "أمازون", "ويندوز", "مايكروسوفت", "cloud", "amazon", "microsoft", "google", "جوجل", "برمجة", "تطبيق"), "software developer coding laptop office"),
-            (("سيارة", "تسلا", "كهربائية", "tesla", "electric vehicle"), "electric car charging technology"),
-            (("فضاء", "ستارلينك", "قمر", "satellite", "starlink", "spacex"), "satellite space rocket technology"),
+            (("ألعاب", "لعبة", "إكس بوكس", "بلايستيشن", "gta", "xbox", "playstation", "nintendo", "game"), "dark gaming controller neon close up"),
+            (("تشفير", "كلمات المرور", "مصادقة", "أمان", "اختراق", "encryption", "password", "security", "breach", "keychain", "cybersecurity"), "dark code on screen cybersecurity"),
+            (("آبل", "ايفون", "آيفون", "هاتف", "apple", "iphone", "smartphone", "android", "samsung"), "dark circuit board macro technology"),
+            (("إنفيديا", "رقائق", "معالج", "nvidia", "chip", "semiconductor"), "dark circuit board microchip macro"),
+            (("ذكاء اصطناعي", "الذكاء الاصطناعي", "openai", "chatgpt", "model", "agent", "وكلاء"), "dark server room data center"),
+            (("سحابة", "أمازون", "ويندوز", "مايكروسوفت", "cloud", "amazon", "microsoft", "google", "جوجل", "برمجة", "تطبيق"), "dark code on screen programming"),
+            (("سيارة", "تسلا", "كهربائية", "tesla", "electric vehicle"), "dark circuit board macro technology"),
+            (("فضاء", "ستارلينك", "قمر", "satellite", "starlink", "spacex"), "dark server room data center"),
         )
         for keys, query in tech_terms:
             if any(key in text for key in keys):
                 return query
-        return "technology laptop coding data center"
+        return "dark server room data center"
     for keys, query in terms:
         if any(key in text for key in keys):
             return query
@@ -310,9 +310,9 @@ def _layout(width: int, height: int) -> dict:
         "margin": int(width * (0.065 if portrait else 0.05)),
         "top": int(height * (0.05 if portrait else 0.055)),
         # Text sits above the Shorts player controls (bottom ~20%); the gradient band runs to the screen edge.
-        "text_bottom": int(height * (0.79 if portrait else 0.90)),
-        "head": int(width * (0.041 if portrait else 0.021)),
-        "body": int(width * (0.034 if portrait else 0.0175)),
+        "text_bottom": int(height * ((0.84 if P["name"] == "bytewatch" else 0.79) if portrait else 0.90)),
+        "head": int(width * (0.041 if portrait else (0.026 if P["name"] == "bytewatch" else 0.021))),
+        "body": int(width * (0.034 if portrait else (0.024 if P["name"] == "bytewatch" else 0.0175))),
         "small": int(width * (0.024 if portrait else 0.0125)),
         "fade": int(height * (0.085 if portrait else 0.16)),
         "gap": int(height * (0.014 if portrait else 0.02)),
@@ -414,6 +414,12 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     grid = _layout(width, height)
     image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
+    if P["name"] == "bytewatch":
+        # Darken the top so bright footage never washes out the channel tag.
+        _h = int(height * 0.2)
+        _ramp = Image.linear_gradient("L").rotate(180).resize((width, _h)).point(lambda v: int(v * 0.55))
+        _scrim = Image.new("RGBA", (width, _h), INK + (0,)); _scrim.putalpha(_ramp)
+        image.alpha_composite(_scrim, (0, 0))
     _corner_tag(image, draw, P["brand"], _brand_font(grid["small"], True), "left", grid, solid=True)
 
     receipt = card.get("receipt")

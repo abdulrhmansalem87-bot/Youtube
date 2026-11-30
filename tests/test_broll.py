@@ -48,7 +48,7 @@ class BrollPlanningTests(unittest.TestCase):
 
     def test_broll_queries_match_specific_story_subjects(self):
         self.assertEqual(_english_query({"title": "إنفيديا والذكاء الاصطناعي", "body": ""}),
-                         "semiconductor chip manufacturing data center")
+                         "dark circuit board microchip macro")
         self.assertEqual(_english_query({"title": "باينانس واختراق العملات المشفرة", "body": ""}),
                          "cryptocurrency cybersecurity bitcoin")
         self.assertEqual(_english_query({"title": "الاستحواذ على شركة بناء السفن ماير فيرفت", "body": ""}),
@@ -209,4 +209,3 @@ class BrollPlanningTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
