@@ -106,6 +106,21 @@ def _english_query(card: dict) -> str:
         (("نفط", "طاقة", "oil", "energy"), "oil energy industry"),
         (("شركة", "أرباح", "business", "company"), "corporate business office"),
     )
+    if P["name"] == "bytewatch":
+        tech_terms = (
+            (("ألعاب", "لعبة", "إكس بوكس", "بلايستيشن", "gta", "xbox", "playstation", "nintendo", "game"), "video game console gaming controller"),
+            (("تشفير", "كلمات المرور", "مصادقة", "أمان", "اختراق", "encryption", "password", "security", "breach", "keychain", "cybersecurity"), "cybersecurity padlock laptop code"),
+            (("آبل", "ايفون", "آيفون", "هاتف", "apple", "iphone", "smartphone", "android", "samsung"), "smartphone technology hands"),
+            (("إنفيديا", "رقائق", "معالج", "nvidia", "chip", "semiconductor"), "semiconductor chip manufacturing data center"),
+            (("ذكاء اصطناعي", "الذكاء الاصطناعي", "openai", "chatgpt", "model", "agent", "وكلاء"), "artificial intelligence data center servers"),
+            (("سحابة", "أمازون", "ويندوز", "مايكروسوفت", "cloud", "amazon", "microsoft", "google", "جوجل", "برمجة", "تطبيق"), "software developer coding laptop office"),
+            (("سيارة", "تسلا", "كهربائية", "tesla", "electric vehicle"), "electric car charging technology"),
+            (("فضاء", "ستارلينك", "قمر", "satellite", "starlink", "spacex"), "satellite space rocket technology"),
+        )
+        for keys, query in tech_terms:
+            if any(key in text for key in keys):
+                return query
+        return "technology laptop coding data center"
     for keys, query in terms:
         if any(key in text for key in keys):
             return query
@@ -254,6 +269,9 @@ HEAVY_ARABIC = tuple(
 def _heavy_font(size: int, text: str = "") -> ImageFont.FreeTypeFont:
     """Headline-strap face: Noto Sans Arabic Black (broadcast-weight), but only if it has every glyph in `text`;
     otherwise fall back to the single brand face so a % or + never renders as a box."""
+    if re.search(r"[A-Za-z]", str(text or "")):
+        # Noto Arabic faces draw a visible box for Latin letters; use the Latin-capable face for mixed text.
+        return ImageFont.truetype(_font_for_text(text, True), size)
     for path in HEAVY_ARABIC:
         if Path(path).is_file():
             font = ImageFont.truetype(path, size)
