@@ -455,12 +455,17 @@ def build_youtube_metadata(stories, script):
     lead_title = arabic_title_or_default(lead_title, "")
     episode_title = str((stories or [{}])[0].get("episode_title_ar") or "").strip()
     if episode_title and is_arabic_text(episode_title, 0.6):
-        title = episode_title[:100]
+        title = episode_title[:(58 if P["name"] == "bytewatch" else 100)]
     elif lead_title:
         lead_title = lead_title.rstrip(" .،؛:؟!")
         if len(lead_title) > 65:
             lead_title = lead_title[:62].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
-        title = (P["long_title_multi"] if len(stories) > 1 else P["long_title_one"]).format(lead=lead_title)
+        _tpl = P["long_title_multi"] if len(stories) > 1 else P["long_title_one"]
+        if P["name"] == "bytewatch":
+            _room = 58 - len(_tpl.format(lead=""))
+            if len(lead_title) > _room:
+                lead_title = lead_title[:_room - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
+        title = _tpl.format(lead=lead_title)
     else:
         title = P["default_long_title"]
 

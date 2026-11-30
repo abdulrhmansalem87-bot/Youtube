@@ -440,10 +440,16 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     y = top
     if head_rows:
         # Headline strap: solid gold plate, full bleed, heavy ink text (the broadcast headline bar).
-        image.alpha_composite(Image.new("RGBA", (width, strap_h), GOLD), (0, y))
+        _dark_strap = P["name"] == "bytewatch"
+        if _dark_strap:
+            # ByteWatch QA: dark navy strip with white text; cyan only as a thin accent line.
+            image.alpha_composite(Image.new("RGBA", (width, strap_h), INK + (235,)), (0, y))
+            image.alpha_composite(Image.new("RGBA", (width, max(4, strap_h // 40)), GOLD), (0, y))
+        else:
+            image.alpha_composite(Image.new("RGBA", (width, strap_h), GOLD), (0, y))
         ty = y + strap_pad
         for row in head_rows:
-            draw.text((right, ty), row, font=head_font, fill=INK + (255,), anchor="ra", direction="rtl", language="ar")
+            draw.text((right, ty), row, font=head_font, fill=(WHITE if _dark_strap else INK + (255,)), anchor="ra", direction="rtl", language="ar")
             ty += head_step
         y += strap_h + body_gap
     for row in body_rows:
