@@ -20,6 +20,7 @@ import feedparser
 import yaml
 from dotenv import load_dotenv
 from PIL import Image, ImageDraw, ImageFont
+from newsflow.profile import P, IS_TECH
 from newsflow.editorial import relevance, review_stories, upload_review_blockers
 from newsflow.history import filter_recent_repeats, load_story_history, record_story_history
 from newsflow.broll import render_broll_video
@@ -39,7 +40,7 @@ def story_history_path() -> Path:
 
 
 def config():
-    with (ROOT / "config" / "sources.yml").open(encoding="utf-8") as f:
+    with (ROOT / "config" / P["sources_file"]).open(encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -211,7 +212,7 @@ def collect(max_stories: int):
 def make_opening_hook(stories):
     """Lead with the strongest verified story in clear modern Arabic."""
     if not stories:
-        return "ما أبرز ما يحرك الأسواق اليوم؟ إليك الصورة ببساطة."
+        return P["empty_hook"]
     lead = clean_narration(stories[0].get("title", ""))
     lead = re.sub(r"^(عاجل|آخر الأخبار|أخبار اليوم)\s*[:：-]?\s*", "", lead, flags=re.I)
     if len(lead) > 115:
@@ -228,8 +229,8 @@ def make_planned_script(stories):
     first = stories[0]["plan"]
     lead_number = f" وأولها: {first['headline_ar']}" if first.get("headline_ar") else ""
     parts = [
-        f"أهلاً بكم في ويلث رادار. {count} أخبار اقتصادية تهمك اليوم{lead_number}."
-        if count > 1 else f"أهلاً بكم في ويلث رادار. خبر اقتصادي يهمك اليوم: {first['headline_ar']}."
+        P["intro_many"].format(spoken=P["spoken"], count=count, lead_number=lead_number)
+        if count > 1 else P["intro_one"].format(spoken=P["spoken"], headline=first['headline_ar'])
     ]
     for index, story in enumerate(stories):
         plan = story["plan"]
@@ -239,8 +240,8 @@ def make_planned_script(stories):
             f"ماذا يعني هذا لك؟ {plan['why_it_matters_ar']}"
         )
     parts.append(
-        "هذه أبرز أخبار اليوم. روابط المصادر الأصلية في وصف الفيديو، وهذا المحتوى للتوعية "
-        "وليس نصيحة استثمارية. اكتب في التعليقات أي خبر كان الأهم بالنسبة لك."
+        "هذه أبرز أخبار اليوم. روابط المصادر الأصلية في وصف الفيديو. " + P["disclaimer"]
+        + " اكتب في التعليقات أي خبر كان الأهم بالنسبة لك."
     )
     return "\n\n".join(parts)
 
@@ -248,8 +249,11 @@ def make_planned_script(stories):
 def make_script(stories):
     if stories and all(isinstance(item.get("plan"), dict) for item in stories):
         return make_planned_script(stories)
+    if IS_TECH:
+        # The generic fallback bulletin is finance filler; a tech channel never ships it.
+        raise RuntimeError("ByteWatch requires a verified story plan for every story; fallback filler is disabled.")
     parts = [
-        "أهلاً بكم. إليكم أهم الأخبار الاقتصادية والمالية، ببساطة ووضوح.",
+        P["intro_plain"],
         make_opening_hook(stories),
         "سنقدم الوقائع المؤكدة، ونفصلها عن التحليل والتوقع."
     ]
@@ -300,18 +304,12 @@ def make_script(stories):
         "لا مطاردة حركة يوم واحد. إذا ظهرت بيانات جديدة أو صدر قرار رسمي، فقد تتبدل التوقعات بسرعة. "
         "لذلك نضع الروابط الأصلية في الوصف، ونراجع الأرقام قبل كل تحديث."
     )
-    parts.append(
-        "كانت هذه أبرز أخبار المال والاقتصاد لهذا اليوم. "
-        "روابط المصادر في وصف الفيديو، وقد تتغير الأرقام مع صدور بيانات جديدة. "
-        "تذكّروا أن الأخبار والمعلومات الواردة من المصادر قد تتغير، "
-        "وأن هذا الموجز لا يمثل نصيحة استثمارية. "
-        "تابعوا التحديثات القادمة، وشاركونا آراءكم وتعليقاتكم."
-    )
+    parts.append(P["outro"])
     return "\n\n".join(parts)
 
 
-TEASER_HOOK_AR = "ماذا يعني هذا لك بالتحديد؟ التفاصيل الكاملة في الفيديو الكامل على قناة ويلث رادار."
-TEASER_DISCLAIMER_AR = "هذا المحتوى للتوعية وليس نصيحة استثمارية."
+TEASER_HOOK_AR = P["teaser_hook"]
+TEASER_DISCLAIMER_AR = P["disclaimer"]
 
 
 def make_short_script(story, teaser=False):
@@ -325,8 +323,10 @@ def make_short_script(story, teaser=False):
             return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
         return (
             f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} "
-            "تابع ويلث رادار لأخبار الاقتصاد كل يوم، وهذا المحتوى للتوعية وليس نصيحة استثمارية."
+            + P["short_cta"]
         )
+    if IS_TECH:
+        raise ValueError("ByteWatch Shorts require a verified story plan; the finance-style fallback is disabled.")
     title = clean_narration(str(story.get("title", "")).strip())
     summary = clean_narration(str(story.get("summary", "")).strip())
     if not title or not summary or len(summary) < 45:
@@ -367,7 +367,21 @@ TOPIC_HASHTAGS = (
     (("تجارة", "تعرفة", "tariff", "trade"), "التجارة"),
     (("عقارات", "real estate", "housing", "mortgage"), "العقارات"),
 )
-DEFAULT_TOPIC_TAGS = ("الاقتصاد", "الأسواق", "أخبار_المال")
+DEFAULT_TOPIC_TAGS = P["default_topics"]
+TECH_TOPIC_HASHTAGS = (
+    (("openai", "chatgpt", "gpt-"), "OpenAI"),
+    (("nvidia", "gpu", "blackwell"), "Nvidia"),
+    (("google", "gemini", "deepmind"), "Google"),
+    (("apple", "iphone", "ios"), "Apple"),
+    (("microsoft", "windows", "copilot"), "Microsoft"),
+    (("meta ", "llama", "instagram", "whatsapp"), "Meta"),
+    (("anthropic", "claude"), "Anthropic"),
+    (("security", "breach", "hack", "ransomware", "vulnerability"), "الأمن_السيبراني"),
+    (("robot", "robotics", "humanoid"), "الروبوتات"),
+    (("chip", "semiconductor", "processor", "tsmc"), "الرقائق"),
+    (("startup", "funding round"), "الشركات_الناشئة"),
+    (("ai ", "artificial intelligence", "الذكاء الاصطناعي", "machine learning", "model"), "الذكاء_الاصطناعي"),
+)
 
 
 def topic_hashtags(stories, limit=3):
@@ -381,7 +395,7 @@ def topic_hashtags(stories, limit=3):
     blob = " ".join(
         f"{item.get('title', '')} {item.get('summary', '')}" for item in stories
     ).casefold() + " "
-    for terms, tag in TOPIC_HASHTAGS:
+    for terms, tag in (TECH_TOPIC_HASHTAGS if IS_TECH else TOPIC_HASHTAGS):
         if tag not in tags and any(term in blob for term in terms):
             tags.append(tag)
     for tag in DEFAULT_TOPIC_TAGS:
@@ -409,7 +423,7 @@ def build_short_youtube_metadata(story, script):
     """Short-specific title, two-line benefit summary, numbered source and four hashtags."""
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
     seed = plan.get("headline_ar") or clean_narration(story.get("title", ""))
-    title_seed = arabic_title_or_default(seed, "خبر اقتصادي يهمك اليوم").rstrip(" .،؛:؟!")
+    title_seed = arabic_title_or_default(seed, P["default_short_title"]).rstrip(" .،؛:؟!")
     if len(title_seed) > 62:
         title_seed = title_seed[:59].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
     title = f"{title_seed} | #Shorts"
@@ -425,10 +439,10 @@ def build_short_youtube_metadata(story, script):
         f"{title_seed}.\n"
         f"{summary}\n\n{why_line}"
         f"{attribution_note(story)}المصدر:\n1. {story.get('source', 'المصدر الأصلي')}: {original_link(story)}\n\n"
-        "محتوى إخباري وتثقيفي، وليس نصيحة استثمارية. تحقق من المصدر الأصلي قبل أي قرار مالي.\n\n"
-        f"#shorts #WealthRadar #{tag_a} #{tag_b}"
+        + P["short_desc_disclaimer"] + "\n\n"
+        f"#shorts {P['hashtag']} #{tag_a} #{tag_b}"
     )
-    tags = ["WealthRadar", "Shorts", "أخبار اقتصادية", tag_a.replace("_", " "), tag_b.replace("_", " ")]
+    tags = list(P["base_tags_short"]) + [tag_a.replace("_", " "), tag_b.replace("_", " ")]
     return title[:100], description[:5000], tags
 
 
@@ -446,15 +460,15 @@ def build_youtube_metadata(stories, script):
         lead_title = lead_title.rstrip(" .،؛:؟!")
         if len(lead_title) > 65:
             lead_title = lead_title[:62].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
-        title = f"{lead_title} | وأهم أخبار المال اليوم" if len(stories) > 1 else f"{lead_title} | التفاصيل التي تهمك"
+        title = (P["long_title_multi"] if len(stories) > 1 else P["long_title_one"]).format(lead=lead_title)
     else:
-        title = "أهم أخبار المال والأسواق اليوم"
+        title = P["default_long_title"]
 
     topics = topic_hashtags(stories, 3)
-    tags = ["WealthRadar", "أخبار اقتصادية", "أخبار المال", "الاقتصاد", "الأسواق"]
+    tags = list(P["base_tags_long"])
     tags += [topic.replace("_", " ") for topic in topics]
     tags = list(dict.fromkeys(tags))[:15]
-    hashtags = ["#WealthRadar"] + [f"#{topic}" for topic in topics]
+    hashtags = [P["hashtag"]] + [f"#{topic}" for topic in topics]
 
     story_lines = []
     source_lines = []
@@ -474,11 +488,10 @@ def build_youtube_metadata(stories, script):
     # Do not paste the entire narration into the description. That can push source
     # links and required hashtags beyond YouTube's 5,000-character limit.
     description = (
-        "أهم أخبار المال والاقتصاد والأسواق بالأرقام، مع شرح لما تعنيه لك وروابط المصادر الأصلية.\n\n"
+        P["long_desc_intro"] + "\n\n"
         + "أبرز الأخبار:\n" + "\n\n".join(story_lines)
         + "\n\nمصادر الأخبار وروابطها:\n" + "\n".join(source_lines)
-        + "\n\nهذا المحتوى إخباري وتثقيفي، ولا يُعد توصية أو نصيحة استثمارية. "
-        + "تحقق من المصدر الأصلي قبل اتخاذ أي قرار مالي."
+        + "\n\n" + P["long_desc_disclaimer"]
         + "\n\n" + " ".join(hashtags)
     )
     if len(description) > 5000:
@@ -492,7 +505,7 @@ def validate_youtube_metadata(title, description, *, short=False):
     description = str(description or "").strip()
     if not title or len(title) > 100:
         raise RuntimeError("عنوان يوتيوب فارغ أو يتجاوز 100 حرف؛ تم إيقاف الرفع.")
-    if "wealthradar" in title.casefold():
+    if P["brand"].casefold() in title.casefold():
         raise RuntimeError("اسم القناة لا يجب أن يظهر في العنوان؛ تم إيقاف الرفع.")
     if not description or len(description) > 5000:
         raise RuntimeError("وصف يوتيوب فارغ أو يتجاوز 5000 حرف؛ تم إيقاف الرفع.")
@@ -500,7 +513,7 @@ def validate_youtube_metadata(title, description, *, short=False):
     hashtags = tag_line.split()
     if len(hashtags) != 4 or any(not tag.startswith("#") for tag in hashtags):
         raise RuntimeError("يجب أن ينتهي وصف الفيديو بأربعة هاشتاجات بالضبط؛ تم إيقاف الرفع.")
-    required = {"#WealthRadar", "#shorts"} if short else {"#WealthRadar"}
+    required = {P["hashtag"], "#shorts"} if short else {P["hashtag"]}
     if len(set(hashtags)) != 4 or not required.issubset(set(hashtags)):
         raise RuntimeError("هاشتاجات النشر غير مكتملة أو مكررة؛ تم إيقاف الرفع.")
     if not re.search(r"https://", description):
@@ -614,7 +627,7 @@ async def make_audio_fish(text, path):
             "Content-Type": "application/json",
             "model": model,
             "Accept": "audio/mpeg",
-            "User-Agent": "WealthRadarNewsFlow/1.0",
+            "User-Agent": P["user_agent"],
         },
         method="POST",
     )
@@ -700,7 +713,7 @@ def split_required_hashtags(description, *, short=False):
     hashtags = tag_line.split()
     if len(hashtags) != 4 or any(not tag.startswith("#") for tag in hashtags):
         raise RuntimeError("الوصف يجب أن ينتهي بأربعة هاشتاجات قبل إضافة بيانات الترخيص.")
-    required = {"#WealthRadar", "#shorts"} if short else {"#WealthRadar"}
+    required = {P["hashtag"], "#shorts"} if short else {P["hashtag"]}
     if len(set(hashtags)) != 4 or not required.issubset(set(hashtags)):
         raise RuntimeError("الهاشتاجات المطلوبة ناقصة أو مكررة.")
     return "\n".join(lines[:-1]).rstrip(), tag_line
@@ -888,7 +901,7 @@ def make_video(title, audio, output, short=False, stories=None, portrait=None):
     cards = [{
         "heading": "المقدمة",
         "title": opening,
-        "body": "أهم تطورات المال والأسواق، من غير تهويل وبالمصادر",
+        "body": P["card_intro_heading_body"],
         "captions": caption_phrases(opening),
     }]
     for index, story in enumerate(story_list, start=1):
@@ -1025,14 +1038,14 @@ def resolve_upload_privacy(privacy_override: str | None = None) -> str:
         privacy_override or os.getenv("YOUTUBE_PRIVACY_STATUS", "private")
     ).strip().lower()
     if status != "private":
-        raise ValueError("WealthRadar uploads are restricted to PRIVATE privacy.")
+        raise ValueError(f"{P['brand']} uploads are restricted to PRIVATE privacy.")
     return status
 
 
 def verify_target_channel(youtube, expected_title: str | None = None) -> str:
     """Verify the authenticated account owns exactly one WealthRadar channel before upload."""
     expected = str(
-        expected_title or os.getenv("YOUTUBE_EXPECTED_CHANNEL_TITLE", "WealthRadar")
+        expected_title or os.getenv("YOUTUBE_EXPECTED_CHANNEL_TITLE", P["expected_title"])
     ).strip().casefold()
     try:
         response = youtube.channels().list(

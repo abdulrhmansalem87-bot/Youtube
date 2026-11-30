@@ -1,0 +1,127 @@
+name: ByteWatch pipeline
+# ByteWatch (tech and AI news, Arabic). Separate channel, separate YouTube credentials (BW_YOUTUBE_*).
+# Manual dispatch only until QA approves the first videos. Uploads are PRIVATE; no auto-public.
+
+on:
+  workflow_dispatch:
+    inputs:
+      private_test:
+        description: "Render one episode (main video + companion Shorts) and upload as PRIVATE for review. Never public."
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bytewatch-manual
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile Python modules
+        run: python -m compileall -q newsflow
+      - name: Restore ByteWatch story history
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: output/history
+          key: bytewatch-story-history-${{ runner.os }}-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            bytewatch-story-history-${{ runner.os }}-v1-
+      - name: Restore reusable licensed B-roll downloads
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: output/broll-cache
+          key: bytewatch-broll-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            bytewatch-broll-${{ runner.os }}-
+      - name: Run ByteWatch
+        env:
+          NEWSFLOW_CHANNEL: bytewatch
+          YOUTUBE_EXPECTED_CHANNEL_TITLE: ByteWatch
+          NEWSFLOW_MAX_STORIES: "4"
+          NEWSFLOW_BROLL_CACHE_DIR: output/broll-cache
+          NEWSFLOW_FACT_CHECK_ENABLED: "true"
+          NEWSFLOW_FACT_CHECK_PROVIDER: groq_tavily
+          NEWSFLOW_GROQ_MODEL: openai/gpt-oss-120b
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NEWSFLOW_LOOKBACK_HOURS: "48"
+          NEWSFLOW_DEDUPE_HISTORY_ENABLED: "true"
+          NEWSFLOW_RECORD_DRAFT_HISTORY: "true"
+          NEWSFLOW_HISTORY_FILE: output/history/used_stories.json
+          NEWSFLOW_STRICT_FRESHNESS: "true"
+          NEWSFLOW_TTS_PROVIDER: edge
+          NEWSFLOW_TTS_VOICE: ar-EG-ShakirNeural
+          NEWSFLOW_TTS_RATE: "+8%"
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          NEWSFLOW_MAIN_VIDEO_PORTRAIT: "false"
+          NEWSFLOW_UPLOAD_SINGLE_LONG: "false"
+          NEWSFLOW_PRIVATE_RELAXED_FACTCHECK: "false"
+          NEWSFLOW_PRIVATE_REVIEW_NOTICE: "false"
+          NEWSFLOW_AUTO_PUBLIC: "false"
+          NEWSFLOW_AFFILIATE_ENABLED: "false"
+          NEWSFLOW_SHORTS_PER_EPISODE: "2"
+          NEWSFLOW_ALLOW_SINGLE_SOURCE_ATTRIBUTION: "true"
+          NEWSFLOW_FEED_EVIDENCE_FALLBACK: "true"
+          NEWSFLOW_DECLARE_SYNTHETIC: "true"
+          NEWSFLOW_TAVILY_DEPTH: "basic"
+          NEWSFLOW_PRIVACY_RECHECK_SECONDS: "120"
+          NEWSFLOW_LONG_VERIFIED_ONLY: "true"
+          NEWSFLOW_VISUAL_QA_APPROVED: "false"
+          NEWSFLOW_PRIVATE_STAGING: ${{ inputs.private_test && 'true' || 'false' }}
+          NEWSFLOW_EDITORIAL_APPROVED: "false"
+          YOUTUBE_UPLOAD_ENABLED: ${{ inputs.private_test && 'true' || 'false' }}
+          YOUTUBE_PRIVACY_STATUS: "private"
+          YOUTUBE_CLIENT_ID: ${{ inputs.private_test && secrets.BW_YOUTUBE_CLIENT_ID || '' }}
+          YOUTUBE_CLIENT_SECRET: ${{ inputs.private_test && secrets.BW_YOUTUBE_CLIENT_SECRET || '' }}
+          YOUTUBE_REFRESH_TOKEN: ${{ inputs.private_test && secrets.BW_YOUTUBE_REFRESH_TOKEN || '' }}
+        run: |
+          if [ "${{ inputs.private_test }}" = "true" ]; then
+            echo "[BYTEWATCH_PRIVATE_RUN] Rendering episode + companion Shorts; YouTube privacy stays PRIVATE."
+            python -m newsflow --private-staging
+          else
+            python -m newsflow --dry-run
+          fi
+      - name: Save reusable licensed B-roll downloads
+        if: always()
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: output/broll-cache
+          key: bytewatch-broll-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save ByteWatch story history
+        if: always() && hashFiles('output/history/used_stories.json') != ''
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: output/history
+          key: bytewatch-story-history-${{ runner.os }}-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload generated files
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: bytewatch-output-${{ github.run_number }}
+          path: output/
+          if-no-files-found: warn
+          retention-days: 7

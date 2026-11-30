@@ -1,0 +1,23 @@
+# ByteWatch (tech and AI news). RSS is for discovery and attribution, not permission to reuse media.
+sources:
+  - name: The Verge
+    url: https://www.theverge.com/rss/index.xml
+    category: تقنية
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    category: تقنية
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    category: ذكاء اصطناعي
+  - name: Wired
+    url: https://www.wired.com/feed/rss
+    category: تقنية
+  - name: BBC News - Technology
+    url: https://feeds.bbci.co.uk/news/technology/rss.xml
+    category: تقنية
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    category: ذكاء اصطناعي
+  - name: Engadget
+    url: https://www.engadget.com/rss.xml
+    category: تقنية

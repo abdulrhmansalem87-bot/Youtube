@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 import re
 from urllib.parse import urlparse
 
+from newsflow.profile import IS_TECH
+
 
 FINANCE_TITLE_TERMS = (
     "اقتصاد", "اقتصادي", "اقتصادية", "مالية", "مالي", "أسواق المال",
@@ -129,7 +131,41 @@ def _has_term(text: str, terms: tuple[str, ...]) -> bool:
     return False
 
 
+BYTEWATCH_TERMS = (
+    "ذكاء اصطناعي", "الذكاء الاصطناعي", "تقنية", "تكنولوجيا", "روبوت", "رقائق", "شرائح",
+    "artificial intelligence", "machine learning", "ai", "llm", "openai", "chatgpt", "gpt",
+    "gemini", "claude", "anthropic", "deepmind", "nvidia", "gpu", "chip", "chips",
+    "semiconductor", "processor", "model", "models", "robot", "robots", "robotics",
+    "software", "app", "apps", "iphone", "android", "ios", "windows", "linux", "google",
+    "apple", "microsoft", "meta", "amazon", "samsung", "intel", "amd", "tsmc", "qualcomm",
+    "startup", "cybersecurity", "security", "breach", "vulnerability", "ransomware",
+    "quantum", "cloud", "data center", "open source", "launch", "launches", "release",
+    "releases", "update", "browser", "chatbot", "agent", "agents", "tech", "technology",
+    "device", "smartphone", "laptop", "wearable", "satellite", "starlink", "spacex",
+)
+BYTEWATCH_CATEGORIES = {"تقنية", "ذكاء اصطناعي", "تكنولوجيا", "technology", "tech", "ai"}
+
+
+def _bytewatch_relevance(story: dict) -> tuple[bool, str]:
+    title = _headline_for_relevance(str(story.get("title", "")).strip())
+    summary = str(story.get("summary", "")).strip()
+    category = str(story.get("category", "")).strip().casefold()
+    title_hit = _has_term(title, BYTEWATCH_TERMS)
+    summary_hit = _has_term(summary, BYTEWATCH_TERMS)
+    if _has_term(title, SPORT_TERMS) and not title_hit:
+        return False, "عنوان رياضي لا علاقة له بالتقنية"
+    if _has_term(title, POLITICAL_TITLE_TERMS) and not title_hit:
+        return False, "عنوان سياسي عام دون زاوية تقنية واضحة"
+    if title_hit:
+        return True, "عنوان الخبر يتناول موضوعاً تقنياً أو متعلقاً بالذكاء الاصطناعي مباشرة"
+    if category in BYTEWATCH_CATEGORIES and summary_hit:
+        return True, "تصنيف المصدر تقني والملخص يدعم الصلة التقنية"
+    return False, "لا توجد صلة تقنية مباشرة وواضحة في العنوان"
+
+
 def relevance(story: dict) -> tuple[bool, str]:
+    if IS_TECH:
+        return _bytewatch_relevance(story)
     title = str(story.get("title", "")).strip()
     relevance_title = _headline_for_relevance(title)
     summary = str(story.get("summary", "")).strip()
@@ -268,4 +304,3 @@ def upload_review_blockers(
     if require_broll and report.get("broll_source") not in {"pexels", "licensed_video"}:
         blockers.append("لقطات B-roll مرخصة غير مدمجة في النسخة")
     return blockers
-
