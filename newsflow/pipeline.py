@@ -455,7 +455,8 @@ def build_youtube_metadata(stories, script):
     lead_title = arabic_title_or_default(lead_title, "")
     episode_title = str((stories or [{}])[0].get("episode_title_ar") or "").strip()
     if episode_title and is_arabic_text(episode_title, 0.6):
-        title = episode_title[:(58 if P["name"] == "bytewatch" else 100)]
+        _cap = 58 if P["name"] == "bytewatch" else 100
+        title = episode_title if len(episode_title) <= _cap else episode_title[:_cap - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
     elif lead_title:
         lead_title = lead_title.rstrip(" .،؛:؟!")
         if len(lead_title) > 65:
@@ -699,8 +700,29 @@ def source_display_name(value: str) -> str:
     return SOURCE_DISPLAY_NAMES.get(str(value or "").strip(), "مصدر الخبر")
 
 
+def _phrase_captions(value, max_words=7):
+    """Split on clause ends so a caption never breaks mid-phrase; long clauses are split evenly."""
+    text = clean_narration(value)
+    clauses = [c.strip() for c in re.split(r"(?<=[\.؟!،؛:])\s+", text) if c.strip()]
+    out = []
+    for clause in clauses:
+        words = clause.split()
+        parts = max(1, -(-len(words) // max_words))
+        size = -(-len(words) // parts)
+        out += [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
+    merged = []
+    for cap in out:
+        if merged and len(cap.split()) <= 2 and len(merged[-1].split()) + len(cap.split()) <= max_words + 1:
+            merged[-1] += " " + cap
+        else:
+            merged.append(cap)
+    return merged or ["تابع التفاصيل"]
+
+
 def caption_phrases(value, words_per_caption=4):
     """Create short Arabic captions that refresh with every moving B-roll cut."""
+    if P["name"] == "bytewatch":
+        return _phrase_captions(value, max(words_per_caption + 1, 6))
     words = clean_narration(value).split()
     return [
         " ".join(words[index:index + words_per_caption])
@@ -835,17 +857,22 @@ def planned_cards(story_list, *, short=False):
     paragraphs = script.split("\n\n")
     cards, spoken = [], []
     intro_text = paragraphs[0]
+    _lead_headline = story_list[0]["plan"]["headline_ar"] if P["name"] == "bytewatch" else ""
     cards.append({
-        "heading": "", "title": "", "body": "", "headline": "", "key_number": "",
+        "heading": "", "title": _lead_headline, "body": "", "headline": _lead_headline, "key_number": "",
         "captions": caption_phrases(intro_text, words_per_caption=6),
     })
     spoken.append(intro_text)
     for story, text in zip(story_list, paragraphs[1:1 + len(story_list)]):
         plan = story["plan"]
+        _cap_text = text
+        if P["name"] == "bytewatch":
+            _cap_text = re.sub(r"^\s*الخبر [^:]{1,12}:\s*", "", _cap_text)
+            _cap_text = _cap_text.replace(plan["headline_ar"], "", 1).lstrip(" .،:؛")
         cards.append({
             "heading": "", "title": plan["headline_ar"], "body": "",
             "headline": plan["headline_ar"], "key_number": plan.get("key_number_ar", ""),
-            "captions": caption_phrases(text, words_per_caption=6),
+            "captions": caption_phrases(_cap_text, words_per_caption=6),
         })
         spoken.append(text)
     outro_text = paragraphs[-1]
@@ -1192,7 +1219,19 @@ def youtube_upload(
         part="snippet,status", body=body,
         media_body=MediaFileUpload(str(video_path), chunksize=-1, resumable=True),
     )
-    response = request.execute()
+    try:
+        response = request.execute()
+    except Exception as exc:  # noqa: BLE001 - print a safe diagnostic, then re-raise
+        _status = getattr(getattr(exc, "resp", None), "status", "?")
+        _reason = ""
+        try:
+            import json as _json
+            _err = _json.loads(getattr(exc, "content", b"{}") or b"{}").get("error", {})
+            _reason = ",".join(str(e.get("reason")) for e in _err.get("errors", []))
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"[UPLOAD_ERROR] type={type(exc).__name__} http={_status} reason={_reason}", flush=True)
+        raise
     video_id = response.get("id")
     if not video_id:
         raise RuntimeError("YouTube لم يُرجع معرّف الفيديو بعد الرفع")
@@ -1622,6 +1661,7 @@ def main():
     long_video = bulletin / "long.mp4"
     make_video(video_title, audio, long_video, short=False, portrait=main_portrait, stories=stories)
     validate_video(long_video, audio, expected_portrait=main_portrait)
+    long_story_count = len(stories)
     stories = all_stories  # Shorts below use every planned story; only the long video is verified-only
     description = add_affiliate_block(append_broll_attribution(description, long_video))
     editorial_report["broll_source"] = "pexels"
@@ -1699,7 +1739,18 @@ def main():
 
     if args.private_staging:
         print("[PRIVATE_STAGING] All media passed; uploads remain PRIVATE for owner review only.")
-    if upload_enabled:
+    _min_long = int(os.getenv("NEWSFLOW_MIN_LONG_STORIES", "0") or 0)
+    _skip_long = upload_enabled and long_story_count < _min_long
+    if _skip_long:
+        print(f"[LONG_SKIPPED_TOO_SHORT] verified_stories={long_story_count} min={_min_long}; uploading Shorts only")
+        for short_video, short_title, short_description, short_tags in staged_shorts:
+            validate_youtube_metadata(short_title, short_description, short=True)
+            youtube_upload(
+                short_video, short_title, short_description, short_tags,
+                privacy_override="private", credentials=auth_credentials,
+                publish_if_verified=False,
+            )
+    elif upload_enabled:
         long_video_url = youtube_upload(
             long_video, video_title, description, tags,
             privacy_override="private", credentials=auth_credentials,
