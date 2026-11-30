@@ -130,9 +130,9 @@ jobs:
             dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" || echo 30)
             echo "$f dur=$dur" >> "$Q/index.txt"
             for t in 0 2 $(python3 -c "d=float('$dur');print(round(d*.25,2),round(d*.5,2),round(d*.75,2),round(max(d-0.6,0),2))"); do
-              ffmpeg -loglevel error -y -ss "$t" -i "$f" -frames:v 1 -vf scale=720:-2 "$Q/$n/still_$t.jpg" || true
+              ffmpeg -nostdin -loglevel error -y -ss "$t" -i "$f" -frames:v 1 -vf scale=720:-2 "$Q/$n/still_$t.jpg" || true
             done
-            ffmpeg -loglevel error -y -i "$f" -vf scale=-2:360 -crf 30 -preset veryfast -c:a aac -b:a 64k "$Q/$n/preview.mp4" || true
+            ffmpeg -nostdin -loglevel error -y -i "$f" -vf scale=-2:360 -crf 30 -preset veryfast -c:a aac -b:a 64k "$Q/$n/preview.mp4" || true
             for x in script.txt metadata.json upload_kit.txt; do [ -f "$d/$x" ] && cp "$d/$x" "$Q/$n/$x" || true; done
           done
           cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
