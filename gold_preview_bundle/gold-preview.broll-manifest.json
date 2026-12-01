@@ -1,0 +1,83 @@
+{
+  "provider": "Pexels",
+  "license": "Pexels License",
+  "orientation": "portrait",
+  "scene_seconds_max": 2.5,
+  "sources": [
+    {
+      "card_index": 0,
+      "scene_index": 1,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7361127,
+      "provider": "Pexels",
+      "photographer": "Angela Roma",
+      "source_page": "https://www.pexels.com/video/close-up-of-gold-sycees-7361127/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 2,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8855209,
+      "provider": "Pexels",
+      "photographer": "Lara Jameson",
+      "source_page": "https://www.pexels.com/video/a-woman-touching-gold-necklaces-8855209/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 3,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8715506,
+      "provider": "Pexels",
+      "photographer": "Ron Lach",
+      "source_page": "https://www.pexels.com/video/smiling-man-showing-briefcase-with-jewelry-for-sale-8715506/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 4,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7874397,
+      "provider": "Pexels",
+      "photographer": "Ron Lach",
+      "source_page": "https://www.pexels.com/video/a-woman-wearing-accessories-7874397/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 5,
+      "query": "gold bars bullion jewelry",
+      "video_id": 6263489,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/jeweler-working-in-a-ring-6263489/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 6,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7083233,
+      "provider": "Pexels",
+      "photographer": "Laura Tancredi",
+      "source_page": "https://www.pexels.com/video/lucky-necklaces-7083233/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 7,
+      "query": "gold bars bullion jewelry",
+      "video_id": 6263745,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/jeweler-working-on-a-ring-6263745/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 8,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7080825,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/a-person-holding-a-horseshoe-shamrock-necklace-7080825/"
+    }
+  ],
+  "scene_count": 13,
+  "unique_source_count": 8,
+  "output": "gold-preview.mp4"
+}
