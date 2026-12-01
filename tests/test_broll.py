@@ -24,7 +24,7 @@ class BrollPlanningTests(unittest.TestCase):
 
     def test_scene_split_preserves_source_card_order(self):
         plan = split_scene_durations([5.0, 3.0])
-        self.assertEqual([index for index, _ in plan], [0, 0, 1, 1])
+        self.assertEqual([index for index, _ in plan], [0, 0, 1])
 
     def test_long_fractional_scenes_do_not_accumulate_rounding_overflow(self):
         for duration in (182.38164302254532, 232.501, 317.5):
@@ -114,9 +114,9 @@ class BrollPlanningTests(unittest.TestCase):
             self.assertLessEqual(max(shots), MAX_SCENE_SECONDS + 0.001)
             if total >= 4:
                 self.assertGreaterEqual(min(shots), MIN_SCENE_SECONDS - 0.2, (total, shots))
-                self.assertLessEqual(sum(shots) / len(shots), 2.5)
+                self.assertLessEqual(sum(shots) / len(shots), 3.0)
         shots = [seconds for _, seconds in split_scene_durations([10.0])]
-        self.assertEqual(len(shots), 5)  # about 2 s per shot
+        self.assertEqual(len(shots), 4)  # about 2.6 s per shot (QA relaxed the cut rate to 2-3 s)
 
     def test_every_shot_gets_a_different_gentle_motion(self):
         from newsflow.broll import MOTION_STYLES, shot_filter, shot_motion_filter
