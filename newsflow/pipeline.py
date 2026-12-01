@@ -259,6 +259,8 @@ GENERIC_WHY_PATTERNS = (
 def has_sourced_effect(plan) -> bool:
     """The 'what it means for you' line is only used when the source itself states a concrete effect."""
     why = str((plan or {}).get("why_it_matters_ar") or "").strip()
+    if os.getenv("NEWSFLOW_ALLOW_WHY_LINE", "false").lower() != "true":
+        return False  # QA: the model's "what it means for you" lines were invented effects; omit them
     if not why or why.startswith("لم يوضح المصدر"):
         return False
     # Generic "investors are watching / could provide income" filler is not a sourced effect.
