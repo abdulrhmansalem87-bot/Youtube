@@ -21,8 +21,8 @@ class PipelineSelectionTests(unittest.TestCase):
                 "id": str(index),
                 "link": "https://publisher.example/story-str(index)",
                 "published": "2026-11-16",
-                "title": f"التضخم والأسواق المالية الخبر رقم {index}",
-                "summary": "تطور اقتصادي ومالي يؤثر على الأسواق والمستثمرين.",
+                "title": f"التضخم والأسواق المالية {['ألمانيا','اليابان','كندا','البرازيل','الهند','تركيا','المكسيك','كوريا'][index]} الخبر",
+                "summary": f"تطور اقتصادي ومالي {['شمالي','شرقي','غربي','جنوبي','وسطي','ساحلي','جبلي','بحري'][index]} يؤثر على الأسواق والمستثمرين.",
                 "source": sources[index % len(sources)],
                 "category": "أسواق المال",
             })
@@ -237,4 +237,3 @@ class TrendCollectionIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

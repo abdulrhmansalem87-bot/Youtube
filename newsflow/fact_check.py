@@ -317,6 +317,10 @@ def live_price_check(story: dict):
         print(f"[LIVE_PRICE] story={story.get('id')} dollar={is_dollar} gold={is_gold} egp={egp:.2f} nums={nums[:8]}")
         checked = datetime.now(timezone.utc).isoformat()
         if is_gold:
+            # QA Dec 1: converted international spot is not an Egyptian retail price, so it cannot
+            # verify an Egyptian price headline. Gold stories need independent sources like any other.
+            print(f"[LIVE_PRICE_SKIP] gold story {story.get('id')}: spot is not a local retail price")
+            return None
             xau = float(_live_json(LIVE_GOLD_URL).get("price") or 0)
             if xau <= 0:
                 return None

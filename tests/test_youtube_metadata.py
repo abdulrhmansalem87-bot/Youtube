@@ -104,7 +104,7 @@ class YouTubeMetadataTests(unittest.TestCase):
             with patch.dict(os.environ, {"NEWSFLOW_PRIVATE_REVIEW_NOTICE": "true"}):
                 description = add_private_review_notice(description)
         self.assertIn("publisher.example/interest-rate", description)
-        self.assertIn("pexels.com/video/111", description)
+        self.assertIn("لقطات الفيديو: Pexels (Pexels License)", description)
         self.assertIn("نسخة مراجعة خاصة", description)
         self.assertEqual(len(description.splitlines()[-1].split()), 4)
         self.assertTrue(validate_youtube_metadata(title, description, short=False))
@@ -147,4 +147,3 @@ class YouTubeMetadataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
