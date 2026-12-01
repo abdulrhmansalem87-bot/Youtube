@@ -28,6 +28,7 @@ from newsflow.source_evidence import collect_source_evidence
 from newsflow.fact_check import fact_check_stories, live_price_check, register_feed_pool
 from newsflow.scriptwriter import generate_plan, is_arabic_text
 from newsflow.trend_radar import fetch_signals as fetch_radar_signals, radar_candidates
+from newsflow import voice_prosody
 from newsflow.discovery import attach_trend_signals, is_trend_source, parse_trend_signal
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -655,10 +656,13 @@ def _timing_path(path):
     return Path(path).with_suffix(".timing.json")
 
 
-async def _edge_sentence(sentence, voice, rate):
-    """One sentence -> (mp3 bytes, [(word, start_s, end_s)]) using the Edge word boundaries."""
+async def _edge_sentence(sentence, voice, rate, pitch=""):
+    """One utterance -> (mp3 bytes, [(word, start_s, end_s)]) using the Edge word boundaries."""
     audio, words = bytearray(), []
-    async for chunk in edge_tts.Communicate(sentence, voice, rate=rate, boundary="WordBoundary").stream():
+    options = {"rate": rate, "boundary": "WordBoundary"}
+    if pitch and pitch.strip() not in {"", "+0Hz", "0Hz"}:
+        options["pitch"] = pitch.strip()
+    async for chunk in edge_tts.Communicate(sentence, voice, **options).stream():
         if chunk["type"] == "audio":
             audio += chunk["data"]
         elif chunk["type"] == "WordBoundary":
@@ -678,6 +682,13 @@ async def make_audio_edge(text, path):
     rate = os.getenv("NEWSFLOW_TTS_RATE", "+8%").strip() or "+8%"
     clean_text = prepare_tts_text(text)
     sentences = [x.strip() for x in re.split(r"(?<=[\.؟!])\s+", clean_text) if x.strip()]
+    prosody_on = os.getenv("NEWSFLOW_VOICE_PROSODY", "1").strip() != "0"
+    if prosody_on:
+        utterances = voice_prosody.plan_utterances(clean_text) or [
+            {"text": s, "rate": rate, "pitch": "", "pause_after": PAUSE_BETWEEN_SENTENCES} for s in sentences]
+        print(f"[VOICE_PLAN] {json.dumps(voice_prosody.plan_summary(utterances), ensure_ascii=False)}")
+    else:
+        utterances = [{"text": s, "rate": rate, "pitch": "", "pause_after": PAUSE_BETWEEN_SENTENCES} for s in sentences]
     ffmpeg = shutil.which("ffmpeg")
     raw_path = path.with_name(path.stem + ".raw.mp3")
     raw_path.parent.mkdir(parents=True, exist_ok=True)
@@ -687,11 +698,12 @@ async def make_audio_edge(text, path):
         work = raw_path.parent / (path.stem + ".parts")
         work.mkdir(exist_ok=True)
         try:
-            for index, sentence in enumerate(sentences):
+            for index, utterance in enumerate(utterances):
                 data, words = None, []
                 for attempt in range(3):
                     try:
-                        data, words = await _edge_sentence(sentence, candidate, rate)
+                        data, words = await _edge_sentence(
+                            utterance["text"], candidate, utterance.get("rate") or rate, utterance.get("pitch") or "")
                         if len(data) > 500 and words:
                             break
                     except Exception as exc:  # noqa: BLE001 - retry, then try the fallback voice
@@ -710,12 +722,13 @@ async def make_audio_edge(text, path):
                 for word, start, end in words:
                     timeline.append({"t": word, "s": round(offset + start, 3), "e": round(offset + end, 3)})
                 offset += keep
-                if index < len(sentences) - 1:
+                if index < len(utterances) - 1:
+                    pause = float(utterance.get("pause_after") or PAUSE_BETWEEN_SENTENCES)
                     gap = work / f"g{index:03d}.wav"
                     subprocess.run([ffmpeg, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-                                    "-t", f"{PAUSE_BETWEEN_SENTENCES:.3f}", str(gap)], check=True, capture_output=True)
+                                    "-t", f"{pause:.3f}", str(gap)], check=True, capture_output=True)
                     pieces.append(gap)
-                    offset += PAUSE_BETWEEN_SENTENCES
+                    offset += pause
             if not ok:
                 continue
             listing = work / "list.txt"
@@ -724,7 +737,7 @@ async def make_audio_edge(text, path):
                             "-codec:a", "libmp3lame", "-q:a", "2", str(raw_path)], check=True, capture_output=True)
             _timing_path(path).write_text(json.dumps(
                 {"voice": candidate, "total": round(offset, 3), "words": timeline}, ensure_ascii=False), encoding="utf-8")
-            master_audio(raw_path, path, f"Edge neural voice {candidate} rate={rate} sentences={len(sentences)} timed=word-boundary")
+            master_audio(raw_path, path, f"Edge neural voice {candidate} rate={rate} utterances={len(utterances)} prosody={'on' if prosody_on else 'off'} timed=word-boundary")
             shutil.rmtree(work, ignore_errors=True)
             return
         except Exception as exc:  # noqa: BLE001
