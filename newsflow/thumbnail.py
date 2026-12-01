@@ -58,10 +58,10 @@ def make_thumbnail(frame: Image.Image, headline: str, out: Path, key_number: str
     for row in rows:
         draw.text((W - margin, y), row, font=font, fill=broll.INK + (255,), anchor="ra", direction="rtl", language="ar")
         y += step
-    broll._corner_tag(layer, draw, P["brand"], broll._brand_font(30, True), "left", {**grid, "top": 28, "small": 30}, solid=True)
+    broll._corner_tag(layer, draw, P["brand"], broll._brand_font(30, True), "left", {**grid, "margin": 0, "top": 28, "small": 30}, solid=True)
     number = broll.clean_visual_text(key_number)[:14]
     if number:
-        broll._corner_tag(layer, draw, number, broll._brand_font(44, True), "right", {**grid, "top": 28, "small": 36})
+        broll._corner_tag(layer, draw, number, broll._brand_font(44, True), "right", {**grid, "margin": 0, "top": 28, "small": 36})
     base.alpha_composite(layer)
     out.parent.mkdir(parents=True, exist_ok=True)
     base.convert("RGB").save(out, quality=92)
