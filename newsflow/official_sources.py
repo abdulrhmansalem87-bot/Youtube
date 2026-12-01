@@ -35,10 +35,10 @@ BOE_EXCLUDE = re.compile(r"appointed|appointment|remit|dates for|call for|consul
 
 
 def enabled() -> bool:
-    if os.getenv("NEWSFLOW_OFFICIAL_SOURCES", "").strip().lower() == "true":
-        return os.getenv("NEWSFLOW_PRIVATE_STAGING", "").strip().lower() == "true" or \
-            os.getenv("NEWSFLOW_OFFICIAL_SOURCES_ANY_RUN", "").strip().lower() == "true"
-    return False
+    """Private staging runs only. NEWSFLOW_OFFICIAL_SOURCES=false switches it off."""
+    if os.getenv("NEWSFLOW_OFFICIAL_SOURCES", "").strip().lower() == "false":
+        return False
+    return os.getenv("NEWSFLOW_PRIVATE_STAGING", "").strip().lower() == "true"
 
 
 def _get(url: str) -> str:
