@@ -1,0 +1,61 @@
+name: Gold preview (private, no upload)
+# Manual only. Renders ONE voiced preview Short from a hand-supplied, single-sourced gold story.
+# Never uploads to YouTube, never changes visibility, exposes only PEXELS_API_KEY.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gold-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Render gold preview
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_UPLOAD_ENABLED: "false"
+          NEWSFLOW_BROLL_CACHE_DIR: output/broll-cache
+          NEWSFLOW_PRIVATE_STAGING: "false"
+          NEWSFLOW_TTS_PROVIDER: edge
+          NEWSFLOW_TTS_VOICE: ar-EG-ShakirNeural
+          NEWSFLOW_TTS_RATE: "+8%"
+        run: python scripts/render_gold_preview.py
+      - name: Publish preview bundle to a temporary branch (review only)
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          D=output/gold-preview
+          [ -f "$D/gold-preview.mp4" ] || { echo "no preview produced"; exit 0; }
+          Q=gold_preview_bundle; mkdir -p "$Q"
+          cp "$D/gold-preview.mp4" "$D/script.txt" "$D/evidence.json" "$Q/"
+          cp "$D"/*.broll-manifest.json "$Q/" 2>/dev/null
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$D/gold-preview.mp4")
+          for t in 1 4 8 12 16 20 24 $(python3 -c "print(round(max(float('$dur')-0.8,0),2))"); do
+            ffmpeg -nostdin -loglevel error -y -ss "$t" -i "$D/gold-preview.mp4" -frames:v 1 "$Q/frame_$t.png"
+          done
+          git config user.name "wealthradar-qa"; git config user.email "qa@users.noreply.github.com"
+          git checkout --orphan wr-gold-preview-${{ github.run_number }}
+          git rm -rf --cached . >/dev/null 2>&1
+          git add -f "$Q"
+          git commit -m "Gold preview bundle run ${{ github.run_number }}" >/dev/null
+          git push origin HEAD:wr-gold-preview-${{ github.run_number }}
