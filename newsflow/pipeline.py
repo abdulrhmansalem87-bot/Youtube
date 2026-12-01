@@ -493,7 +493,7 @@ def build_short_youtube_metadata(story, script):
     why_line = f"ماذا يعني لك؟ {why}\n\n" if why else ""
     description = (
         f"{summary}\n\n{why_line}"
-        f"{attribution_note(story)}المصدر:\n1. {story.get('source', 'المصدر الأصلي')}: {original_link(story)}\n\n"
+        f"{attribution_note(story)}المصدر:\n1. {_publisher_label(story)}: {original_link(story)}\n\n"
         + P["short_desc_disclaimer"] + "\n\n"
         f"#shorts {P['hashtag']} #{tag_a} #{tag_b}"
     )
@@ -514,14 +514,14 @@ def build_youtube_metadata(stories, script):
         title = episode_title if len(episode_title) <= _cap else episode_title[:_cap - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
     elif lead_title:
         lead_title = lead_title.rstrip(" .،؛:؟!")
-        if len(lead_title) > 65:
-            lead_title = lead_title[:62].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
         _tpl = P["long_title_multi"] if len(stories) > 1 else P["long_title_one"]
         if P["name"] == "bytewatch":
             _room = 58 - len(_tpl.format(lead=""))
             if len(lead_title) > _room:
                 lead_title = lead_title[:_room - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
-        title = _tpl.format(lead=lead_title)
+            title = _tpl.format(lead=lead_title)
+        else:
+            title = fit_title(lead_title, _tpl.format(lead=""))
     else:
         title = P["default_long_title"]
 
@@ -544,7 +544,7 @@ def build_youtube_metadata(stories, script):
             if len(item_summary) > 280:
                 item_summary = item_summary[:277].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
             story_lines.append(f"{index}. {item_title}\n{item_summary}")
-        source_lines.append(f"{index}. {item.get('source', 'المصدر الأصلي')}: {original_link(item)}")
+        source_lines.append(f"{index}. {_publisher_label(item)}: {original_link(item)}")
 
     # Do not paste the entire narration into the description. That can push source
     # links and required hashtags beyond YouTube's 5,000-character limit.
@@ -1102,6 +1102,27 @@ def _private_review_passable(result):
     return all(str(c.get("verdict") or "") != "contradicted" for c in claims if isinstance(c, dict))
 
 
+def _publisher_label(story):
+    from newsflow.scriptwriter import publisher_name
+    return publisher_name(story) if story.get("source") else "المصدر الأصلي"
+
+
+def fit_title(lead, suffix, limit=100):
+    """Whole-phrase title: keep the suffix only if everything fits; never cut a phrase with an ellipsis."""
+    lead = str(lead or "").strip().rstrip(" .،؛:؟!")
+    full = f"{lead}{suffix}"
+    if len(full) <= limit:
+        return full
+    if len(lead) <= limit:
+        return lead
+    cut = lead[:limit]
+    for sep in ("،", ":", " - ", " و", " في ", " مع "):
+        pos = cut.rfind(sep)
+        if pos >= 30:
+            return cut[:pos].rstrip(" ،:-")
+    return cut.rsplit(" ", 1)[0]
+
+
 def attribution_prefix(story):
     src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
     if isinstance(src, dict) and src.get("name"):
@@ -1572,6 +1593,12 @@ def main():
             story["summary_source"] = "original_publisher_article"
             story["relevance_reason"] = source_relevance_reason
         source_validated_stories.append(story)
+    # Prefer stories whose original article was readable: they can carry real detail (stable order otherwise).
+    source_validated_stories.sort(key=lambda st: 0 if st.get("summary_source") == "original_publisher_article" else 1)
+    _readable_n = sum(1 for st in source_validated_stories if st.get("summary_source") == "original_publisher_article")
+    print(f"[READABLE_STORIES] readable_articles={_readable_n} of accepted={len(source_validated_stories)} "
+          f"candidates_fetched={len(evidence_records)}"
+          + (" feed_limit=no_readable_article_today" if _readable_n == 0 else ""))
     editorial_report["accepted"] = source_validated_stories
     editorial_report["accepted_count"] = len(source_validated_stories)
     editorial_report["rejected"].extend(source_rejected_stories)
