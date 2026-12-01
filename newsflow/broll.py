@@ -98,7 +98,7 @@ def _english_query(card: dict) -> str:
         (("إنفيديا", "رقائق", "أشباه الموصلات", "الذكاء الاصطناعي", "معالجات", "nvidia", "semiconductor", "chip", "artificial intelligence"), "dark circuit board microchip macro"),
         (("ماير", "سفن", "السفن", "أحواض", "بناء السفن", "shipyard", "shipbuilding", "cruise ship"), "shipbuilding shipyard industrial"),
         (("باينانس", "عملات مشفرة", "اختراق", "بيتكوين", "بلوك تشين", "binance", "crypto", "bitcoin", "blockchain", "cybersecurity"), "cryptocurrency cybersecurity bitcoin"),
-        (("ذهب", "gold"), "gold bullion trading"),
+        (("ذهب", "gold"), "gold bars bullion jewelry"),
         (("دولار", "عملة", "currency", "exchange"), "currency exchange finance"),
         (("تضخم", "أسعار", "inflation", "consumer"), "grocery shopping price inflation"),
         (("بنك", "قرض", "فائدة", "bank", "loan", "interest"), "banking loan finance"),
@@ -161,8 +161,12 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
             matching.append((width * height, link))
         if not matching:
             continue
+        _slug = str(video.get("url", "")).casefold()
+        if not re.search(r"bitcoin|crypto|ethereum|blockchain", query.casefold()) and \
+                re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
+            continue  # QA: no crypto footage under gold, bank or economy stories
         if P["name"] == "bytewatch":
-            slug = str(video.get("url", "")).casefold()
+            slug = _slug
             if set(re.split(r"[^a-z0-9]+", slug.rstrip("/").rsplit("/", 1)[-1])) & set(_PEOPLE_OR_CITY_WORDS):
                 continue  # QA: only dark chip/server/code footage, no people, cities or bright scenes
         matching.sort(reverse=True)
