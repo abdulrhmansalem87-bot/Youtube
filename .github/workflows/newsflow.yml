@@ -82,6 +82,18 @@ jobs:
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
         run: python -m newsflow.schedule "$EVENT_SCHEDULE" >> "$GITHUB_OUTPUT"
+      - name: Resolve routine daily publish slot
+        id: routine
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+          SLOT_RUN: ${{ steps.cairo_schedule.outputs.run || 'false' }}
+        run: |
+          # Routine = the 7 PM Cairo scheduled slot only. Development work uses dispatch/PR branches and never gates this run.
+          if [ "$SLOT_RUN" = "true" ] && { [ "$EVENT_SCHEDULE" = "0 17 * * *" ] || [ "$EVENT_SCHEDULE" = "0 16 * * *" ]; }; then
+            echo "routine=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "routine=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Report Cairo schedule decision
         if: always() && github.event_name == 'schedule'
         env:
@@ -131,7 +143,7 @@ jobs:
             python scripts/render_broll_preview.py
           fi
       - name: Restore resumable scene cache
-        if: github.event_name == 'workflow_dispatch' && inputs.private_test
+        if: (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
         uses: actions/cache/restore@v6.1.0
         with:
           path: |
@@ -141,12 +153,12 @@ jobs:
           restore-keys: |
             wealthradar-scenes-${{ runner.os }}-
       - name: Report restored scene cache
-        if: github.event_name == 'workflow_dispatch' && inputs.private_test
+        if: (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
         run: |
           count=$(find output/bulletin/.render_cache output/bulletin/shorts/.render_cache -type f -name manifest.json 2>/dev/null | wc -l)
           echo "[RENDER_CACHE_RESTORE] manifests=$count"
       - name: Restore reusable licensed B-roll downloads
-        if: github.event_name == 'workflow_dispatch' && inputs.private_test
+        if: (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
         uses: actions/cache/restore@v6.1.0
         with:
           path: output/broll-cache
@@ -154,7 +166,7 @@ jobs:
           restore-keys: |
             wealthradar-broll-${{ runner.os }}-
       - name: Report B-roll cache
-        if: github.event_name == 'workflow_dispatch' && inputs.private_test
+        if: (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
         run: |
           count=$(find output/broll-cache -type f -name '*.mp4' 2>/dev/null | wc -l)
           echo "[BROLL_CACHE_RESTORED] clips=$count"
@@ -177,32 +189,33 @@ jobs:
           # Free-only policy: never fall back to a paid OpenAI API provider.
           NEWSFLOW_FACT_CHECK_PROVIDER: groq_tavily
           NEWSFLOW_GROQ_MODEL: openai/gpt-oss-120b
-          GROQ_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_test)) && secrets.GROQ_API_KEY || '' }}
-          TAVILY_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_test)) && secrets.TAVILY_API_KEY || '' }}
-          CEREBRAS_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_test)) && secrets.CEREBRAS_API_KEY || '' }}
-          GEMINI_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_test)) && secrets.GEMINI_API_KEY || '' }}
-          OPENROUTER_API_KEY: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.private_test)) && secrets.OPENROUTER_API_KEY || '' }}
+          GROQ_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.GROQ_API_KEY || '' }}
+          TAVILY_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.TAVILY_API_KEY || '' }}
+          CEREBRAS_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.CEREBRAS_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.GEMINI_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.OPENROUTER_API_KEY || '' }}
           NEWSFLOW_LOOKBACK_HOURS: ${{ steps.cairo_schedule.outputs.lookback_hours || '72' }}
           NEWSFLOW_DEDUPE_HISTORY_ENABLED: ${{ (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]'))) && 'true' || 'false' }}
           NEWSFLOW_RECORD_DRAFT_HISTORY: ${{ (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]'))) && 'true' || 'false' }}
           NEWSFLOW_HISTORY_FILE: output/history/used_stories.json
           NEWSFLOW_STRICT_FRESHNESS: ${{ (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]'))) && 'true' || 'false' }}
-          FISH_AUDIO_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.FISH_AUDIO_API_KEY || '' }}
-          FISH_AUDIO_REFERENCE_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.FISH_AUDIO_REFERENCE_ID || '' }}
+          FISH_AUDIO_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.FISH_AUDIO_API_KEY || '' }}
+          FISH_AUDIO_REFERENCE_ID: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.FISH_AUDIO_REFERENCE_ID || '' }}
           # Free Microsoft neural Arabic voice (no key). Set NEWSFLOW_TTS_PROVIDER=fish to go back to Fish Audio.
           NEWSFLOW_TTS_PROVIDER: edge
           NEWSFLOW_TTS_VOICE: ar-EG-ShakirNeural
           NEWSFLOW_TTS_RATE: "+8%"
           FISH_AUDIO_MODEL: s2.1-pro-free
-          PEXELS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.PEXELS_API_KEY || '' }}
-          PIXABAY_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.PIXABAY_API_KEY || '' }}
+          PEXELS_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.PEXELS_API_KEY || '' }}
+          PIXABAY_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.PIXABAY_API_KEY || '' }}
           NEWSFLOW_MAIN_VIDEO_PORTRAIT: "false"
           NEWSFLOW_UPLOAD_SINGLE_LONG: "false"
           # PRIVATE review only (workflow_dispatch private_test): unverified-but-not-contradicted stories may render; descriptions carry a private-review notice.
           NEWSFLOW_PRIVATE_RELAXED_FACTCHECK: "true"
           NEWSFLOW_PRIVATE_REVIEW_NOTICE: "false"
-          # System rule (Dec 1): nothing goes public before QA passes it. Auto-public is OFF; every upload stays private.
-          NEWSFLOW_AUTO_PUBLIC: "false"
+          # Owner decision (Dec 1, 13:30): the routine 7 PM run publishes publicly only items that pass every gate (named source, readable body, invention validator). Dispatch/PR runs stay private.
+          NEWSFLOW_AUTO_PUBLIC: ${{ steps.routine.outputs.routine == 'true' && 'true' || 'false' }}
+          NEWSFLOW_ROUTINE_PUBLIC: ${{ steps.routine.outputs.routine == 'true' && 'true' || 'false' }}
           NEWSFLOW_SHORTS_PER_EPISODE: "6"
           NEWSFLOW_ALLOW_SINGLE_SOURCE_ATTRIBUTION: "true"
           NEWSFLOW_FEED_EVIDENCE_FALLBACK: "true"
@@ -212,16 +225,19 @@ jobs:
           NEWSFLOW_LONG_VERIFIED_ONLY: "false"
           NEWSFLOW_VISUAL_QA_APPROVED: "false"
           # Only the channel owner's manual PRIVATE-test dispatch may enter PRIVATE staging.
-          NEWSFLOW_PRIVATE_STAGING: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && 'true' || 'false' }}
+          NEWSFLOW_PRIVATE_STAGING: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && 'true' || 'false' }}
           NEWSFLOW_EDITORIAL_APPROVED: "false"
-          YOUTUBE_UPLOAD_ENABLED: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && 'true' || 'false' }}
+          YOUTUBE_UPLOAD_ENABLED: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && 'true' || 'false' }}
           YOUTUBE_PRIVACY_STATUS: "private"
           YOUTUBE_EXPECTED_CHANNEL_ID: "UCVblnk8Gg2eWhB5-6KN-RZw"
-          YOUTUBE_CLIENT_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.YOUTUBE_CLIENT_ID || '' }}
-          YOUTUBE_CLIENT_SECRET: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.YOUTUBE_CLIENT_SECRET || '' }}
-          YOUTUBE_REFRESH_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.YOUTUBE_REFRESH_TOKEN || '' }}
+          YOUTUBE_CLIENT_ID: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.YOUTUBE_CLIENT_ID || '' }}
+          YOUTUBE_CLIENT_SECRET: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.YOUTUBE_CLIENT_SECRET || '' }}
+          YOUTUBE_REFRESH_TOKEN: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.YOUTUBE_REFRESH_TOKEN || '' }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "push" ] && [ "${{ contains(github.event.head_commit.message, '[private-stage]') }}" = "true" ]; }; then
+          if [ "${{ steps.routine.outputs.routine }}" = "true" ]; then
+            echo "[ROUTINE_DAILY] Rendering and publishing items that pass every gate; anything else stays private."
+            python -m newsflow --private-staging
+          elif [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "push" ] && [ "${{ contains(github.event.head_commit.message, '[private-stage]') }}" = "true" ]; }; then
             echo "[VALIDATION_ONLY] Scheduled/tagged runs collect sources and verify facts only; no audio, video, render, or upload."
             python -m newsflow --dry-run
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ] \
@@ -232,7 +248,7 @@ jobs:
             python -m newsflow --dry-run
           fi
       - name: Save reusable licensed B-roll downloads
-        if: always() && (github.event_name == 'workflow_dispatch' && inputs.private_test)
+        if: always() && ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))
         uses: actions/cache/save@v6.1.0
         with:
           path: output/broll-cache
@@ -255,7 +271,7 @@ jobs:
           path: output/history
           key: wealthradar-story-history-${{ runner.os }}-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save resumable scene cache
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.private_test
+        if: always() && (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
         uses: actions/cache/save@v6.1.0
         with:
           path: |
@@ -263,7 +279,7 @@ jobs:
             output/bulletin/shorts/.render_cache
           key: wealthradar-scenes-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Capture actual rendered video frames for phone QA
-        if: always() && (github.event_name == 'workflow_dispatch' && inputs.private_test)
+        if: always() && ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))
         run: |
           qa_count=0
           if [ -s output/bulletin/long.mp4 ]; then
@@ -280,7 +296,7 @@ jobs:
           done
           echo "[PHONE_QA_COMPLETE] videos=$qa_count (main + available Shorts)"
       - name: Build QA bundle (stills, script, small preview) on a temporary branch
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.private_test
+        if: always() && (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
         continue-on-error: true
         run: |
           set +e
@@ -310,7 +326,7 @@ jobs:
       # Avoid consuming artifact storage for pull-request test output. Manual owner-approved
       # PRIVATE reviews and scheduled production runs retain their existing artifact behavior.
       - name: Upload generated files
-        if: always() && !(github.event_name == 'workflow_dispatch' && inputs.private_test) && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.cairo_schedule.outputs.run == 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]')))
+        if: always() && !((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')) && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.cairo_schedule.outputs.run == 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]')))
         continue-on-error: true
         uses: actions/upload-artifact@v7.0.2
         with:
