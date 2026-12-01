@@ -20,3 +20,13 @@ def test_24h_ahead_utc():
 def test_bad_value_is_off():
     with mock.patch.dict(os.environ, {"NEWSFLOW_PUBLISH_DELAY_HOURS": "abc"}):
         assert scheduled_publish_at() == ""
+
+
+def test_candidate_pool_default_and_cap():
+    from newsflow.pipeline import candidate_pool_size
+    with mock.patch.dict(os.environ, {"NEWSFLOW_CANDIDATE_POOL": "24"}):
+        assert candidate_pool_size() == 24
+    with mock.patch.dict(os.environ, {"NEWSFLOW_CANDIDATE_POOL": "999"}):
+        assert candidate_pool_size() == 40
+    with mock.patch.dict(os.environ, {"NEWSFLOW_CANDIDATE_POOL": "x"}):
+        assert candidate_pool_size() == 0
