@@ -1,9 +1,9 @@
 # RSS feeds are used for discovery and attribution, not as permission to reuse media.
 sources:
-  - name: CNBC عربية - أسواق المال
+  - name: CNN Business عربية - أسواق المال
     url: https://cnnbusinessarabic.com/rssFeed/279
     category: أسواق المال
-  - name: CNBC عربية - أخبار الشركات
+  - name: CNN Business عربية - أخبار الشركات
     url: https://cnnbusinessarabic.com/rssFeed/279/203
     category: شركات
   - name: BBC Arabic
