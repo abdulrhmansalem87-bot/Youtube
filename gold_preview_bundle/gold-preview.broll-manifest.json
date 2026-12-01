@@ -1,0 +1,128 @@
+{
+  "provider": "Pexels",
+  "license": "Pexels License",
+  "orientation": "portrait",
+  "scene_seconds_max": 2.5,
+  "sources": [
+    {
+      "card_index": 0,
+      "scene_index": 1,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7361127,
+      "provider": "Pexels",
+      "photographer": "Angela Roma",
+      "source_page": "https://www.pexels.com/video/close-up-of-gold-sycees-7361127/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 2,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8855209,
+      "provider": "Pexels",
+      "photographer": "Lara Jameson",
+      "source_page": "https://www.pexels.com/video/a-woman-touching-gold-necklaces-8855209/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 3,
+      "query": "gold bars bullion jewelry",
+      "video_id": 6263489,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/jeweler-working-in-a-ring-6263489/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 4,
+      "query": "gold bars bullion jewelry",
+      "video_id": 6263745,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/jeweler-working-on-a-ring-6263745/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 5,
+      "query": "gold bars bullion jewelry",
+      "video_id": 6263178,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/close-up-shop-of-a-woman-making-jewelry-6263178/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 6,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8087670,
+      "provider": "Pexels",
+      "photographer": "Yaroslav Shuraev",
+      "source_page": "https://www.pexels.com/video/woman-picking-a-ring-from-the-jewelry-box-8087670/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 7,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8844329,
+      "provider": "Pexels",
+      "photographer": "Lara Jameson",
+      "source_page": "https://www.pexels.com/video/a-person-fitting-the-jewelry-on-her-wrist-8844329/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 8,
+      "query": "gold bars bullion jewelry",
+      "video_id": 41043604,
+      "provider": "Pexels",
+      "photographer": "Adit Syahfiar",
+      "source_page": "https://www.pexels.com/video/jewelry-polishing-on-rotating-wheel-41043604/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 9,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7361116,
+      "provider": "Pexels",
+      "photographer": "Angela Roma",
+      "source_page": "https://www.pexels.com/video/a-person-taking-out-a-gold-sycee-from-a-pouch-7361116/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 10,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8322162,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/an-elderly-man-using-a-loupe-while-repairing-a-timepiece-8322162/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 11,
+      "query": "gold bars bullion jewelry",
+      "video_id": 40574114,
+      "provider": "Pexels",
+      "photographer": "Daily  views",
+      "source_page": "https://www.pexels.com/video/women-exchanging-bracelets-during-festival-40574114/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 12,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8322282,
+      "provider": "Pexels",
+      "photographer": "Tima Miroshnichenko",
+      "source_page": "https://www.pexels.com/video/man-repairing-a-clock-8322282/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 13,
+      "query": "gold bars bullion jewelry",
+      "video_id": 4676469,
+      "provider": "Pexels",
+      "photographer": "cottonbro studio",
+      "source_page": "https://www.pexels.com/video/a-person-pouring-a-bottle-of-ketchup-on-fries-4676469/"
+    }
+  ],
+  "scene_count": 13,
+  "unique_source_count": 13,
+  "output": "gold-preview.mp4"
+}
