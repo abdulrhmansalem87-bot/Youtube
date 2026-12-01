@@ -1,0 +1,798 @@
+{
+  "status": "ready_for_production",
+  "accepted_count": 5,
+  "rejected_count": 12,
+  "warning_count": 0,
+  "human_approval_required": false,
+  "fact_checking": "verified",
+  "accepted": [
+    {
+      "id": "d5c58e14fd2f",
+      "title": "Inflation and interest rates tracker: see how your country compares",
+      "link": "https://www.ft.com/content/088d3368-bb8b-4ff3-9df7-a7680d4d81b2?syn-25a6b1a6=1",
+      "published": "Tue, 01 Dec 2026 10:22:04 GMT",
+      "summary": "# Inflation and interest rates tracker: see how your country compares\n\nSimply sign up to the Global Economy myFT Digest -- delivered directly to your inbox.\n\nThe FT global inflation and interest rates tracker provides a regularly updated picture of consumer price inflation and central bank policy rates around the world.\n\nOur tracker features the latest inflation and policy rate data for most countries, historical figures, as well as key factors affecting policymakers’ decisions on borrowing costs. Bookmark this page to keep up to date as the global inflation story evolves.\n\n## Country-by-country overview\n\nMany central banks have been lowering borrowing costs as global inflation gradually eases from the multi-decade highs recently recorded in many countries.\n\nWhile inflation in most nations has come down from its peak, many policymakers have warned that the last leg of the journey to central banks’ target — which in most advanced economies is 2 per cent — will be the hardest.\n\n## Policy rate decisions\n\nThis chart shows the outcome of central bank decisions since the pandemic, when many policymakers moved to lower borrowing costs.\n\nHigher borrowing costs helped ease the fast pace of price growth that swept the world during the pandemic, but many countries have now entered a fresh cycle of lowering rates.\n\n## How inflation swept the world\n\nEntering the pandemic, inflation rates in many advanced economies were at or near the two per cent target level. But that changed, as this global animation shows.\n\nPost-pandemic supply chain disruptions and rising energy prices resulting from Russia’s invasion of Ukraine triggered a wave of inflation that left few countries untouched.\n\n## Latest CPI figures\n\nThis chart allows you to compare consumer price index figures for any three coun",
+      "source": "Financial Times - Global Economy",
+      "category": "اقتصاد عالمي",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "rss_summary": "Explore the latest data through interactive charts",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.reuters.com/business/finance/global-markets-central-banks-graphic-2026-04-30",
+          "title": "Big central banks say rate hikes are getting closer - Reuters",
+          "domain": "reuters.com"
+        },
+        {
+          "url": "https://www.kitco.com/opinion/2026-09-30/will-central-banks-hike-rates-again",
+          "title": "Will central banks hike rates again? - Kitco",
+          "domain": "kitco.com"
+        },
+        {
+          "url": "https://www.bbc.com/news/articles/c5yg04jg1n5o",
+          "title": "Lower food and fuel prices drive inflation down to 3% - BBC",
+          "domain": "bbc.com"
+        },
+        {
+          "url": "https://www.bbc.com/news/live/cg4gzr56wd2t",
+          "title": "UK inflation: Latest figures set to be announced - BBC",
+          "domain": "bbc.com"
+        },
+        {
+          "url": "https://www.cbsnews.com/news/mortgage-interest-rate-forecast-january-2026-where-rates-could-head-next",
+          "title": "What's the mortgage interest rate forecast for January 2026? Here's where rates could head next. - CBS News",
+          "domain": "cbsnews.com"
+        },
+        {
+          "url": "https://ts2.tech/en/portugal-tops-the-economists-2025-economy-ranking-as-france-lands-11th-and-why-progress-looks-different-from-syria-to-argentina",
+          "title": "Portugal Tops The Economist’s 2025 Economy Ranking as France Lands 11th — and Why “Progress” Looks Different From Syria to Argentina - ts2.tech",
+          "domain": "ts2.tech"
+        }
+      ],
+      "plan": {
+        "headline_ar": "متتبع التضخم وأسعار الفائدة: قارن دولتك",
+        "narration_ar": "يقدّم المتتبع العالمي للتضخم وأسعار الفائدة من فاينانشل تايمز بيانات محدثة عن معدل تضخم المستهلك ومعدلات السياسة النقدية في معظم دول العالم. يوضح أن العديد من البنوك المركزية خفضت تكاليف الاقتراض مع تراجع التضخم تدريجياً من مستويات قياسية متعددة العقود. رغم انخفاض التضخم عن ذروته، يحذر صانعو القرار أن الوصول إلى هدف 2 في المئة سيظل أصعب مرحلة. يُظهر المخطط قرارات أسعار الفائدة منذ الجائحة، حيث ساعدت الارتفاعات السابقة في كبح وتيرة ارتفاع الأسعار.",
+        "why_it_matters_ar": "ساعدت أسعار الفائدة المرتفعة في تخفيف وتيرة ارتفاع الأسعار.",
+        "short_hook_ar": "2 في المئة هدف التضخم في الاقتصادات المتقدمة",
+        "short_body_ar": "المتتبع يضم أحدث أرقام التضخم ومعدلات الفائدة للبلدان، موضحاً انخفاض التضخم عن أعلى مستوياته وتراجع أسعار الفائدة منذ الجائحة، مع هدف 2 في المئة كمعيار للاقتصادات المتقدمة. وتشير البيانات إلى أن العديد من البنوك المركزية تستمر في خفض تكاليف الاقتراض لتسريع عملية استقرار الأسعار.",
+        "key_number_ar": "2 في المئة",
+        "hashtags": [
+          "التضخم",
+          "الفائدة"
+        ]
+      }
+    },
+    {
+      "id": "68620b8042b6",
+      "title": "Elon Musk’s SpaceX to use Bloom Energy fuel cells to power Texas data centre: report - The Independent",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5",
+      "published": "Tue, 01 Dec 2026 09:23:00 GMT",
+      "summary": "Elon Musk’s SpaceX to use Bloom Energy fuel cells to power Texas data centre: report &nbsp;&nbsp; The Independent",
+      "source": "Google News - Elon Musk",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+          "title": "SpaceX (SPCX) Taps Bloom Energy (BE) to Power Texas Super-Compute Data Center - Bloomberg",
+          "domain": "bloomberg.com"
+        },
+        {
+          "url": "https://www.investors.com/news/bloom-energy-stock-rockets-spacex-ai-data-center-order-sp-500",
+          "title": "Bloom Energy Stock Rockets On Huge SpaceX AI Data Center Order | Investor's Business Daily",
+          "domain": "investors.com"
+        },
+        {
+          "url": "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30",
+          "title": "SpaceX to use Bloom fuel cells for Texas AI data center ...",
+          "domain": "reuters.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/O94O42RqHfe6",
+          "title": "The Independent",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "id": "fb4379952b5b",
+      "title": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام الصادرات",
+      "link": "https://www.youm7.com/story/2026/12/1/عصام-النجار-الاعتراف-المتبادل-بشهادات-المطابقة-مع-تونس-يفتح-آفاقا/7638902",
+      "published": "الثلاثاء، 01 ديسمبر 2026 11:23 ص",
+      "summary": "أكد المهندس عصام النجار، رئيس الهيئة العامة للرقابة على الصادرات والواردات، أن منظومة الاعتراف المتبادل بشهادات المطابقة بين مصر وتونس تمثل أداة مهمة لتيسير نفاذ المنتجات الصناعية . المصدر:اليوم السابع عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام ",
+      "source": "Youm7 - Economy",
+      "category": "اقتصاد مصر",
+      "trend_matches": [
+        {
+          "query": "رئيس",
+          "country": "Egypt",
+          "source": "Google Trends - Egypt",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+          "title": "Youm7 - اليوم السابع",
+          "domain": "tavily.com"
+        }
+      ],
+      "plan": {
+        "headline_ar": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام الصادرات",
+        "narration_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر. لم تتوفر تفاصيل إضافية في المصدر.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام الصادرات",
+        "short_body_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر.",
+        "key_number_ar": "",
+        "hashtags": [],
+        "thin": true
+      }
+    },
+    {
+      "id": "cd8a522f446f",
+      "title": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+      "link": "https://www.youm7.com/story/2026/12/1/الإسكان-تطلق-منصة-وَصْلَة-AI-مدعومة-بتقنيات-الذكاء-الاصطناعي-لخدمة/7638890",
+      "published": "الثلاثاء، 01 ديسمبر 2026 11:15 ص",
+      "summary": "تنفيذًا لتكليفات فخامة الرئيس عبدالفتاح السيسي، رئيس الجمهورية، خلال \"منتدى مصر ٢٠٢٦\" بالتوسع في تطوير تطبيقات وطنية للذكاء الاصطناعي، وفي إطار توجه وزارة الإسكان والمرافق المصدر:اليوم السابع الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+      "source": "Youm7 - Economy",
+      "category": "اقتصاد مصر",
+      "trend_matches": [
+        {
+          "query": "رئيس",
+          "country": "Egypt",
+          "source": "Google Trends - Egypt",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://m.youm7.com/amp/2026/12/1/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%88%D9%8E%D8%B5%D9%92%D9%84%D9%8E%D8%A9-AI-%D9%85%D8%AF%D8%B9%D9%88%D9%85%D8%A9-%D8%A8%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D8%AE%D8%AF%D9%85%D8%A9/7638890",
+          "title": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء ...",
+          "domain": "youm7.com"
+        },
+        {
+          "url": "https://www.bnokonline.com/28873",
+          "title": "وزارة الإسكان تطلق منصة «وَصْلَة AI» مدعومة بتقنيات الذكاء ...",
+          "domain": "bnokonline.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+          "title": "Youm7 - اليوم السابع",
+          "domain": "tavily.com"
+        }
+      ],
+      "plan": {
+        "headline_ar": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+        "narration_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر. لم تتوفر تفاصيل إضافية في المصدر.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+        "short_body_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر.",
+        "key_number_ar": "",
+        "hashtags": [],
+        "thin": true
+      }
+    },
+    {
+      "id": "ce0071260885",
+      "title": "Eurozone inflation eases to 3.7% in November",
+      "link": "https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128?syn-25a6b1a6=1",
+      "published": "Tue, 01 Dec 2026 10:25:45 GMT",
+      "summary": "Consumer price growth remains far above the ECB’s 2% target",
+      "source": "Financial Times - Global Economy",
+      "category": "اقتصاد عالمي",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
+          "title": "ECB Consumer Expectations Survey results – October 2026",
+          "domain": "europa.eu"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/zWfOdyA7YU1Q",
+          "title": "ECB",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/bJh20owExbc1",
+          "title": "ECB",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/3F94v4RTvlCz",
+          "title": "East Cobb Baseball",
+          "domain": "tavily.com"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "id": "5a61f5036348",
+      "title": "أسعار الذهب اليوم في مصر الثلاثاء 1 ديسمبر 2026.. عيار 21 آخر تحديث",
+      "source": "CNN Business عربية - أسواق المال",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "تقرير التحقق لا يتضمن خلاصة واضحة للأدلة.",
+        "الادعاء رقم 1 بلا تفسير يوضح كيف تدعمه المصادر.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+        "الادعاء رقم 2 بلا تفسير يوضح كيف تدعمه المصادر."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "6ffd521d2a35",
+      "title": "A $4 trillion SpaceX-Tesla merger looms—with choreography to sidestep Elon Musk’s influence - Fortune",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "afd9736b4873",
+      "title": "رئيس أونروا لـ\"بي بي سي: الحكومة الإسرائيلية الجديدة تمثّل فرصة لإعادة ضبط الأمور",
+      "source": "BBC Arabic",
+      "reasons": [
+        "عنوان سياسي عام؛ الإشارة الاقتصادية غير كافية لتصنيفه خبراً مالياً"
+      ]
+    },
+    {
+      "id": "37cf886d031e",
+      "title": "فيلق لاهور.. أحد التشكيلات العسكرية الرئيسية في الجيش الباكستاني",
+      "source": "Al Jazeera",
+      "reasons": [
+        "عنوان سياسي عام؛ الإشارة الاقتصادية غير كافية لتصنيفه خبراً مالياً"
+      ]
+    },
+    {
+      "id": "9eaced1cba08",
+      "title": "AI Encryption Claims Draw Elon Musk’s Attention — Anthropic, OpenAI Could Tap Over $50B In Cyber Defense, Says SemiAnalysis - TradingView",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "f96085beda29",
+      "title": "علاء الزهيرى: مركز معلومات تأمينى للكشف عن السيارات التي سبق اعتبارها خسارة كلية",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "ebe8135ff720",
+      "title": "الكفاية الإنتاجية تفتتح مركزين للتدريب التطبيقي في الحاسبات والذكاء الاصطناعي",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "a8637370450e",
+      "title": "سعر الذهب اليوم في مصر.. عيار 21 يتراجع 10جنيهات والجنيه الذهب يسجل 46400 جنيه",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "قصة مكررة تقريباً لخبر مختار سابقاً"
+      ]
+    },
+    {
+      "id": "cf162c625c83",
+      "title": "سعر الدولار اليوم في مصر الثلاثاء 1 ديسمبر 2026 بعد انخفاض الجنيه",
+      "source": "CNN Business عربية - أسواق المال",
+      "reasons": [
+        "قصة مكررة تقريباً لخبر مختار سابقاً"
+      ]
+    },
+    {
+      "id": "ab119bbaf639",
+      "title": "SpaceX and Tesla Close In on Merger to Consolidate Musk’s Empire - WSJ",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "332fa8f4e7fa",
+      "title": "Cross-party bickering precedes Nvidia CEO Jensen Huang's interview on the Hill - ABC News - Breaking News, Latest News and Videos",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "7597a6bf36f0",
+      "title": "How Nvidia became a money-making machine worth trillions",
+      "source": "BBC News - Top Stories",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    }
+  ],
+  "warnings": [],
+  "reviewed_at": "2026-12-01T10:30:04.862491+00:00",
+  "source_evidence": [
+    {
+      "story_id": "68620b8042b6",
+      "source_name": "Google News - Elon Musk",
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T10:30:04.864677+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    },
+    {
+      "story_id": "fb4379952b5b",
+      "source_name": "Youm7 - Economy",
+      "source_url": "https://www.youm7.com/story/2026/12/1/عصام-النجار-الاعتراف-المتبادل-بشهادات-المطابقة-مع-تونس-يفتح-آفاقا/7638902",
+      "status": "unavailable",
+      "evidence_level": "unavailable",
+      "article_text": "",
+      "extracted_chars": 0,
+      "warnings": [
+        "فشل جمع دليل المصدر (UnicodeEncodeError)."
+      ]
+    },
+    {
+      "story_id": "cd8a522f446f",
+      "source_name": "Youm7 - Economy",
+      "source_url": "https://www.youm7.com/story/2026/12/1/الإسكان-تطلق-منصة-وَصْلَة-AI-مدعومة-بتقنيات-الذكاء-الاصطناعي-لخدمة/7638890",
+      "status": "unavailable",
+      "evidence_level": "unavailable",
+      "article_text": "",
+      "extracted_chars": 0,
+      "warnings": [
+        "فشل جمع دليل المصدر (UnicodeEncodeError)."
+      ]
+    },
+    {
+      "story_id": "5a61f5036348",
+      "source_name": "CNN Business عربية - أسواق المال",
+      "source_url": "https://cnnbusinessarabic.com/finance-markets/1153725/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D8%A2%D8%AE%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB",
+      "final_url": "https://cnnbusinessarabic.com/finance-markets/1153725/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D8%A2%D8%AE%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB",
+      "publisher_domain": "cnnbusinessarabic.com",
+      "fetched_at": "2026-12-01T10:30:04.865659+00:00",
+      "status": "partial",
+      "http_status": 200,
+      "page_title": "أسعار الذهب اليوم في مصر الثلاثاء 1 ديسمبر 2026.. عيار 21 آخر تحديث : CNN الاقتصادية",
+      "meta_description": "شهدت أسعار الذهب اليوم في مصر، الثلاثاء 1 ديسمبر 2026، انخفاضاً طفيفاً مع بداية التعاملات، مقارنة بمستويات أسعار أمس.",
+      "article_text": "شهدت أسعار الذهب اليوم في مصر ، الثلاثاء 1 ديسمبر 2026، انخفاضاً طفيفاً مع بداية التعاملات، مقارنة بمستويات أسعار أمس . وعالمياً، ارتفع الذهب اليوم الثلاثاء، مقلصاً خسائره بعد تراجعه بنسبة 1% في وقت سابق من الجلسة، وسط ترقب المستثمرين صدور مجموعة من بيانات الوظائف الأميركية للحصول على مؤشرات إضافية بشأن مسار أسعار الفائدة. أسعار الذهب اليوم في مصر تختلف أسعار الذهب في مصر بحسب المصنعية من محل صاغة لآخر ومن منطقة إلى أخرى، وفيما يلي متوسط سعر الذهب اليوم الثلاثاء في مصر، وفقاً لموقع «آي صاغة»، دون احتساب المصنعية. كم تبلغ أسعار الذهب اليوم في مصر؟ حقق سعر الذهب اليوم في مصر للغرام من عيار 24، الأكثر نقاءً، نحو 6629 جنيهاً للبيع مقابل 6572 جنيهاً للشراء. جاء سعر الذهب اليوم في مصر للغرام من عيار 18 عند 4972 جنيهاً للبيع، مقابل 4929 جنيهات للشراء. **related_articles[842994]** سعر الذهب عيار 21 في مصر آخر تحديث حقق سعر غرام الذهب عيار 21، المفضل لدى المصريين، وقت كتابة التقرير، نحو 5800 جنيه للبيع، و5750 جنيهاً للشراء. **related_articles[842987]** كم سعر جنيه الذهب في مصر اليوم الثلاثاء؟ وعن سعر الجنيه الذهب في مصر، فقد سجّل عند 46400 جنيهاً للبيع، مقابل 46000 جنيهاً للشراء.",
+      "extracted_chars": 1087,
+      "evidence_level": "partial_text",
+      "warnings": [
+        "صفحة المصدر تحتوي على عناصر قالب أو عناوين مقالات مرتبطة بدلاً من نص مقال مكتمل."
+      ]
+    },
+    {
+      "story_id": "ce0071260885",
+      "source_name": "Financial Times - Global Economy",
+      "source_url": "https://www.ft.com/content/70330e23-e499-40bc-abcd-ab54a93b3128?syn-25a6b1a6=1",
+      "final_url": "",
+      "publisher_domain": "",
+      "fetched_at": "2026-12-01T10:30:04.874798+00:00",
+      "status": "unavailable",
+      "http_status": 403,
+      "page_title": "",
+      "meta_description": "",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "unavailable",
+      "warnings": [
+        "تعذر فتح المصدر (HTTP 403)."
+      ]
+    },
+    {
+      "story_id": "d5c58e14fd2f",
+      "source_name": "Financial Times - Global Economy",
+      "source_url": "https://www.ft.com/content/088d3368-bb8b-4ff3-9df7-a7680d4d81b2?syn-25a6b1a6=1",
+      "final_url": "",
+      "publisher_domain": "",
+      "fetched_at": "2026-12-01T10:30:04.875402+00:00",
+      "status": "readable",
+      "http_status": 403,
+      "page_title": "",
+      "meta_description": "",
+      "article_text": "# Inflation and interest rates tracker: see how your country compares\n\nSimply sign up to the Global Economy myFT Digest -- delivered directly to your inbox.\n\nThe FT global inflation and interest rates tracker provides a regularly updated picture of consumer price inflation and central bank policy rates around the world.\n\nOur tracker features the latest inflation and policy rate data for most countries, historical figures, as well as key factors affecting policymakers’ decisions on borrowing costs. Bookmark this page to keep up to date as the global inflation story evolves.\n\n## Country-by-country overview\n\nMany central banks have been lowering borrowing costs as global inflation gradually eases from the multi-decade highs recently recorded in many countries.\n\nWhile inflation in most nations has come down from its peak, many policymakers have warned that the last leg of the journey to central banks’ target — which in most advanced economies is 2 per cent — will be the hardest.\n\n## Policy rate decisions\n\nThis chart shows the outcome of central bank decisions since the pandemic, when many policymakers moved to lower borrowing costs.\n\nHigher borrowing costs helped ease the fast pace of price growth that swept the world during the pandemic, but many countries have now entered a fresh cycle of lowering rates.\n\n## How inflation swept the world\n\nEntering the pandemic, inflation rates in many advanced economies were at or near the two per cent target level. But that changed, as this global animation shows.\n\nPost-pandemic supply chain disruptions and rising energy prices resulting from Russia’s invasion of Ukraine triggered a wave of inflation that left few countries untouched.\n\n## Latest CPI figures\n\nThis chart allows you to compare consumer price index figures for any three countries.\n\nData in this chart is updated regularly following key releases from national statistics offices.\n\n## Central bank policy rates\n\nThis chart allows you to compare borrowing costs for up to three countries.\n\nData in this chart is updated regularly following central bank policy decisions.\n\n## CPI by component\n\nThe latest figures for the world’s largest economies show that core inflation, a key measure of underlying price pressures that excludes food and energy, remains elevated in many G7 countries.\n\n## Energy costs\n\nA rise in energy prices was the main driver of inflation in many countries in recent years, but gas and electricity costs have retreated from their peaks during the energy crisis that followed Russia’s full-scale invasion of Ukraine.\n\n## Interest rate expectations\n\nThe yields on 2-year government bonds are strongly affected by market expectations of interest rates over that time.\n\n## House prices\n\nThe cost of homes soared in many countries during the pandemic, but high mortgage rates have led to a slowdown in house price growth in a number of countries.",
+      "extracted_chars": 2886,
+      "evidence_level": "article_text",
+      "warnings": [
+        "تعذر فتح المصدر (HTTP 403).",
+        "نص المقال من Tavily extract لأن الصفحة المباشرة لم تكن مقروءة."
+      ]
+    }
+  ],
+  "source_evidence_summary": {
+    "total": 6,
+    "readable": 1,
+    "partial": 1,
+    "thin": 1,
+    "unavailable": 3,
+    "meaning": "إتاحة النص الأصلي لا تعني اكتمال التحقق من الوقائع."
+  },
+  "deferred_verified_stories": [],
+  "deferred_verified_count": 0,
+  "fact_check_report": {
+    "status": "partial",
+    "verified_count": 2,
+    "rejected_count": 4,
+    "results": [
+      {
+        "story_id": "d5c58e14fd2f",
+        "status": "verified",
+        "verified": true,
+        "summary": "The available sources confirm that the UK's inflation rate fell to 3% in January 2026 with the Bank of England's key interest rate at 3.75%, the Reserve Bank of Australia raised its cash rate to 4.6%, and Eurozone inflation is above 3% and could reach 4% by year‑end.",
+        "single_source": null,
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "The UK's inflation rate fell to 3% in January 2026, down from 3.4% in December 2025.",
+            "verdict": "supported",
+            "explanation": "The BBC article reports that the UK's inflation rate dropped to 3% in January, marking the lowest rate since March 2025.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/c5yg04jg1n5o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "The Bank of England's key interest rate is currently set at 3.75%.",
+            "verdict": "supported",
+            "explanation": "The same BBC report notes that the Bank of England's policy rate remains at 3.75% as of the article date.",
+            "evidence_urls": [
+              "https://www.bbc.com/news/articles/c5yg04jg1n5o"
+            ],
+            "independent_domains": [
+              "bbc.com"
+            ]
+          },
+          {
+            "claim": "The Reserve Bank of Australia raised its cash rate by 25 basis points to 4.6%, the highest level in 15 years.",
+            "verdict": "supported",
+            "explanation": "Kitco's commentary states that the RBA increased rates by 25bps to 4.6%, the highest in 15 years.",
+            "evidence_urls": [
+              "https://www.kitco.com/opinion/2026-09-30/will-central-banks-hike-rates-again"
+            ],
+            "independent_domains": [
+              "kitco.com"
+            ]
+          },
+          {
+            "claim": "Eurozone inflation is above 3% and could reach 4% by the end of the year.",
+            "verdict": "supported",
+            "explanation": "Kitco notes that Eurozone inflation is currently above 3% and may hit 4% by year‑end, citing a Reuters report.",
+            "evidence_urls": [
+              "https://www.kitco.com/opinion/2026-09-30/will-central-banks-hike-rates-again"
+            ],
+            "independent_domains": [
+              "kitco.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.reuters.com/business/finance/global-markets-central-banks-graphic-2026-04-30",
+            "title": "Big central banks say rate hikes are getting closer - Reuters",
+            "domain": "reuters.com"
+          },
+          {
+            "url": "https://www.kitco.com/opinion/2026-09-30/will-central-banks-hike-rates-again",
+            "title": "Will central banks hike rates again? - Kitco",
+            "domain": "kitco.com"
+          },
+          {
+            "url": "https://www.bbc.com/news/articles/c5yg04jg1n5o",
+            "title": "Lower food and fuel prices drive inflation down to 3% - BBC",
+            "domain": "bbc.com"
+          },
+          {
+            "url": "https://www.bbc.com/news/live/cg4gzr56wd2t",
+            "title": "UK inflation: Latest figures set to be announced - BBC",
+            "domain": "bbc.com"
+          },
+          {
+            "url": "https://www.cbsnews.com/news/mortgage-interest-rate-forecast-january-2026-where-rates-could-head-next",
+            "title": "What's the mortgage interest rate forecast for January 2026? Here's where rates could head next. - CBS News",
+            "domain": "cbsnews.com"
+          },
+          {
+            "url": "https://ts2.tech/en/portugal-tops-the-economists-2025-economy-ranking-as-france-lands-11th-and-why-progress-looks-different-from-syria-to-argentina",
+            "title": "Portugal Tops The Economist’s 2025 Economy Ranking as France Lands 11th — and Why “Progress” Looks Different From Syria to Argentina - ts2.tech",
+            "domain": "ts2.tech"
+          }
+        ],
+        "checked_at": "2026-12-01T10:30:15.819889+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "68620b8042b6",
+        "status": "verified",
+        "verified": true,
+        "summary": "The claim that SpaceX will use Bloom Energy fuel cells to power a Texas data centre is supported by multiple independent reports, including Bloomberg and Reuters, which confirm the partnership and the projected 4.3‑GW capacity.",
+        "single_source": {
+          "domain": "bloomberg.com",
+          "name": "بلومبرغ",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center"
+        },
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "SpaceX will use Bloom Energy fuel cells to power a Texas data centre.",
+            "verdict": "supported",
+            "explanation": "Bloomberg reported that SpaceX plans to use Bloom Energy systems to power a $24 billion super‑compute facility in Starbase, Texas, with about 4.3 GW of fuel cells. Reuters echoed this information citing Bloomberg News.",
+            "evidence_urls": [
+              "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+              "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30"
+            ],
+            "independent_domains": [
+              "bloomberg.com",
+              "reuters.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+            "title": "SpaceX (SPCX) Taps Bloom Energy (BE) to Power Texas Super-Compute Data Center - Bloomberg",
+            "domain": "bloomberg.com"
+          },
+          {
+            "url": "https://www.investors.com/news/bloom-energy-stock-rockets-spacex-ai-data-center-order-sp-500",
+            "title": "Bloom Energy Stock Rockets On Huge SpaceX AI Data Center Order | Investor's Business Daily",
+            "domain": "investors.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30",
+            "title": "SpaceX to use Bloom fuel cells for Texas AI data center ...",
+            "domain": "reuters.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/O94O42RqHfe6",
+            "title": "The Independent",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:31:22.141339+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "fb4379952b5b",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article states that Egypt and Tunisia have a mutual recognition system for conformity certificates, which is said to ease the entry of industrial products into the market. No independent source confirming this claim was found in the provided search results.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "The mutual recognition of conformity certificates between Egypt and Tunisia facilitates the entry of industrial products.",
+            "verdict": "uncertain",
+            "explanation": "No independent source supporting or refuting the claim was found in the search results.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+            "title": "Youm7 - اليوم السابع",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:32:29.285676+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "cd8a522f446f",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The claim that the Egyptian Ministry of Housing launched an AI-powered platform named \"وصلة AI\" to serve investors is reported only by the same publisher (Youm7) and a secondary site (bnokonline) that likely republished the same content. No independent, reputable source (e.g., Reuters, Bloomberg, official government press release) corroborates the launch. Therefore, the claim cannot be verified with the available evidence.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "The Egyptian Ministry of Housing launched a platform called \"وصلة AI\" supported by artificial intelligence technologies to serve investors.",
+            "verdict": "uncertain",
+            "explanation": "No independent source was found that confirms the launch of the platform. The available search results are from the same publisher or a site that likely reprinted the same content, which does not meet the requirement for an independent source.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://m.youm7.com/amp/2026/12/1/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%88%D9%8E%D8%B5%D9%92%D9%84%D9%8E%D8%A9-AI-%D9%85%D8%AF%D8%B9%D9%88%D9%85%D8%A9-%D8%A8%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D8%AE%D8%AF%D9%85%D8%A9/7638890",
+            "title": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء ...",
+            "domain": "youm7.com"
+          },
+          {
+            "url": "https://www.bnokonline.com/28873",
+            "title": "وزارة الإسكان تطلق منصة «وَصْلَة AI» مدعومة بتقنيات الذكاء ...",
+            "domain": "bnokonline.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+            "title": "Youm7 - اليوم السابع",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:33:36.455802+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "5a61f5036348",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "تقرير التحقق لا يتضمن خلاصة واضحة للأدلة.",
+          "الادعاء رقم 1 بلا تفسير يوضح كيف تدعمه المصادر.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 بلا تفسير يوضح كيف تدعمه المصادر."
+        ],
+        "claims": [
+          {
+            "claim": "Gold price in Egypt on 1 December 2026 for 21 carat declined slightly at the start of trading compared to the previous day.",
+            "verdict": "supported",
+            "explanation": "",
+            "evidence_urls": [
+              "https://www.almasryalyoum.com/news/details/4425174"
+            ],
+            "independent_domains": [
+              "almasryalyoum.com"
+            ]
+          },
+          {
+            "claim": "Global gold price increased on 1 December 2026, reducing its loss after a decline.",
+            "verdict": "contradicted",
+            "explanation": "",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.almasryalyoum.com/news/details/4425174",
+            "title": "عيار 21 ينخفض الآن بالمصنعية.. سعر الذهب اليوم الثلاثاء 1 ديسمبر 2026 بالصاغة محليًا وعالميًا | المصري اليوم",
+            "domain": "almasryalyoum.com"
+          },
+          {
+            "url": "https://www.youm7.com/story/2026/12/1/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-14-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D9%8A%D8%B5%D9%84-%D8%A5%D9%84%D9%89/7638352",
+            "title": "سعر الذهب عيار 14 اليوم الثلاثاء 1 ديسمبر يصل إلى 3936 جنيهًا - اليوم السابع",
+            "domain": "youm7.com"
+          },
+          {
+            "url": "https://www.masrawy.com/news/news_economy/details/2026/12/1/3087212/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9",
+            "title": "سعر الذهب في مصر اليوم الثلاثاء مع بداية التعاملات | مصراوي",
+            "domain": "masrawy.com"
+          },
+          {
+            "url": "https://gold-price-live.com",
+            "title": "أسعار الذهب والعملات في مصر لحظة بلحظة | الرئيسية",
+            "domain": "gold-price-live.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:35:48.789420+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "ce0071260885",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The claim that Eurozone inflation eased to 3.7% in November is not corroborated by the provided search results. No independent source confirming the figure is available.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Eurozone inflation eased to 3.7% in November",
+            "verdict": "uncertain",
+            "explanation": "No evidence found in search results to support or refute the claim.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
+            "title": "ECB Consumer Expectations Survey results – October 2026",
+            "domain": "europa.eu"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/zWfOdyA7YU1Q",
+            "title": "ECB",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/bJh20owExbc1",
+            "title": "ECB",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/3F94v4RTvlCz",
+            "title": "East Cobb Baseball",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:36:55.331825+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      }
+    ],
+    "model": "openai/gpt-oss-120b",
+    "method": "groq_tavily_search",
+    "provider": "groq_tavily",
+    "checked_at": "2026-12-01T10:36:55.332027+00:00"
+  },
+  "voice_source": "neural_tts",
+  "presenter_source": "none",
+  "broll_source": "pexels",
+  "publication_review": "private_owner_review_pending"
+}
