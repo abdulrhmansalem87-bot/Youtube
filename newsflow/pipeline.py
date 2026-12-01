@@ -1397,6 +1397,11 @@ def recheck_private_after_upload(youtube, video_id: str) -> None:
 PUBLIC_OK_STATUSES = {"supported", "supported_single_source", "supported_live_data"}
 
 
+def routine_public() -> bool:
+    """Routine daily run: uploads that passed every gate (named source, readable body, validators) go public."""
+    return os.getenv("NEWSFLOW_ROUTINE_PUBLIC", "false").strip().lower() == "true" and auto_public_enabled()
+
+
 def auto_public_enabled() -> bool:
     return os.getenv("NEWSFLOW_AUTO_PUBLIC", "false").strip().lower() == "true"
 
@@ -2035,13 +2040,13 @@ def main():
             youtube_upload(
                 short_video, short_title, short_description, short_tags,
                 privacy_override="private", credentials=auth_credentials,
-                publish_if_verified=False,
+                publish_if_verified=routine_public(),
             )
     elif upload_enabled:
         long_video_url = youtube_upload(
             long_video, video_title, description, tags,
             privacy_override="private", credentials=auth_credentials,
-            publish_if_verified=(os.getenv("NEWSFLOW_LONG_VERIFIED_ONLY", "false").strip().lower() == "true"),
+            publish_if_verified=routine_public() or (os.getenv("NEWSFLOW_LONG_VERIFIED_ONLY", "false").strip().lower() == "true"),
         )
         related_links = []
         for short_video, short_title, short_description, short_tags in staged_shorts:
@@ -2050,7 +2055,7 @@ def main():
             short_url = youtube_upload(
                 short_video, short_title, linked_description, short_tags,
                 privacy_override="private", credentials=auth_credentials,
-                publish_if_verified=bool(short_verified.get(str(short_video))),
+                publish_if_verified=routine_public() or bool(short_verified.get(str(short_video))),
             )
             related_links.append({"short": short_url, "long": long_video_url})
         # The YouTube Data API cannot set a Short's "Related video"; record the pairs so that single
