@@ -870,6 +870,9 @@ def _phrase_captions(value, max_words=7):
         out += _split_clause(clause.split(), max_words)
     for i in range(len(out) - 1):  # never end a caption on a dangling preposition
         w = out[i].split()
+        if len(w) > 3 and w[-2] in ("أن", "إن", "أنّ"):  # "وذكر المصدر أن الذهب" -> keep "أن الذهب" together
+            out[i] = " ".join(w[:-2]); out[i + 1] = " ".join(w[-2:]) + " " + out[i + 1]
+            continue
         if len(w) > 2 and w[-1] in _BREAK_BEFORE:
             out[i] = " ".join(w[:-1]); out[i + 1] = w[-1] + " " + out[i + 1]
     merged = []

@@ -162,7 +162,7 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not matching:
             continue
         _slug = str(video.get("url", "")).casefold()
-        if not re.search(r"bitcoin|crypto|ethereum|blockchain", query.casefold()) and \
+        if not re.search(r"bitcoin|crypto|ethereum|blockchain|gold", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
         if "gold" in query.casefold() and (
@@ -588,7 +588,8 @@ def _search_with_fallback(query: str, pexels_key: str, pixabay_key: str, portrai
                 if "gold bars" in query.casefold():
                     # Gold stories need many distinct clips (a cut about every 2 s): widen with related queries.
                     seen_ids = {str(item.get("id")) for item in found}
-                    for extra in ("gold bars stack bullion", "gold jewelry necklace", "gold coins bullion", "gold ingot bar vault"):
+                    for extra in ("gold bars stack bullion", "gold coins bullion", "gold ingot bar vault", "gold chain",
+                                  "gold bar", "gold coin", "gold bullion bars", "golden coins treasure", "gold jewelry necklace"):
                         try:
                             more = _search_videos(extra, pexels_key, portrait)
                         except RuntimeError:
@@ -597,6 +598,11 @@ def _search_with_fallback(query: str, pexels_key: str, pixabay_key: str, portrai
                             if str(item.get("id")) not in seen_ids:
                                 seen_ids.add(str(item.get("id")))
                                 found.append(item)
+                    # QA: gold bars, coins, chains first; jewelry at most once in the whole video.
+                    _strong = re.compile(r"bullion|coin|ingot|sycee|chain|bars?[-/]|gold-bar")
+                    strong = [c for c in found if _strong.search(str(c.get("page", "")).casefold())]
+                    weak = [c for c in found if c not in strong]
+                    found = strong + weak[:1]
                 for item in found:
                     item.setdefault("provider", "Pexels")
                 return found
