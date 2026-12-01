@@ -165,7 +165,7 @@ def select_stories(stories: list[dict], max_stories: int):
         selected.append(item)
         seen_topics.add(topic_key)
         source_counts[source] = source_counts.get(source, 0) + 1
-        if len(selected) >= clamp_max_stories(max_stories):
+        if len(selected) >= max(clamp_max_stories(max_stories), candidate_pool_size()):
             break
     return selected, rejected
 
@@ -1666,6 +1666,10 @@ def main():
     for story in editorial_report["accepted"]:
         evidence = evidence_by_story.get(str(story.get("id") or ""), {})
         article_text = str(evidence.get("article_text") or "").strip()
+        _page = str(evidence.get("final_url") or story.get("link") or "").lower()
+        if re.search(r"/(videos?|watch|live)/", _page):  # a video page blurb is not an article body
+            evidence = dict(evidence, status="unavailable")
+            article_text = ""
         if (evidence.get("status") == "readable" and len(article_text) >= 700) or (
                 evidence.get("status") == "partial" and len(article_text) >= 900):  # real fetched article text only
             source_story = dict(story)
