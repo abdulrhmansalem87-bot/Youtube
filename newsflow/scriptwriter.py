@@ -32,6 +32,8 @@ SYSTEM_PROMPT = (
     "4) اكتب الأرقام بالأرقام الغربية مع الوحدة بالكلمات، مثل 4.3 في المئة أو 2.1 مليار دولار. "
     "5) في why_it_matters_ar جملة واحدة محددة تنقل فقط أثراً ذكره المصدر صراحة على المشاهد (الأسعار، الدخل، المدخرات، العملة). ممنوع العبارات العامة مثل: ينعكس على حياتك أو يؤثر على مدخراتك. وإن لم يذكر المصدر أثراً فاكتب بالضبط: لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين. دون وعد بنتيجة ودون نصيحة استثمار. "
     "بعد أفاد وأفادت وقال وأعلن استخدم أنّ أو أن بالألف والنون الصحيحة (أفادت الوكالة أن)، ولا تكتب إن بعد أفاد. "
+    "انسب الخبر لمن قاله فعلاً في النص: إذا كان النص يقول إن وسيلة إعلام (مثل بلومبرغ) نقلت الخبر عن وثيقة أو مصدر، فاكتب ذلك (نقلت بلومبرغ عن طلب ترخيص)، "
+    "ولا تكتب أن الشركة أعلنت أو أكدت ما لم يرد ذلك في النص. وإذا كانت شروط الصفقة غير معلنة فاذكر ذلك. "
     "الإسناد: انسب كل جملة لمن قالها فعلاً في النص. احتمالات السوق وتسعيره (مثل احتمال رفع الفائدة) تُنسب إلى الأسواق ولا تُنسب إلى البنك المركزي، وكلام البنك المركزي يُنقل بنفس درجة تحفظه وبلا تلخيص يغيّر معناه (لا تحوّل لا يرى إلى لا تزال مرتفعة، ولا مخاطر أعلى إلى ضغوط مرتفعة). "
     "للأسعار المحلية (ذهب، دولار) لا تنسب الرقم إلى السوق المصرية إلا إذا كان المصدر المصري هو من ذكره، ولا تحوّل سعراً عالمياً إلى سعر محلي. "
     "6) لا تكرر نفس الجملة أو الفكرة بين الأخبار. لا تستخدم عبارات حشو عامة. "
@@ -166,7 +168,27 @@ PUBLISHER_ALIASES = {
 DOMAIN_PUBLISHERS = {
     "pioneersmisr.com": "بايونيرز مصر", "youm7.com": "اليوم السابع", "almasryalyoum.com": "المصري اليوم",
     "bloomberg.com": "بلومبرغ", "skynewsarabia.com": "سكاي نيوز عربية", "ecb.europa.eu": "البنك المركزي الأوروبي",
+    "elpasotimes.com": "إل باسو تايمز", "247wallst.com": "24/7 وول ستريت", "cnbc.com": "سي إن بي سي",
+    "moneytalksnews.com": "موني توكس نيوز", "reuters.com": "رويترز", "ft.com": "فاينانشال تايمز", "wsj.com": "وول ستريت جورنال",
+    "bbc.com": "بي بي سي", "bbc.co.uk": "بي بي سي", "theguardian.com": "الغارديان", "cnn.com": "سي إن إن",
+    "marketwatch.com": "ماركت ووتش", "forbes.com": "فوربس", "businessinsider.com": "بيزنس إنسايدر", "apnews.com": "أسوشيتد برس",
+    "nytimes.com": "نيويورك تايمز", "washingtonpost.com": "واشنطن بوست", "usatoday.com": "يو إس إيه توداي",
+    "finance.yahoo.com": "ياهو فاينانس", "investopedia.com": "إنفستوبيديا", "fortune.com": "فورتشن", "techcrunch.com": "تك كرانش",
+    "theverge.com": "ذا فيرج", "aljazeera.com": "الجزيرة", "alarabiya.net": "العربية",
 }
+PUBLISHER_NAME_ALIASES_EXTRA = {"El Paso Times": "إل باسو تايمز", "24/7 Wall St.": "24/7 وول ستريت", "24/7 Wall St": "24/7 وول ستريت",
+    "Moneytalksnews": "موني توكس نيوز", "MarketWatch": "ماركت ووتش", "Forbes": "فوربس", "Fortune": "فورتشن", "CNN": "سي إن إن"}
+
+
+def _domain_publisher(story: dict) -> str:
+    import urllib.parse
+    for key in ("source_url", "final_url", "link"):
+        host = urllib.parse.urlparse(str(story.get(key) or "")).netloc.lower().replace("www.", "")
+        if host and "google." not in host:
+            for dom, name in DOMAIN_PUBLISHERS.items():
+                if host == dom or host.endswith("." + dom):
+                    return name
+    return ""
 
 
 def publisher_name(story: dict) -> str:
@@ -176,7 +198,15 @@ def publisher_name(story: dict) -> str:
         dom = re.search(r"\(([^)]+)\)", raw)
         return DOMAIN_PUBLISHERS.get((dom.group(1) if dom else "").lower().replace("www.", ""), "موقع محلي")
     head = re.split(r"\s+[-\u2013\u2014]\s+", raw)[0].strip()
-    return PUBLISHER_ALIASES.get(head, head) or "المصدر"
+    if head.lower().startswith("google news") or head.lower().startswith("gnews"):
+        # An aggregator is never the publisher: use the title's "- Publisher" suffix, then the page domain.
+        parts = re.split(r"\s+[-\u2013\u2014|]\s+", str(story.get("title") or "").strip())
+        tail = parts[-1].strip() if len(parts) > 1 else ""
+        name = PUBLISHER_ALIASES.get(tail) or PUBLISHER_NAME_ALIASES_EXTRA.get(tail) or _domain_publisher(story)
+        if not name and tail and not re.search(r"[A-Za-z]", tail):
+            name = tail
+        return name or "المصدر الأصلي"
+    return PUBLISHER_ALIASES.get(head) or PUBLISHER_NAME_ALIASES_EXTRA.get(head) or head or "المصدر"
 
 
 def _story_body(story: dict) -> str:
