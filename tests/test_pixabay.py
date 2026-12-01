@@ -77,12 +77,12 @@ class PixabayTests(unittest.TestCase):
             {"provider": "Pexels", "photographer": "P", "source_page": "https://www.pexels.com/video/x/"},
             {"provider": "Pixabay", "photographer": "Q", "source_page": "https://pixabay.com/videos/y/"}]})
         self.assertIn("Pexels (Pexels License) + Pixabay (Pixabay Content License)", text)
-        self.assertIn("Q / Pixabay: https://pixabay.com/videos/y/", text)
+        self.assertNotIn("pixabay.com/videos/y/", text)  # one compact line, no per-clip links
 
     def test_legacy_pexels_manifest_still_valid(self):
         text = self._attr({"provider": "Pexels", "license": "Pexels License", "sources": [
             {"photographer": "P", "source_page": "https://www.pexels.com/video/x/"}]})
-        self.assertIn("P / Pexels: https://www.pexels.com/video/x/", text)
+        self.assertIn("لقطات الفيديو: Pexels (Pexels License)", text)
 
     def test_provider_license_mismatch_and_wrong_domain_rejected(self):
         with self.assertRaises(RuntimeError):
