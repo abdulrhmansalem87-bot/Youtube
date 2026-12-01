@@ -53,6 +53,14 @@ LOCAL_GOLD_MARKET_NAMES = (
 )
 
 
+def candidate_pool_size() -> int:
+    """NEWSFLOW_CANDIDATE_POOL: how many candidates to fetch evidence for (0 = default small buffer)."""
+    try:
+        return max(0, min(int(os.getenv("NEWSFLOW_CANDIDATE_POOL", "0") or 0), 40))
+    except ValueError:
+        return 0
+
+
 def clamp_max_stories(value: int) -> int:
     return min(max(int(value), 1), MAX_BULLETIN_STORIES)
 
@@ -233,6 +241,7 @@ def collect(max_stories: int):
     # Keep a small candidate buffer so an inaccessible or unsupported lead does
     # not consume the whole bulletin limit; final output is capped after fact-checking.
     candidate_limit = min(clamp_max_stories(max_stories) + 3, MAX_BULLETIN_STORIES + 3)
+    candidate_limit = max(candidate_limit, candidate_pool_size())  # wider pool: paywalled leads must not eat the slots
     selected, rejected = select_stories(stories, candidate_limit)
     rejected.extend(recent_repeats)
     for story in selected:
@@ -1679,6 +1688,8 @@ def main():
         source_validated_stories.append(story)
     # Prefer stories whose original article was readable: they can carry real detail (stable order otherwise).
     source_validated_stories.sort(key=lambda st: 0 if st.get("summary_source") == "original_publisher_article" else 1)
+    if candidate_pool_size():  # keep the readable ones first and cap the rest so later steps stay inside free-tier limits
+        source_validated_stories = source_validated_stories[:clamp_max_stories(args.max_stories) + 3]
     _readable_n = sum(1 for st in source_validated_stories if st.get("summary_source") == "original_publisher_article")
     print(f"[READABLE_STORIES] readable_articles={_readable_n} of accepted={len(source_validated_stories)} "
           f"candidates_fetched={len(evidence_records)}"
