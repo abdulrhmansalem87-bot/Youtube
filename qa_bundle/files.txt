@@ -1,0 +1,15 @@
+  9533455      4 -rw-r--r--   1 runner   runner       1437 Dec  1 12:39 output/fact-check/22920a487854.json
+  9533451      4 -rw-r--r--   1 runner   runner       3913 Dec  1 12:39 output/fact-check/bb6163f0622a.json
+  9533454      4 -rw-r--r--   1 runner   runner       1647 Dec  1 12:39 output/fact-check/e2c74fa10c30.json
+  9533453      4 -rw-r--r--   1 runner   runner       2091 Dec  1 12:39 output/fact-check/eea56a9287b2.json
+  9533449     16 -rw-r--r--   1 runner   runner      14684 Dec  1 12:39 output/fact-check/report.json
+  9533452      4 -rw-r--r--   1 runner   runner       2301 Dec  1 12:39 output/fact-check/cc51c6f8fee0.json
+  9533450      4 -rw-r--r--   1 runner   runner       1956 Dec  1 12:39 output/fact-check/cee7a0541081.json
+  9031907     56 -rw-r--r--   1 runner   runner      54975 Dec  1 12:39 output/editorial_review.json
+  9031908     12 -rw-r--r--   1 runner   runner       9580 Dec  1 12:39 output/stories.json
+  9533446      4 -rw-r--r--   1 runner   runner        444 Dec  1 12:33 output/source-evidence/22920a487854.json
+  9533447      4 -rw-r--r--   1 runner   runner       3740 Dec  1 12:33 output/source-evidence/bb6163f0622a.json
+  9533445      4 -rw-r--r--   1 runner   runner        444 Dec  1 12:33 output/source-evidence/e2c74fa10c30.json
+  9533444      8 -rw-r--r--   1 runner   runner       5365 Dec  1 12:33 output/source-evidence/eea56a9287b2.json
+  9533442      8 -rw-r--r--   1 runner   runner       4701 Dec  1 12:33 output/source-evidence/cc51c6f8fee0.json
+  9533443      8 -rw-r--r--   1 runner   runner       6890 Dec  1 12:33 output/source-evidence/cee7a0541081.json
