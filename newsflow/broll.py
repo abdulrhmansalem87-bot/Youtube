@@ -323,7 +323,7 @@ def _layout(width: int, height: int) -> dict:
     return {
         "portrait": portrait,
         "margin": int(width * (0.065 if portrait else 0.05)),
-        "top": int(height * (0.05 if portrait else 0.055)),
+        "top": int(height * (0.08 if portrait else 0.055)),  # clear of the Shorts top UI
         # Text sits above the Shorts player controls (bottom ~20%); the gradient band runs to the screen edge.
         "text_bottom": int(height * ((0.78 if P["name"] == "bytewatch" else 0.79) if portrait else 0.90)),
         "head": int(width * (0.041 if portrait else (0.026 if P["name"] == "bytewatch" else 0.021))),
@@ -359,7 +359,8 @@ def _corner_tag(image: Image.Image, draw, text: str, font, side: str, grid: dict
     text_w, text_h = box[2] - box[0], box[3] - box[1]
     pad_x, pad_y = int(grid["small"] * 0.9), int(grid["small"] * 0.5)
     tag_w, tag_h = text_w + pad_x * 2, text_h + pad_y * 2
-    left = 0 if side == "left" else image.size[0] - tag_w
+    inset = grid["margin"]  # QA: tags sit inside the screen edges, not flush against them
+    left = inset if side == "left" else image.size[0] - tag_w - inset
     top = grid["top"]
     if solid:
         image.alpha_composite(Image.new("RGBA", (tag_w, tag_h), GOLD), (left, top))
@@ -435,7 +436,7 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
         _ramp = Image.linear_gradient("L").rotate(180).resize((width, _h)).point(lambda v: int(v * 0.55))
         _scrim = Image.new("RGBA", (width, _h), INK + (0,)); _scrim.putalpha(_ramp)
         image.alpha_composite(_scrim, (0, 0))
-    _tag = P["brand"] if P["name"] == "bytewatch" else P["spoken"]  # QA: no Latin brand text on the Arabic channel
+    _tag = P["brand"]  # Latin brand spelling, as on the older videos
     _corner_tag(image, draw, _tag, _brand_font(grid["small"], True), "left", grid, solid=True)
 
     receipt = card.get("receipt")
@@ -445,7 +446,8 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
         return
 
     key_number = clean_visual_text(card.get("key_number"))[:14]
-    if key_number and caption_index <= 1:
+    _hl = clean_visual_text(card.get("headline"))
+    if key_number and caption_index <= 1 and key_number not in _hl:
         _corner_tag(image, draw, key_number, _brand_font(int(grid["small"] * 1.25), True), "right", grid)
 
     headline = clean_visual_text(card.get("headline"))
