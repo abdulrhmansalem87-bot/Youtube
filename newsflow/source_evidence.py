@@ -17,6 +17,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from newsflow.gnews_decode import decode_google_news_url, is_google_news_link
+
 
 MAX_RESPONSE_BYTES = 3 * 1024 * 1024
 MAX_ARTICLE_CHARS = 12_000
@@ -200,6 +202,11 @@ def _validate_http_url(value: str) -> None:
 def _fetch_direct(story: dict) -> dict:
     """Fetch one original article with bounded retries and a truthful extraction status."""
     source_url = str(story.get("link") or "").strip()
+    aggregator_url = ""
+    if os.getenv("NEWSFLOW_GNEWS_DECODE", "1").strip() != "0" and is_google_news_link(source_url):
+        decoded = decode_google_news_url(source_url)
+        if decoded:
+            aggregator_url, source_url = source_url, decoded
     record = {
         "story_id": str(story.get("id") or ""),
         "source_name": str(story.get("source") or ""),
@@ -216,6 +223,8 @@ def _fetch_direct(story: dict) -> dict:
         "evidence_level": "unavailable",
         "warnings": [],
     }
+    if aggregator_url:
+        record["aggregator_url"] = aggregator_url
     try:
         _validate_http_url(source_url)
     except ValueError as exc:
