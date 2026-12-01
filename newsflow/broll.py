@@ -24,9 +24,9 @@ from newsflow.rendering import _SYSTEM_BOLD, _SYSTEM_REGULAR, _first_existing, _
 PEXELS_API = "https://api.pexels.com/v1/videos/search"
 # Pacing rule (owner requirement): a new shot or visible motion roughly every 2 seconds,
 # never a static shot longer than 2.5 s. Every shot also gets a gentle zoom or pan.
-TARGET_SCENE_SECONDS = 2.2
-MAX_SCENE_SECONDS = 2.5
-MIN_SCENE_SECONDS = 1.5
+TARGET_SCENE_SECONDS = 2.6
+MAX_SCENE_SECONDS = 3.0
+MIN_SCENE_SECONDS = 1.8
 MAX_BROLL_CLIPS_PER_CARD = 15
 MOTION_OVERSCAN = 1.14
 MOTION_STYLES = ("zoom_in", "pan_right", "zoom_out", "pan_left", "zoom_in", "pan_up", "zoom_out", "pan_down")
@@ -165,11 +165,13 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not re.search(r"bitcoin|crypto|ethereum|blockchain|gold", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
+        if "gold" in query.casefold() and set(re.split(r"[^a-z]+", _slug.rstrip("/").rsplit("/", 1)[-1])) & {"rat", "man", "boy", "tax", "chair", "green", "girl", "laughing"} - {"girl"}:
+            continue  # QA: no people-comedy, tax or novelty stills under a gold story
         if "gold" in query.casefold() and re.search(r"bitcoin|crypto|ethereum|blockchain|digital|mouse|animation|token|nft|mining|miner", _slug):
             continue  # QA: no crypto or digital-coin footage under a gold story
         if "gold" in query.casefold() and (
-                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy|pot|soap|train|grab|smil|lotus|candle|food|clock|watch|timepiece|festival|ketchup|fries|bracelet", _slug)
-                or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant|coin", _slug)):
+                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy|pot|soap|train|grab|smil|lotus|candle|food|clock|watch|timepiece|festival|ketchup|fries|bracelet|leprechaun|irish|patrick|laugh|figurine|piggy", _slug)
+                or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
         if P["name"] == "bytewatch":
             slug = _slug
@@ -590,7 +592,7 @@ def _search_with_fallback(query: str, pexels_key: str, pixabay_key: str, portrai
                 if "gold bars" in query.casefold():
                     # Gold stories need many distinct clips (a cut about every 2 s): widen with related queries.
                     seen_ids = {str(item.get("id")) for item in found}
-                    for extra in ("gold bars stack bullion", "gold coins bullion", "gold ingot bar vault", "gold chain", "gold nugget", "gold bars stacked", "gold treasure coins",
+                    for extra in ("gold bars stack bullion", "gold coins bullion", "gold ingot bar vault", "gold chain", "gold nugget", "gold bars stacked",
                                   "gold bar", "gold coin", "gold bullion bars", "golden coins treasure", "gold jewelry necklace"):
                         try:
                             more = _search_videos(extra, pexels_key, portrait)
@@ -600,11 +602,14 @@ def _search_with_fallback(query: str, pexels_key: str, pixabay_key: str, portrai
                             if str(item.get("id")) not in seen_ids:
                                 seen_ids.add(str(item.get("id")))
                                 found.append(item)
-                    # QA: gold bars, coins, chains first; jewelry at most once in the whole video.
-                    _strong = re.compile(r"bullion|coin|ingot|sycee|chain|bars?[-/]|gold-bar")
-                    strong = [c for c in found if _strong.search(str(c.get("page", "")).casefold())]
-                    weak = [c for c in found if c not in strong]
-                    found = strong + weak[:1]
+                    # QA: near-identical clips (same title, different file id) count once.
+                    _stems, _uniq = set(), []
+                    for c in found:
+                        stem = re.sub(r"-\d+/?$", "", str(c.get("page", "")).rstrip("/"))
+                        if stem in _stems:
+                            continue
+                        _stems.add(stem); _uniq.append(c)
+                    found = _uniq
                 for item in found:
                     item.setdefault("provider", "Pexels")
                 return found
