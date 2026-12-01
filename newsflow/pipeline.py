@@ -192,6 +192,10 @@ def collect(max_stories: int):
                 })
         except Exception as exc:
             print(f"[WARN] تعذر جلب {source.get('name')}: {exc}")
+    from newsflow import official_sources
+    if official_sources.enabled():
+        _seen_links = {item["link"] for item in stories}
+        stories.extend(item for item in official_sources.fetch_official_stories() if item["link"] not in _seen_links)
     register_feed_pool(stories)
     # Tavily radar: extra ranking signals only, fail-soft, never a fact source.
     radar_signals = fetch_radar_signals()
@@ -213,11 +217,11 @@ def collect(max_stories: int):
         if (
             (
                 item["published_ts"] > 0
-                and 0 <= now_ts - item["published_ts"] <= lookback_seconds
+                and 0 <= now_ts - item["published_ts"] <= item.get("lookback_hours", lookback_hours) * 3600
             )
             if strict_freshness else (
                 not item["published_ts"]
-                or 0 <= now_ts - item["published_ts"] <= lookback_seconds
+                or 0 <= now_ts - item["published_ts"] <= item.get("lookback_hours", lookback_hours) * 3600
             )
         )
     ]
