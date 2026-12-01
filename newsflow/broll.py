@@ -165,7 +165,7 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not re.search(r"bitcoin|crypto|ethereum|blockchain", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
-        if "gold bars" in query.casefold() and (
+        if "gold" in query.casefold() and (
                 re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy", _slug)
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|bar", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
@@ -185,7 +185,7 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         raise RuntimeError(
             f"لم يعثر Pexels على لقطات فيديو مناسبة لعبارة: {query}؛ أوقفنا الرندر."
         )
-    return candidates[:15]
+    return candidates[:40]
 
 
 def _download(url: str, destination: Path) -> None:
@@ -585,6 +585,18 @@ def _search_with_fallback(query: str, pexels_key: str, pixabay_key: str, portrai
         try:
             if provider == "pexels":
                 found = _search_videos(query, pexels_key, portrait)
+                if "gold bars" in query.casefold():
+                    # Gold stories need many distinct clips (a cut about every 2 s): widen with related queries.
+                    seen_ids = {str(item.get("id")) for item in found}
+                    for extra in ("gold bars stack bullion", "gold jewelry necklace", "gold coins bullion", "gold ingot bar vault"):
+                        try:
+                            more = _search_videos(extra, pexels_key, portrait)
+                        except RuntimeError:
+                            continue
+                        for item in more:
+                            if str(item.get("id")) not in seen_ids:
+                                seen_ids.add(str(item.get("id")))
+                                found.append(item)
                 for item in found:
                     item.setdefault("provider", "Pexels")
                 return found
