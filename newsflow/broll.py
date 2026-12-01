@@ -165,6 +165,10 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not re.search(r"bitcoin|crypto|ethereum|blockchain", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
+        if "gold bars" in query.casefold() and (
+                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party", _slug)
+                or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|bar", _slug)):
+            continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
         if P["name"] == "bytewatch":
             slug = _slug
             if set(re.split(r"[^a-z0-9]+", slug.rstrip("/").rsplit("/", 1)[-1])) & set(_PEOPLE_OR_CITY_WORDS):
@@ -702,7 +706,17 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             # underlying Pexels source change on every shot boundary.
             overlay_list = work / f"overlays-{card_index:04d}.ffconcat"
             overlay_lines = ["ffconcat version 1.0"]
-            for local_index, (shot_index, seconds) in enumerate(card_shots):
+            _total = sum(sec for _, sec in card_shots)
+            _caps = card.get("captions")
+            if isinstance(_caps, list) and len(_caps) > 1 and not isinstance(card.get("receipt"), dict):
+                # Captions follow the speech, not the cuts: each one lasts in proportion to its length
+                # (a sentence end adds a pause), so a caption changes when the narration moves on.
+                _w = [max(4, len(c)) + (8 if c.rstrip().endswith((".", "؟", "!")) else 3 if c.rstrip().endswith(("،", ",")) else 0)
+                      for c in _caps]
+                _timeline = [(i, _total * w / sum(_w)) for i, w in enumerate(_w)]
+            else:
+                _timeline = [(i, sec) for i, (_, sec) in enumerate(card_shots)]
+            for local_index, seconds in _timeline:
                 overlay = work / f"overlay-{card_index}-{local_index:04d}.png"
                 _overlay(card, overlay, width, height, caption_index=local_index)
                 escaped = str(overlay).replace("\\", "\\\\").replace("'", "\\'")
