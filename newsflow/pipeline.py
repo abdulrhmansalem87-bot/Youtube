@@ -719,36 +719,74 @@ async def make_audio_edge(text, path):
 
 
 def spoken_timing(audio, texts, card_captions):
-    """Exact per-card durations and per-caption durations from the TTS word boundaries.
-    Returns (card_durations, [caption_durations per card or None]) or None when words do not line up."""
+    """Per-card durations and per-caption durations from the TTS word boundaries.
+    Card text is aligned to the spoken words by content (difflib), so intro/outro/disclaimer words that are spoken
+    but not shown on a card cannot shift later captions. Returns (card_durations, [caption_durations or None])
+    or None when the audio has no usable timing."""
+    import difflib
     try:
         data = json.loads(_timing_path(audio).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
     words = data.get("words") or []
     total = float(data.get("total") or 0)
-    counts = [len(prepare_tts_text(t).split()) for t in texts]
-    if not words or sum(counts) != len(words):
-        print(f"[CAPTION_TIMING_FALLBACK] words spoken={len(words)} script={sum(counts)}; using length estimate")
+    if not words or total <= 0:
         return None
-    starts, i = [], 0
-    for c in counts:
-        starts.append(words[i]["s"] if c else (words[i]["s"] if i < len(words) else total))
-        i += c
-    starts[0] = 0.0
+    norm = lambda w: re.sub(r"[^\w]", "", str(w), flags=re.UNICODE)
+    spoken_words = [norm(w["t"]) for w in words]
+    card_words, owner = [], []
+    for index, text in enumerate(texts):
+        for w in prepare_tts_text(text).split():
+            card_words.append(norm(w)); owner.append(index)
+    if not card_words:
+        return None
+    matcher = difflib.SequenceMatcher(None, spoken_words, card_words, autojunk=False)
+    mapped = [None] * len(card_words)
+    matched = 0
+    for block in matcher.get_matching_blocks():
+        for k in range(block.size):
+            mapped[block.b + k] = block.a + k
+            matched += 1
+    if matched < 0.6 * len(card_words):
+        print(f"[CAPTION_TIMING_FALLBACK] only {matched}/{len(card_words)} card words matched the speech; using length estimate")
+        return None
+    # fill gaps with the next mapped spoken index (or the previous one at the end)
+    nxt = None
+    for j in range(len(mapped) - 1, -1, -1):
+        if mapped[j] is None:
+            mapped[j] = nxt
+        else:
+            nxt = mapped[j]
+    prev = 0
+    for j in range(len(mapped)):
+        if mapped[j] is None:
+            mapped[j] = prev
+        else:
+            prev = mapped[j]
+    start_of = lambda j: words[mapped[j]]["s"]
+    first_idx = {}
+    for j, o in enumerate(owner):
+        first_idx.setdefault(o, j)
+    starts = [0.0 if o == 0 else start_of(first_idx[o]) if o in first_idx else None for o in range(len(texts))]
+    for o in range(len(starts)):
+        if starts[o] is None:
+            starts[o] = starts[o - 1] if o else 0.0
     ends = starts[1:] + [total]
     card_durations = [max(0.5, e - s) for s, e in zip(starts, ends)]
-    per_card, i = [], 0
-    for c, caps, s0, e0 in zip(counts, card_captions, starts, ends):
+    per_card, j = [], 0
+    for o, caps in enumerate(card_captions):
         caps = caps or []
         n = [len(clean_narration(x).split()) for x in caps]
-        if sum(n) != c or not caps:
+        cw = sum(1 for x in owner if x == o)
+        if not caps or sum(n) != cw:
             per_card.append(None)
-        else:
-            cs = [words[i + sum(n[:k])]["s"] for k in range(len(n))]
-            cs[0] = s0
-            per_card.append([max(0.2, b - a) for a, b in zip(cs, cs[1:] + [e0])])
-        i += c
+            j += cw
+            continue
+        cs = [start_of(j + sum(n[:k])) for k in range(len(n))]
+        cs[0] = starts[o]
+        per_card.append([max(0.2, y - x) for x, y in zip(cs, cs[1:] + [ends[o]])])
+        j += cw
+    print(f"[CAPTION_TIMING] aligned {matched}/{len(card_words)} card words to {len(words)} spoken words")
     return card_durations, per_card
 
 
@@ -835,8 +873,10 @@ def find_font(bold=False):
 
 
 SOURCE_DISPLAY_NAMES = {
-    "CNBC عربية - أسواق المال": "سي إن بي سي عربية - أسواق المال",
-    "CNBC عربية - أخبار الشركات": "سي إن بي سي عربية - أخبار الشركات",
+    "CNN Business عربية - أسواق المال": "سي إن إن بيزنس بالعربية - أسواق المال",
+    "CNN Business عربية - أخبار الشركات": "سي إن إن بيزنس بالعربية - أخبار الشركات",
+    "CNBC عربية - أسواق المال": "سي إن إن بيزنس بالعربية - أسواق المال",
+    "CNBC عربية - أخبار الشركات": "سي إن إن بيزنس بالعربية - أخبار الشركات",
     "BBC Arabic": "بي بي سي عربي",
     "Al Jazeera": "الجزيرة",
     "IMF": "صندوق النقد الدولي",
