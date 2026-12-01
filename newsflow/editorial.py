@@ -34,6 +34,16 @@ FINANCE_TITLE_TERMS = (
     "wage", "real estate", "earnings", "ipo", "futures", "yield",
     "dividend", "buyback", "quarterly results", "earnings forecast",
 )
+AMBIGUOUS_FINANCE_TITLE_TERMS = (
+    "credit", "trade", "share", "shares", "bond", "interest", "energy", "gas", "market", "markets",
+    "stock", "funding", "capital",
+)
+NON_FINANCE_ENTERTAINMENT_TERMS = (
+    "song", "songs", "songwriting", "album", "music video", "lyrics", "singer", "band",
+    "movie", "film", "box office", "tv series", "netflix", "celebrity", "gossip", "kardashian",
+    "dating app", "video game", "trade secret", "trade secrets", "photo credit",
+    "أغنية", "أغاني", "مطرب", "مغني", "فيلم", "مسلسل", "مشاهير", "سر تجاري", "أسرار تجارية",
+)
 FINANCE_SUMMARY_TERMS = (
     *FINANCE_TITLE_TERMS,
     "أسعار", "سوق", "أسواق", "صناعة", "إنتاج", "مؤشر", "مؤشرات",
@@ -92,6 +102,10 @@ DIRECT_FINANCE_TITLE_TERMS = tuple(
     term for term in FINANCE_TITLE_TERMS
     if term.casefold() not in GENERIC_ECONOMIC_TERMS
 ) + ("أسواق", "الأسواق", "السوق", "سوق")
+
+DIRECT_UNAMBIGUOUS_TITLE_TERMS = tuple(
+    term for term in DIRECT_FINANCE_TITLE_TERMS if term not in AMBIGUOUS_FINANCE_TITLE_TERMS
+)
 
 TECH_DISCOVERY_CATEGORIES = {"شخصيات مؤثرة", "تكنولوجيا"}
 TECH_TITLE_TERMS = (
@@ -205,6 +219,16 @@ def relevance(story: dict) -> tuple[bool, str]:
     if title_finance_hit and _has_term(relevance_title, SECURITY_OR_CRIME_TERMS) and not summary_finance_hit:
         return False, "عنوان أمني أو جنائي يستخدم مصطلحاً مالياً دون أن يدعم الملخص أثراً اقتصادياً مباشراً"
     if title_finance_hit:
+        if _has_term(relevance_title, NON_FINANCE_ENTERTAINMENT_TERMS) and not _has_term(
+            relevance_title, DIRECT_UNAMBIGUOUS_TITLE_TERMS
+        ):
+            return False, "خبر فني أو ترفيهي أو مشاهير؛ الكلمة المالية في العنوان ليست أثراً اقتصادياً"
+        unambiguous_title_hit = _has_term(
+            relevance_title,
+            tuple(term for term in FINANCE_TITLE_TERMS if term not in AMBIGUOUS_FINANCE_TITLE_TERMS),
+        )
+        if not unambiguous_title_hit and not summary_finance_hit:
+            return False, "الكلمة المالية في العنوان غامضة أو مستخدمة بمعنى آخر؛ الملخص لا يدعم صلة اقتصادية"
         # In influencer feeds, "shares" is often a verb, not an equity-market
         # reference. Require summary corroboration for that ambiguous use.
         ambiguous_share_verb = (
