@@ -101,7 +101,10 @@ class WorkflowSafetyTests(unittest.TestCase):
 
         run = run_step["run"]
         self.assertIn("github.event_name", run)
-        scheduled_branch = run.split("elif", 1)[0]
+        # First branch is the routine 7 PM publish slot; the next one is validation-only.
+        routine_branch, rest = run.split("elif", 1)
+        self.assertIn("steps.routine.outputs.routine", routine_branch)
+        scheduled_branch = rest.split("elif", 1)[0]
         self.assertIn("python -m newsflow --dry-run", scheduled_branch)
         self.assertNotIn("--private-staging", scheduled_branch)
         self.assertIn("python -m newsflow --private-staging", run)
