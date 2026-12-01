@@ -103,8 +103,8 @@ class PipelineSelectionTests(unittest.TestCase):
     def test_source_names_are_rendered_in_arabic(self):
         self.assertEqual(source_display_name("Al Jazeera"), "الجزيرة")
         self.assertEqual(
-            source_display_name("CNBC عربية - أسواق المال"),
-            "سي إن بي سي عربية - أسواق المال",
+            source_display_name("CNN Business عربية - أسواق المال"),
+            "سي إن إن بيزنس بالعربية - أسواق المال",
         )
 
     def test_daily_local_gold_price_updates_are_deduplicated(self):
