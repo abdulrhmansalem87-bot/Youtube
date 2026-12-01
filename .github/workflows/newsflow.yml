@@ -300,6 +300,7 @@ jobs:
           done
           cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
           find output -name 'script.txt' | sort | while read -r f; do cp "$f" "$Q/script_$(echo "$f" | tr '/' '_')"; done
+          find output -name 'source_text.txt' | sort | while read -r f; do cp "$f" "$Q/$(echo "$f" | tr '/' '_')"; done
           git config user.name "wealthradar-qa"; git config user.email "qa@users.noreply.github.com"
           git checkout --orphan wr-qa-${{ github.run_number }}
           git rm -rf --cached . >/dev/null 2>&1 || true
