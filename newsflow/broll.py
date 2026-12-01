@@ -327,7 +327,7 @@ def _layout(width: int, height: int) -> dict:
         # Text sits above the Shorts player controls (bottom ~20%); the gradient band runs to the screen edge.
         "text_bottom": int(height * ((0.78 if P["name"] == "bytewatch" else 0.79) if portrait else 0.90)),
         "head": int(width * (0.041 if portrait else (0.026 if P["name"] == "bytewatch" else 0.021))),
-        "body": int(width * ((0.042 if P["name"] == "bytewatch" else 0.034) if portrait else (0.024 if P["name"] == "bytewatch" else 0.0175))),
+        "body": int(width * ((0.046 if P["name"] == "bytewatch" else 0.044) if portrait else (0.03 if P["name"] == "bytewatch" else 0.03))),
         "small": int(width * (0.024 if portrait else 0.0125)),
         "fade": int(height * (0.085 if portrait else 0.16)),
         "gap": int(height * (0.014 if portrait else 0.02)),
@@ -435,7 +435,8 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
         _ramp = Image.linear_gradient("L").rotate(180).resize((width, _h)).point(lambda v: int(v * 0.55))
         _scrim = Image.new("RGBA", (width, _h), INK + (0,)); _scrim.putalpha(_ramp)
         image.alpha_composite(_scrim, (0, 0))
-    _corner_tag(image, draw, P["brand"], _brand_font(grid["small"], True), "left", grid, solid=True)
+    _tag = P["brand"] if P["name"] == "bytewatch" else P["spoken"]  # QA: no Latin brand text on the Arabic channel
+    _corner_tag(image, draw, _tag, _brand_font(grid["small"], True), "left", grid, solid=True)
 
     receipt = card.get("receipt")
     if isinstance(receipt, dict):

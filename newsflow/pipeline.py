@@ -249,10 +249,22 @@ def make_opening_hook(stories):
 ORDINALS = ("الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس")
 
 
+GENERIC_WHY_PATTERNS = (
+    "يراقبون", "يتابعون", "قد يوفر", "قد يقلل", "قد يؤثر", "مما يعزز استقرار",
+    "يعني ذلك أن المستثمرين", "يوفر دخلًا دوريًا", "يقلل من تقلبات المحفظة",
+    "مما يعزز جاذبيتها", "يدل على استمرارية الثقة",
+)
+
+
 def has_sourced_effect(plan) -> bool:
-    """The 'what it means for you' line is only used when the source itself states an effect."""
+    """The 'what it means for you' line is only used when the source itself states a concrete effect."""
     why = str((plan or {}).get("why_it_matters_ar") or "").strip()
-    return bool(why) and not why.startswith("لم يوضح المصدر")
+    if not why or why.startswith("لم يوضح المصدر"):
+        return False
+    # Generic "investors are watching / could provide income" filler is not a sourced effect.
+    if any(pattern in why for pattern in GENERIC_WHY_PATTERNS):
+        return False
+    return True
 
 
 def make_planned_script(stories):
@@ -260,26 +272,31 @@ def make_planned_script(stories):
     count = len(stories)
     first = stories[0]["plan"]
     lead_number = f" وأولها: {first['headline_ar']}" if first.get("headline_ar") else ""
-    if IS_TECH:
-        hl = first["headline_ar"]
-        tail = f"أهلاً بكم في {P['spoken']}، {count} أخبار تقنية اليوم." if count > 1 else f"أهلاً بكم في {P['spoken']}."
-        parts = [f"{hl}. {tail}"]
-    else:
-      parts = [
-        P["intro_many"].format(spoken=P["spoken"], count=count, lead_number=lead_number)
-        if count > 1 else P["intro_one"].format(spoken=P["spoken"], headline=first['headline_ar'])
-      ]
+    # QA: hook first, greeting after it, and never say the same headline twice.
+    greeting = (
+        f"أهلاً بكم في {P['spoken']}، {count} أخبار تقنية اليوم." if IS_TECH
+        else f"أهلاً بكم في {P['spoken']}، {count} أخبار اقتصادية تهمك اليوم."
+    ) if count > 1 else f"أهلاً بكم في {P['spoken']}."
+    parts = [f"{first['headline_ar']}.", greeting]
     for index, story in enumerate(stories):
         plan = story["plan"]
         ordinal = ORDINALS[index] if index < len(ORDINALS) else str(index + 1)
+        body = f"{attribution_prefix(story)}{plan['narration_ar']}"
+        if has_sourced_effect(plan):
+            body += f" ماذا يعني هذا لك؟ {plan['why_it_matters_ar']}"
+        if count == 1:
+            parts.append(body)
+        elif index == 0:
+            parts.append(body)
+        else:
+            parts.append(f"الخبر {ordinal}: {plan['headline_ar']}. {body}")
+    if count == 1:
+        parts.append("رابط المصدر في وصف الفيديو. " + P["disclaimer"])
+    else:
         parts.append(
-            f"الخبر {ordinal}: {plan['headline_ar']}. {attribution_prefix(story)}{plan['narration_ar']}"
-            + (f" ماذا يعني هذا لك؟ {plan['why_it_matters_ar']}" if has_sourced_effect(plan) else "")
+            "هذه أبرز أخبار اليوم. روابط المصادر الأصلية في وصف الفيديو. " + P["disclaimer"]
+            + " اكتب في التعليقات أي خبر كان الأهم بالنسبة لك."
         )
-    parts.append(
-        "هذه أبرز أخبار اليوم. روابط المصادر الأصلية في وصف الفيديو. " + P["disclaimer"]
-        + " اكتب في التعليقات أي خبر كان الأهم بالنسبة لك."
-    )
     return "\n\n".join(parts)
 
 
@@ -747,6 +764,10 @@ def _phrase_captions(value, max_words=7):
         parts = max(1, -(-len(words) // max_words))
         size = -(-len(words) // parts)
         out += [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
+    for i in range(len(out) - 1):  # never end a caption on a dangling preposition
+        w = out[i].split()
+        if len(w) > 2 and w[-1] in ("في", "من", "إلى", "على", "عن", "مع", "أن", "إن", "و"):
+            out[i] = " ".join(w[:-1]); out[i + 1] = w[-1] + " " + out[i + 1]
     merged = []
     for cap in out:
         if merged and len(cap.split()) <= 2 and len(merged[-1].split()) + len(cap.split()) <= max_words + 1:
@@ -758,7 +779,7 @@ def _phrase_captions(value, max_words=7):
 
 def caption_phrases(value, words_per_caption=4):
     """Create short Arabic captions that refresh with every moving B-roll cut."""
-    if P["name"] == "bytewatch":
+    if True:  # QA: whole clauses, never mid-phrase fragments
         return _phrase_captions(value, max(words_per_caption + 1, 6))
     words = clean_narration(value).split()
     return [
