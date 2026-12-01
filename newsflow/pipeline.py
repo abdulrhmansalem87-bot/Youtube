@@ -754,19 +754,29 @@ def source_display_name(value: str) -> str:
     return SOURCE_DISPLAY_NAMES.get(str(value or "").strip(), "مصدر الخبر")
 
 
+_BREAK_BEFORE = ("في", "إلى", "على", "من", "عن", "مع", "عند", "بعد", "قبل", "حتى", "لكن", "ثم", "بينما", "حيث", "أن", "إن")
+
+
+def _split_clause(words, max_words):
+    """Split a long clause at a natural break (before a preposition or conjunction) nearest its middle."""
+    if len(words) <= max_words:
+        return [" ".join(words)]
+    mid = len(words) / 2
+    cands = [i for i in range(3, len(words) - 2) if words[i] in _BREAK_BEFORE or words[i].startswith("و") and len(words[i]) > 3]
+    cut = min(cands, key=lambda i: abs(i - mid)) if cands else int(round(mid))
+    return _split_clause(words[:cut], max_words) + _split_clause(words[cut:], max_words)
+
+
 def _phrase_captions(value, max_words=7):
-    """Split on clause ends so a caption never breaks mid-phrase; long clauses are split evenly."""
+    """Split on clause ends so a caption never breaks mid-phrase; long clauses break before a preposition/conjunction."""
     text = clean_narration(value)
     clauses = [c.strip() for c in re.split(r"(?<=[\.؟!،؛:])\s+", text) if c.strip()]
     out = []
     for clause in clauses:
-        words = clause.split()
-        parts = max(1, -(-len(words) // max_words))
-        size = -(-len(words) // parts)
-        out += [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
+        out += _split_clause(clause.split(), max_words)
     for i in range(len(out) - 1):  # never end a caption on a dangling preposition
         w = out[i].split()
-        if len(w) > 2 and w[-1] in ("في", "من", "إلى", "على", "عن", "مع", "أن", "إن", "و"):
+        if len(w) > 2 and w[-1] in _BREAK_BEFORE:
             out[i] = " ".join(w[:-1]); out[i + 1] = w[-1] + " " + out[i + 1]
     merged = []
     for cap in out:

@@ -79,9 +79,9 @@ class BrollPlanningTests(unittest.TestCase):
             self.assertLess(image.getpixel((20, 1150))[3], image.getpixel((20, 1450))[3])
             self.assertLessEqual(image.getpixel((20, 1150))[3], 120)   # soft fade, not a hard edge
             # Channel bug top-left is a solid gold plate; stat chip top-right stays translucent.
-            self.assertEqual(image.getpixel((2, 110))[3], 255)
-            self.assertEqual(image.getpixel((2, 110))[:3], (212, 175, 98))
-            self.assertTrue(100 <= image.getpixel((1077, 110))[3] <= 200)
+            self.assertEqual(image.getpixel((72, 160))[3], 255)
+            self.assertEqual(image.getpixel((72, 160))[:3], (212, 175, 98))
+            self.assertTrue(100 <= image.getpixel((1008, 160))[3] <= 200)
 
     @unittest.skipUnless(features.check("raqm"), "Arabic RAQM shaping is unavailable")
     def test_headline_strap_is_fixed_for_the_whole_story(self):
@@ -103,8 +103,8 @@ class BrollPlanningTests(unittest.TestCase):
             self.assertNotEqual(ic.getpixel((20, strap_y))[:4], (212, 175, 98, 255))
             for image in (ia, ib, ic):
                 self.assertGreater(image.getpixel((540, 1900))[3], 200)  # same flush bottom every shot
-            self.assertGreater(ia.getpixel((1077, 110))[3], 100)  # stat chip on the first shot
-            self.assertEqual(ib.getpixel((1077, 110))[3], 0)      # and gone later
+            self.assertGreater(ia.getpixel((1008, 160))[3], 100)  # stat chip on the first shot
+            self.assertEqual(ib.getpixel((1008, 160))[3], 0)      # and gone later
 
     def test_scene_pacing_targets_two_seconds_and_never_exceeds_two_and_a_half(self):
         from newsflow.broll import MIN_SCENE_SECONDS, TARGET_SCENE_SECONDS
