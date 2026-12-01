@@ -1325,7 +1325,7 @@ def validate_youtube_auth():
 def upload_status_body(privacy: str) -> dict:
     """The status block for videos.insert. Realistic synthetic narration is disclosed (owner rule 2026-11-26)."""
     body = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}
-    if os.getenv("NEWSFLOW_DECLARE_SYNTHETIC", "true").strip().lower() not in {"0", "false", "no"}:
+    if privacy == "public" or os.getenv("NEWSFLOW_DECLARE_SYNTHETIC", "true").strip().lower() not in {"0", "false", "no"}:
         body["containsSyntheticMedia"] = True  # status.containsSyntheticMedia, Data API since 2024-10-30
     return body
 
@@ -1441,6 +1441,27 @@ def is_duplicate_title(title: str, public_titles: list) -> bool:
     return False
 
 
+def routine_public_gates(youtube, title: str) -> bool:
+    """Title and duplicate gates for a routine public upload. A failed lookup never blocks the daily run."""
+    problem = public_title_problem(title)
+    if problem:
+        print(f"[PUBLIC_SKIP] title_problem={problem}; uploading private")
+        return False
+    try:
+        chans = youtube.channels().list(part="contentDetails", mine=True).execute().get("items", [])
+        uploads = chans[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids = [i["contentDetails"]["videoId"] for i in youtube.playlistItems().list(
+            part="contentDetails", playlistId=uploads, maxResults=50).execute().get("items", [])]
+        vids = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute().get("items", []) if ids else []
+        public_titles = [v["snippet"]["title"] for v in vids if v.get("status", {}).get("privacyStatus") == "public"]
+        if is_duplicate_title(title, public_titles):
+            print("[PUBLIC_SKIP] duplicate_of_public_title; uploading private")
+            return False
+    except Exception as exc:  # noqa: BLE001
+        print(f"[PUBLIC_DUP_CHECK_UNAVAILABLE] {type(exc).__name__}; history cooldown still applies")
+    return True
+
+
 def maybe_publish_public(youtube, video_id: str, title: str, verified: bool) -> bool:
     """Flip ONE already-uploaded private video to public only if every gate passes. Never raises."""
     try:
@@ -1467,7 +1488,13 @@ def maybe_publish_public(youtube, video_id: str, title: str, verified: bool) -> 
         print(f"[PUBLIC_PUBLISHED] {video_id} verified_only title_ok no_duplicate")
         return True
     except Exception as exc:
-        print(f"[PUBLIC_FAILED] {video_id} {type(exc).__name__}: stays private")
+        _why = ""
+        try:
+            import json as _j
+            _why = ",".join(str(e.get("reason")) for e in _j.loads(getattr(exc, "content", b"{}") or b"{}").get("error", {}).get("errors", []))
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"[PUBLIC_FAILED] {video_id} {type(exc).__name__} http={getattr(getattr(exc, 'resp', None), 'status', '?')} reason={_why}: stays private")
         return False
 
 
@@ -1484,6 +1511,11 @@ def youtube_upload(
     youtube = build("youtube", "v3", credentials=creds)
     status = resolve_upload_privacy(privacy_override)
     target_channel_id = verify_target_channel(youtube)
+    go_public = False
+    if publish_if_verified and routine_public():
+        go_public = routine_public_gates(youtube, title)
+        if go_public:
+            status = "public"  # routine run: every gate passed, upload straight to public (upload scope only)
     body = {
         "snippet": {"title": title[:100], "description": description[:5000], "tags": tags,
                     "categoryId": os.getenv("YOUTUBE_CATEGORY_ID", "25"),
@@ -1518,6 +1550,9 @@ def youtube_upload(
         raise RuntimeError("استجابة YouTube لا تطابق القناة التي تم التحقق منها؛ لن نعلن نجاح الرفع.")
     video_url = f"https://youtu.be/{video_id}"
     print(f"[UPLOAD_VERIFIED] {video_url} privacy={status} channel={target_channel_id}")
+    if go_public:
+        print(f"[PUBLIC_PUBLISHED] {video_id} routine_gates_passed uploaded_public")
+        return video_url
     recheck_private_after_upload(youtube, video_id)
     if publish_if_verified:
         maybe_publish_public(youtube, video_id, title, True)
