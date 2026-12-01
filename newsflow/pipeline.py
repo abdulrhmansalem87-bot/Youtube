@@ -1634,7 +1634,8 @@ def main():
     for story in editorial_report["accepted"]:
         evidence = evidence_by_story.get(str(story.get("id") or ""), {})
         article_text = str(evidence.get("article_text") or "").strip()
-        if evidence.get("status") == "readable" and len(article_text) >= 700:
+        if (evidence.get("status") == "readable" and len(article_text) >= 700) or (
+                evidence.get("status") == "partial" and len(article_text) >= 900):  # real fetched article text only
             source_story = dict(story)
             source_story["summary"] = article_text
             source_relevant, source_relevance_reason = relevance(source_story)

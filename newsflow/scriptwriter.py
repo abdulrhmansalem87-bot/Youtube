@@ -222,30 +222,35 @@ def thin_plan(story: dict) -> dict | None:
     }
 
 
+def _reject(story: dict, reason: str):
+    print(f"[SCRIPT_REJECT] story={story.get('id')} reason={reason}")
+    return None
+
+
 def validate_story_plan(plan: dict, story: dict) -> dict | None:
     """Return a cleaned plan for one story, or None if it is unusable or invents numbers."""
     required = ("headline_ar", "narration_ar", "why_it_matters_ar", "short_hook_ar", "short_body_ar")
     cleaned = {key: fix_arabic_text(re.sub(r"\s+", " ", str(plan.get(key) or "")).strip()) for key in required}
     if any(len(cleaned[key]) < 12 for key in required):
-        return None
+        return _reject(story, "field_too_short")
     for key in required:
         if not is_arabic_text(cleaned[key], 0.55 if IS_TECH else 0.8):
-            return None
+            return _reject(story, "not_arabic_enough")
     source_numbers = numbers_in(f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}")
     key_number = re.sub(r"\s+", " ", str(plan.get("key_number_ar") or "")).strip()[:30]
     combined = " ".join(cleaned.values()) + " " + key_number
     if _unsupported_numbers(combined, source_numbers):
-        return None
+        return _reject(story, "unsupported_number")
     src_text = f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}"
     if any(t in combined and t not in src_text for t in UNSUPPORTED_IMPLICATIONS):
-        return None  # implication not stated by the single named source
+        return _reject(story, "implication_not_in_source")  # implication not stated by the single named source
     if not IS_TECH and re.search(r"[A-Za-z]{3,}", " ".join(cleaned[k] for k in ("narration_ar", "short_hook_ar", "short_body_ar"))):
-        return None  # Arabic voice: every name must be written in Arabic letters
+        return _reject(story, "latin_letters_in_spoken_fields")  # Arabic voice: every name must be written in Arabic letters
     spoken_fields = " ".join(cleaned[k] for k in ("headline_ar", "narration_ar", "short_hook_ar", "short_body_ar"))
     if any(t in spoken_fields and t not in src_text for t in INVENTED_CLAIM_MARKERS):
-        return None  # forecast/cause/effect not present in the fetched text
+        return _reject(story, "invented_claim_marker")  # forecast/cause/effect not present in the fetched text
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
-        return None  # owner hook rule: the promise comes first, no greeting or intro
+        return _reject(story, "hook_rule")  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
         cleaned["headline_ar"] = cleaned["headline_ar"][:77].rsplit(" ", 1)[0] + "…"
     cleaned["key_number_ar"] = key_number
