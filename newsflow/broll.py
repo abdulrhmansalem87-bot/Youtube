@@ -166,8 +166,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
         if "gold" in query.casefold() and (
-                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy", _slug)
-                or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|bar", _slug)):
+                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy|pot|soap|train|grab|smil|lotus|candle|food", _slug)
+                or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant|ring|coin", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
         if P["name"] == "bytewatch":
             slug = _slug
