@@ -484,7 +484,13 @@ def build_short_youtube_metadata(story, script):
         title_seed = title_seed[:57].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
     title = title_seed  # QA: no "| #Shorts" noise in the title; #shorts stays in the description footer
     if plan:
-        summary = plan.get("short_body_ar", "")[:260].rsplit(" ", 1)[0]
+        _body = plan.get("short_body_ar", "")
+        if len(_body) <= 260:
+            summary = _body
+        else:  # end on a whole sentence, never mid-phrase
+            _cut = _body[:260]
+            _end = max(_cut.rfind("."), _cut.rfind("؟"), _cut.rfind("!"))
+            summary = _cut[:_end + 1] if _end >= 80 else _cut.rsplit(" ", 1)[0]
         why = plan.get("why_it_matters_ar", "") if has_sourced_effect(plan) else ""
     else:
         summary = clean_narration(story.get("summary", ""))[:220].rsplit(" ", 1)[0]
