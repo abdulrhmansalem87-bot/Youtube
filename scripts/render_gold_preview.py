@@ -28,8 +28,8 @@ PLAN = {
     "headline_ar": "جرام الذهب عيار 21 نحو 5810 جنيهات",
     "narration_ar": "بحسب اليوم السابع، استقر سعر الذهب في مصر في بداية تعاملات الثلاثاء الأول من ديسمبر.",
     "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
-    "short_hook_ar": "جرام الذهب عيار 21 نحو 5810 جنيهات.",
-    "short_body_ar": ("بحسب اليوم السابع، استقر سعر الذهب في مصر في بداية تعاملات الثلاثاء، "
+    "short_hook_ar": "بحسب اليوم السابع، جرام الذهب عيار 21 نحو 5810 جنيهات.",
+    "short_body_ar": ("استقر سعر الذهب في مصر في بداية تعاملات الثلاثاء، "
                       "قرب مستويات إغلاق الاثنين. وذكر المصدر أن الذهب في مصر يتداول أعلى من السعر العادل "
                       "بنحو 190 جنيهًا للجرام. رابط المصدر في الوصف."),
     "key_number_ar": "",
@@ -56,6 +56,17 @@ def main() -> None:
         "not_claimed": ["buy vs sell", "direction", "trend"],
         "note": "hand-copied sourced figure for private layout review; a real run must re-fetch",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
+    title = "جرام الذهب عيار 21 نحو 5810 جنيهات بحسب اليوم السابع"
+    assert len(title) <= 60 and "#" not in title
+    description = (f"المصدر: {SOURCE_NAME}\n{SOURCE_URL}\n\n"
+                   "هذا الفيديو للمعلومات العامة فقط وليس نصيحة استثمارية أو دعوة للبيع أو الشراء. "
+                   "راجع سعر الصاغة قبل أي تعامل.\n\n"
+                   "لقطات الفيديو: Pexels")
+    (OUT / "metadata.json").write_text(json.dumps({"title": title, "title_len": len(title), "description": description},
+                                                  ensure_ascii=False, indent=2), encoding="utf-8")
+    tp = OUT / "short.timing.json"
+    if tp.is_file():
+        (OUT / "timing.json").write_text(tp.read_text(encoding="utf-8"), encoding="utf-8")
     print(f"[GOLD_PREVIEW_READY] {video} duration={probe.stdout.strip()}s")
 
 
