@@ -48,9 +48,6 @@ sources:
   - name: Reuters - Business (via Google News)
     url: https://news.google.com/rss/search?q=when:24h+site:reuters.com/business&hl=en-US&gl=US&ceid=US:en
     category: أسواق المال
-  - name: Associated Press - Top Stories
-    url: https://flipboard.com/@associatedpress/top-stories-u7govdf1z.rss
-    category: اقتصاد عالمي
   - name: Bloomberg - Markets
     url: https://www.bloomberg.com/feeds/markets/news.rss
     category: أسواق المال
@@ -59,9 +56,6 @@ sources:
     category: أسواق المال
   - name: Financial Times - Global Economy
     url: https://www.ft.com/global-economy?format=rss
-    category: اقتصاد عالمي
-  - name: IMF
-    url: https://www.imf.org/en/News/RSS
     category: اقتصاد عالمي
   - name: UN News Arabic
     url: https://news.un.org/feed/subscribe/ar/news/all/rss.xml
@@ -92,6 +86,15 @@ sources:
     category: اقتصاد مصر
   - name: Reuters - Egypt (via Google News)
     url: https://news.google.com/rss/search?q=when:24h+site:reuters.com+Egypt&hl=en-US&gl=US&ceid=US:en
+    category: اقتصاد مصر
+  - name: Google News Egypt - الدولار والجنيه
+    url: https://news.google.com/rss/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A+when:2d&hl=ar&gl=EG&ceid=EG:ar
+    category: اقتصاد مصر
+  - name: Google News Egypt - البنك المركزي المصري
+    url: https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%A8%D9%86%D9%83+%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A+%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9+when:2d&hl=ar&gl=EG&ceid=EG:ar
+    category: اقتصاد مصر
+  - name: Google News Egypt - الذهب في مصر
+    url: https://news.google.com/rss/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%B9%D9%8A%D8%A7%D8%B1+21+%D9%85%D8%B5%D8%B1+when:2d&hl=ar&gl=EG&ceid=EG:ar
     category: اقتصاد مصر
   - name: Sky News Arabia
     url: https://www.skynewsarabia.com/rss.xml
