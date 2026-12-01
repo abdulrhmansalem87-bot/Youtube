@@ -1,0 +1,5 @@
+output/bulletin/long.mp4 dur=147.031000
+output/bulletin/shorts/short-1.mp4 dur=37.820000
+output/bulletin/shorts/short-2.mp4 dur=32.487000
+output/bulletin/shorts/short-3.mp4 dur=32.390000
+output/bulletin/shorts/short-4.mp4 dur=30.533000
