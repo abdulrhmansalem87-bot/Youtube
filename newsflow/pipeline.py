@@ -291,7 +291,7 @@ def make_planned_script(stories):
         elif index == 0:
             parts.append(f"الخبر الأول. {body}")
         else:
-            parts.append(f"الخبر {ordinal}: {plan['headline_ar']}. {body}")
+            parts.append(f"الخبر {ordinal}. {plan['headline_ar']}. {body}")
     if count == 1:
         parts.append("رابط المصدر في وصف الفيديو. " + P["disclaimer"])
     else:
@@ -485,10 +485,10 @@ def build_short_youtube_metadata(story, script):
     title = title_seed  # QA: no "| #Shorts" noise in the title; #shorts stays in the description footer
     if plan:
         _body = plan.get("short_body_ar", "")
-        if len(_body) <= 260:
+        if len(_body) <= 420:
             summary = _body
         else:  # end on a whole sentence, never mid-phrase
-            _cut = _body[:260]
+            _cut = _body[:420]
             _end = max(_cut.rfind("."), _cut.rfind("؟"), _cut.rfind("!"))
             summary = _cut[:_end + 1] if _end >= 80 else _cut.rsplit(" ", 1)[0]
         why = plan.get("why_it_matters_ar", "") if has_sourced_effect(plan) else ""
@@ -517,7 +517,10 @@ def build_youtube_metadata(stories, script):
     episode_title = str((stories or [{}])[0].get("episode_title_ar") or "").strip()
     if episode_title and is_arabic_text(episode_title, 0.6):
         _cap = 58 if P["name"] == "bytewatch" else 100
-        title = episode_title if len(episode_title) <= _cap else episode_title[:_cap - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
+        if P["name"] == "bytewatch":
+            title = episode_title if len(episode_title) <= _cap else episode_title[:_cap - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
+        else:
+            title = fit_title(episode_title.split("|")[0], "", 60)
     elif lead_title:
         lead_title = lead_title.rstrip(" .،؛:؟!")
         _tpl = P["long_title_multi"] if len(stories) > 1 else P["long_title_one"]
@@ -527,7 +530,7 @@ def build_youtube_metadata(stories, script):
                 lead_title = lead_title[:_room - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
             title = _tpl.format(lead=lead_title)
         else:
-            title = fit_title(lead_title, _tpl.format(lead=""))
+            title = fit_title(lead_title, " وأخبار المال اليوم" if len(stories) > 1 else "", 60)
     else:
         title = P["default_long_title"]
 
@@ -1108,9 +1111,16 @@ def _private_review_passable(result):
     return all(str(c.get("verdict") or "") != "contradicted" for c in claims if isinstance(c, dict))
 
 
+_LATIN_IN_DESC = ("Financial Times", "Wall Street Journal", "BBC News", "Reuters", "Bloomberg", "The Guardian")
+
+
 def _publisher_label(story):
     from newsflow.scriptwriter import publisher_name
-    return publisher_name(story) if story.get("source") else "المصدر الأصلي"
+    if not story.get("source"):
+        return "المصدر الأصلي"
+    name = publisher_name(story)
+    head = re.split(r"\s+[-\u2013\u2014]\s+", str(story.get("source")).strip())[0].strip()
+    return f"{name} ({head})" if head in _LATIN_IN_DESC else name
 
 
 def fit_title(lead, suffix, limit=100):
@@ -1828,11 +1838,21 @@ def main():
             stories[0]["episode_title_ar"] = script_plan["episode_title_ar"]
         # Never fall back to an English headline inside an Arabic bulletin: unplanned stories are skipped.
         stories = [item for item in stories if isinstance(item.get("plan"), dict)]
-        print(f"[BULLETIN_STORIES] planned={len(stories)}")
+        # QA: headline-only items never become numbered stories or Shorts; a bulletin needs real article text.
+        _thin = [item for item in stories if item["plan"].get("thin")]
+        stories = [item for item in stories if not item["plan"].get("thin")]
+        print(f"[BULLETIN_STORIES] planned={len(stories)} headline_only_dropped={len(_thin)}")
+        if not stories:
+            message = "لا توجد أخبار بنص مقروء كافٍ اليوم؛ لم يتم إنتاج فيديو (عناوين فقط)."
+            print("[BLOCKED] " + message)
+            if args.render_only:
+                raise RuntimeError(message)
+            return
     for story in stories:
         folder = out / story["id"]
         folder.mkdir(exist_ok=True)
         (folder / "script.txt").write_text(make_script([story]), encoding="utf-8")
+        (folder / "source_text.txt").write_text(str(story.get("summary") or ""), encoding="utf-8")
         (folder / "metadata.json").write_text(json.dumps(story, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[DRAFT] {story['title']} — {story['link']}")
 

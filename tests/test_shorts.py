@@ -48,7 +48,7 @@ class ShortScriptTests(unittest.TestCase):
         self.assertIn("#shorts", hashtags)
         self.assertIn("#WealthRadar", hashtags)
         self.assertEqual(len(hashtags), 4)
-        self.assertIn("1. رويترز:", description)
+        self.assertIn("1. رويترز (Reuters):", description)
         self.assertIn("#الذهب", description)
         self.assertIn("ليس نصيحة استثمارية", description)
         self.assertNotIn("هفوة بسيطة في الصوت", description)
