@@ -1,0 +1,128 @@
+{
+  "provider": "Pexels",
+  "license": "Pexels License",
+  "orientation": "portrait",
+  "scene_seconds_max": 2.5,
+  "sources": [
+    {
+      "card_index": 0,
+      "scene_index": 1,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7361127,
+      "provider": "Pexels",
+      "photographer": "Angela Roma",
+      "source_page": "https://www.pexels.com/video/close-up-of-gold-sycees-7361127/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 2,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7080834,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/close-up-shot-of-gold-coins-7080834/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 3,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7080826,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/a-woman-holding-gold-coins-7080826/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 4,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7361116,
+      "provider": "Pexels",
+      "photographer": "Angela Roma",
+      "source_page": "https://www.pexels.com/video/a-person-taking-out-a-gold-sycee-from-a-pouch-7361116/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 5,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7080844,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/video-of-a-woman-playing-with-golden-coins-7080844/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 6,
+      "query": "gold bars bullion jewelry",
+      "video_id": 41044355,
+      "provider": "Pexels",
+      "photographer": "Ninety Seven Years",
+      "source_page": "https://www.pexels.com/video/close-up-of-vintage-coins-collection-41044355/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 7,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7082895,
+      "provider": "Pexels",
+      "photographer": "Laura Tancredi",
+      "source_page": "https://www.pexels.com/video/a-spinning-gold-coin-7082895/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 8,
+      "query": "gold bars bullion jewelry",
+      "video_id": 41044290,
+      "provider": "Pexels",
+      "photographer": "Ninety Seven Years",
+      "source_page": "https://www.pexels.com/video/diverse-collection-of-international-coins-41044290/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 9,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8369982,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/man-putting-gold-and-silver-coins-in-a-plastic-bowl-8369982/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 10,
+      "query": "gold bars bullion jewelry",
+      "video_id": 7080840,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/gold-coins-on-the-chair-7080840/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 11,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8369976,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/putting-gold-coins-inside-a-rat-figurine-8369976/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 12,
+      "query": "gold bars bullion jewelry",
+      "video_id": 8370535,
+      "provider": "Pexels",
+      "photographer": "RDNE Stock project",
+      "source_page": "https://www.pexels.com/video/man-laughing-while-holding-silver-and-gold-coins-8370535/"
+    },
+    {
+      "card_index": 0,
+      "scene_index": 13,
+      "query": "gold bars bullion jewelry",
+      "video_id": 5849643,
+      "provider": "Pexels",
+      "photographer": "Monstera Production",
+      "source_page": "https://www.pexels.com/video/tax-on-stacks-of-gold-coins-5849643/"
+    }
+  ],
+  "scene_count": 13,
+  "unique_source_count": 13,
+  "output": "gold-preview.mp4"
+}
