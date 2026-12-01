@@ -165,6 +165,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not re.search(r"bitcoin|crypto|ethereum|blockchain|gold", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
+        if "gold" in query.casefold() and re.search(r"-70808\d\d/?$", _slug):
+            continue  # QA: that Pexels set is a St Patrick's Day leprechaun shoot, not gold-market footage
         if "gold" in query.casefold() and set(re.split(r"[^a-z]+", _slug.rstrip("/").rsplit("/", 1)[-1])) & {"rat", "man", "boy", "tax", "chair", "green", "girl", "laughing"} - {"girl"}:
             continue  # QA: no people-comedy, tax or novelty stills under a gold story
         if "gold" in query.casefold() and re.search(r"bitcoin|crypto|ethereum|blockchain|digital|mouse|animation|token|nft|mining|miner", _slug):
