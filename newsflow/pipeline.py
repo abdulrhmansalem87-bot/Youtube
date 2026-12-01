@@ -86,6 +86,28 @@ def story_topic_key(story: dict) -> str:
     return str(story.get("id") or title)
 
 
+def _topic_tokens(story: dict) -> set[str]:
+    text = f"{story.get('title', '')} {story.get('summary', '')[:200]}".casefold()
+    words = {w for w in re.findall(r"[\u0600-\u06FFa-z]{3,}", text) if w not in {"في", "من", "على", "إلى", "عن", "مصر"}}
+    nums = set(re.findall(r"\d{3,}", text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))))
+    return words | nums
+
+
+def _near_duplicate(story: dict, selected: list[dict]) -> bool:
+    """Two stories about the same thing (same price number or mostly the same words) count once."""
+    mine = _topic_tokens(story)
+    my_nums = {t for t in mine if t.isdigit()}
+    for other in selected:
+        theirs = _topic_tokens(other)
+        shared_words = {t for t in mine & theirs if not t.isdigit()}
+        if my_nums & {t for t in theirs if t.isdigit()} and len(shared_words) >= 2:
+            return True
+        union = mine | theirs
+        if union and len(mine & theirs) / len(union) >= 0.85:
+            return True
+    return False
+
+
 def select_stories(stories: list[dict], max_stories: int):
     selected, source_counts, rejected, seen_topics = [], {}, [], set()
     ordered_stories = sorted(
@@ -122,6 +144,10 @@ def select_stories(stories: list[dict], max_stories: int):
             continue
         topic_key = story_topic_key(story)
         if topic_key in seen_topics:
+            continue
+        if _near_duplicate(story, selected):
+            rejected.append({"id": story.get("id"), "title": story.get("title"),
+                             "source": story.get("source"), "reasons": ["قصة مكررة تقريباً لخبر مختار سابقاً"]})
             continue
         source = story.get("source", "مصدر غير محدد")
         if source_counts.get(source, 0) >= 3:
@@ -223,6 +249,12 @@ def make_opening_hook(stories):
 ORDINALS = ("الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس")
 
 
+def has_sourced_effect(plan) -> bool:
+    """The 'what it means for you' line is only used when the source itself states an effect."""
+    why = str((plan or {}).get("why_it_matters_ar") or "").strip()
+    return bool(why) and not why.startswith("لم يوضح المصدر")
+
+
 def make_planned_script(stories):
     """Natural Arabic bulletin from validated story plans: real numbers, one idea per story."""
     count = len(stories)
@@ -241,8 +273,8 @@ def make_planned_script(stories):
         plan = story["plan"]
         ordinal = ORDINALS[index] if index < len(ORDINALS) else str(index + 1)
         parts.append(
-            f"الخبر {ordinal}: {plan['headline_ar']}. {attribution_prefix(story)}{plan['narration_ar']} "
-            f"ماذا يعني هذا لك؟ {plan['why_it_matters_ar']}"
+            f"الخبر {ordinal}: {plan['headline_ar']}. {attribution_prefix(story)}{plan['narration_ar']}"
+            + (f" ماذا يعني هذا لك؟ {plan['why_it_matters_ar']}" if has_sourced_effect(plan) else "")
         )
     parts.append(
         "هذه أبرز أخبار اليوم. روابط المصادر الأصلية في وصف الفيديو. " + P["disclaimer"]
@@ -429,12 +461,12 @@ def build_short_youtube_metadata(story, script):
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
     seed = plan.get("headline_ar") or clean_narration(story.get("title", ""))
     title_seed = arabic_title_or_default(seed, P["default_short_title"]).rstrip(" .،؛:؟!")
-    if len(title_seed) > 62:
-        title_seed = title_seed[:59].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
-    title = f"{title_seed} | #Shorts"
+    if len(title_seed) > 58:
+        title_seed = title_seed[:57].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
+    title = title_seed  # QA: no "| #Shorts" noise in the title; #shorts stays in the description footer
     if plan:
         summary = plan.get("short_body_ar", "")[:260].rsplit(" ", 1)[0]
-        why = plan.get("why_it_matters_ar", "")
+        why = plan.get("why_it_matters_ar", "") if has_sourced_effect(plan) else ""
     else:
         summary = clean_narration(story.get("summary", ""))[:220].rsplit(" ", 1)[0]
         why = ""
@@ -487,7 +519,7 @@ def build_youtube_metadata(stories, script):
         plan = item.get("plan") if isinstance(item.get("plan"), dict) else None
         if plan:
             number = f" ({plan['key_number_ar']})" if plan.get("key_number_ar") else ""
-            story_lines.append(f"{index}. {plan['headline_ar']}{number}\n{attribution_note(item)}ماذا يعني لك؟ {plan['why_it_matters_ar']}")
+            story_lines.append(f"{index}. {plan['headline_ar']}{number}\n{attribution_note(item)}" + (f"ماذا يعني لك؟ {plan['why_it_matters_ar']}" if has_sourced_effect(plan) else "").rstrip())
         else:
             item_title = clean_narration(item.get("title", ""))[:160]
             item_summary = clean_narration(item.get("summary", ""))
@@ -799,7 +831,9 @@ def append_broll_attribution(description, video_path, *, short=False):
         raise RuntimeError("لا توجد روابط إسناد صالحة لمقاطع Pexels؛ أوقفنا تجهيز وصف النشر.")
     body, hashtag_line = split_required_hashtags(description, short=short)
     label = " + ".join(f"{name} ({'Pexels License' if name == 'Pexels' else 'Pixabay Content License'})" for name in used)
-    attribution = f"لقطات الفيديو المتحركة المرخّصة من {label}:\n" + "\n".join(credits)
+    # Pexels and Pixabay licences do not require attribution (checked on their licence pages, Dec 1);
+    # one compact line replaces 8-12 per-clip links. Per-clip credits stay in the .broll-manifest.json.
+    attribution = f"لقطات الفيديو: {label}"
     result = body + "\n\n" + attribution + "\n\n" + hashtag_line
     if len(result) > 5000:
         raise RuntimeError("إضافة إسناد لقطات Pexels تتجاوز حد يوتيوب؛ تم إيقاف الرفع بدلاً من حذف الروابط أو الهاشتاجات.")
@@ -807,7 +841,7 @@ def append_broll_attribution(description, video_path, *, short=False):
 
 
 AFFILIATE_BLOCK = (
-    "📚 كتب مالية أنصحك بيها:\n"
+    "📚 كتب مالية للقراءة:\n"
     "As an Amazon Associate I earn from qualifying purchases.\n"
     "- الأب الغني والأب الفقير: https://www.amazon.eg/dp/B0C6779GHV?tag=sete08a-21\n"
     "- Psychology of Money: https://www.amazon.eg/dp/0857197681?tag=sete08a-21\n"
