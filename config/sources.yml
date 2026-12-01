@@ -93,3 +93,6 @@ sources:
   - name: Reuters - Egypt (via Google News)
     url: https://news.google.com/rss/search?q=when:24h+site:reuters.com+Egypt&hl=en-US&gl=US&ceid=US:en
     category: اقتصاد مصر
+  - name: Sky News Arabia
+    url: https://www.skynewsarabia.com/rss.xml
+    category: أخبار عالمية
