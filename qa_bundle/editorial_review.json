@@ -1,0 +1,880 @@
+{
+  "status": "ready_for_production",
+  "accepted_count": 6,
+  "rejected_count": 21,
+  "warning_count": 0,
+  "human_approval_required": false,
+  "fact_checking": "verified",
+  "accepted": [
+    {
+      "id": "bb6163f0622a",
+      "title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+      "link": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "published": "Tue, 01 Dec 2026 11:23:18 GMT",
+      "summary": "Euro zone inflation slowed to 3.7% in November from 4% in October, below economists’ expectations of 3.9%, as core and services inflation also eased.\n\nEnergy inflation remained high at 18.1%, while markets still priced in around a 96% chance of an ECB rate hike in December.\n\nMHA’s Joe Nellis called the slowdown a “lull” and said winter energy bills could keep pressure on inflation, with the outlook dependent on energy prices.\n\nInflation in the euro area eased to 3.7% in November from 4% in October, statistics agency Eurostat said Tuesday.\n\nEconomists polled by Reuters expected a print of 3.9%, after headline price rises in the 21-nation bloc hit the highest level in three years last month.\n\nEurope has been hit hard by an energy price shock tied to the Iran war and the Russia-Ukraine war, which have exacerbated a global squeeze on refining capacity. Soaring energy costs have led the European Central Bank to raise interest rates twice so far this year, in June and September, taking its key rate from 2% to 2.5%.\n\nEnergy price inflation moderated slightly in November from October's 21%, but remained historically high at 18.1%.\n\nMoney markets continued to price in around a 96% probability of another ECB hike in December shortly after the print.\n\nThe ECB said at its October meeting that it did not currently see price pressures translating into underlying inflation in areas such as wages, though it flagged a higher risk of stronger inflation and lower economic growth.\n\nCore inflation, which strips out energy, food, alcohol, and tobacco, dipped to 2.4% in November from 2.6% in October. Inflation in the services sector fell to 3.1% from 3.3%.\n\nPrice pressures diverged across the euro zone, with Bulgaria and Belgium at the top end with headline rates of 6% and 5.1%, respectively.",
+      "source": "CNBC - Economy",
+      "category": "اقتصاد عالمي",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "rss_summary": "Europe has been hit hard by an energy price shock tied to the Iran war and the ongoing Russia-Ukraine war.",
+      "summary_source": "original_publisher_article",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://europeanbusinessmagazine.com/eurozone-inflation-hits-4",
+          "title": "Eurozone Inflation Rises to 4% as ECB Eyes Rate Hikes",
+          "domain": "europeanbusinessmagazine.com"
+        },
+        {
+          "url": "https://theins.press/en/economics/299827",
+          "title": "No easy heat: Europe heads into the upcoming winter with decade-low reserves and gas prices at their highest level since 2022 — The Insider in English",
+          "domain": "theins.press"
+        },
+        {
+          "url": "https://www.bloomberg.com/graphics/2026-europe-energy-woes",
+          "title": "Gas Prices, Diesel Costs, LNG Import Ban Leave Europe Facing Energy Crisis",
+          "domain": "bloomberg.com"
+        }
+      ],
+      "source_url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "plan": {
+        "headline_ar": "انخفاض التضخم في منطقة اليورو إلى 3.7%",
+        "narration_ar": "انخفضت معدلات التضخم في منطقة اليورو إلى 3.7% في نوفمبر، مقابل 4% في أكتوبر، وهو أقل من توقعات الخبراء البالغة 3.9%. انخفض التضخم الأساسي إلى 2.4% من 2.6%، بينما انخفض التضخم في قطاع الخدمات إلى 3.1% من 3.3%. ما زالت أسعار الطاقة مرتفعة عند 18.1%، مع احتمال 96% لرفع سعر الفائدة من قبل البنك المركزي الأوروبي في ديسمبر. أشار البنك إلى أن الضغوط السعرية لا تزال مرتفعة، مع مخاطر أعلى على التضخم والنمو الاقتصادي.",
+        "why_it_matters_ar": "يؤثر ارتفاع أسعار الطاقة على تكاليف المعيشة وتضخم الأسعار في الدول الأعضاء.",
+        "short_hook_ar": "انخفضت التضخم في منطقة اليورو إلى 3.7% في نوفمبر",
+        "short_body_ar": "انخفض التضخم الأساسي إلى 2.4%، بينما ارتفعت احتمالية رفع سعر الفائدة إلى 96%، مع استمرار أسعار الطاقة عند 18.1%. البنك المركزي الأوروبي قد رفع سعره الأساسي مرتين هذا العام، من 2% إلى 2.5% في العام",
+        "key_number_ar": "3.7%",
+        "hashtags": [
+          "التضخم",
+          "الاقتصاد",
+          "البنوك_المركزية"
+        ]
+      }
+    },
+    {
+      "id": "cee7a0541081",
+      "title": "Elon Musk Says He’ll Give Every Child in America a SpaceX Share. 5 Ways to Give a Grandchild Stock This Christmas - Money Talks News",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdUVuemlMN3RrNFNaQkYxS2lZYTF4SUFNck9YeFJYZnNGUFE5Sk9xeGdFaUZrcm1nc0Z4Y2NVa2NwazMxT0dCSnJxRDRuZ2ZhRjFLVlQ3Y09Jd2xfMzNoMURtbVpxSUZtNTRVdEJiVmcwaHBhNXJwZENaU3ZiUHdJYWwydS1zVEduRGNFTnpFMG00cEFRT1JoQXc0d1o4Zzl6dHdSc2g5T2ZNdXYwZy1Mc1Q1U1N0VHZpcS0xWm96VExya1V2a1RhMk1meGNCM3p5a09NLXBTNHM?oc=5",
+      "published": "Tue, 01 Dec 2026 11:00:25 GMT",
+      "summary": "Elon Musk Says He’ll Give Every Child in America a SpaceX Share. 5 Ways to Give a Grandchild Stock This Christmas &nbsp;&nbsp; Money Talks News",
+      "source": "Google News - Elon Musk",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://tavily.com/knowledge/company/Cw6UPk1xuwpG",
+          "title": "SpaceX",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/kBpIs7eYpLwF",
+          "title": "Educating Every Child in America",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/AnnfFFPITYfL",
+          "title": "Money Talks News",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdUVuemlMN3RrNFNaQkYxS2lZYTF4SUFNck9YeFJYZnNGUFE5Sk9xeGdFaUZrcm1nc0Z4Y2NVa2NwazMxT0dCSnJxRDRuZ2ZhRjFLVlQ3Y09Jd2xfMzNoMURtbVpxSUZtNTRVdEJiVmcwaHBhNXJwZENaU3ZiUHdJYWwydS1zVEduRGNFTnpFMG00cEFRT1JoQXc0d1o4Zzl6dHdSc2g5T2ZNdXYwZy1Mc1Q1U1N0VHZpcS0xWm96VExya1V2a1RhMk1meGNCM3p5a09NLXBTNHM?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "id": "dc0d75a6b522",
+      "title": "Elon Musk’s Tesla and SpaceX Near Historic $3 Trillion All-Stock Merger - WSJ",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNHFFb2NxaFFqZ2J2WkJ3ZGluNV9zOExzbW4tTHJrbENEVUNMX1dCUi1kQjJuNjJMLXl4TldFUFpyVUVJOGVZdGk0S0VON1NaZFBNSG9MN3dLYzd3a010WElZMXVrUEw2amxUV1FkMkNSM2FmYWhLUDhKVWszT2piWFFmdnlNMjZHazJjeUtnaHhXY2NScEU5YmwxeVp0Z3JaeGliR3BqcFh4d2lLNHFXQlB6ei14TDJrUE81S3J3?oc=5",
+      "published": "Tue, 01 Dec 2026 10:39:24 GMT",
+      "summary": "Elon Musk’s Tesla and SpaceX Near Historic $3 Trillion All-Stock Merger &nbsp;&nbsp; WSJ",
+      "source": "Google News - Elon Musk",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://tavily.com/knowledge/company/Cw6UPk1xuwpG",
+          "title": "SpaceX",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/jhbNmWAZiXj6",
+          "title": "Tesla",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNHFFb2NxaFFqZ2J2WkJ3ZGluNV9zOExzbW4tTHJrbENEVUNMX1dCUi1kQjJuNjJMLXl4TldFUFpyVUVJOGVZdGk0S0VON1NaZFBNSG9MN3dLYzd3a010WElZMXVrUEw2amxUV1FkMkNSM2FmYWhLUDhKVWszT2piWFFmdnlNMjZHazJjeUtnaHhXY2NScEU5YmwxeVp0Z3JaeGliR3BqcFh4d2lLNHFXQlB6ei14TDJrUE81S3J3?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "id": "237d672c0fb7",
+      "title": "الرقابة المالية: 17.15 تريليون في السوق الثانوي.. وضوابط جديدة على التمويل",
+      "link": "https://www.youm7.com/story/2026/12/1/الرقابة-المالية-17-15-تريليون-في-السوق-الثانوي-وضوابط-جديدة/7639084",
+      "published": "الثلاثاء، 01 ديسمبر 2026 12:30 م",
+      "summary": "أكد الدكتور إسلام عزام، رئيس الهيئة العامة للرقابة المالية، أن حماية حقوق المتعاملين وتوسيع الشمول المالي يمثلان الركيزتين الأساسيتين للقرارات التنظيمية والرقابية. المصدر:اليوم السابع الرقابة المالية: 17.15 تريليون في السوق الثانوي.. وضوابط جديدة على التمويل",
+      "source": "Youm7 - Economy",
+      "category": "اقتصاد مصر",
+      "trend_matches": [
+        {
+          "query": "رئيس",
+          "country": "Egypt",
+          "source": "Google Trends - Egypt",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+          "title": "Youm7 - اليوم السابع",
+          "domain": "tavily.com"
+        }
+      ],
+      "plan": {
+        "headline_ar": "الرقابة المالية: 17.15 تريليون في السوق الثانوي.. وضوابط جديدة على التمويل",
+        "narration_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر. لم تتوفر تفاصيل إضافية في المصدر.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": "الرقابة المالية: 17.15 تريليون في السوق الثانوي.. وضوابط جديدة على التمويل",
+        "short_body_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر.",
+        "key_number_ar": "17.15",
+        "hashtags": [],
+        "thin": true
+      }
+    },
+    {
+      "id": "25fafa62f8cb",
+      "title": "OpenAI Superintelligence Pledge Cites 'Competitive Cost' of 11-Day Pause; Anthropic Delays Six Weeks - Tech Times",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQc2JBOFdJMXlPeHNDV0c2bmRJdXZLNXhPcDl5WUE3R3dOY3lkcGNtQ1BiVVJ6UVUyWnhrelExeldma0E1TjVub1B2Y0Z2TDh3ZjNkcW5COFE0RjluaFB1eUlkRUF1MFpycTIxMThZbjFTQzVyd2hIWGlLcUdOM2phbFF4d01rX3hrNW9nWUlNdW9zQjhrNE55MjV0M3RHTWNpNkVsczBHMXBiOEo0aXdlQkxpQ0ZXYl9weDA1NnVjUHl0SUJTYlhTV2w1Mi1wd3hYdjdOTFhrZkVMWnpTcVQxV3dwdw?oc=5",
+      "published": "Tue, 01 Dec 2026 11:15:26 GMT",
+      "summary": "OpenAI Superintelligence Pledge Cites 'Competitive Cost' of 11-Day Pause; Anthropic Delays Six Weeks &nbsp;&nbsp; Tech Times",
+      "source": "Google News - Sam Altman",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "تطور تقني مرتبط بشخصية أو قطاع مؤثر وله أثر تجاري أو سوقي مذكور في الملخص",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://dealroom.co/news/177298-openai-proposes-capability-limits-to-keep-humans-in-control-of-superinte",
+          "title": "OpenAI proposes capability limits to keep humans in control of superintelligence | Dealroom News",
+          "domain": "dealroom.co"
+        },
+        {
+          "url": "https://www.techmeme.com?full=t",
+          "title": "Techmeme",
+          "domain": "techmeme.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/49NlR6zHvu8c",
+          "title": "Anthropic",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+          "title": "OpenAI",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/glr0Uw7Djnmk",
+          "title": "Tech Times",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://www.reuters.com/business/media-telecom/democrats-planning-flood-ai-bills-when-they-take-control-congress-2026-11-06",
+          "title": "Democrats planning flood of AI bills when they take control ...",
+          "domain": "reuters.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQc2JBOFdJMXlPeHNDV0c2bmRJdXZLNXhPcDl5WUE3R3dOY3lkcGNtQ1BiVVJ6UVUyWnhrelExeldma0E1TjVub1B2Y0Z2TDh3ZjNkcW5COFE0RjluaFB1eUlkRUF1MFpycTIxMThZbjFTQzVyd2hIWGlLcUdOM2phbFF4d01rX3hrNW9nWUlNdW9zQjhrNE55MjV0M3RHTWNpNkVsczBHMXBiOEo0aXdlQkxpQ0ZXYl9weDA1NnVjUHl0SUJTYlhTV2w1Mi1wd3hYdjdOTFhrZkVMWnpTcVQxV3dwdw?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "id": "567a29a1e355",
+      "title": "History Has Vindicated Warren Buffett's Investment Approach. These Buffett Stocks Should Hold Investors in Good Stead Even if the Market Keeps Falling. - The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNZkMxQWhSVGJZaEZvZEl0TmdkeGNudE5EXzh6Q2RHMHYzaWZON1N1clhQR0JoZmc2dHZuajJOU21VRks1elUzVk5WQlhQOEpFLTdFdGZvRGd1TkdMNnNnR0tzZmhlSnpYb2J6RmgwazZ0a3E2TGh5bmFyLWVFTlFVa013aVdtTkRnNGdoRVhBOHdFMFZ3b2dUWUNVZXdUSDlrdmpBeWhPY0c2M3lTcEFpOXpEN1Z1NFJWNmVGTzhuejIzUXN4d3BwbF96aGJxZl81bHZ1dUx2ZURpTktkZ25lY0FQZ1B6NDZQWmxsSnJRVDdQZGktUnJqTDVVdlphOWRMVFdqVHZNUnVwZlQyU3dBNkdjbEhqaC00RmVONDdISDVPdk9XeXdHZXJYTzI3aDVkWFdLOW5FZThhc2hiQ25yNzJCWjlzQ1VLUS1mYngxNTU0UlZweGNz?oc=5",
+      "published": "Tue, 01 Dec 2026 11:11:41 GMT",
+      "summary": "History Has Vindicated Warren Buffett's Investment Approach. These Buffett Stocks Should Hold Investors in Good Stead Even if the Market Keeps Falling. &nbsp;&nbsp; The Globe and Mail",
+      "source": "Google News - Warren Buffett",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.theglobeandmail.com/investing/markets/stocks/NVDA-Q/pressreleases/9072136/history-has-vindicated-warren-buffett-s-investment-approach-these-buffett-stocks-should-hold-investors-in-good-stead-even-if-the-market-keeps-falling",
+          "title": "History Has Vindicated Warren Buffett's Investment ...",
+          "domain": "theglobeandmail.com"
+        },
+        {
+          "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-unwavering-conclusion-4-103800845.html",
+          "title": "Warren Buffett's \"Unwavering Conclusion\" Is 4 Words Long. It's His Answer to Stock Market Scares.",
+          "domain": "yahoo.com"
+        },
+        {
+          "url": "https://www.theglobeandmail.com/investing/markets/markets-news/Motley%20Fool/9068206/if-a-stock-market-crash-is-coming-warren-buffett-says-this-is-the-mistake-to-avoid",
+          "title": "If a Stock Market Crash Is Coming, Warren Buffett Says ...",
+          "domain": "theglobeandmail.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/cXDKkYTUYSqU",
+          "title": "The Globe and Mail",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNZkMxQWhSVGJZaEZvZEl0TmdkeGNudE5EXzh6Q2RHMHYzaWZON1N1clhQR0JoZmc2dHZuajJOU21VRks1elUzVk5WQlhQOEpFLTdFdGZvRGd1TkdMNnNnR0tzZmhlSnpYb2J6RmgwazZ0a3E2TGh5bmFyLWVFTlFVa013aVdtTkRnNGdoRVhBOHdFMFZ3b2dUWUNVZXdUSDlrdmpBeWhPY0c2M3lTcEFpOXpEN1Z1NFJWNmVGTzhuejIzUXN4d3BwbF96aGJxZl81bHZ1dUx2ZURpTktkZ25lY0FQZ1B6NDZQWmxsSnJRVDdQZGktUnJqTDVVdlphOWRMVFdqVHZNUnVwZlQyU3dBNkdjbEhqaC00RmVONDdISDVPdk9XeXdHZXJYTzI3aDVkWFdLOW5FZThhc2hiQ25yNzJCWjlzQ1VLUS1mYngxNTU0UlZweGNz?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "60d8a3514105",
+      "title": "NVIDIA's 'Kyber Galaxy' GPUs Are Designed For Elon Musk's Orbiting AI Data Centers - Engadget",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "3b160dd8cf06",
+      "title": "Elon Musk Says SpaceX Declined Eminent Domain, 'Pressure Tactics' to Buy Texas Homes for Starship Facilit - Benzinga",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "e45027804183",
+      "title": "One roof for Elon Musk’s empire, and a bailout for Tesla shareholders - Fortune",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "e7554e354c55",
+      "title": "Elon Musk moves closer to consolidating his AI business empire - Yahoo Finance",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "e5aa37876dce",
+      "title": "Elon Musk Says SpaceX’s Starbase AI Supercomputer Could Require 8–10 GW of Power, More Than Double Earlie - Benzinga",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "20d8553cedef",
+      "title": "Elon Musk’s SPCX Cut From Trump’s $185 Billion ‘Golden Dome’ Missile Shield Software Race After Failing P - Benzinga",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "332fa8f4e7fa",
+      "title": "Cross-party bickering precedes Nvidia CEO Jensen Huang's interview on the Hill - ABC News - Breaking News, Latest News and Videos",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "50878e9f18f0",
+      "title": "This is how much Elon Musk could receive in a SpaceX-Tesla merger - Investing.com",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "6ffd521d2a35",
+      "title": "A $4 trillion SpaceX-Tesla merger looms—with choreography to sidestep Elon Musk’s influence - Fortune",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "afd9736b4873",
+      "title": "رئيس أونروا لـ\"بي بي سي: الحكومة الإسرائيلية الجديدة تمثّل فرصة لإعادة ضبط الأمور",
+      "source": "BBC Arabic",
+      "reasons": [
+        "عنوان سياسي عام؛ الإشارة الاقتصادية غير كافية لتصنيفه خبراً مالياً"
+      ]
+    },
+    {
+      "id": "24823f20314b",
+      "title": "Where does ‘Chinese Warren Buffett’ Li Lu’s Himalaya Capital invest its $3.8B? - FlipItMoney",
+      "source": "Google News - Warren Buffett",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "c7eebb67add3",
+      "title": "Thousands flee to Burundi as Kabila-led rebels advance in DR Congo",
+      "source": "BBC News - World",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "4f63d93ce1b7",
+      "title": "Who is Bassam al-Hassan, the Syrian general arrested in Lebanon?",
+      "source": "Al Jazeera English",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "a66d7828f9e5",
+      "title": "Jon Stewart uses tiny model to illustrate 'utterly absurd framing' of Jensen Huang Nvidia scandal - Mashable",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "e63063a586c8",
+      "title": "Insiders Are Loading Up on Their Companies’ Shares",
+      "source": "Bloomberg - Markets",
+      "reasons": [
+        "الكلمة المالية في العنوان غامضة أو مستخدمة بمعنى آخر؛ الملخص لا يدعم صلة اقتصادية"
+      ]
+    },
+    {
+      "id": "a1b555b1c051",
+      "title": "The questions Jensen Huang will face - Punchbowl News",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "be51ef5dcbfe",
+      "title": "Los Angeles braces for 'life-threatening' storms and flash floods",
+      "source": "BBC News - World",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "650c37ce552c",
+      "title": "The looming threat hanging over SpaceX's dreams of galactic domination - Business Insider",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "f5b988f6742b",
+      "title": "Why is North Korea’s Kim Jong Un visiting China now?",
+      "source": "Al Jazeera English",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "297660f1f811",
+      "title": "French mother sentenced to 16 years for role as IS propagandist",
+      "source": "BBC News - World",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "9504afebe626",
+      "title": "Russian daytime attacks kill four people in Ukraine’s capital, Kyiv",
+      "source": "Al Jazeera English",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    }
+  ],
+  "warnings": [],
+  "reviewed_at": "2026-12-01T11:40:15.976523+00:00",
+  "source_evidence": [
+    {
+      "story_id": "cee7a0541081",
+      "source_name": "Google News - Elon Musk",
+      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdUVuemlMN3RrNFNaQkYxS2lZYTF4SUFNck9YeFJYZnNGUFE5Sk9xeGdFaUZrcm1nc0Z4Y2NVa2NwazMxT0dCSnJxRDRuZ2ZhRjFLVlQ3Y09Jd2xfMzNoMURtbVpxSUZtNTRVdEJiVmcwaHBhNXJwZENaU3ZiUHdJYWwydS1zVEduRGNFTnpFMG00cEFRT1JoQXc0d1o4Zzl6dHdSc2g5T2ZNdXYwZy1Mc1Q1U1N0VHZpcS0xWm96VExya1V2a1RhMk1meGNCM3p5a09NLXBTNHM?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdUVuemlMN3RrNFNaQkYxS2lZYTF4SUFNck9YeFJYZnNGUFE5Sk9xeGdFaUZrcm1nc0Z4Y2NVa2NwazMxT0dCSnJxRDRuZ2ZhRjFLVlQ3Y09Jd2xfMzNoMURtbVpxSUZtNTRVdEJiVmcwaHBhNXJwZENaU3ZiUHdJYWwydS1zVEduRGNFTnpFMG00cEFRT1JoQXc0d1o4Zzl6dHdSc2g5T2ZNdXYwZy1Mc1Q1U1N0VHZpcS0xWm96VExya1V2a1RhMk1meGNCM3p5a09NLXBTNHM?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T11:40:15.978529+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    },
+    {
+      "story_id": "dc0d75a6b522",
+      "source_name": "Google News - Elon Musk",
+      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNHFFb2NxaFFqZ2J2WkJ3ZGluNV9zOExzbW4tTHJrbENEVUNMX1dCUi1kQjJuNjJMLXl4TldFUFpyVUVJOGVZdGk0S0VON1NaZFBNSG9MN3dLYzd3a010WElZMXVrUEw2amxUV1FkMkNSM2FmYWhLUDhKVWszT2piWFFmdnlNMjZHazJjeUtnaHhXY2NScEU5YmwxeVp0Z3JaeGliR3BqcFh4d2lLNHFXQlB6ei14TDJrUE81S3J3?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNHFFb2NxaFFqZ2J2WkJ3ZGluNV9zOExzbW4tTHJrbENEVUNMX1dCUi1kQjJuNjJMLXl4TldFUFpyVUVJOGVZdGk0S0VON1NaZFBNSG9MN3dLYzd3a010WElZMXVrUEw2amxUV1FkMkNSM2FmYWhLUDhKVWszT2piWFFmdnlNMjZHazJjeUtnaHhXY2NScEU5YmwxeVp0Z3JaeGliR3BqcFh4d2lLNHFXQlB6ei14TDJrUE81S3J3?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T11:40:15.978797+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    },
+    {
+      "story_id": "237d672c0fb7",
+      "source_name": "Youm7 - Economy",
+      "source_url": "https://www.youm7.com/story/2026/12/1/الرقابة-المالية-17-15-تريليون-في-السوق-الثانوي-وضوابط-جديدة/7639084",
+      "status": "unavailable",
+      "evidence_level": "unavailable",
+      "article_text": "",
+      "extracted_chars": 0,
+      "warnings": [
+        "فشل جمع دليل المصدر (UnicodeEncodeError)."
+      ]
+    },
+    {
+      "story_id": "bb6163f0622a",
+      "source_name": "CNBC - Economy",
+      "source_url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "final_url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "publisher_domain": "www.cnbc.com",
+      "fetched_at": "2026-12-01T11:40:15.979867+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+      "meta_description": "Europe has been hit hard by an energy price shock tied to the Iran war and the ongoing Russia-Ukraine war.",
+      "article_text": "Euro zone inflation slowed to 3.7% in November from 4% in October, below economists’ expectations of 3.9%, as core and services inflation also eased.\n\nEnergy inflation remained high at 18.1%, while markets still priced in around a 96% chance of an ECB rate hike in December.\n\nMHA’s Joe Nellis called the slowdown a “lull” and said winter energy bills could keep pressure on inflation, with the outlook dependent on energy prices.\n\nInflation in the euro area eased to 3.7% in November from 4% in October, statistics agency Eurostat said Tuesday.\n\nEconomists polled by Reuters expected a print of 3.9%, after headline price rises in the 21-nation bloc hit the highest level in three years last month.\n\nEurope has been hit hard by an energy price shock tied to the Iran war and the Russia-Ukraine war, which have exacerbated a global squeeze on refining capacity. Soaring energy costs have led the European Central Bank to raise interest rates twice so far this year, in June and September, taking its key rate from 2% to 2.5%.\n\nEnergy price inflation moderated slightly in November from October's 21%, but remained historically high at 18.1%.\n\nMoney markets continued to price in around a 96% probability of another ECB hike in December shortly after the print.\n\nThe ECB said at its October meeting that it did not currently see price pressures translating into underlying inflation in areas such as wages, though it flagged a higher risk of stronger inflation and lower economic growth.\n\nCore inflation, which strips out energy, food, alcohol, and tobacco, dipped to 2.4% in November from 2.6% in October. Inflation in the services sector fell to 3.1% from 3.3%.\n\nPrice pressures diverged across the euro zone, with Bulgaria and Belgium at the top end with headline rates of 6% and 5.1%, respectively. Inflation in the bloc's biggest economy, Germany, came in at 2.7%. French inflation fell to 3.2% from 3.7% as the country grapples with an economic contraction .\n\nJoe Nellis, head of economic research at accountancy MHA, said the latest euro area figures were a \"lull in rising inflation, rather than indicative of a broader trend,\" driven by the sharp fall in oil prices in early November. Nellis cautioned that further monetary tightening would be needed as higher gas and electricity rates feed through to household bills over the winter and services inflation remains high.\n\nCrude oil prices fell sharply in November as Middle East exports recovered and analysts began to forecast a market surplus — however uncertainties remain due to ongoing regional conflicts, including Houthi attacks on Saudi Arabia.\n\n\"As 2027 approaches, the outlook for inflation across the Eurozone will directly depend on what happens next to energy costs. If oil prices fall, consumer price inflation could gradually fall back during the second half of next year,\" Nellis said, opening up the possibility of interest rate cuts in the third quarter.\n\n\"For now, the risks remain firmly on the upside.\"",
+      "extracted_chars": 2981,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "25fafa62f8cb",
+      "source_name": "Google News - Sam Altman",
+      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQc2JBOFdJMXlPeHNDV0c2bmRJdXZLNXhPcDl5WUE3R3dOY3lkcGNtQ1BiVVJ6UVUyWnhrelExeldma0E1TjVub1B2Y0Z2TDh3ZjNkcW5COFE0RjluaFB1eUlkRUF1MFpycTIxMThZbjFTQzVyd2hIWGlLcUdOM2phbFF4d01rX3hrNW9nWUlNdW9zQjhrNE55MjV0M3RHTWNpNkVsczBHMXBiOEo0aXdlQkxpQ0ZXYl9weDA1NnVjUHl0SUJTYlhTV2w1Mi1wd3hYdjdOTFhrZkVMWnpTcVQxV3dwdw?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQc2JBOFdJMXlPeHNDV0c2bmRJdXZLNXhPcDl5WUE3R3dOY3lkcGNtQ1BiVVJ6UVUyWnhrelExeldma0E1TjVub1B2Y0Z2TDh3ZjNkcW5COFE0RjluaFB1eUlkRUF1MFpycTIxMThZbjFTQzVyd2hIWGlLcUdOM2phbFF4d01rX3hrNW9nWUlNdW9zQjhrNE55MjV0M3RHTWNpNkVsczBHMXBiOEo0aXdlQkxpQ0ZXYl9weDA1NnVjUHl0SUJTYlhTV2w1Mi1wd3hYdjdOTFhrZkVMWnpTcVQxV3dwdw?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T11:40:15.985426+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    },
+    {
+      "story_id": "567a29a1e355",
+      "source_name": "Google News - Warren Buffett",
+      "source_url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNZkMxQWhSVGJZaEZvZEl0TmdkeGNudE5EXzh6Q2RHMHYzaWZON1N1clhQR0JoZmc2dHZuajJOU21VRks1elUzVk5WQlhQOEpFLTdFdGZvRGd1TkdMNnNnR0tzZmhlSnpYb2J6RmgwazZ0a3E2TGh5bmFyLWVFTlFVa013aVdtTkRnNGdoRVhBOHdFMFZ3b2dUWUNVZXdUSDlrdmpBeWhPY0c2M3lTcEFpOXpEN1Z1NFJWNmVGTzhuejIzUXN4d3BwbF96aGJxZl81bHZ1dUx2ZURpTktkZ25lY0FQZ1B6NDZQWmxsSnJRVDdQZGktUnJqTDVVdlphOWRMVFdqVHZNUnVwZlQyU3dBNkdjbEhqaC00RmVONDdISDVPdk9XeXdHZXJYTzI3aDVkWFdLOW5FZThhc2hiQ25yNzJCWjlzQ1VLUS1mYngxNTU0UlZweGNz?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNZkMxQWhSVGJZaEZvZEl0TmdkeGNudE5EXzh6Q2RHMHYzaWZON1N1clhQR0JoZmc2dHZuajJOU21VRks1elUzVk5WQlhQOEpFLTdFdGZvRGd1TkdMNnNnR0tzZmhlSnpYb2J6RmgwazZ0a3E2TGh5bmFyLWVFTlFVa013aVdtTkRnNGdoRVhBOHdFMFZ3b2dUWUNVZXdUSDlrdmpBeWhPY0c2M3lTcEFpOXpEN1Z1NFJWNmVGTzhuejIzUXN4d3BwbF96aGJxZl81bHZ1dUx2ZURpTktkZ25lY0FQZ1B6NDZQWmxsSnJRVDdQZGktUnJqTDVVdlphOWRMVFdqVHZNUnVwZlQyU3dBNkdjbEhqaC00RmVONDdISDVPdk9XeXdHZXJYTzI3aDVkWFdLOW5FZThhc2hiQ25yNzJCWjlzQ1VLUS1mYngxNTU0UlZweGNz?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T11:40:16.311262+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    }
+  ],
+  "source_evidence_summary": {
+    "total": 6,
+    "readable": 1,
+    "partial": 0,
+    "thin": 4,
+    "unavailable": 1,
+    "meaning": "إتاحة النص الأصلي لا تعني اكتمال التحقق من الوقائع."
+  },
+  "deferred_verified_stories": [],
+  "deferred_verified_count": 0,
+  "fact_check_report": {
+    "status": "partial",
+    "verified_count": 1,
+    "rejected_count": 5,
+    "results": [
+      {
+        "story_id": "bb6163f0622a",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article’s claim that euro‑zone inflation has eased from a three‑year high is not substantiated by the available sources, which instead report inflation rising to a three‑year high of 4% in October 2026. The statement that Europe is suffering an energy‑price shock linked to the Iran war and the Russia‑Ukraine war is supported by Bloomberg reporting on soaring gas prices and a massive increase in Europe’s energy import bill since the Iran conflict began. The suggestion that another ECB rate hike is imminent lacks confirmation from a recognized news outlet.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "ظهرت اختلافات جوهرية بين المصادر.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Eurozone inflation has eased from its three‑year high.",
+            "verdict": "uncertain",
+            "explanation": "The sources provided show inflation rising to 4% in October 2026, a three‑year high, but do not contain data indicating a subsequent decline, so the easing claim cannot be verified.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "A further European Central Bank rate hike is expected.",
+            "verdict": "uncertain",
+            "explanation": "While Bloomberg notes that the ECB has already raised rates twice this year, the sources do not contain a trusted outlet confirming an upcoming rate hike, leaving the claim unverified.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "Europe has been hit hard by an energy‑price shock tied to the Iran war and the ongoing Russia‑Ukraine war.",
+            "verdict": "supported",
+            "explanation": "Bloomberg reports that natural‑gas prices have surged to over €100/MWh since the Iran war began and that Europe’s energy import bill has risen by more than €127 billion, confirming a severe energy‑price shock linked to the Iran conflict and the broader war context.",
+            "evidence_urls": [
+              "https://www.bloomberg.com/graphics/2026-europe-energy-woes"
+            ],
+            "independent_domains": [
+              "bloomberg.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://europeanbusinessmagazine.com/eurozone-inflation-hits-4",
+            "title": "Eurozone Inflation Rises to 4% as ECB Eyes Rate Hikes",
+            "domain": "europeanbusinessmagazine.com"
+          },
+          {
+            "url": "https://theins.press/en/economics/299827",
+            "title": "No easy heat: Europe heads into the upcoming winter with decade-low reserves and gas prices at their highest level since 2022 — The Insider in English",
+            "domain": "theins.press"
+          },
+          {
+            "url": "https://www.bloomberg.com/graphics/2026-europe-energy-woes",
+            "title": "Gas Prices, Diesel Costs, LNG Import Ban Leave Europe Facing Energy Crisis",
+            "domain": "bloomberg.com"
+          }
+        ],
+        "checked_at": "2026-12-01T11:40:26.320077+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "cee7a0541081",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "No independent source confirms that Elon Musk announced plans to give every child in America a SpaceX share. The available search results provide company profiles and unrelated information but do not support the claim.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Elon Musk says he’ll give every child in America a SpaceX share.",
+            "verdict": "uncertain",
+            "explanation": "None of the provided search results contain any statement or evidence that Elon Musk has announced such a plan. The SpaceX company profile does not mention any distribution of shares to children, and the other results are unrelated. Therefore, the claim cannot be verified with the available evidence.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tavily.com/knowledge/company/Cw6UPk1xuwpG",
+            "title": "SpaceX",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/kBpIs7eYpLwF",
+            "title": "Educating Every Child in America",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/AnnfFFPITYfL",
+            "title": "Money Talks News",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T11:41:33.309502+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "dc0d75a6b522",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The provided data does not contain any independent evidence supporting the claim that Tesla and SpaceX are approaching a $3 trillion all-stock merger.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Tesla and SpaceX are near a $3 trillion all-stock merger.",
+            "verdict": "uncertain",
+            "explanation": "No independent source was found confirming the merger or its valuation.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tavily.com/knowledge/company/Cw6UPk1xuwpG",
+            "title": "SpaceX",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/jhbNmWAZiXj6",
+            "title": "Tesla",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T11:42:38.281499+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "237d672c0fb7",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "No independent source was found to verify the statement attributed to Dr. Islam Ezzam regarding the two main pillars of regulatory decisions.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Dr. Islam Ezzam, Chairman of the General Authority for Financial Supervision, stated that protecting the rights of customers and expanding financial inclusion are the two main pillars of regulatory decisions.",
+            "verdict": "uncertain",
+            "explanation": "The search results provided only a company profile of Youm7 and do not contain any reference to Dr. Ezzam’s statement. No independent source corroborates the claim.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+            "title": "Youm7 - اليوم السابع",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T11:43:44.399743+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "25fafa62f8cb",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The Dealroom article confirms that OpenAI paused training and evaluation of its most capable models in September for safety and security work, citing a real competitive cost, but it does not specify an 11‑day duration. It also confirms that Anthropic delayed pretraining its next model by at least six weeks. Thus, the claim about a six‑week delay is supported, while the claim about an 11‑day pause lacks sufficient evidence.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "OpenAI paused training and evaluation of its most capable models for 11 days in September due to competitive cost.",
+            "verdict": "uncertain",
+            "explanation": "Dealroom reports that OpenAI paused training and evaluation in September for safety and security work, noting a real competitive cost, but does not mention an 11‑day duration.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "Anthropic delayed pretraining its next model by at least six weeks.",
+            "verdict": "supported",
+            "explanation": "Dealroom states that Anthropic had delayed pretraining its next model by at least six weeks.",
+            "evidence_urls": [
+              "https://dealroom.co/news/177298-openai-proposes-capability-limits-to-keep-humans-in-control-of-superinte"
+            ],
+            "independent_domains": [
+              "dealroom.co"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://dealroom.co/news/177298-openai-proposes-capability-limits-to-keep-humans-in-control-of-superinte",
+            "title": "OpenAI proposes capability limits to keep humans in control of superintelligence | Dealroom News",
+            "domain": "dealroom.co"
+          },
+          {
+            "url": "https://www.techmeme.com?full=t",
+            "title": "Techmeme",
+            "domain": "techmeme.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/49NlR6zHvu8c",
+            "title": "Anthropic",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/glr0Uw7Djnmk",
+            "title": "Tech Times",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/media-telecom/democrats-planning-flood-ai-bills-when-they-take-control-congress-2026-11-06",
+            "title": "Democrats planning flood of AI bills when they take control ...",
+            "domain": "reuters.com"
+          }
+        ],
+        "checked_at": "2026-12-01T11:44:50.563305+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "567a29a1e355",
+        "status": "verified",
+        "verified": true,
+        "summary": "The article asserts that Warren Buffett’s investment approach has historically outperformed the market and that specific Buffett‑owned stocks will remain resilient even in falling markets. Independent coverage confirms Buffett’s long‑term performance, his education under Benjamin Graham, and his use of the maxim “Never bet against America.” No evidence was found to support the specific stock list claim, but the core performance claims are verified.",
+        "single_source": null,
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "Warren Buffett’s investment approach has historically outperformed the S&P 500, delivering an average annual return of 19% over 60 years.",
+            "verdict": "supported",
+            "explanation": "The Yahoo article states that Berkshire Hathaway’s average annual return over 60 years was 19%, compared with the S&P 500’s 10% average over the same period.",
+            "evidence_urls": [
+              "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-unwavering-conclusion-4-103800845.html"
+            ],
+            "independent_domains": [
+              "yahoo.com"
+            ]
+          },
+          {
+            "claim": "Warren Buffett studied under Benjamin Graham and applied value‑investing principles.",
+            "verdict": "supported",
+            "explanation": "The Yahoo article notes that Buffett was taught by Benjamin Graham and used those lessons to build Berkshire Hathaway.",
+            "evidence_urls": [
+              "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-unwavering-conclusion-4-103800845.html"
+            ],
+            "independent_domains": [
+              "yahoo.com"
+            ]
+          },
+          {
+            "claim": "Warren Buffett’s investment philosophy includes the maxim “Never bet against America.”",
+            "verdict": "supported",
+            "explanation": "The Yahoo article cites Buffett’s 2020 shareholder letter where he states the maxim “Never bet against America.”",
+            "evidence_urls": [
+              "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-unwavering-conclusion-4-103800845.html"
+            ],
+            "independent_domains": [
+              "yahoo.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.theglobeandmail.com/investing/markets/stocks/NVDA-Q/pressreleases/9072136/history-has-vindicated-warren-buffett-s-investment-approach-these-buffett-stocks-should-hold-investors-in-good-stead-even-if-the-market-keeps-falling",
+            "title": "History Has Vindicated Warren Buffett's Investment ...",
+            "domain": "theglobeandmail.com"
+          },
+          {
+            "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-unwavering-conclusion-4-103800845.html",
+            "title": "Warren Buffett's \"Unwavering Conclusion\" Is 4 Words Long. It's His Answer to Stock Market Scares.",
+            "domain": "yahoo.com"
+          },
+          {
+            "url": "https://www.theglobeandmail.com/investing/markets/markets-news/Motley%20Fool/9068206/if-a-stock-market-crash-is-coming-warren-buffett-says-this-is-the-mistake-to-avoid",
+            "title": "If a Stock Market Crash Is Coming, Warren Buffett Says ...",
+            "domain": "theglobeandmail.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/cXDKkYTUYSqU",
+            "title": "The Globe and Mail",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T11:45:58.465161+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      }
+    ],
+    "model": "openai/gpt-oss-120b",
+    "method": "groq_tavily_search",
+    "provider": "groq_tavily",
+    "checked_at": "2026-12-01T11:45:58.465341+00:00"
+  },
+  "voice_source": "neural_tts",
+  "presenter_source": "none",
+  "broll_source": "pexels",
+  "publication_review": "private_owner_review_pending"
+}
