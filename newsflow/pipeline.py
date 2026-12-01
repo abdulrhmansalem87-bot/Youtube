@@ -1105,7 +1105,8 @@ def _private_review_passable(result):
 def attribution_prefix(story):
     src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
     if isinstance(src, dict) and src.get("name"):
-        return f"وفقاً لـ {src['name']}، "
+        from newsflow.scriptwriter import PUBLISHER_ALIASES
+        return f"وفقاً لـ {PUBLISHER_ALIASES.get(str(src['name']).strip(), src['name'])}، "
     if isinstance(story.get("plan"), dict) and story["plan"].get("thin"):
         return ""  # the thin narration already names the publisher
     from newsflow.scriptwriter import publisher_name
