@@ -56,6 +56,7 @@ jobs:
         env:
           NEWSFLOW_CHANNEL: bytewatch
           YOUTUBE_EXPECTED_CHANNEL_TITLE: ByteWatch
+          YOUTUBE_EXPECTED_CHANNEL_ID: "UC1mu2hpYay3zg8BrhcfPnOQ"
           NEWSFLOW_MAX_STORIES: "4"
           NEWSFLOW_BROLL_CACHE_DIR: output/broll-cache
           NEWSFLOW_FACT_CHECK_ENABLED: "true"
