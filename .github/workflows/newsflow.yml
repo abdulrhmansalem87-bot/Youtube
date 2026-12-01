@@ -216,6 +216,7 @@ jobs:
           NEWSFLOW_EDITORIAL_APPROVED: "false"
           YOUTUBE_UPLOAD_ENABLED: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && 'true' || 'false' }}
           YOUTUBE_PRIVACY_STATUS: "private"
+          YOUTUBE_EXPECTED_CHANNEL_ID: "UCVblnk8Gg2eWhB5-6KN-RZw"
           YOUTUBE_CLIENT_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.YOUTUBE_CLIENT_ID || '' }}
           YOUTUBE_CLIENT_SECRET: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.YOUTUBE_CLIENT_SECRET || '' }}
           YOUTUBE_REFRESH_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && secrets.YOUTUBE_REFRESH_TOKEN || '' }}
