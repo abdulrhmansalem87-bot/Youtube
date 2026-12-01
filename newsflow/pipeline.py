@@ -287,7 +287,7 @@ def make_planned_script(stories):
         if count == 1:
             parts.append(body)
         elif index == 0:
-            parts.append(body)
+            parts.append(f"الخبر الأول. {body}")
         else:
             parts.append(f"الخبر {ordinal}: {plan['headline_ar']}. {body}")
     if count == 1:
@@ -490,7 +490,6 @@ def build_short_youtube_metadata(story, script):
     tag_a, tag_b = (topic_hashtags([story], 2) + list(DEFAULT_TOPIC_TAGS))[:2]
     why_line = f"ماذا يعني لك؟ {why}\n\n" if why else ""
     description = (
-        f"{title_seed}.\n"
         f"{summary}\n\n{why_line}"
         f"{attribution_note(story)}المصدر:\n1. {story.get('source', 'المصدر الأصلي')}: {original_link(story)}\n\n"
         + P["short_desc_disclaimer"] + "\n\n"
@@ -1103,7 +1102,12 @@ def _private_review_passable(result):
 
 def attribution_prefix(story):
     src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
-    return f"وفقاً لـ {src['name']}، " if isinstance(src, dict) and src.get("name") else ""
+    if isinstance(src, dict) and src.get("name"):
+        return f"وفقاً لـ {src['name']}، "
+    if isinstance(story.get("plan"), dict) and story["plan"].get("thin"):
+        return ""  # the thin narration already names the publisher
+    from newsflow.scriptwriter import publisher_name
+    return f"وفقاً لـ {publisher_name(story)}، " if story.get("source") else ""
 
 
 def attribution_note(story):
@@ -1922,7 +1926,8 @@ def main():
     if not single_long_upload:
         shorts_dir = bulletin / "shorts"
         shorts_dir.mkdir(exist_ok=True)
-        for index, story in enumerate(stories[:int(os.getenv("NEWSFLOW_SHORTS_PER_EPISODE", "2"))], start=1):
+        _short_pool = [s_ for s_ in stories if not (isinstance(s_.get("plan"), dict) and s_["plan"].get("thin"))]
+        for index, story in enumerate(_short_pool[:int(os.getenv("NEWSFLOW_SHORTS_PER_EPISODE", "2"))], start=1):
             short_script = make_short_script(story, teaser=True)  # companion Short = teaser for the long episode
             short_audio = shorts_dir / f"short-{index}.mp3"
             short_video = shorts_dir / f"short-{index}.mp4"
