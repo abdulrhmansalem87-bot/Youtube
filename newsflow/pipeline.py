@@ -1129,10 +1129,15 @@ def verify_target_channel(youtube, expected_title: str | None = None) -> str:
             "تعذر التحقق من قناة WealthRadar عبر channels.list(mine=true). "
             "لن يتم رفع أي فيديو؛ قد لا تتضمن صلاحية OAuth الحالية القراءة المطلوبة."
         ) from None
-    matches = [
-        item for item in response.get("items", [])
-        if str(item.get("snippet", {}).get("title", "")).strip().casefold() == expected
-    ]
+    expected_id = os.getenv("YOUTUBE_EXPECTED_CHANNEL_ID", "").strip()
+    if expected_id:
+        # Stricter than a title match: the display name can be rebranded, the channel ID cannot.
+        matches = [item for item in response.get("items", []) if str(item.get("id", "")) == expected_id]
+    else:
+        matches = [
+            item for item in response.get("items", [])
+            if str(item.get("snippet", {}).get("title", "")).strip().casefold() == expected
+        ]
     if len(matches) != 1 or not matches[0].get("id"):
         raise RuntimeError(
             "تعذر تأكيد قناة WealthRadar المستهدفة بشكل فريد؛ تم إيقاف الرفع."
