@@ -1,0 +1,785 @@
+{
+  "status": "ready_for_production",
+  "accepted_count": 4,
+  "rejected_count": 15,
+  "warning_count": 0,
+  "human_approval_required": false,
+  "fact_checking": "verified",
+  "accepted": [
+    {
+      "id": "68620b8042b6",
+      "title": "Elon Musk’s SpaceX to use Bloom Energy fuel cells to power Texas data centre: report - The Independent",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5",
+      "published": "Tue, 01 Dec 2026 09:23:00 GMT",
+      "summary": "Elon Musk’s SpaceX to use Bloom Energy fuel cells to power Texas data centre: report &nbsp;&nbsp; The Independent",
+      "source": "Google News - Elon Musk",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        },
+        {
+          "query": "Elon Musk",
+          "country": "Global",
+          "source": "Tavily Trend Radar (linkedin.com)",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "supported",
+      "fact_check_sources": [
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+          "title": "SpaceX (SPCX) Taps Bloom Energy (BE) to Power Texas Super-Compute Data Center - Bloomberg",
+          "domain": "bloomberg.com"
+        },
+        {
+          "url": "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30",
+          "title": "SpaceX to use Bloom fuel cells for Texas AI data center ...",
+          "domain": "reuters.com"
+        },
+        {
+          "url": "https://www.barrons.com/articles/bloom-energy-stock-spacex-ai-data-center-b7d231e8",
+          "title": "Bloom Energy Stock Soars. SpaceX Could Be Its Next Big Customer.<!-- --> - Barron's",
+          "domain": "barrons.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/O94O42RqHfe6",
+          "title": "The Independent",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    },
+    {
+      "id": "fb4379952b5b",
+      "title": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام الصادرات",
+      "link": "https://www.youm7.com/story/2026/12/1/عصام-النجار-الاعتراف-المتبادل-بشهادات-المطابقة-مع-تونس-يفتح-آفاقا/7638902",
+      "published": "الثلاثاء، 01 ديسمبر 2026 11:23 ص",
+      "summary": "أكد المهندس عصام النجار، رئيس الهيئة العامة للرقابة على الصادرات والواردات، أن منظومة الاعتراف المتبادل بشهادات المطابقة بين مصر وتونس تمثل أداة مهمة لتيسير نفاذ المنتجات الصناعية . المصدر:اليوم السابع عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام ",
+      "source": "Youm7 - Economy",
+      "category": "اقتصاد مصر",
+      "trend_matches": [
+        {
+          "query": "رئيس",
+          "country": "Egypt",
+          "source": "Google Trends - Egypt",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+          "title": "Youm7 - اليوم السابع",
+          "domain": "tavily.com"
+        }
+      ],
+      "plan": {
+        "headline_ar": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام الصادرات",
+        "narration_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر. لم تتوفر تفاصيل إضافية في المصدر.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس يفتح آفاقا جديدة أمام الصادرات",
+        "short_body_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر.",
+        "key_number_ar": "",
+        "hashtags": [],
+        "thin": true
+      }
+    },
+    {
+      "id": "cd8a522f446f",
+      "title": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+      "link": "https://www.youm7.com/story/2026/12/1/الإسكان-تطلق-منصة-وَصْلَة-AI-مدعومة-بتقنيات-الذكاء-الاصطناعي-لخدمة/7638890",
+      "published": "الثلاثاء، 01 ديسمبر 2026 11:15 ص",
+      "summary": "تنفيذًا لتكليفات فخامة الرئيس عبدالفتاح السيسي، رئيس الجمهورية، خلال \"منتدى مصر ٢٠٢٦\" بالتوسع في تطوير تطبيقات وطنية للذكاء الاصطناعي، وفي إطار توجه وزارة الإسكان والمرافق المصدر:اليوم السابع الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+      "source": "Youm7 - Economy",
+      "category": "اقتصاد مصر",
+      "trend_matches": [
+        {
+          "query": "رئيس",
+          "country": "Egypt",
+          "source": "Google Trends - Egypt",
+          "match_score": 1.0
+        }
+      ],
+      "trend_score": 1.0,
+      "relevance_reason": "عنوان الخبر يتناول موضوعاً مالياً أو اقتصادياً مباشرة",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://www.youm7.com/story/2026/12/1/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%88%D9%8E%D8%B5%D9%92%D9%84%D9%8E%D8%A9-AI-%D9%85%D8%AF%D8%B9%D9%88%D9%85%D8%A9-%D8%A8%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D8%AE%D8%AF%D9%85%D8%A9/7638890",
+          "title": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء ...",
+          "domain": "youm7.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+          "title": "Youm7 - اليوم السابع",
+          "domain": "tavily.com"
+        }
+      ],
+      "plan": {
+        "headline_ar": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+        "narration_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر. لم تتوفر تفاصيل إضافية في المصدر.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء الاصطناعي لخدمة المستثمرين",
+        "short_body_ar": "هذا ما أوردته اليوم السابع في عنوان الخبر.",
+        "key_number_ar": "",
+        "hashtags": [],
+        "thin": true
+      }
+    },
+    {
+      "id": "8f7eb97f65ab",
+      "title": "Anthropic and OpenAI are spending big to slow themselves down - Business Insider",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNU3JVUDhTWGl1cWxLUHNoUkp0MEE1cnhCY3hqUGQ0Z0d2Z3IzM0dkX1RvWmFUQ1NqVzdlci1vR3B2Q201a2FRaExPd1hQb1Q0OGJzM1lpbW1Gb3I5Y0pyODV2SVVlNko5WmhKc2V1Mzl1UVMwNmdxWHNjWEUzQjZOaENhS1RrOWRUUnllaHVZNi0wdw?oc=5",
+      "published": "Tue, 01 Dec 2026 10:00:00 GMT",
+      "summary": "Anthropic and OpenAI are spending big to slow themselves down &nbsp;&nbsp; Business Insider",
+      "source": "Google News - Sam Altman",
+      "category": "شخصيات مؤثرة",
+      "trend_matches": [],
+      "trend_score": 0.0,
+      "relevance_reason": "تطور تقني مرتبط بشخصية أو قطاع مؤثر وله أثر تجاري أو سوقي مذكور في الملخص",
+      "fact_check_status": "unverified_private_review",
+      "fact_check_sources": [
+        {
+          "url": "https://www.npr.org/2026/11/19/nx-s1-6042558/anthropic-ipo-breaks-records-100-billion",
+          "title": "AI giant Anthropic raises more than $100 billion in record-setting IPO : NPR",
+          "domain": "npr.org"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/49NlR6zHvu8c",
+          "title": "Anthropic",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+          "title": "OpenAI",
+          "domain": "tavily.com"
+        },
+        {
+          "url": "https://tavily.com/knowledge/company/wt1M1VYJXrv7",
+          "title": "Business Insider",
+          "domain": "tavily.com"
+        }
+      ],
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNU3JVUDhTWGl1cWxLUHNoUkp0MEE1cnhCY3hqUGQ0Z0d2Z3IzM0dkX1RvWmFUQ1NqVzdlci1vR3B2Q201a2FRaExPd1hQb1Q0OGJzM1lpbW1Gb3I5Y0pyODV2SVVlNko5WmhKc2V1Mzl1UVMwNmdxWHNjWEUzQjZOaENhS1RrOWRUUnllaHVZNi0wdw?oc=5&hl=ar&gl=EG&ceid=EG:ar"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "5a61f5036348",
+      "title": "أسعار الذهب اليوم في مصر الثلاثاء 1 ديسمبر 2026.. عيار 21 آخر تحديث",
+      "source": "CNN Business عربية - أسواق المال",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "ظهرت اختلافات جوهرية بين المصادر.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+        "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "bb6163f0622a",
+      "title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+      "source": "CNBC - Economy",
+      "reasons": [
+        "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+        "ظهرت اختلافات جوهرية بين المصادر.",
+        "الادعاء رقم 1 ليس مدعوماً بالكامل."
+      ],
+      "fact_check_status": "needs_review"
+    },
+    {
+      "id": "6ffd521d2a35",
+      "title": "A $4 trillion SpaceX-Tesla merger looms—with choreography to sidestep Elon Musk’s influence - Fortune",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "afd9736b4873",
+      "title": "رئيس أونروا لـ\"بي بي سي: الحكومة الإسرائيلية الجديدة تمثّل فرصة لإعادة ضبط الأمور",
+      "source": "BBC Arabic",
+      "reasons": [
+        "عنوان سياسي عام؛ الإشارة الاقتصادية غير كافية لتصنيفه خبراً مالياً"
+      ]
+    },
+    {
+      "id": "9eaced1cba08",
+      "title": "AI Encryption Claims Draw Elon Musk’s Attention — Anthropic, OpenAI Could Tap Over $50B In Cyber Defense, Says SemiAnalysis - TradingView",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "974a2a9d21ee",
+      "title": "بسبب دفاعه عن غزة.. قاض أمريكي يُجيز ترحيل باحث مؤيد للفلسطينيين",
+      "source": "Al Jazeera",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "f96085beda29",
+      "title": "علاء الزهيرى: مركز معلومات تأمينى للكشف عن السيارات التي سبق اعتبارها خسارة كلية",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "ebe8135ff720",
+      "title": "الكفاية الإنتاجية تفتتح مركزين للتدريب التطبيقي في الحاسبات والذكاء الاصطناعي",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "a8637370450e",
+      "title": "سعر الذهب اليوم في مصر.. عيار 21 يتراجع 10جنيهات والجنيه الذهب يسجل 46400 جنيه",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "قصة مكررة تقريباً لخبر مختار سابقاً"
+      ]
+    },
+    {
+      "id": "a9f35a0e8e06",
+      "title": "سعر الريال القطرى اليوم الثلاثاء 1ديسمبر 2026 في البنوك الرئيسية",
+      "source": "Youm7 - Economy",
+      "reasons": [
+        "عنوان سياسي عام؛ الإشارة الاقتصادية غير كافية لتصنيفه خبراً مالياً"
+      ]
+    },
+    {
+      "id": "cf162c625c83",
+      "title": "سعر الدولار اليوم في مصر الثلاثاء 1 ديسمبر 2026 بعد انخفاض الجنيه",
+      "source": "CNN Business عربية - أسواق المال",
+      "reasons": [
+        "قصة مكررة تقريباً لخبر مختار سابقاً"
+      ]
+    },
+    {
+      "id": "61f51f8f6ead",
+      "title": "Nvidia CEO Jensen Huang faces congressional grilling over China security - USA Today",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "35a08acbc8a7",
+      "title": "Nvidia CEO Jensen Huang's week on Capitol Hill kicks off with closed-door hearing - WWNO",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "e298a104f5a2",
+      "title": "Jensen Huang faces questioning by House leaders over affair with alleged Chinese spy - The Guardian",
+      "source": "Google News - Jensen Huang",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    },
+    {
+      "id": "b861e7acd8fe",
+      "title": "What Was the Cybertruck? - The New York Times",
+      "source": "Google News - Elon Musk",
+      "reasons": [
+        "لا توجد صلة مالية أو اقتصادية مباشرة وواضحة في العنوان"
+      ]
+    }
+  ],
+  "warnings": [],
+  "reviewed_at": "2026-12-01T10:11:49.684606+00:00",
+  "source_evidence": [
+    {
+      "story_id": "68620b8042b6",
+      "source_name": "Google News - Elon Musk",
+      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPak5kc3ZNLUxBN3YybXlIV0tYZXV1TFJFTkxWc25Nek9lajVDSnU5NDNOU2RublNhQk4zZ1htNFkzU0xMS2FhV0NzQ05HTHE0NkhjdTcxRGpZZmdSZi02MWVvNjRuZU9yY1AzUHhxZWtkZzJxY2twd09BOFZNX1U4NVV6dmw1QQ?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T10:11:49.686877+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    },
+    {
+      "story_id": "fb4379952b5b",
+      "source_name": "Youm7 - Economy",
+      "source_url": "https://www.youm7.com/story/2026/12/1/عصام-النجار-الاعتراف-المتبادل-بشهادات-المطابقة-مع-تونس-يفتح-آفاقا/7638902",
+      "status": "unavailable",
+      "evidence_level": "unavailable",
+      "article_text": "",
+      "extracted_chars": 0,
+      "warnings": [
+        "فشل جمع دليل المصدر (UnicodeEncodeError)."
+      ]
+    },
+    {
+      "story_id": "cd8a522f446f",
+      "source_name": "Youm7 - Economy",
+      "source_url": "https://www.youm7.com/story/2026/12/1/الإسكان-تطلق-منصة-وَصْلَة-AI-مدعومة-بتقنيات-الذكاء-الاصطناعي-لخدمة/7638890",
+      "status": "unavailable",
+      "evidence_level": "unavailable",
+      "article_text": "",
+      "extracted_chars": 0,
+      "warnings": [
+        "فشل جمع دليل المصدر (UnicodeEncodeError)."
+      ]
+    },
+    {
+      "story_id": "5a61f5036348",
+      "source_name": "CNN Business عربية - أسواق المال",
+      "source_url": "https://cnnbusinessarabic.com/finance-markets/1153725/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D8%A2%D8%AE%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB",
+      "final_url": "https://cnnbusinessarabic.com/finance-markets/1153725/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D8%A2%D8%AE%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB",
+      "publisher_domain": "cnnbusinessarabic.com",
+      "fetched_at": "2026-12-01T10:11:49.690256+00:00",
+      "status": "partial",
+      "http_status": 200,
+      "page_title": "أسعار الذهب اليوم في مصر الثلاثاء 1 ديسمبر 2026.. عيار 21 آخر تحديث : CNN الاقتصادية",
+      "meta_description": "شهدت أسعار الذهب اليوم في مصر، الثلاثاء 1 ديسمبر 2026، انخفاضاً طفيفاً مع بداية التعاملات، مقارنة بمستويات أسعار أمس.",
+      "article_text": "شهدت أسعار الذهب اليوم في مصر ، الثلاثاء 1 ديسمبر 2026، انخفاضاً طفيفاً مع بداية التعاملات، مقارنة بمستويات أسعار أمس . وعالمياً، ارتفع الذهب اليوم الثلاثاء، مقلصاً خسائره بعد تراجعه بنسبة 1% في وقت سابق من الجلسة، وسط ترقب المستثمرين صدور مجموعة من بيانات الوظائف الأميركية للحصول على مؤشرات إضافية بشأن مسار أسعار الفائدة. أسعار الذهب اليوم في مصر تختلف أسعار الذهب في مصر بحسب المصنعية من محل صاغة لآخر ومن منطقة إلى أخرى، وفيما يلي متوسط سعر الذهب اليوم الثلاثاء في مصر، وفقاً لموقع «آي صاغة»، دون احتساب المصنعية. كم تبلغ أسعار الذهب اليوم في مصر؟ حقق سعر الذهب اليوم في مصر للغرام من عيار 24، الأكثر نقاءً، نحو 6629 جنيهاً للبيع مقابل 6572 جنيهاً للشراء. جاء سعر الذهب اليوم في مصر للغرام من عيار 18 عند 4972 جنيهاً للبيع، مقابل 4929 جنيهات للشراء. **related_articles[842994]** سعر الذهب عيار 21 في مصر آخر تحديث حقق سعر غرام الذهب عيار 21، المفضل لدى المصريين، وقت كتابة التقرير، نحو 5800 جنيه للبيع، و5750 جنيهاً للشراء. **related_articles[842987]** كم سعر جنيه الذهب في مصر اليوم الثلاثاء؟ وعن سعر الجنيه الذهب في مصر، فقد سجّل عند 46400 جنيهاً للبيع، مقابل 46000 جنيهاً للشراء.",
+      "extracted_chars": 1087,
+      "evidence_level": "partial_text",
+      "warnings": [
+        "صفحة المصدر تحتوي على عناصر قالب أو عناوين مقالات مرتبطة بدلاً من نص مقال مكتمل."
+      ]
+    },
+    {
+      "story_id": "bb6163f0622a",
+      "source_name": "CNBC - Economy",
+      "source_url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "final_url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "publisher_domain": "www.cnbc.com",
+      "fetched_at": "2026-12-01T10:11:49.698616+00:00",
+      "status": "readable",
+      "http_status": 200,
+      "page_title": "Euro zone inflation eases from three-year high — but rate hike still looms",
+      "meta_description": "Europe has been hit hard by an energy price shock tied to the Iran war and the ongoing Russia-Ukraine war.",
+      "article_text": "Inflation in the euro area eased to 3.7% in November from 4% in October, statistics agency Eurostat said Tuesday.\n\nEconomists polled by Reuters expected a print of 3.9%, after headline price rises in the 21-nation bloc hit the highest level in three years last month.\n\nEurope has been hit hard by an energy price shock tied to the Iran war and the ongoing Russia-Ukraine war, which have exacerbated a global squeeze on refining capacity. Energy cost pressure has led the European Central Bank to raise interest rates twice so far, in June and September, taking its key rate from 2% to 2.5%.\n\nAhead of Tuesday's inflation print, money markets were pricing in around a 96% probability of another hike in December. That was despite the ECB saying at its October meeting that it did not currently see price pressures translating into underlying inflation in areas such as wages.\n\nCore inflation, which strips out energy, food, alcohol, and tobacco, fell to 2.4% in November from 2.6% in October.\n\nThis is a breaking news story and will be updated shortly.",
+      "extracted_chars": 1051,
+      "evidence_level": "article_text",
+      "warnings": []
+    },
+    {
+      "story_id": "8f7eb97f65ab",
+      "source_name": "Google News - Sam Altman",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNU3JVUDhTWGl1cWxLUHNoUkp0MEE1cnhCY3hqUGQ0Z0d2Z3IzM0dkX1RvWmFUQ1NqVzdlci1vR3B2Q201a2FRaExPd1hQb1Q0OGJzM1lpbW1Gb3I5Y0pyODV2SVVlNko5WmhKc2V1Mzl1UVMwNmdxWHNjWEUzQjZOaENhS1RrOWRUUnllaHVZNi0wdw?oc=5",
+      "final_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNU3JVUDhTWGl1cWxLUHNoUkp0MEE1cnhCY3hqUGQ0Z0d2Z3IzM0dkX1RvWmFUQ1NqVzdlci1vR3B2Q201a2FRaExPd1hQb1Q0OGJzM1lpbW1Gb3I5Y0pyODV2SVVlNko5WmhKc2V1Mzl1UVMwNmdxWHNjWEUzQjZOaENhS1RrOWRUUnllaHVZNi0wdw?oc=5&hl=ar&gl=EG&ceid=EG:ar",
+      "publisher_domain": "news.google.com",
+      "fetched_at": "2026-12-01T10:11:49.699101+00:00",
+      "status": "thin",
+      "http_status": 200,
+      "page_title": "أخبار Google",
+      "meta_description": "تغطية شاملة ومتجددة للأخبار، تم جمعها من مصادر أخبار من جميع أنحاء العالم بواسطة أخبار Google.",
+      "article_text": "",
+      "extracted_chars": 0,
+      "evidence_level": "metadata_only",
+      "warnings": [
+        "تعذر استخراج نص المقال الكامل من صفحة المصدر."
+      ]
+    }
+  ],
+  "source_evidence_summary": {
+    "total": 6,
+    "readable": 1,
+    "partial": 1,
+    "thin": 2,
+    "unavailable": 2,
+    "meaning": "إتاحة النص الأصلي لا تعني اكتمال التحقق من الوقائع."
+  },
+  "deferred_verified_stories": [],
+  "deferred_verified_count": 0,
+  "fact_check_report": {
+    "status": "partial",
+    "verified_count": 1,
+    "rejected_count": 5,
+    "results": [
+      {
+        "story_id": "68620b8042b6",
+        "status": "verified",
+        "verified": true,
+        "summary": "Multiple reputable sources confirm that SpaceX will employ Bloom Energy fuel‑cell systems to power a massive AI super‑compute data centre at its Starbase site in Texas, with the facility valued at about $24 billion and the fuel‑cell capacity projected at roughly 4.3 GW.",
+        "single_source": {
+          "domain": "bloomberg.com",
+          "name": "بلومبرغ",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center"
+        },
+        "decision": "verified",
+        "blockers": [],
+        "claims": [
+          {
+            "claim": "SpaceX plans to use Bloom Energy fuel‑cell systems to power a large AI data centre at its Starbase site in Texas",
+            "verdict": "supported",
+            "explanation": "Both Bloomberg and Reuters report that SpaceX will use Bloom Energy fuel‑cell systems to supply power for a large AI data centre at its Texas Starbase location.",
+            "evidence_urls": [
+              "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+              "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30"
+            ],
+            "independent_domains": [
+              "bloomberg.com",
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "The Texas data centre is a $24 billion super‑compute facility",
+            "verdict": "supported",
+            "explanation": "Bloomberg’s article states that the data centre is a $24 billion super‑compute facility.",
+            "evidence_urls": [
+              "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center"
+            ],
+            "independent_domains": [
+              "bloomberg.com"
+            ]
+          },
+          {
+            "claim": "Bloom Energy fuel cells at the facility would have a capacity of about 4.3 gigawatts",
+            "verdict": "supported",
+            "explanation": "Bloomberg reports that the fuel‑cell systems would provide roughly 4.3 GW of capacity, equivalent to more than four traditional nuclear reactors.",
+            "evidence_urls": [
+              "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center"
+            ],
+            "independent_domains": [
+              "bloomberg.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center",
+            "title": "SpaceX (SPCX) Taps Bloom Energy (BE) to Power Texas Super-Compute Data Center - Bloomberg",
+            "domain": "bloomberg.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30",
+            "title": "SpaceX to use Bloom fuel cells for Texas AI data center ...",
+            "domain": "reuters.com"
+          },
+          {
+            "url": "https://www.barrons.com/articles/bloom-energy-stock-spacex-ai-data-center-b7d231e8",
+            "title": "Bloom Energy Stock Soars. SpaceX Could Be Its Next Big Customer.<!-- --> - Barron's",
+            "domain": "barrons.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/O94O42RqHfe6",
+            "title": "The Independent",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:11:58.452127+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "fb4379952b5b",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "لا توجد مصادر مستقلة متاحة في نتائج البحث تدعم أو تنفي الادعاءات المتعلقة بموقع عصام النجار، نظام الاعتراف المتبادل بشهادات المطابقة بين مصر وتونس، أو تأثيره على الصادرات. وبالتالي لا يمكن التحقق من صحة هذه الادعاءات بناءً على الأدلة المتوفرة.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي.",
+          "الادعاء رقم 3 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 3 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "عصام النجار هو رئيس الهيئة العامة للرقابة على الصادرات والواردات",
+            "verdict": "uncertain",
+            "explanation": "لم يتم العثور على مصدر مستقل يؤكد أو ينفي تولي عصام النجار هذا المنصب.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "هناك نظام للاعتراف المتبادل بشهادات المطابقة بين مصر وتونس",
+            "verdict": "uncertain",
+            "explanation": "لم يتم العثور على مصدر مستقل يثبت وجود نظام اعتراف متبادل بشهادات المطابقة بين البلدين.",
+            "evidence_urls": [],
+            "independent_domains": []
+          },
+          {
+            "claim": "النظام يُعد أداة مهمة لتيسير نفاذ المنتجات الصناعية ويفتح آفاقاً جديدة أمام الصادرات",
+            "verdict": "uncertain",
+            "explanation": "لم يتم العثور على مصدر مستقل يدعم هذا التقييم لأثر النظام على الصادرات.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+            "title": "Youm7 - اليوم السابع",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:12:05.946401+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "cd8a522f446f",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article claims that Egypt's Ministry of Housing and Utilities launched a platform called \"وَصْلَة AI\" backed by artificial‑intelligence technologies to serve investors, following President Abdel Fattah el‑Sisi’s directives at the Egypt Forum 2026. No independent, reliable source (e.g., Reuters, Bloomberg, official government release) was found to corroborate these statements; the only available reference is the same Youm7 article, which does not meet the independence criterion. Consequently, the claim cannot be verified with the provided evidence.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "The Ministry of Housing and Utilities launched a platform called \"وَصْلَة AI\" supported by AI technologies to serve investors, as directed by President Abdel Fattah el‑Sisi at the Egypt Forum 2026",
+            "verdict": "uncertain",
+            "explanation": "The only source mentioning the platform is the Youm7 article itself, which is not an independent, trusted source per the guidelines. No external verification from a reputable outlet or official government communication was found.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.youm7.com/story/2026/12/1/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%88%D9%8E%D8%B5%D9%92%D9%84%D9%8E%D8%A9-AI-%D9%85%D8%AF%D8%B9%D9%88%D9%85%D8%A9-%D8%A8%D8%AA%D9%82%D9%86%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D8%AE%D8%AF%D9%85%D8%A9/7638890",
+            "title": "الإسكان تطلق منصة \"وَصْلَة AI\" مدعومة بتقنيات الذكاء ...",
+            "domain": "youm7.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/a0LOgGWyZu6c",
+            "title": "Youm7 - اليوم السابع",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:12:15.031757+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "5a61f5036348",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article claims that Egyptian gold prices (21 karat) fell slightly on 1 Dec 2026 and that global gold prices rose that day. Egyptian sources conflict: Al Masry Al‑Yom reports a ~10 EGP drop in 21 karat price, whereas Masrawy reports a ~10 EGP rise. For the global market, Masrawy states gold fell 1.07% to about $3,614/oz, contradicting the claim of a rise. Due to these contradictions, the statements cannot be fully verified.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "ظهرت اختلافات جوهرية بين المصادر.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 2 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "On Tuesday 1 December 2026 the price of 21‑karat gold in Egypt decreased slightly compared with the previous day",
+            "verdict": "uncertain",
+            "explanation": "Al Masry Al‑Yom reports a drop of about 10 EGP in the 21 karat price, while Masrawy reports an increase of about 10 EGP, leading to conflicting evidence.",
+            "evidence_urls": [
+              "https://www.almasryalyoum.com/news/details/4425174"
+            ],
+            "independent_domains": [
+              "almasryalyoum.com"
+            ]
+          },
+          {
+            "claim": "On Tuesday 1 December 2026 the global price of gold rose, reducing its earlier losses",
+            "verdict": "contradicted",
+            "explanation": "Masrawy reports that the global gold price fell 1.07% to about $3,614 per ounce on that day, contradicting the claim of a rise.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.almasryalyoum.com/news/details/4425174",
+            "title": "عيار 21 ينخفض الآن بالمصنعية.. سعر الذهب اليوم الثلاثاء 1 ديسمبر 2026 بالصاغة محليًا وعالميًا | المصري اليوم",
+            "domain": "almasryalyoum.com"
+          },
+          {
+            "url": "https://www.youm7.com/story/2026/12/1/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-14-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D9%8A%D8%B5%D9%84-%D8%A5%D9%84%D9%89/7638352",
+            "title": "سعر الذهب عيار 14 اليوم الثلاثاء 1 ديسمبر يصل إلى 3936 جنيهًا - اليوم السابع",
+            "domain": "youm7.com"
+          },
+          {
+            "url": "https://www.masrawy.com/news/news_economy/details/2026/12/1/3087212/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9",
+            "title": "سعر الذهب في مصر اليوم الثلاثاء مع بداية التعاملات | مصراوي",
+            "domain": "masrawy.com"
+          },
+          {
+            "url": "https://gold-price-live.com",
+            "title": "أسعار الذهب والعملات في مصر لحظة بلحظة | الرئيسية",
+            "domain": "gold-price-live.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:12:46.490016+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "bb6163f0622a",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "The article’s claim that euro‑zone inflation is easing from a three‑year high is contradicted by data showing inflation remaining above 3% and still rising, while the statements that Europe is suffering an energy‑price shock linked to the Iran war (and the lingering effects of the Russia‑Ukraine war) and that further ECB rate hikes are likely are supported by multiple reputable sources.",
+        "single_source": null,
+        "decision": "contradicted",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "ظهرت اختلافات جوهرية بين المصادر.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل."
+        ],
+        "claims": [
+          {
+            "claim": "Euro‑zone inflation is easing from a three‑year high",
+            "verdict": "contradicted",
+            "explanation": "Recent data indicate euro‑zone inflation remains above 3% and has risen, contradicting the notion of an easing from a three‑year peak.",
+            "evidence_urls": [
+              "https://www.reuters.com/business/ecb-raises-interest-rates-long-telegraphed-move-2026-06-11"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "Europe has been hit hard by an energy‑price shock tied to the Iran war and the ongoing Russia‑Ukraine war",
+            "verdict": "supported",
+            "explanation": "Reports note that the Iran war has driven up energy prices and reference the earlier Russia‑Ukraine conflict as a comparable shock affecting Europe’s economy.",
+            "evidence_urls": [
+              "https://www.reuters.com/business/finance/euro-zone-firms-struggle-raise-prices-despite-iran-war-shock-2026-06-02"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          },
+          {
+            "claim": "Further ECB rate hikes are likely (rate hike still looms)",
+            "verdict": "supported",
+            "explanation": "Analysts and central‑bank statements indicate that, after recent rate increases, additional hikes are expected as inflation pressures persist.",
+            "evidence_urls": [
+              "https://www.reuters.com/business/ecb-raises-interest-rates-long-telegraphed-move-2026-06-11"
+            ],
+            "independent_domains": [
+              "reuters.com"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnbc.com/amp/2026/09/01/euro-zone-inflation-rate-hike.html",
+            "title": "Euro zone inflation is back above 3%. Higher interest rates are likely to follow - CNBC",
+            "domain": "cnbc.com"
+          },
+          {
+            "url": "https://www.kitco.com/news/off-the-wire/2026-04-28/inflation-surge-and-eroding-growth-raise-policy-dilemma-ecb",
+            "title": "Inflation surge and eroding growth raise policy dilemma for ECB - KITCO",
+            "domain": "kitco.com"
+          },
+          {
+            "url": "https://www.cnbc.com/2026/03/31/euro-zone-inflation-smashes-through-ecb-target-to-2point5percent-.html",
+            "title": "Euro zone inflation smashes through ECB target to 2.5% in March as energy costs soar - CNBC",
+            "domain": "cnbc.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/finance/euro-zone-firms-struggle-raise-prices-despite-iran-war-shock-2026-06-02",
+            "title": "Euro zone firms struggle to raise prices despite Iran war shock - Reuters",
+            "domain": "reuters.com"
+          },
+          {
+            "url": "https://www.kitco.com/news/off-the-wire/2026-06-11/imf-cuts-2026-euro-zone-growth-forecast-higher-inflation-warns-worse",
+            "title": "IMF cuts 2026 euro zone growth forecast with higher inflation, warns worse could come - KITCO",
+            "domain": "kitco.com"
+          },
+          {
+            "url": "https://www.reuters.com/business/ecb-raises-interest-rates-long-telegraphed-move-2026-06-11",
+            "title": "ECB raises interest rates in long-telegraphed move - Reuters",
+            "domain": "reuters.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:13:40.022575+00:00",
+        "model": "groq:openai/gpt-oss-120b",
+        "method": "groq_tavily_search"
+      },
+      {
+        "story_id": "8f7eb97f65ab",
+        "status": "needs_review",
+        "verified": false,
+        "summary": "No independent source found that supports the claim that Anthropic and OpenAI are spending large amounts to slow themselves down.",
+        "single_source": null,
+        "decision": "needs_review",
+        "blockers": [
+          "المراجع الآلي لم يصدر حكماً بالتحقق الكامل.",
+          "الادعاء رقم 1 ليس مدعوماً بالكامل.",
+          "الادعاء رقم 1 لا يستند إلى مصدر مستقل عن الناشر الأصلي."
+        ],
+        "claims": [
+          {
+            "claim": "Anthropic and OpenAI are spending big to slow themselves down",
+            "verdict": "uncertain",
+            "explanation": "No independent source in the provided search results documents any large spending by Anthropic or OpenAI aimed at slowing their operations or development.",
+            "evidence_urls": [],
+            "independent_domains": []
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.npr.org/2026/11/19/nx-s1-6042558/anthropic-ipo-breaks-records-100-billion",
+            "title": "AI giant Anthropic raises more than $100 billion in record-setting IPO : NPR",
+            "domain": "npr.org"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/49NlR6zHvu8c",
+            "title": "Anthropic",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/p4PyTakV77G9",
+            "title": "OpenAI",
+            "domain": "tavily.com"
+          },
+          {
+            "url": "https://tavily.com/knowledge/company/wt1M1VYJXrv7",
+            "title": "Business Insider",
+            "domain": "tavily.com"
+          }
+        ],
+        "checked_at": "2026-12-01T10:14:22.807087+00:00",
+        "model": "groq:openai/gpt-oss-20b",
+        "method": "groq_tavily_search"
+      }
+    ],
+    "model": "openai/gpt-oss-120b",
+    "method": "groq_tavily_search",
+    "provider": "groq_tavily",
+    "checked_at": "2026-12-01T10:14:22.807292+00:00"
+  },
+  "voice_source": "neural_tts",
+  "presenter_source": "none",
+  "broll_source": "pexels",
+  "publication_review": "private_owner_review_pending"
+}
