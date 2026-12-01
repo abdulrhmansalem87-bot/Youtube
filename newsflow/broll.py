@@ -188,6 +188,9 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
                 re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy|pot|soap|train|grab|smil|lotus|candle|food|clock|watch|timepiece|festival|ketchup|fries|bracelet|leprechaun|irish|patrick|laugh|figurine|piggy", _slug)
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
+        _slug_tokens = set(re.split(r"[^a-z]+", _slug_name))
+        if "euro" in query.casefold() and _slug_tokens & {"dollar", "dollars", "usd", "man", "boy", "hoodie", "guy"}:
+            continue  # QA: a euro story must not show dollar notes or a lone unrelated person
         if set(re.split(r"[^a-z]+", _slug_name)) & GENERIC_FOOTAGE_BLOCK_TOKENS and P["name"] != "bytewatch":
             continue  # QA: no foreign price tags, market stalls or branded trading screens under any story
         if P["name"] == "bytewatch":
