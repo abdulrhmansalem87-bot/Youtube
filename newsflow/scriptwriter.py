@@ -222,9 +222,19 @@ def thin_plan(story: dict) -> dict | None:
     }
 
 
-def _reject(story: dict, reason: str):
+REJECT_FEEDBACK: dict[str, str] = {}
+
+
+def _reject(story: dict, reason: str, hint: str = ""):
     print(f"[SCRIPT_REJECT] story={story.get('id')} reason={reason}")
+    if hint:
+        REJECT_FEEDBACK[str(story.get("id"))] = hint
     return None
+
+
+def _feedback_text(stories: list[dict]) -> str:
+    notes = [f"الخبر {sid}: {REJECT_FEEDBACK[sid]}" for sid in (str(s.get("id")) for s in stories) if sid in REJECT_FEEDBACK]
+    return ("\n\nملاحظات من المحاولة السابقة، صحّحها دون أن تغيّر أي رقم أو واقعة:\n" + "\n".join(notes)) if notes else ""
 
 
 def validate_story_plan(plan: dict, story: dict) -> dict | None:
@@ -245,10 +255,10 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     if any(t in combined and t not in src_text for t in UNSUPPORTED_IMPLICATIONS):
         return _reject(story, "implication_not_in_source")  # implication not stated by the single named source
     if not IS_TECH and re.search(r"[A-Za-z]{3,}", " ".join(cleaned[k] for k in ("narration_ar", "short_hook_ar", "short_body_ar"))):
-        return _reject(story, "latin_letters_in_spoken_fields")  # Arabic voice: every name must be written in Arabic letters
+        return _reject(story, "latin_letters_in_spoken_fields", "ظهرت كلمات لاتينية في النص المنطوق (" + ", ".join(sorted(set(re.findall(r"[A-Za-z]{3,}", " ".join(cleaned[k] for k in ("narration_ar", "short_hook_ar", "short_body_ar")))))[:8]) + "). اكتب كل اسم بحروف عربية.")  # Arabic voice: every name must be written in Arabic letters
     spoken_fields = " ".join(cleaned[k] for k in ("headline_ar", "narration_ar", "short_hook_ar", "short_body_ar"))
     if any(t in spoken_fields and t not in src_text for t in INVENTED_CLAIM_MARKERS):
-        return _reject(story, "invented_claim_marker")  # forecast/cause/effect not present in the fetched text
+        return _reject(story, "invented_claim_marker", "استُخدمت عبارات (" + ", ".join(t for t in INVENTED_CLAIM_MARKERS if t in spoken_fields and t not in src_text)[:120] + ") غير موجودة في نص المصدر. احذفها أو أعد الصياغة بما في المصدر فقط.")  # forecast/cause/effect not present in the fetched text
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return _reject(story, "hook_rule")  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
@@ -329,7 +339,7 @@ def _generate_plan_once(stories: list[dict]) -> dict | None:
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": build_prompt(stories)},
+            {"role": "user", "content": build_prompt(stories) + _feedback_text(stories)},
         ],
     }
     try:
