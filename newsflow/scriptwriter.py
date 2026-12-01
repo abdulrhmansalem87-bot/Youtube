@@ -37,7 +37,8 @@ SYSTEM_PROMPT = (
     "8) hashtags: من 2 إلى 3 كلمات عربية قصيرة مستمدة من موضوع الخبر نفسه (مثل الذهب، الفائدة، الناتج_المحلي)، بدون علامة # ولا مسافات. "
     "9) ممنوع منعاً باتاً إضافة توقعات أو أسباب أو نتائج أو أهداف أو تحليل غير مكتوب حرفياً في نص الخبر المرفق، حتى لو بدت منطقية. "
     "لا تستخدم عبارات مثل: يُتوقع، من المتوقع، قد ينعكس، تهدف إلى، ضمان استقرار، عوائد إيجابية، إلا إذا وردت في النص. اكتب فقط ما قاله النص، واذكر اسم المصدر الناشر. "
-    "10) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
+    "10) headline_ar ترجمة أمينة ودقيقة لعنوان الخبر الأصلي بدون تغيير المعنى (لا تترجم حرفياً مصطلحاً غير مفهوم، مثل اسم نقابة أو جهة). "
+    "11) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
 )
 
 TECH_SYSTEM_PROMPT = (
@@ -136,7 +137,7 @@ def fix_arabic_text(text: str) -> str:
     out = str(text or "")
     out = re.sub(r"\bثلات\b", "ثلاث", out)
     out = re.sub(r"\bثلاثه\b", "ثلاثة", out)
-    out = out.replace("اليوورو", "اليورو").replace("لليوورو", "لليورو").replace("باليوورو", "باليورو")
+    out = out.replace("العنقود النقابي", "النقابات").replace("اليوورو", "اليورو").replace("لليوورو", "لليورو").replace("باليوورو", "باليورو")
     nouns = "|".join(_MASC_NOUNS)
     def _agree(m):
         return _FEM_TO_MASC[m.group(1)] + " " + m.group(2)
@@ -155,6 +156,7 @@ PUBLISHER_ALIASES = {
     "CNBC عربية": "سي إن إن بيزنس بالعربية",
     "Bloomberg": "بلومبرغ", "BBC News": "بي بي سي", "BBC Arabic": "بي بي سي عربي", "BBC": "بي بي سي",
     "ECB": "البنك المركزي الأوروبي", "Reuters": "رويترز", "CNBC": "سي إن بي سي", "Al Jazeera": "الجزيرة",
+    "Youm7": "اليوم السابع", "Masrawy": "مصراوي", "Al Mal": "المال", "Almal": "المال", "Asharq Business": "الشرق للأعمال",
 }
 
 
@@ -199,6 +201,8 @@ def thin_plan(story: dict) -> dict | None:
     if not is_arabic_text(title, 0.8) or len(title) < 12 or is_unusable_thin(story):
         return None
     pub = publisher_name(story)
+    if re.search(r"[A-Za-z]", pub):
+        pub = "المصدر الأصلي"
     key = ""
     m = NUMBER_RE.search(normalize_digits(title))
     if m:
