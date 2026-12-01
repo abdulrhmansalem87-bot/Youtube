@@ -153,7 +153,8 @@ INVENTED_CLAIM_MARKERS = (
 PUBLISHER_ALIASES = {
     "CNN Business عربية": "سي إن إن بيزنس بالعربية",
     "CNBC عربية": "سي إن إن بيزنس بالعربية",
-    "Bloomberg": "بلومبرغ",
+    "Bloomberg": "بلومبرغ", "BBC News": "بي بي سي", "BBC Arabic": "بي بي سي عربي", "BBC": "بي بي سي",
+    "ECB": "البنك المركزي الأوروبي", "Reuters": "رويترز", "CNBC": "سي إن بي سي", "Al Jazeera": "الجزيرة",
 }
 
 
@@ -231,6 +232,8 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     src_text = f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}"
     if any(t in combined and t not in src_text for t in UNSUPPORTED_IMPLICATIONS):
         return None  # implication not stated by the single named source
+    if not IS_TECH and re.search(r"[A-Za-z]{3,}", " ".join(cleaned[k] for k in ("narration_ar", "short_hook_ar", "short_body_ar"))):
+        return None  # Arabic voice: every name must be written in Arabic letters
     spoken_fields = " ".join(cleaned[k] for k in ("headline_ar", "narration_ar", "short_hook_ar", "short_body_ar"))
     if any(t in spoken_fields and t not in src_text for t in INVENTED_CLAIM_MARKERS):
         return None  # forecast/cause/effect not present in the fetched text
