@@ -72,6 +72,12 @@ SCHEMA_HINT = {
 }
 
 
+UNSUPPORTED_IMPLICATIONS = (
+    "توقعات المستثمرين", "المتداولين يراقبون", "المستثمرين يراقبون", "الاتجاه الصاعد",
+    "تقلبات مستقبلية", "هدوء نسبي", "استقرار الأسعار خلال",
+)
+
+
 def normalize_digits(value: str) -> str:
     return str(value or "").translate(ARABIC_DIGITS).replace(",", "")
 
@@ -149,6 +155,9 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     combined = " ".join(cleaned.values()) + " " + key_number
     if _unsupported_numbers(combined, source_numbers):
         return None
+    src_text = f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}"
+    if any(t in combined and t not in src_text for t in UNSUPPORTED_IMPLICATIONS):
+        return None  # implication not stated by the single named source
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return None  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
