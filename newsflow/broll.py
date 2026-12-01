@@ -99,7 +99,7 @@ def _english_query(card: dict) -> str:
         (("ماير", "سفن", "السفن", "أحواض", "بناء السفن", "shipyard", "shipbuilding", "cruise ship"), "shipbuilding shipyard industrial"),
         (("باينانس", "عملات مشفرة", "اختراق", "بيتكوين", "بلوك تشين", "binance", "crypto", "bitcoin", "blockchain", "cybersecurity"), "cryptocurrency cybersecurity bitcoin"),
         (("ذهب", "gold"), "gold bars bullion jewelry"),
-        (("دولار", "عملة", "currency", "exchange"), "currency exchange finance"),
+        (("دولار", "عملة", "currency", "exchange"), "dollar banknotes cash money"),
         (("تضخم", "أسعار", "inflation", "consumer"), "grocery shopping price inflation"),
         (("بنك", "قرض", "فائدة", "bank", "loan", "interest"), "banking loan finance"),
         (("بورصة", "أسهم", "stocks", "market"), "stock market trading"),
@@ -162,6 +162,10 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not matching:
             continue
         _slug = str(video.get("url", "")).casefold()
+        _slug_name = _slug.rstrip("/").rsplit("/", 1)[-1]
+        if not re.search(r"bitcoin|crypto|ethereum|blockchain|btc", query.casefold()) and \
+                re.search(r"bitcoin|btc|crypto|ethereum|blockchain|token|nft|mining|miner|virtual|digital-?(?:gold|coin|currency)|coin", _slug_name):
+            continue  # QA: no crypto or coin footage for any non-crypto story
         if not re.search(r"bitcoin|crypto|ethereum|blockchain|gold", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
