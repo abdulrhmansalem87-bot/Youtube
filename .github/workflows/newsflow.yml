@@ -48,7 +48,7 @@ on:
     - cron: "0 19 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   # Keep production schedule/manual runs independent from push validation and PR previews.
@@ -201,15 +201,15 @@ jobs:
           # PRIVATE review only (workflow_dispatch private_test): unverified-but-not-contradicted stories may render; descriptions carry a private-review notice.
           NEWSFLOW_PRIVATE_RELAXED_FACTCHECK: "true"
           NEWSFLOW_PRIVATE_REVIEW_NOTICE: "false"
-          # Verified-only auto-publish: only fact-verified, clean-title, non-duplicate videos go public; everything else stays private.
-          NEWSFLOW_AUTO_PUBLIC: "true"
+          # System rule (Dec 1): nothing goes public before QA passes it. Auto-public is OFF; every upload stays private.
+          NEWSFLOW_AUTO_PUBLIC: "false"
           NEWSFLOW_SHORTS_PER_EPISODE: "6"
           NEWSFLOW_ALLOW_SINGLE_SOURCE_ATTRIBUTION: "true"
           NEWSFLOW_FEED_EVIDENCE_FALLBACK: "true"
           NEWSFLOW_DECLARE_SYNTHETIC: "false"
           NEWSFLOW_TAVILY_DEPTH: "basic"
           NEWSFLOW_PRIVACY_RECHECK_SECONDS: "120"
-          NEWSFLOW_LONG_VERIFIED_ONLY: "true"
+          NEWSFLOW_LONG_VERIFIED_ONLY: "false"
           NEWSFLOW_VISUAL_QA_APPROVED: "false"
           # Only the channel owner's manual PRIVATE-test dispatch may enter PRIVATE staging.
           NEWSFLOW_PRIVATE_STAGING: ${{ github.event_name == 'workflow_dispatch' && inputs.private_test && 'true' || 'false' }}
@@ -278,6 +278,33 @@ jobs:
             qa_count=$((qa_count + 1))
           done
           echo "[PHONE_QA_COMPLETE] videos=$qa_count (main + available Shorts)"
+      - name: Build QA bundle (stills, script, small preview) on a temporary branch
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.private_test
+        continue-on-error: true
+        run: |
+          set +e
+          Q=qa_bundle; mkdir -p "$Q"
+          i=0
+          find output -not -path '*broll-cache*' \( -type f -o -type l \) -ls > "$Q/files.txt" 2>&1
+          find output -name '*.mp4' -not -path '*broll-cache*' | sort | while read -r f; do
+            [ -f "$f" ] || { echo "skip $f" >> "$Q/index.txt"; continue; }
+            i=$((i+1)); d=$(dirname "$f"); n="v$i"; mkdir -p "$Q/$n"
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" || echo 30)
+            echo "$f dur=$dur" >> "$Q/index.txt"
+            for t in 0 2 $(python3 -c "d=float('$dur');print(round(d*.25,2),round(d*.5,2),round(d*.75,2),round(max(d-0.6,0),2))"); do
+              ffmpeg -nostdin -loglevel error -y -ss "$t" -i "$f" -frames:v 1 -vf scale=720:-2 "$Q/$n/still_$t.jpg" || true
+            done
+            ffmpeg -nostdin -loglevel error -y -i "$f" -vf scale=-2:360 -crf 30 -preset veryfast -c:a aac -b:a 64k "$Q/$n/preview.mp4" || true
+            for x in script.txt metadata.json upload_kit.txt; do [ -f "$d/$x" ] && cp "$d/$x" "$Q/$n/$x" || true; done
+          done
+          cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
+          find output -name 'script.txt' | sort | while read -r f; do cp "$f" "$Q/script_$(echo "$f" | tr '/' '_')"; done
+          git config user.name "wealthradar-qa"; git config user.email "qa@users.noreply.github.com"
+          git checkout --orphan wr-qa-${{ github.run_number }}
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f "$Q"
+          git commit -m "QA bundle run ${{ github.run_number }}" >/dev/null
+          git push origin HEAD:wr-qa-${{ github.run_number }}
       # Avoid consuming artifact storage for pull-request test output. Manual owner-approved
       # PRIVATE reviews and scheduled production runs retain their existing artifact behavior.
       - name: Upload generated files
