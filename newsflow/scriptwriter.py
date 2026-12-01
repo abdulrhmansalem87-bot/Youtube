@@ -157,13 +157,13 @@ PUBLISHER_ALIASES = {
     "CNBC عربية": "سي إن إن بيزنس بالعربية",
     "Bloomberg": "بلومبرغ", "BBC News": "بي بي سي", "BBC Arabic": "بي بي سي عربي", "BBC": "بي بي سي",
     "ECB": "البنك المركزي الأوروبي", "Reuters": "رويترز", "CNBC": "سي إن بي سي", "Al Jazeera": "الجزيرة",
-    "Youm7": "اليوم السابع", "Bank of England": "بنك إنجلترا", "Financial Times": "فاينانشال تايمز", "FT": "فاينانشال تايمز", "Wall Street Journal": "وول ستريت جورنال", "The Guardian": "الغارديان", "Masrawy": "مصراوي", "Al Mal": "المال", "Almal": "المال", "Asharq Business": "الشرق للأعمال",
+    "Youm7": "اليوم السابع", "Bank of England": "بنك إنجلترا", "Sky News Arabia": "سكاي نيوز عربية", "Financial Times": "فاينانشال تايمز", "FT": "فاينانشال تايمز", "Wall Street Journal": "وول ستريت جورنال", "The Guardian": "الغارديان", "Masrawy": "مصراوي", "Al Mal": "المال", "Almal": "المال", "Asharq Business": "الشرق للأعمال",
 }
 
 
 DOMAIN_PUBLISHERS = {
     "pioneersmisr.com": "بايونيرز مصر", "youm7.com": "اليوم السابع", "almasryalyoum.com": "المصري اليوم",
-    "bloomberg.com": "بلومبرغ", "ecb.europa.eu": "البنك المركزي الأوروبي",
+    "bloomberg.com": "بلومبرغ", "skynewsarabia.com": "سكاي نيوز عربية", "ecb.europa.eu": "البنك المركزي الأوروبي",
 }
 
 
