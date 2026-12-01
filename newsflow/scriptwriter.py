@@ -157,7 +157,7 @@ PUBLISHER_ALIASES = {
     "CNBC عربية": "سي إن إن بيزنس بالعربية",
     "Bloomberg": "بلومبرغ", "BBC News": "بي بي سي", "BBC Arabic": "بي بي سي عربي", "BBC": "بي بي سي",
     "ECB": "البنك المركزي الأوروبي", "Reuters": "رويترز", "CNBC": "سي إن بي سي", "Al Jazeera": "الجزيرة",
-    "Youm7": "اليوم السابع", "Financial Times": "فاينانشال تايمز", "FT": "فاينانشال تايمز", "Wall Street Journal": "وول ستريت جورنال", "The Guardian": "الغارديان", "Masrawy": "مصراوي", "Al Mal": "المال", "Almal": "المال", "Asharq Business": "الشرق للأعمال",
+    "Youm7": "اليوم السابع", "Bank of England": "بنك إنجلترا", "Financial Times": "فاينانشال تايمز", "FT": "فاينانشال تايمز", "Wall Street Journal": "وول ستريت جورنال", "The Guardian": "الغارديان", "Masrawy": "مصراوي", "Al Mal": "المال", "Almal": "المال", "Asharq Business": "الشرق للأعمال",
 }
 
 
