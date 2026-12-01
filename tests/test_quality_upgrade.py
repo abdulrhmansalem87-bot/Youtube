@@ -58,7 +58,7 @@ class PlannedOutputTests(unittest.TestCase):
     def test_planned_script_has_numbers_and_viewer_line_without_filler(self):
         script = make_script([self.story, dict(self.story, id="x2")])
         self.assertIn("4.3 في المئة", script)
-        self.assertIn("ماذا يعني هذا لك؟", script)
+        self.assertNotIn("ماذا يعني هذا لك؟", script)  # invented-effect lines are omitted
         self.assertNotIn("كيف نقرأ الصورة؟", script)
         self.assertEqual(script.count("روابط المصادر الأصلية"), 1)
 

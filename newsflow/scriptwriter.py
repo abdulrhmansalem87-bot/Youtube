@@ -136,6 +136,7 @@ def fix_arabic_text(text: str) -> str:
     out = str(text or "")
     out = re.sub(r"\bثلات\b", "ثلاث", out)
     out = re.sub(r"\bثلاثه\b", "ثلاثة", out)
+    out = out.replace("اليوورو", "اليورو").replace("لليوورو", "لليورو").replace("باليوورو", "باليورو")
     nouns = "|".join(_MASC_NOUNS)
     def _agree(m):
         return _FEM_TO_MASC[m.group(1)] + " " + m.group(2)
@@ -146,6 +147,7 @@ def fix_arabic_text(text: str) -> str:
 INVENTED_CLAIM_MARKERS = (
     "يُتوقع", "يتوقع", "من المتوقع", "متوقع أن", "قد ينعكس", "قد يؤثر", "تهدف", "ضمان استقرار", "عوائد إيجابية",
     "يستمر رفع", "ينعكس على", "مما يعني", "مما يترك", "تقييم تأثير", "تبقى المتابعة", "قيد المتابعة",
+    "في ظل", "يأتي هذا", "نتيجة", "يؤثر", "يخفض", "يؤدي", "بسبب",
 )
 
 PUBLISHER_ALIASES = {
@@ -155,9 +157,18 @@ PUBLISHER_ALIASES = {
 }
 
 
+DOMAIN_PUBLISHERS = {
+    "pioneersmisr.com": "بايونيرز مصر", "youm7.com": "اليوم السابع", "almasryalyoum.com": "المصري اليوم",
+    "bloomberg.com": "بلومبرغ", "ecb.europa.eu": "البنك المركزي الأوروبي",
+}
+
+
 def publisher_name(story: dict) -> str:
     """Name the real publisher (e.g. بلومبرغ), not the feed section label."""
     raw = str(story.get("source") or "").strip()
+    if raw.lower().startswith("tavily"):  # "Tavily Trend Radar (domain)" is a discovery label, not a publisher
+        dom = re.search(r"\(([^)]+)\)", raw)
+        return DOMAIN_PUBLISHERS.get((dom.group(1) if dom else "").lower().replace("www.", ""), "موقع محلي")
     head = re.split(r"\s+[-\u2013\u2014]\s+", raw)[0].strip()
     return PUBLISHER_ALIASES.get(head, head) or "المصدر"
 
@@ -220,7 +231,8 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     src_text = f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}"
     if any(t in combined and t not in src_text for t in UNSUPPORTED_IMPLICATIONS):
         return None  # implication not stated by the single named source
-    if any(t in combined and t not in src_text for t in INVENTED_CLAIM_MARKERS):
+    spoken_fields = " ".join(cleaned[k] for k in ("headline_ar", "narration_ar", "short_hook_ar", "short_body_ar"))
+    if any(t in spoken_fields and t not in src_text for t in INVENTED_CLAIM_MARKERS):
         return None  # forecast/cause/effect not present in the fetched text
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return None  # owner hook rule: the promise comes first, no greeting or intro
