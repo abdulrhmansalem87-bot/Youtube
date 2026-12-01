@@ -134,6 +134,18 @@ _PEOPLE_OR_CITY_WORDS = (
 )
 
 
+_FOREIGN_UI_SLUG = re.compile(
+    r"tradingview|binance|coinbase|robinhood|metatrader|etoro|bloomberg|forex|candlestick|ticker|trading-?(?:app|platform|screen|terminal|software|chart|interface)"
+    r"|stock-?(?:price|prices|ticker|chart|quotes?|exchange-?screen)|price-?(?:tag|tags|label|labels|sign|display|board)|dollar-?(?:sign|symbol)|usd|euro-?(?:sign|symbol)|pound-?sign"
+    r"|nasdaq|nyse|wall-?street|dow-?jones|s-?p-?500|big-?board|digital-?board|led-?board|storefront|shelf-?label|gas-?station|petrol-?price|fuel-?price"
+)
+
+
+def foreign_ui_slug(slug_name: str) -> bool:
+    """QA: no foreign price tags or branded trading UIs under an Egypt/Gulf finance story (judged from the clip page slug)."""
+    return bool(_FOREIGN_UI_SLUG.search(str(slug_name or "").casefold()))
+
+
 def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
     params = urllib.parse.urlencode({
         "query": query,
@@ -163,6 +175,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
             continue
         _slug = str(video.get("url", "")).casefold()
         _slug_name = _slug.rstrip("/").rsplit("/", 1)[-1]
+        if foreign_ui_slug(_slug_name) and not os.getenv("NEWSFLOW_ALLOW_FOREIGN_UI_FOOTAGE"):
+            continue
         if not re.search(r"bitcoin|crypto|ethereum|blockchain|btc", query.casefold()) and \
                 re.search(r"bitcoin|btc|crypto|ethereum|blockchain|token|nft|mining|miner|virtual|digital-?(?:gold|coin|currency)|coin", _slug_name):
             continue  # QA: no crypto or coin footage for any non-crypto story
@@ -295,6 +309,16 @@ HEAVY_ARABIC = tuple(
 )
 
 
+def _has_glyph(font: ImageFont.FreeTypeFont, ch: str) -> bool:
+    """True only if `ch` renders as a real glyph. A missing glyph still draws the .notdef box, so a bbox
+    check passes falsely (Noto Sans Arabic Black has no % or +); compare against the box instead."""
+    def _render(c: str) -> bytes:
+        probe = Image.new("L", (font.size * 2 + 16, font.size * 2 + 16), 0)
+        ImageDraw.Draw(probe).text((8, 8), c, font=font, fill=255)
+        return probe.tobytes()
+    return _render(ch) != _render("\uffff")
+
+
 def _heavy_font(size: int, text: str = "") -> ImageFont.FreeTypeFont:
     """Headline-strap face: Noto Sans Arabic Black (broadcast-weight), but only if it has every glyph in `text`;
     otherwise fall back to the single brand face so a % or + never renders as a box."""
@@ -304,7 +328,7 @@ def _heavy_font(size: int, text: str = "") -> ImageFont.FreeTypeFont:
     for path in HEAVY_ARABIC:
         if Path(path).is_file():
             font = ImageFont.truetype(path, size)
-            if all(ch.isspace() or font.getmask(ch).getbbox() is not None for ch in text):
+            if all(ch.isspace() or _has_glyph(font, ch) for ch in text):
                 return font
             break
     return _brand_font(size, True)
