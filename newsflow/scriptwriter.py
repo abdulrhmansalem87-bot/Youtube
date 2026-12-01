@@ -35,7 +35,9 @@ SYSTEM_PROMPT = (
     "6) لا تكرر نفس الجملة أو الفكرة بين الأخبار. لا تستخدم عبارات حشو عامة. "
     "7) short_hook_ar أقل من 18 كلمة وتبدأ بالرقم أو الواقعة الأهم مباشرة. "
     "8) hashtags: من 2 إلى 3 كلمات عربية قصيرة مستمدة من موضوع الخبر نفسه (مثل الذهب، الفائدة، الناتج_المحلي)، بدون علامة # ولا مسافات. "
-    "9) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
+    "9) ممنوع منعاً باتاً إضافة توقعات أو أسباب أو نتائج أو أهداف أو تحليل غير مكتوب حرفياً في نص الخبر المرفق، حتى لو بدت منطقية. "
+    "لا تستخدم عبارات مثل: يُتوقع، من المتوقع، قد ينعكس، تهدف إلى، ضمان استقرار، عوائد إيجابية، إلا إذا وردت في النص. اكتب فقط ما قاله النص، واذكر اسم المصدر الناشر. "
+    "10) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
 )
 
 TECH_SYSTEM_PROMPT = (
@@ -141,6 +143,66 @@ def fix_arabic_text(text: str) -> str:
     return out
 
 
+INVENTED_CLAIM_MARKERS = (
+    "يُتوقع", "يتوقع", "من المتوقع", "متوقع أن", "قد ينعكس", "قد يؤثر", "تهدف", "ضمان استقرار", "عوائد إيجابية",
+    "يستمر رفع", "ينعكس على", "مما يعني", "مما يترك", "تقييم تأثير", "تبقى المتابعة", "قيد المتابعة",
+)
+
+PUBLISHER_ALIASES = {
+    "CNN Business عربية": "سي إن إن بيزنس بالعربية",
+    "CNBC عربية": "سي إن إن بيزنس بالعربية",
+    "Bloomberg": "بلومبرغ",
+}
+
+
+def publisher_name(story: dict) -> str:
+    """Name the real publisher (e.g. بلومبرغ), not the feed section label."""
+    raw = str(story.get("source") or "").strip()
+    head = re.split(r"\s+[-\u2013\u2014]\s+", raw)[0].strip()
+    return PUBLISHER_ALIASES.get(head, head) or "المصدر"
+
+
+def _story_body(story: dict) -> str:
+    title = str(story.get("title") or "")
+    text = f"{story.get('summary', '')} {story.get('rss_summary', '')}"
+    return text.replace(title, " ").strip()
+
+
+def is_thin_story(story: dict) -> bool:
+    """Only a headline (or a paywalled stub) is available: nothing may be added to it."""
+    return len(re.sub(r"\s+", " ", _story_body(story))) < int(os.getenv("NEWSFLOW_THIN_SOURCE_CHARS", "350"))
+
+
+def is_unusable_thin(story: dict) -> bool:
+    """A price headline with no figure carries nothing to say."""
+    title = str(story.get("title") or "")
+    return is_thin_story(story) and not NUMBER_RE.search(normalize_digits(title)) and bool(
+        re.search(r"سعر (الدولار|اليورو|الذهب)|الدولار اليوم|الجنيه", title))
+
+
+def thin_plan(story: dict) -> dict | None:
+    """Headline card: restate the headline and name the publisher. No forecasts, causes or effects."""
+    title = re.sub(r"\s+", " ", str(story.get("title") or "")).strip()
+    title = re.split(r"\s+[-\u2013\u2014|]\s+", title)[0].strip().rstrip(".")
+    if not is_arabic_text(title, 0.8) or len(title) < 12 or is_unusable_thin(story):
+        return None
+    pub = publisher_name(story)
+    key = ""
+    m = NUMBER_RE.search(normalize_digits(title))
+    if m:
+        key = m.group(0)
+    return {
+        "headline_ar": title,
+        "narration_ar": f"هذا ما أوردته {pub} في عنوان الخبر. لم تتوفر تفاصيل إضافية في المصدر.",
+        "why_it_matters_ar": "لم يوضح المصدر بعد أثر ذلك على المستخدمين العاديين.",
+        "short_hook_ar": title,
+        "short_body_ar": f"هذا ما أوردته {pub} في عنوان الخبر.",
+        "key_number_ar": key,
+        "hashtags": [],
+        "thin": True,
+    }
+
+
 def validate_story_plan(plan: dict, story: dict) -> dict | None:
     """Return a cleaned plan for one story, or None if it is unusable or invents numbers."""
     required = ("headline_ar", "narration_ar", "why_it_matters_ar", "short_hook_ar", "short_body_ar")
@@ -158,6 +220,8 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     src_text = f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}"
     if any(t in combined and t not in src_text for t in UNSUPPORTED_IMPLICATIONS):
         return None  # implication not stated by the single named source
+    if any(t in combined and t not in src_text for t in INVENTED_CLAIM_MARKERS):
+        return None  # forecast/cause/effect not present in the fetched text
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return None  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
@@ -192,20 +256,34 @@ def build_prompt(stories: list[dict]) -> str:
 def generate_plan(stories: list[dict]) -> dict | None:
     """Retry for stories whose plan was dropped (the LLM is not deterministic); merge all valid plans."""
     attempts = max(1, int(os.getenv("NEWSFLOW_SCRIPTWRITER_ATTEMPTS", "3")))
-    merged = None
+    merged = {"episode_title_ar": "", "stories": {}}
+    rich = []
+    for story in stories:
+        if is_thin_story(story):
+            plan = thin_plan(story)
+            print(f"[SCRIPTWRITER_THIN] id={story.get('id')} {'headline_card' if plan else 'skipped_no_content'}")
+            if plan:
+                merged["stories"][str(story["id"])] = plan
+        else:
+            rich.append(story)
+    stories = rich
     remaining = list(stories)
     for attempt in range(1, attempts + 1):
+        if not remaining:
+            break
         result = _generate_plan_once(remaining)
         if result:
-            if merged is None:
-                merged = {"episode_title_ar": result.get("episode_title_ar", ""), "stories": {}}
             merged["stories"].update(result["stories"])
             if not merged["episode_title_ar"]:
                 merged["episode_title_ar"] = result.get("episode_title_ar", "")
             remaining = [s for s in stories if str(s.get("id")) not in merged["stories"]]
             if not remaining:
                 break
-        print(f"[SCRIPTWRITER_RETRY] attempt={attempt}/{attempts} planned={len((merged or {}).get('stories', {}))} remaining={len(remaining)}")
+        print(f"[SCRIPTWRITER_RETRY] attempt={attempt}/{attempts} planned={len(merged['stories'])} remaining={len(remaining)}")
+    if not merged["stories"]:
+        return None
+    if any(p.get("thin") for p in merged["stories"].values()):
+        merged["episode_title_ar"] = ""  # a headline-only episode must not carry an invented summary title
     return merged
 
 

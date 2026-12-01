@@ -136,7 +136,7 @@ class LlmChainTests(Base):
                 raise RuntimeError("Groq HTTP 429")
             return ok('{"stories": [{"id": "zzz"}]}')
 
-        stories = [{"id": "a1", "title": "Gold price", "summary": "x", "source": "s", "link": "https://e.com"}]
+        stories = [{"id": "a1", "title": "Gold price", "summary": "x " * 300, "source": "s", "link": "https://e.com"}]
         with mock.patch.object(fact_check, "_post_json", fake_post):
             self.assertIsNone(scriptwriter.generate_plan(stories))
         self.assertGreaterEqual(len(calls), 2)
