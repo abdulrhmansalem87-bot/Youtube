@@ -637,25 +637,119 @@ def master_audio(raw_path, path, label):
     print(f"[VOICE_READY] {label} | bytes={path.stat().st_size}")
 
 
+def _timing_path(path):
+    return Path(path).with_suffix(".timing.json")
+
+
+async def _edge_sentence(sentence, voice, rate):
+    """One sentence -> (mp3 bytes, [(word, start_s, end_s)]) using the Edge word boundaries."""
+    audio, words = bytearray(), []
+    async for chunk in edge_tts.Communicate(sentence, voice, rate=rate, boundary="WordBoundary").stream():
+        if chunk["type"] == "audio":
+            audio += chunk["data"]
+        elif chunk["type"] == "WordBoundary":
+            start = chunk["offset"] / 10_000_000
+            words.append((chunk["text"], start, start + chunk["duration"] / 10_000_000))
+    return bytes(audio), words
+
+
+PAUSE_BETWEEN_SENTENCES = 0.4
+TAIL_AFTER_LAST_WORD = 0.12
+
+
 async def make_audio_edge(text, path):
-    """Free Microsoft neural Arabic voice (edge-tts). Hamed reads numbers and decimals correctly."""
+    """Free Microsoft neural Arabic voice (edge-tts), one sentence at a time so each sentence has exact word
+    timestamps and a fixed ~0.4 s pause. Writes <audio>.timing.json for caption/cut alignment."""
     voice = os.getenv("NEWSFLOW_TTS_VOICE", EDGE_VOICE_DEFAULT).strip() or EDGE_VOICE_DEFAULT
     rate = os.getenv("NEWSFLOW_TTS_RATE", "+8%").strip() or "+8%"
     clean_text = prepare_tts_text(text)
+    sentences = [x.strip() for x in re.split(r"(?<=[\.؟!])\s+", clean_text) if x.strip()]
+    ffmpeg = shutil.which("ffmpeg")
     raw_path = path.with_name(path.stem + ".raw.mp3")
     raw_path.parent.mkdir(parents=True, exist_ok=True)
     last_error = None
     for candidate in dict.fromkeys((voice, *EDGE_VOICE_FALLBACKS)):
-        for attempt in range(3):
-            try:
-                await edge_tts.Communicate(clean_text, candidate, rate=rate).save(str(raw_path))
-                if raw_path.is_file() and raw_path.stat().st_size > 1000:
-                    master_audio(raw_path, path, f"Edge neural voice {candidate} rate={rate}")
-                    return
-            except Exception as exc:  # noqa: BLE001 - retry, then try the fallback voice
-                last_error = exc
-                await asyncio.sleep(2 * (attempt + 1))
+        pieces, timeline, offset, ok = [], [], 0.0, True
+        work = raw_path.parent / (path.stem + ".parts")
+        work.mkdir(exist_ok=True)
+        try:
+            for index, sentence in enumerate(sentences):
+                data, words = None, []
+                for attempt in range(3):
+                    try:
+                        data, words = await _edge_sentence(sentence, candidate, rate)
+                        if len(data) > 500 and words:
+                            break
+                    except Exception as exc:  # noqa: BLE001 - retry, then try the fallback voice
+                        last_error = exc
+                        await asyncio.sleep(2 * (attempt + 1))
+                if not data or not words:
+                    ok = False
+                    break
+                mp3 = work / f"s{index:03d}.mp3"
+                mp3.write_bytes(data)
+                keep = words[-1][2] + TAIL_AFTER_LAST_WORD
+                wav = work / f"s{index:03d}.wav"
+                subprocess.run([ffmpeg, "-y", "-i", str(mp3), "-t", f"{keep:.3f}", "-ar", "24000", "-ac", "1", str(wav)],
+                               check=True, capture_output=True)
+                pieces.append(wav)
+                for word, start, end in words:
+                    timeline.append({"t": word, "s": round(offset + start, 3), "e": round(offset + end, 3)})
+                offset += keep
+                if index < len(sentences) - 1:
+                    gap = work / f"g{index:03d}.wav"
+                    subprocess.run([ffmpeg, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                                    "-t", f"{PAUSE_BETWEEN_SENTENCES:.3f}", str(gap)], check=True, capture_output=True)
+                    pieces.append(gap)
+                    offset += PAUSE_BETWEEN_SENTENCES
+            if not ok:
+                continue
+            listing = work / "list.txt"
+            listing.write_text("".join(f"file '{item.as_posix()}'\n" for item in pieces), encoding="utf-8")
+            subprocess.run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
+                            "-codec:a", "libmp3lame", "-q:a", "2", str(raw_path)], check=True, capture_output=True)
+            _timing_path(path).write_text(json.dumps(
+                {"voice": candidate, "total": round(offset, 3), "words": timeline}, ensure_ascii=False), encoding="utf-8")
+            master_audio(raw_path, path, f"Edge neural voice {candidate} rate={rate} sentences={len(sentences)} timed=word-boundary")
+            shutil.rmtree(work, ignore_errors=True)
+            return
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
     raise RuntimeError(f"فشل توليد الصوت المجاني (edge-tts): {type(last_error).__name__ if last_error else 'empty audio'}")
+
+
+def spoken_timing(audio, texts, card_captions):
+    """Exact per-card durations and per-caption durations from the TTS word boundaries.
+    Returns (card_durations, [caption_durations per card or None]) or None when words do not line up."""
+    try:
+        data = json.loads(_timing_path(audio).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    words = data.get("words") or []
+    total = float(data.get("total") or 0)
+    counts = [len(prepare_tts_text(t).split()) for t in texts]
+    if not words or sum(counts) != len(words):
+        print(f"[CAPTION_TIMING_FALLBACK] words spoken={len(words)} script={sum(counts)}; using length estimate")
+        return None
+    starts, i = [], 0
+    for c in counts:
+        starts.append(words[i]["s"] if c else (words[i]["s"] if i < len(words) else total))
+        i += c
+    starts[0] = 0.0
+    ends = starts[1:] + [total]
+    card_durations = [max(0.5, e - s) for s, e in zip(starts, ends)]
+    per_card, i = [], 0
+    for c, caps, s0, e0 in zip(counts, card_captions, starts, ends):
+        caps = caps or []
+        n = [len(clean_narration(x).split()) for x in caps]
+        if sum(n) != c or not caps:
+            per_card.append(None)
+        else:
+            cs = [words[i + sum(n[:k])]["s"] for k in range(len(n))]
+            cs[0] = s0
+            per_card.append([max(0.2, b - a) for a, b in zip(cs, cs[1:] + [e0])])
+        i += c
+    return card_durations, per_card
 
 
 async def make_audio(text, path):
@@ -998,6 +1092,14 @@ def make_video(title, audio, output, short=False, stories=None, portrait=None):
         weight_total = sum(weights)
         durations = [total_duration * weight / weight_total for weight in weights]
         durations[-1] += total_duration - sum(durations)
+        timed = spoken_timing(audio, spoken, [card.get("captions") for card in cards])
+        if timed:
+            durations = timed[0]
+            durations[-1] += total_duration - sum(durations)
+            for card, times in zip(cards, timed[1]):
+                if times:
+                    card["caption_times"] = times
+            print("[CAPTION_TIMING] word-boundary timing applied")
         render_broll_video(cards, durations, audio, output, portrait=portrait)
         print(f"[BROLL_RENDER_COMPLETE] cards={len(cards)} orientation={'portrait' if portrait else 'landscape'} layout=planned")
         return
