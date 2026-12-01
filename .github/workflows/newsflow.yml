@@ -37,6 +37,11 @@ on:
         required: false
         type: boolean
         default: false
+      publish_now:
+        description: "Owner decision: run the routine daily publish now (gated items go public, the rest stay private). Tick together with the box above."
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Cairo winter (UTC+2): 3 PM, 7 PM, 10 PM
     - cron: "0 13 * * *"
@@ -87,9 +92,12 @@ jobs:
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
           SLOT_RUN: ${{ steps.cairo_schedule.outputs.run || 'false' }}
+          PUBLISH_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_now && inputs.private_test && 'true' || 'false' }}
         run: |
           # Routine = the 7 PM Cairo scheduled slot only. Development work uses dispatch/PR branches and never gates this run.
           if [ "$SLOT_RUN" = "true" ] && { [ "$EVENT_SCHEDULE" = "0 17 * * *" ] || [ "$EVENT_SCHEDULE" = "0 16 * * *" ]; }; then
+            echo "routine=true" >> "$GITHUB_OUTPUT"
+          elif [ "$PUBLISH_NOW" = "true" ]; then
             echo "routine=true" >> "$GITHUB_OUTPUT"
           else
             echo "routine=false" >> "$GITHUB_OUTPUT"
