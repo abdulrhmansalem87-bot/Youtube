@@ -99,10 +99,11 @@ def _english_query(card: dict) -> str:
         (("ماير", "سفن", "السفن", "أحواض", "بناء السفن", "shipyard", "shipbuilding", "cruise ship"), "shipbuilding shipyard industrial"),
         (("باينانس", "عملات مشفرة", "اختراق", "بيتكوين", "بلوك تشين", "binance", "crypto", "bitcoin", "blockchain", "cybersecurity"), "cryptocurrency cybersecurity bitcoin"),
         (("ذهب", "gold"), "gold bars bullion jewelry"),
+        (("اليورو", "منطقة اليورو", "أوروبا", "euro zone", "eurozone", "euro area", "ecb"), "euro banknotes coins europe city"),
         (("دولار", "عملة", "currency", "exchange"), "dollar banknotes cash money"),
-        (("تضخم", "أسعار", "inflation", "consumer"), "grocery shopping price inflation"),
+        (("تضخم", "أسعار", "inflation", "consumer"), "supermarket shelves checkout shopping"),
         (("بنك", "قرض", "فائدة", "bank", "loan", "interest"), "banking loan finance"),
-        (("بورصة", "أسهم", "stocks", "market"), "stock market trading"),
+        (("بورصة", "أسهم", "stocks", "market"), "financial district skyscrapers city"),
         (("نفط", "طاقة", "oil", "energy"), "oil energy industry"),
         (("شركة", "أرباح", "business", "company"), "corporate business office"),
     )
@@ -132,6 +133,14 @@ _PEOPLE_OR_CITY_WORDS = (
     "businessman", "team", "office", "meeting", "city", "aerial", "skyline", "street", "building", "factory",
     "industrial", "white", "sky", "road", "traffic", "drone", "hand", "hands", "face", "student", "family",
 )
+
+
+GENERIC_FOOTAGE_BLOCK_TOKENS = {
+    "trading", "trader", "traders", "forex", "chart", "charts", "candlestick", "candlesticks", "ticker", "screen",
+    "screens", "monitor", "monitors", "investing", "price", "prices", "pricing", "tag", "tags", "sale", "discount",
+    "rice", "vendor", "vendors", "stall", "stalls", "bazaar", "market", "philippines", "philippine", "manila",
+    "buy", "sell", "stocks", "stock", "exchange",
+}
 
 
 def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
@@ -179,6 +188,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
                 re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy|pot|soap|train|grab|smil|lotus|candle|food|clock|watch|timepiece|festival|ketchup|fries|bracelet|leprechaun|irish|patrick|laugh|figurine|piggy", _slug)
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
+        if set(re.split(r"[^a-z]+", _slug_name)) & GENERIC_FOOTAGE_BLOCK_TOKENS and P["name"] != "bytewatch":
+            continue  # QA: no foreign price tags, market stalls or branded trading screens under any story
         if P["name"] == "bytewatch":
             slug = _slug
             if set(re.split(r"[^a-z0-9]+", slug.rstrip("/").rsplit("/", 1)[-1])) & set(_PEOPLE_OR_CITY_WORDS):
@@ -304,7 +315,11 @@ def _heavy_font(size: int, text: str = "") -> ImageFont.FreeTypeFont:
     for path in HEAVY_ARABIC:
         if Path(path).is_file():
             font = ImageFont.truetype(path, size)
-            if all(ch.isspace() or font.getmask(ch).getbbox() is not None for ch in text):
+            _notdef = bytes(font.getmask("\U0010FFFF"))
+            if re.search(r"[%+\u066a]", text):
+                break  # QA: a % or + in the strap rendered as a box in the Noto Arabic face; use the brand face
+            if all(ch.isspace() or (font.getmask(ch).getbbox() is not None and bytes(font.getmask(ch)) != _notdef)
+                   for ch in text):
                 return font
             break
     return _brand_font(size, True)
