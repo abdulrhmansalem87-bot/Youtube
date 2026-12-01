@@ -27,7 +27,7 @@ PEXELS_API = "https://api.pexels.com/v1/videos/search"
 TARGET_SCENE_SECONDS = 2.2
 MAX_SCENE_SECONDS = 2.5
 MIN_SCENE_SECONDS = 1.5
-MAX_BROLL_CLIPS_PER_CARD = 8
+MAX_BROLL_CLIPS_PER_CARD = 15
 MOTION_OVERSCAN = 1.14
 MOTION_STYLES = ("zoom_in", "pan_right", "zoom_out", "pan_left", "zoom_in", "pan_up", "zoom_out", "pan_down")
 
@@ -139,7 +139,7 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         "query": query,
         "orientation": "portrait" if portrait else "landscape",
         "size": "medium",
-        "per_page": 15,
+        "per_page": 40,
     })
     payload = _request_json(f"{PEXELS_API}?{params}", api_key)
     candidates = []
@@ -166,7 +166,7 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
         if "gold bars" in query.casefold() and (
-                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party", _slug)
+                re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy", _slug)
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|bar", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
         if P["name"] == "bytewatch":
@@ -708,7 +708,11 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             overlay_lines = ["ffconcat version 1.0"]
             _total = sum(sec for _, sec in card_shots)
             _caps = card.get("captions")
-            if isinstance(_caps, list) and len(_caps) > 1 and not isinstance(card.get("receipt"), dict):
+            _ct = card.get("caption_times")
+            if isinstance(_ct, list) and isinstance(_caps, list) and len(_ct) == len(_caps) and sum(_ct) > 0:
+                # Exact timing from the TTS word boundaries, scaled to the card's visual length.
+                _timeline = [(i, _total * float(t) / sum(_ct)) for i, t in enumerate(_ct)]
+            elif isinstance(_caps, list) and len(_caps) > 1 and not isinstance(card.get("receipt"), dict):
                 # Captions follow the speech, not the cuts: each one lasts in proportion to its length
                 # (a sentence end adds a pause), so a caption changes when the narration moves on.
                 _w = [max(4, len(c)) + (8 if c.rstrip().endswith((".", "؟", "!")) else 3 if c.rstrip().endswith(("،", ",")) else 0)
