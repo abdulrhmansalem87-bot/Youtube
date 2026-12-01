@@ -325,12 +325,16 @@ jobs:
           cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
           find output -name 'script.txt' | sort | while read -r f; do cp "$f" "$Q/script_$(echo "$f" | tr '/' '_')"; done
           find output -name 'source_text.txt' | sort | while read -r f; do cp "$f" "$Q/$(echo "$f" | tr '/' '_')"; done
-          git config user.name "wealthradar-qa"; git config user.email "qa@users.noreply.github.com"
-          git checkout --orphan wr-qa-${{ github.run_number }}
-          git rm -rf --cached . >/dev/null 2>&1 || true
-          git add -f "$Q"
-          git commit -m "QA bundle run ${{ github.run_number }}" >/dev/null
-          git push origin HEAD:wr-qa-${{ github.run_number }}
+          echo "[QA_BUNDLE] built locally; uploaded as a short-lived artifact, not pushed to the public repo"
+      - name: Upload QA bundle as a short-lived artifact (no public branch)
+        if: always() && (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true')
+        continue-on-error: true
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: wr-qa-${{ github.run_number }}
+          path: qa_bundle/
+          if-no-files-found: warn
+          retention-days: 3
       # Avoid consuming artifact storage for pull-request test output. Manual owner-approved
       # PRIVATE reviews and scheduled production runs retain their existing artifact behavior.
       - name: Upload generated files
