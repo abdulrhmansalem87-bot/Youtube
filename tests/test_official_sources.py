@@ -26,7 +26,14 @@ class OfficialSourcesTests(unittest.TestCase):
     def test_disabled_by_default(self):
         import os
         os.environ.pop("NEWSFLOW_OFFICIAL_SOURCES", None)
+        os.environ["NEWSFLOW_PRIVATE_STAGING"] = "false"
         self.assertFalse(o.enabled())
+        os.environ["NEWSFLOW_PRIVATE_STAGING"] = "true"
+        self.assertTrue(o.enabled())
+        os.environ["NEWSFLOW_OFFICIAL_SOURCES"] = "false"
+        self.assertFalse(o.enabled())
+        os.environ.pop("NEWSFLOW_OFFICIAL_SOURCES")
+        os.environ["NEWSFLOW_PRIVATE_STAGING"] = "false"
 
 
 if __name__ == "__main__":
