@@ -1402,6 +1402,19 @@ def routine_public() -> bool:
     return os.getenv("NEWSFLOW_ROUTINE_PUBLIC", "false").strip().lower() == "true" and auto_public_enabled()
 
 
+def scheduled_publish_at(now=None) -> str:
+    """NEWSFLOW_PUBLISH_DELAY_HOURS>0: RFC3339 UTC time for YouTube's publishAt (private until then), else ''."""
+    try:
+        hours = float(os.getenv("NEWSFLOW_PUBLISH_DELAY_HOURS", "0") or 0)
+    except ValueError:
+        return ""
+    if hours <= 0:
+        return ""
+    import datetime as _dt
+    base = now or _dt.datetime.now(_dt.timezone.utc)
+    return (base + _dt.timedelta(hours=hours)).replace(second=0, microsecond=0).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
 def auto_public_enabled() -> bool:
     return os.getenv("NEWSFLOW_AUTO_PUBLIC", "false").strip().lower() == "true"
 
@@ -1512,16 +1525,23 @@ def youtube_upload(
     status = resolve_upload_privacy(privacy_override)
     target_channel_id = verify_target_channel(youtube)
     go_public = False
+    scheduled_at = ""
     if publish_if_verified and routine_public():
         go_public = routine_public_gates(youtube, title)
         if go_public:
-            status = "public"  # routine run: every gate passed, upload straight to public (upload scope only)
+            publish_at = scheduled_publish_at()
+            if publish_at:
+                scheduled_at = publish_at  # day-ahead: stays private, YouTube publishes it at this time (QA window)
+            else:
+                status = "public"  # routine run: every gate passed, upload straight to public (upload scope only)
     body = {
         "snippet": {"title": title[:100], "description": description[:5000], "tags": tags,
                     "categoryId": os.getenv("YOUTUBE_CATEGORY_ID", "25"),
                     "defaultLanguage": "ar", "defaultAudioLanguage": "ar"},
         "status": upload_status_body(status),
     }
+    if scheduled_at:
+        body["status"]["publishAt"] = scheduled_at
     request = youtube.videos().insert(
         part="snippet,status", body=body,
         media_body=MediaFileUpload(str(video_path), chunksize=-1, resumable=True),
@@ -1550,6 +1570,9 @@ def youtube_upload(
         raise RuntimeError("استجابة YouTube لا تطابق القناة التي تم التحقق منها؛ لن نعلن نجاح الرفع.")
     video_url = f"https://youtu.be/{video_id}"
     print(f"[UPLOAD_VERIFIED] {video_url} privacy={status} channel={target_channel_id}")
+    if scheduled_at:
+        print(f"[SCHEDULED_PUBLISH] {video_id} publish_at={scheduled_at} routine_gates_passed private_until_then")
+        return video_url
     if go_public:
         print(f"[PUBLIC_PUBLISHED] {video_id} routine_gates_passed uploaded_public")
         return video_url
