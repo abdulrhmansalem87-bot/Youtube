@@ -190,6 +190,9 @@ def collect(max_stories: int):
                 published = entry.get("published", entry.get("updated", ""))
                 published_struct = entry.get("published_parsed") or entry.get("updated_parsed")
                 published_ts = datetime(*published_struct[:6], tzinfo=timezone.utc).timestamp() if published_struct else 0
+                if not published_ts:
+                    from newsflow.arabic_dates import parse_arabic_date
+                    published_ts = parse_arabic_date(published) or 0
                 summary = re.sub(r"<[^>]+>", " ", entry.get("summary", ""))
                 summary = re.sub(r"\s+", " ", summary).strip()[:280]
                 stories.append({
