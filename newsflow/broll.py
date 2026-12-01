@@ -165,6 +165,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
         if not re.search(r"bitcoin|crypto|ethereum|blockchain|gold", query.casefold()) and \
                 re.search(r"bitcoin|crypto|ethereum|blockchain|coin", _slug):
             continue  # QA: no crypto footage under gold, bank or economy stories
+        if "gold" in query.casefold() and re.search(r"bitcoin|crypto|ethereum|blockchain|digital|mouse|animation|token|nft|mining|miner", _slug):
+            continue  # QA: no crypto or digital-coin footage under a gold story
         if "gold" in query.casefold() and (
                 re.search(r"lucky|shamrock|horseshoe|clover|bead|costume|toy|wedding|accessor|party|sale|discount|offer|promo|price|buy|pot|soap|train|grab|smil|lotus|candle|food|clock|watch|timepiece|festival|ketchup|fries|bracelet", _slug)
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant|coin", _slug)):
@@ -588,7 +590,7 @@ def _search_with_fallback(query: str, pexels_key: str, pixabay_key: str, portrai
                 if "gold bars" in query.casefold():
                     # Gold stories need many distinct clips (a cut about every 2 s): widen with related queries.
                     seen_ids = {str(item.get("id")) for item in found}
-                    for extra in ("gold bars stack bullion", "gold coins bullion", "gold ingot bar vault", "gold chain",
+                    for extra in ("gold bars stack bullion", "gold coins bullion", "gold ingot bar vault", "gold chain", "gold nugget", "gold bars stacked", "gold treasure coins",
                                   "gold bar", "gold coin", "gold bullion bars", "golden coins treasure", "gold jewelry necklace"):
                         try:
                             more = _search_videos(extra, pexels_key, portrait)
