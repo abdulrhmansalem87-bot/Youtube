@@ -48,6 +48,25 @@ def register(video_path, style: str = "BASE", topic: str = "", **attrs) -> dict:
     return meta
 
 
+def register_render(video_path, style: str, day, spoken, shots: int, duration_s: float) -> dict | None:
+    """Register a rendered Short with its measured fields (wps from the real audio length). None for an unknown style."""
+    style = str(style or "").strip().upper()
+    if style not in STYLES or not duration_s or duration_s <= 0:
+        return None
+    from newsflow import title_patterns
+    try:
+        day_n = int(day)
+    except (TypeError, ValueError):
+        day_n = 1
+    words = len(" ".join(str(x) for x in (spoken or [])).split())
+    wps = round(words / duration_s, 2)
+    return register(
+        video_path, style, pattern=title_patterns.pattern_for(style, day_n), shots=int(shots), wps=wps,
+        wpm=round(wps * 60), voice=os.getenv("NEWSFLOW_TTS_VOICE", STYLES[style]["voice"]),
+        slot=os.getenv("NEWSFLOW_SLOT", ""), asset_set=os.getenv("NEWSFLOW_ASSET_SET", ""),
+    )
+
+
 def meta_for(video_path, title: str = "", description: str = "") -> dict:
     meta = dict(_registry.get(str(video_path)) or {"style": "BASE"})
     meta.setdefault("topic", "")
