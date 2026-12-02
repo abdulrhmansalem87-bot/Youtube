@@ -15,13 +15,15 @@ from pathlib import Path
 
 # Whole-style definitions for the 7-day test. The values are the proposal; the renderer reads them when a style exists.
 STYLES = {
-    "A": {"name": "number_first", "cuts": 4, "voice": "ar-EG-ShakirNeural", "pace": "+14%",
-          "background": "ink_solid", "title_pattern": "number_first"},
-    "B": {"name": "then_vs_now_chart", "cuts": 6, "voice": "ar-EG-SalmaNeural", "pace": "+4%",
-          "background": "chart_on_ink", "title_pattern": "question_why"},
-    "C": {"name": "scenario_or_versus", "cuts": 8, "voice": "ar-SA-HamedNeural", "pace": "+8%",
-          "background": "stock_footage", "title_pattern": "scenario_100k"},
+    "A": {"name": "number_first", "voice": "ar-EG-ShakirNeural", "pace": "+30%", "target_wpm": 166,
+          "target_shots": "18-25", "background": "ink_solid", "title_pattern": "P3"},
+    "B": {"name": "then_vs_now_chart", "voice": "ar-EG-ShakirNeural", "pace": "+17%", "target_wpm": 150,
+          "target_shots": "10-12", "background": "chart_on_ink", "title_pattern": "P2"},
+    "C": {"name": "scenario_or_versus", "voice": "ar-EG-ShakirNeural", "pace": "+2%", "target_wpm": 131,
+          "target_shots": "6-8", "background": "stock_footage", "title_pattern": "P1"},
 }
+# Measured per Short and passed to register(): pattern (P1/P2/P3), shots (int), wpm (int), voice (str).
+MEASURED_FIELDS = ("pattern", "shots", "wpm", "voice")
 TOPICS = ("price", "explainer", "news")
 
 _PRICE = re.compile(r"سعر|أسعار|الدولار|الجنيه|الذهب|جرام|عيار|الفضة|اليورو|الريال|الدينار|الفائدة|شهادات|شهادة|البورصة|السهم|الأسهم|برنت|النفط")
