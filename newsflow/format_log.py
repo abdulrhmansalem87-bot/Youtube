@@ -15,11 +15,11 @@ from pathlib import Path
 
 # Whole-style definitions for the 7-day test. The values are the proposal; the renderer reads them when a style exists.
 STYLES = {
-    "A": {"name": "number_first", "voice": "ar-EG-ShakirNeural", "pace": "+8%", "target_wps": 2.3,
+    "A": {"name": "number_first", "voice": "ar-EG-ShakirNeural", "pace": "+8%", "target_wps": 2.1,
           "target_shots": "18-25", "background": "ink_solid", "title_pattern": "P3"},
-    "B": {"name": "then_vs_now_chart", "voice": "ar-EG-ShakirNeural", "pace": "-6%", "target_wps": 2.0,
+    "B": {"name": "then_vs_now_chart", "voice": "ar-EG-ShakirNeural", "pace": "-6%", "target_wps": 1.9,
           "target_shots": "10-12", "background": "chart_on_ink", "title_pattern": "P2"},
-    "C": {"name": "scenario_or_versus", "voice": "ar-EG-ShakirNeural", "pace": "-16%", "target_wps": 1.8,
+    "C": {"name": "scenario_or_versus", "voice": "ar-EG-ShakirNeural", "pace": "-16%", "target_wps": 1.7,
           "target_shots": "6-8", "background": "stock_footage", "title_pattern": "P1"},
 }
 # Measured per Short and passed to register(): pattern (P1/P2/P3), shots, wpm, wps (measured words per second of the
