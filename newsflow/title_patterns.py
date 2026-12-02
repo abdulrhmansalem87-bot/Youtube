@@ -1,4 +1,4 @@
-"""Title patterns for the A/B/C format test (owner-approved 2026-12-02). Pure functions, no network.
+"""Title patterns for the A/B/C format test (approved via the main agent, 2026-12-02). Pure functions, no network.
 
 P1 control   "<item> اليوم <number>"
 P2 curiosity "<item> <number> و<other item> <number>: كام الفرق؟"  (or a how-much question with the number)
