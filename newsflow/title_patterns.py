@@ -45,6 +45,22 @@ def guardrail_problems(title: str) -> list[str]:
     return problems
 
 
+_PREPOSITIONS = ("إلى", "الى", "في", "من", "حتى", "على", "عن", "عند", "بعد", "قبل", "مع", "ب", "ل")
+_PRICE_WORDS = re.compile(r"جنيه|دولار|ريال|درهم|دينار|يورو|%|٪")
+_BARE_YEAR = re.compile(r"^\s*(?:19|20)\d{2}\s*$")
+
+
+def today_fits(subject: str, value: str) -> bool:
+    """"اليوم" only reads right for a price or rate that is quoted today. Never before a bare year, never right after
+    a preposition such as "إلى" ("... يُؤجل إلى اليوم 2027" was an awkward real title)."""
+    subject, value = str(subject).strip(), str(value).strip()
+    if not subject or _BARE_YEAR.match(value):
+        return False
+    if subject.split()[-1] in _PREPOSITIONS:
+        return False
+    return bool(_PRICE_WORDS.search(value)) or subject.startswith("سعر")
+
+
 def _changed(value, previous) -> bool:
     return bool(previous) and str(value).strip() != str(previous).strip()
 
@@ -59,7 +75,8 @@ def _candidates(pattern: str, subject: str, value: str, previous, other, qualifi
             label = other[0]
             yield "P2", f"الفرق بين {subject} و{label} بالأرقام"
         yield "P2", f"{subject} بالأرقام {value}"
-    yield "P1", " ".join(x for x in (subject, "اليوم", qualifier, value) if x)
+    if today_fits(subject, value):
+        yield "P1", " ".join(x for x in (subject, "اليوم", qualifier, value) if x)
     yield "P1", f"{subject} {value}"
 
 
