@@ -1247,6 +1247,10 @@ def make_video(title, audio, output, short=False, stories=None, portrait=None):
                     card["caption_times"] = times
             print("[CAPTION_TIMING] word-boundary timing applied")
         render_broll_video(cards, durations, audio, output, portrait=portrait)
+        if short and os.getenv("NEWSFLOW_FORMAT_STYLE", "").strip():  # R&D format test, default off
+            from newsflow import format_log
+            format_log.register_render(output, os.getenv("NEWSFLOW_FORMAT_STYLE"), os.getenv("NEWSFLOW_TEST_DAY", "1"),
+                                       spoken, len(cards), total_duration)
         print(f"[BROLL_RENDER_COMPLETE] cards={len(cards)} orientation={'portrait' if portrait else 'landscape'} layout=planned")
         return
     opening = make_opening_hook(story_list)
