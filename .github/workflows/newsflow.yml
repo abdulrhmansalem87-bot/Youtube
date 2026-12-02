@@ -47,6 +47,16 @@ on:
         required: false
         type: string
         default: "48"
+      format_style:
+        description: "R&D combined-flags test render: format style A/B/C"
+        required: false
+        type: string
+        default: "A"
+      tts_rate:
+        description: "R&D combined-flags test render: TTS rate (A +8%, B -6%, C -16%)"
+        required: false
+        type: string
+        default: "+8%"
   schedule:
     # Cairo winter (UTC+2): 3 PM, 7 PM, 10 PM
     - cron: "0 13 * * *"
@@ -196,7 +206,7 @@ jobs:
       - name: Run NewsFlow
         if: success() && ((github.event_name == 'schedule' && steps.cairo_schedule.outputs.run == 'true') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]')))
         env:
-          NEWSFLOW_MAX_STORIES: "6"
+          NEWSFLOW_MAX_STORIES: "3"
           NEWSFLOW_BROLL_CACHE_DIR: output/broll-cache
           NEWSFLOW_FACT_CHECK_ENABLED: "true"
           # Free-only policy: never fall back to a paid OpenAI API provider.
@@ -217,7 +227,15 @@ jobs:
           # Free Microsoft neural Arabic voice (no key). Set NEWSFLOW_TTS_PROVIDER=fish to go back to Fish Audio.
           NEWSFLOW_TTS_PROVIDER: edge
           NEWSFLOW_TTS_VOICE: ar-EG-ShakirNeural
-          NEWSFLOW_TTS_RATE: "+8%"
+          NEWSFLOW_TTS_RATE: ${{ github.event_name == 'workflow_dispatch' && inputs.tts_rate || '+8%' }}
+          # R&D combined-flags test render (branch test/combined-flags-render; dispatch only). Do not set NEWSFLOW_SLOT/NEWSFLOW_ASSET_SET: rotation derives them.
+          NEWSFLOW_TITLE_PATTERNS: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_FORMAT_STYLE: ${{ inputs.format_style }}
+          NEWSFLOW_TEST_DAY: "1"
+          NEWSFLOW_VOICE_PREP: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_SHORT_CLOSING: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_AUDIO_BED: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_NUMBER_CARD_F0: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           FISH_AUDIO_MODEL: s2.1-pro-free
           PEXELS_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.PEXELS_API_KEY || '' }}
           PIXABAY_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.PIXABAY_API_KEY || '' }}
@@ -353,3 +371,4 @@ jobs:
           path: output/
           if-no-files-found: warn
           retention-days: 14
+
