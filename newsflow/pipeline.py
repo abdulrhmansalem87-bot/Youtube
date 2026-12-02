@@ -526,6 +526,27 @@ def strip_boilerplate(text: str) -> str:
     return re.sub(r"\s{2,}", " ", BOILERPLATE_RE.sub("", str(text or ""))).strip()
 
 
+UPLOAD_STATE: dict = {}  # video url -> {"status": privacy status, "scheduled": bool}, filled by youtube_upload
+
+
+def long_link_expected() -> bool:
+    """A companion Short may point to the full video (spoken line and description link) only when that video will be
+    public the moment it is uploaded: routine public run, no publish delay or slots. NEWSFLOW_LINK_LONG_PUBLIC_ONLY=0
+    restores the old always-link behaviour."""
+    if os.getenv("NEWSFLOW_LINK_LONG_PUBLIC_ONLY", "1").strip() == "0":
+        return True
+    return routine_public() and not scheduled_publish_at() and os.getenv("NEWSFLOW_PUBLISH_SLOTS", "0").strip() != "1"
+
+
+def long_link_ok(long_url, long_story_ids, short_story_id) -> bool:
+    """Link a Short to a long video only when that long is public now and covers this Short's own story."""
+    if os.getenv("NEWSFLOW_LINK_LONG_PUBLIC_ONLY", "1").strip() == "0":
+        return bool(long_url)
+    state = UPLOAD_STATE.get(str(long_url or ""))
+    return bool(state) and state.get("status") == "public" and not state.get("scheduled") \
+        and str(short_story_id) in {str(i) for i in (long_story_ids or ())}
+
+
 def make_short_script(story, teaser=False):
     return strip_boilerplate(_make_short_script(story, teaser))
 
@@ -540,7 +561,8 @@ def _make_short_script(story, teaser=False):
         if short_closing_on():
             return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {short_closing_line()}."
         if teaser:
-            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
+            _hook = f"{TEASER_HOOK_AR} " if long_link_expected() else ""  # no "details in the full video" unless the link will exist
+            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {_hook}{TEASER_DISCLAIMER_AR}"
         return (
             f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} "
             + P["short_cta"]
@@ -560,7 +582,7 @@ def _make_short_script(story, teaser=False):
     if teaser:
         return (
             f"الخبر ده ممكن يفرق في فهمك لفلوسك: {title}. "
-            f"خليني أبسطهالك: {summary} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
+            f"خليني أبسطهالك: {summary} {TEASER_HOOK_AR + ' ' if long_link_expected() else ''}{TEASER_DISCLAIMER_AR}"
         )
     return (
         f"الخبر ده ممكن يفرق في فهمك لفلوسك: {title}. "
@@ -1865,6 +1887,7 @@ def youtube_upload(
         raise RuntimeError("استجابة YouTube لا تطابق القناة التي تم التحقق منها؛ لن نعلن نجاح الرفع.")
     video_url = f"https://youtu.be/{video_id}"
     print(f"[UPLOAD_VERIFIED] {video_url} privacy={status} channel={target_channel_id}")
+    UPLOAD_STATE[video_url] = {"status": status, "scheduled": bool(scheduled_at)}
     format_log.record(video_id, video_url, title, _fmt, scheduled_at, is_short="#shorts" in (title + description).lower() or _fmt.get("style") != "BASE")
     if scheduled_at:
         print(f"[SCHEDULED_PUBLISH] {video_id} publish_at={scheduled_at} routine_gates_passed private_until_then")
@@ -2362,6 +2385,7 @@ def main():
     # a partial private set if one of the Short renders or source manifests fails.
     staged_shorts = []
     short_verified = {}
+    short_story_ids = {}
     if not single_long_upload:
         shorts_dir = bulletin / "shorts"
         shorts_dir.mkdir(exist_ok=True)
@@ -2405,6 +2429,7 @@ def main():
                 )
             staged_shorts.append((short_video, short_title, short_description, short_tags))
             short_verified[str(short_video)] = story.get("fact_check_status") in PUBLIC_OK_STATUSES
+            short_story_ids[str(short_video)] = str(story.get("id"))
             print(f"[SHORT_READY] {short_video} duration={short_duration:.1f}s story={story['id']}")
 
     final_blockers = upload_review_blockers(
@@ -2435,7 +2460,12 @@ def main():
         )
         related_links = []
         for short_video, short_title, short_description, short_tags in staged_shorts:
-            linked_description = append_long_video_link(short_description, long_video_url)
+            _long_ids = {str(s_.get("id")) for s_ in stories}
+            if long_link_ok(long_video_url, _long_ids, short_story_ids.get(str(short_video))):
+                linked_description = append_long_video_link(short_description, long_video_url)
+            else:
+                linked_description = short_description  # long is private/scheduled or not this story: no "full video" line
+                print(f"[LONG_LINK_OMITTED] short={short_video} long is not public now or not the same story")
             validate_youtube_metadata(short_title, linked_description, short=True)
             short_url = youtube_upload(
                 short_video, short_title, linked_description, short_tags,
