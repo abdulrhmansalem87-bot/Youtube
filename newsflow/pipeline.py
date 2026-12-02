@@ -402,6 +402,17 @@ def short_end_source_line(story):
     return f"المصدر: {name}"
 
 
+def short_requires_plan():
+    """Hard rule, default on for the WealthRadar profile: a finance Short without a validated plan is not produced.
+    The old template script is never used for it. NEWSFLOW_REQUIRE_PLAN=0 turns the rule off."""
+    return os.getenv("NEWSFLOW_REQUIRE_PLAN", "1").strip() != "0" and not IS_TECH
+
+
+def short_has_plan(story):
+    plan = story.get("plan") if isinstance(story, dict) else None
+    return isinstance(plan, dict) and not plan.get("thin")
+
+
 def make_short_script(story, teaser=False):
     """Create a hook-first Arabic Short with a practical angle and engagement CTA.
 
@@ -2066,6 +2077,9 @@ def main():
         shorts_dir = bulletin / "shorts"
         shorts_dir.mkdir(exist_ok=True)
         story = stories[0]
+        if short_requires_plan() and not short_has_plan(story):
+            print(f"[SHORT_BLOCKED] no validated plan for story id={story.get('id')}; template script is never used")
+            raise RuntimeError("لا توجد خطة مدققة لهذا الخبر؛ لم يُنتج الـ Short (القالب القديم ممنوع).")
         short_script = make_short_script(story)
         short_audio = shorts_dir / "short-1.mp3"
         short_video = shorts_dir / "short-1.mp4"
@@ -2172,6 +2186,11 @@ def main():
         shorts_dir = bulletin / "shorts"
         shorts_dir.mkdir(exist_ok=True)
         _short_pool = [s_ for s_ in stories if not (isinstance(s_.get("plan"), dict) and s_["plan"].get("thin"))]
+        if short_requires_plan():
+            _no_plan = [str(s_.get("id")) for s_ in _short_pool if not short_has_plan(s_)]
+            _short_pool = [s_ for s_ in _short_pool if short_has_plan(s_)]
+            if _no_plan or not _short_pool:
+                print(f"[SHORT_BLOCKED] no validated plan for story ids={_no_plan}; Shorts left={len(_short_pool)}; template script is never used")
         for index, story in enumerate(_short_pool[:int(os.getenv("NEWSFLOW_SHORTS_PER_EPISODE", "2"))], start=1):
             short_script = make_short_script(story, teaser=True)  # companion Short = teaser for the long episode
             short_audio = shorts_dir / f"short-{index}.mp3"
