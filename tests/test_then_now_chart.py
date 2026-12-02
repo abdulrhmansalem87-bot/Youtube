@@ -34,12 +34,17 @@ class ThenNowTests(unittest.TestCase):
     def test_render_size_and_gold_headline(self):
         pts = tn.monthly_points("usd_egp", date(2026, 12, 2), 12, getter=fake_getter)
         with tempfile.TemporaryDirectory() as d:
-            out = tn.make_then_now_chart(pts, "الدولار مقابل الجنيه", "جنيه", "المصدر: currency-api", "2 ديسمبر 2026", Path(d) / "c.png")
+            out = tn.make_then_now_chart(pts, "الدولار مقابل الجنيه", "جنيه", "المصدر: بيانات أسعار صرف مفتوحة، غير رسمية", "2 ديسمبر 2026", Path(d) / "c.png")
             img = Image.open(out)
             self.assertEqual(img.size, (1080, 1920))
             band = img.crop((0, 250, 1080, 600))
             gold = sum(1 for p in band.getdata() if abs(p[0] - 212) < 25 and abs(p[1] - 175) < 25 and abs(p[2] - 98) < 25)
             self.assertGreater(gold, 15000)
+
+    def test_latin_text_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(ValueError):
+                tn.make_then_now_chart([(date(2026, 1, 1), 5.0), (date(2026, 12, 1), 6.0)], "س", "ج", "Source: currency-api", "د", Path(d) / "l.png")
 
     def test_flat_series_and_two_points(self):
         with tempfile.TemporaryDirectory() as d:
