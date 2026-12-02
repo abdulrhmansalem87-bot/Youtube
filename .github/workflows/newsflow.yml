@@ -206,7 +206,7 @@ jobs:
       - name: Run NewsFlow
         if: success() && ((github.event_name == 'schedule' && steps.cairo_schedule.outputs.run == 'true') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]')))
         env:
-          NEWSFLOW_MAX_STORIES: "3"
+          NEWSFLOW_MAX_STORIES: "6"
           NEWSFLOW_BROLL_CACHE_DIR: output/broll-cache
           NEWSFLOW_FACT_CHECK_ENABLED: "true"
           # Free-only policy: never fall back to a paid OpenAI API provider.
