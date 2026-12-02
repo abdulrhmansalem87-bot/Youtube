@@ -42,6 +42,11 @@ on:
         required: false
         type: boolean
         default: false
+      publish_delay_hours:
+        description: "Hours between upload and the scheduled public time for a routine run (default 48 so QA has 24h+)."
+        required: false
+        type: string
+        default: "48"
   schedule:
     # Cairo winter (UTC+2): 3 PM, 7 PM, 10 PM
     - cron: "0 13 * * *"
@@ -225,7 +230,7 @@ jobs:
           NEWSFLOW_AUTO_PUBLIC: ${{ steps.routine.outputs.routine == 'true' && 'true' || 'false' }}
           NEWSFLOW_ROUTINE_PUBLIC: ${{ steps.routine.outputs.routine == 'true' && 'true' || 'false' }}
           NEWSFLOW_CANDIDATE_POOL: ${{ steps.routine.outputs.routine == 'true' && '24' || '0' }}
-          NEWSFLOW_PUBLISH_DELAY_HOURS: ${{ steps.routine.outputs.routine == 'true' && '48' || '0' }}
+          NEWSFLOW_PUBLISH_DELAY_HOURS: ${{ steps.routine.outputs.routine == 'true' && (github.event_name == 'workflow_dispatch' && inputs.publish_delay_hours || '48') || '0' }}
           NEWSFLOW_SHORTS_PER_EPISODE: "6"
           NEWSFLOW_ALLOW_SINGLE_SOURCE_ATTRIBUTION: "true"
           NEWSFLOW_FEED_EVIDENCE_FALLBACK: "true"
