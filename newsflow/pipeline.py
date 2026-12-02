@@ -811,11 +811,11 @@ PAUSE_BETWEEN_SENTENCES = 0.4
 TAIL_AFTER_LAST_WORD = 0.12
 
 
-async def make_audio_edge(text, path):
+async def _make_audio_edge(text, path, rate_override=None):
     """Free Microsoft neural Arabic voice (edge-tts), one sentence at a time so each sentence has exact word
     timestamps and a fixed ~0.4 s pause. Writes <audio>.timing.json for caption/cut alignment."""
     voice = os.getenv("NEWSFLOW_TTS_VOICE", EDGE_VOICE_DEFAULT).strip() or EDGE_VOICE_DEFAULT
-    rate = os.getenv("NEWSFLOW_TTS_RATE", "+8%").strip() or "+8%"
+    rate = rate_override or os.getenv("NEWSFLOW_TTS_RATE", "+8%").strip() or "+8%"
     clean_text = prepare_tts_text(text)
     sentences = [x.strip() for x in re.split(r"(?<=[\.؟!])\s+", clean_text) if x.strip()]
     voice_prep_on = os.getenv("NEWSFLOW_VOICE_PREP", "0").strip() == "1"  # R&D voice test, default off
@@ -875,6 +875,57 @@ async def make_audio_edge(text, path):
         except Exception as exc:  # noqa: BLE001
             last_error = exc
     raise RuntimeError(f"فشل توليد الصوت المجاني (edge-tts): {type(last_error).__name__ if last_error else 'empty audio'}")
+
+
+PACE_TOLERANCE = 0.04
+
+
+def pace_target_wps():
+    """NEWSFLOW_PACE_LOCK=1 (default off): the Short's measured words/second must land within 4% of the style target
+    (NEWSFLOW_PACE_TARGET_WPS, else the target of NEWSFLOW_FORMAT_STYLE). Returns the target or None."""
+    if os.getenv("NEWSFLOW_PACE_LOCK", "0").strip() != "1":
+        return None
+    raw = os.getenv("NEWSFLOW_PACE_TARGET_WPS", "").strip()
+    if raw:
+        try:
+            return float(raw)
+        except ValueError:
+            return None
+    from newsflow import format_log
+    style = format_log.STYLES.get(os.getenv("NEWSFLOW_FORMAT_STYLE", "").strip().upper())
+    return float(style["target_wps"]) if style else None
+
+
+def pace_adjusted_rate(rate: str, measured_wps: float, target_wps: float) -> str:
+    """New edge-tts rate ('+8%') that moves measured_wps toward target_wps. Clamped to -35%..+35%."""
+    current = float(str(rate).strip().rstrip("%") or 0)
+    if measured_wps <= 0 or target_wps <= 0:
+        return rate
+    new = ((1 + current / 100) * target_wps / measured_wps - 1) * 100
+    new = max(-35, min(35, round(new)))
+    return f"{new:+d}%"
+
+
+async def make_audio_edge(text, path):
+    """Edge TTS with an optional closed-loop pace lock (at most two corrections, each a full re-synthesis)."""
+    target = pace_target_wps()
+    rate = os.getenv("NEWSFLOW_TTS_RATE", "+8%").strip() or "+8%"
+    await _make_audio_edge(text, path, rate)
+    if not target:
+        return
+    for _ in range(2):
+        data = json.loads(_timing_path(path).read_text(encoding="utf-8"))
+        total = float(data.get("total") or 0)
+        measured = len(data.get("words") or []) / total if total > 0 else 0
+        off = abs(measured - target) / target if measured else 1
+        print(f"[PACE_LOCK] rate={rate} measured_wps={measured:.2f} target_wps={target:.2f} off={off * 100:.1f}%")
+        if off <= PACE_TOLERANCE:
+            return
+        new_rate = pace_adjusted_rate(rate, measured, target)
+        if new_rate == rate:
+            return
+        rate = new_rate
+        await _make_audio_edge(text, path, rate)
 
 
 def spoken_timing(audio, texts, card_captions):
