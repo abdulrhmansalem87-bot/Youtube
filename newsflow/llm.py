@@ -17,6 +17,7 @@ Set NEWSFLOW_LLM_PROVIDERS (comma separated, e.g. "cerebras,groq") to force the 
 from __future__ import annotations
 
 import os
+import re
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
@@ -31,6 +32,24 @@ PROVIDERS = {
 }
 # Fields only Groq understands. They are dropped for other providers.
 GROQ_ONLY_FIELDS = ("tool_choice",)
+
+
+SECRET_ENVS = ("GROQ_API_KEY", "CEREBRAS_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "TAVILY_API_KEY",
+               "PEXELS_API_KEY", "PIXABAY_API_KEY", "OPENAI_API_KEY")
+_KEY_TEXT = re.compile(
+    r"(?i)(?:Bearer\s+)?(?:gsk_|tvly-|sk-|csk-|AIza|AQ\.)[A-Za-z0-9._-]{8,}"
+    r"|(?<![A-Za-z])(?:key|api_key|apikey|access_token|token)=[^&\s\"']+")
+
+
+def redact(text) -> str:
+    """Mask API keys in text that can reach a public run log: the exact values of the configured secrets, the
+    common key formats (Groq gsk_, Tavily, OpenAI sk-, Cerebras csk-, Google AIza and AQ.) and any key=/token= query."""
+    value = str(text)
+    for name in SECRET_ENVS:
+        secret = os.getenv(name, "").strip()
+        if len(secret) >= 8:
+            value = value.replace(secret, "[REDACTED]")
+    return _KEY_TEXT.sub("[REDACTED]", value)
 
 
 def _csv(value: str) -> list[str]:
@@ -104,6 +123,6 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
         except RuntimeError as exc:
             if any(marker in str(exc).casefold() for marker in stop_on):
                 raise
-            errors.append(str(exc)[:240])
-            print(f"[LLM] {service} candidate {candidate['name']} failed: {str(exc)[:400]}")
+            errors.append(redact(str(exc))[:240])
+            print(f"[LLM] {service} candidate {candidate['name']} failed: {redact(str(exc))[:400]}")
     raise RuntimeError(f"{service}: all LLM providers failed: " + " | ".join(errors))
