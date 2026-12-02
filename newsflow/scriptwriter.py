@@ -361,7 +361,7 @@ def preposition_mismatches(spoken: str, source: str) -> list[str]:
     bad = []
     for number, labels in spoken_p.items():
         src = source_p.get(number)
-        if src and len(src) == 1 and len(labels) == 1 and labels != src:
+        if src and (labels - src):
             bad.append(number)
     return bad
 
