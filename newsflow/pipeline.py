@@ -1297,7 +1297,8 @@ def planned_cards(story_list, *, short=False):
             main = spoken[: -len(closing) - 1].rstrip()
             card["captions"] = caption_phrases(main, words_per_caption=6)
             end = {"heading": "", "title": SHORT_END_DISCLAIMER_AR, "body": short_end_source_line(story), "headline": "",
-                   "key_number": "", "captions": caption_phrases(closing, words_per_caption=6)}
+                   "key_number": "", "captions": caption_phrases(closing, words_per_caption=6),
+                   "end_lines": [SHORT_END_DISCLAIMER_AR, short_end_source_line(story)]}
             return [card, end], [main, closing + "."]
         return [card], [spoken]
     script = make_planned_script(story_list)
