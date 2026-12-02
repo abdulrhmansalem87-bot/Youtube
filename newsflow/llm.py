@@ -19,6 +19,7 @@ from __future__ import annotations
 import os
 import re
 
+ALL_FAILED = {"v": False}  # set when a chat call found every provider failed or cooling down
 COOLDOWN: set = set()  # candidates that answered HTTP 429 this run: skipped until the run ends
 
 
@@ -28,6 +29,12 @@ def cooldown_on() -> bool:
 
 def reset_cooldown() -> None:
     COOLDOWN.clear()
+    ALL_FAILED["v"] = False
+
+
+def all_down() -> bool:
+    """True when no LLM provider can answer: no key is configured, or a call found the whole chain failed."""
+    return (not available()) or ALL_FAILED["v"]
 
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -120,6 +127,7 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
         from newsflow.fact_check import _post_json as post
     chain = candidates(primary_model, groq_key)
     if not chain:
+        ALL_FAILED["v"] = True
         raise RuntimeError(f"{service}: no LLM provider key is configured")
     errors = []
     for candidate in chain:
@@ -131,6 +139,7 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
             choices = response.get("choices") if isinstance(response, dict) else None
             if not choices or not isinstance((choices[0] or {}).get("message", {}).get("content"), str):
                 raise RuntimeError(f"{service} [{candidate['name']}] returned no message content")
+            ALL_FAILED["v"] = False
             if len(chain) > 1:
                 print(f"[LLM] {service} answered by {candidate['name']}")
             return response, candidate["name"]
@@ -142,4 +151,5 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
                 print(f"[LLM] {candidate['name']} rate limited: skipped for the rest of this run")
             errors.append(redact(str(exc))[:240])
             print(f"[LLM] {service} candidate {candidate['name']} failed: {redact(str(exc))[:400]}")
+    ALL_FAILED["v"] = True
     raise RuntimeError(f"{service}: all LLM providers failed: " + " | ".join(errors))
