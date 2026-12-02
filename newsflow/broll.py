@@ -553,9 +553,11 @@ def _select_distinct_candidates(candidates: list[dict], count: int,
         while len(selected) < count:
             selected.append(pool[index % len(pool)])
             index += 1
-    if len(selected) != count:
+    distinct = {str(c.get("id") or c.get("page") or c.get("url") or "").strip() for c in selected}
+    if len(selected) != count or len(distinct) < min(2, count):
+        # QA: a single static clip for a whole scene (or video) fails visual review; fail closed.
         raise RuntimeError(
-            f"لم يوفر Pexels {count} لقطات مختلفة للمشهد؛ أوقفنا الرندر بدلاً من تكرار نفس اللقطة."
+            f"لم يوفر Pexels لقطات مختلفة كافية للمشهد ({len(distinct)} من {count})؛ أوقفنا الرندر بدلاً من تجميد لقطة واحدة."
         )
     return selected, seen
 
@@ -843,6 +845,8 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             temporary.unlink(missing_ok=True)
             raise RuntimeError("فشل فحص فيديو B-roll النهائي: الأبعاد أو الصوت أو المدة غير مطابقة.")
         os.replace(temporary, output)
+    if len(used_video_ids) < 2:
+        raise RuntimeError("الفيديو كله بلقطة واحدة؛ أوقفنا النشر بدلاً من مشهد ثابت.")
     providers = sorted({src.get("provider", "Pexels") for src in manifest["sources"]}) or ["Pexels"]
     licenses = {"Pexels": "Pexels License", "Pixabay": "Pixabay Content License"}
     manifest["provider"] = "+".join(providers)

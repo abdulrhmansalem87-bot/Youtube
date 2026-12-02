@@ -456,13 +456,21 @@ TECH_TOPIC_HASHTAGS = (
 )
 
 
+_PERSIAN_SCRIPT = re.compile("[\u06cc\u06a9\u067e\u0686\u06af\u0698]")
+
+
+def _arabic_tag_ok(tag):
+    """Arabic hashtags only: Persian-script chars (ی ک پ چ گ ژ) never ship."""
+    return bool(tag) and not _PERSIAN_SCRIPT.search(str(tag))
+
+
 def topic_hashtags(stories, limit=3):
     """Hashtags (without #) taken from the stories' own topics, never a fixed generic set."""
     tags = []
     for story in stories:
         plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
         for tag in plan.get("hashtags", []) or []:
-            if tag and tag not in tags:
+            if _arabic_tag_ok(tag) and tag not in tags:
                 tags.append(tag)
     blob = " ".join(
         f"{item.get('title', '')} {item.get('summary', '')}" for item in stories
@@ -476,14 +484,27 @@ def topic_hashtags(stories, limit=3):
     return tags[:limit]
 
 
+def _strip_tracking_params(url):
+    """Drop utm_*/at_* and known tracking params without changing the page address itself."""
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    from newsflow.history import TRACKING_QUERY_KEYS
+    raw = str(url or "").strip()
+    if not raw.startswith("http"):
+        return raw
+    parsed = urlsplit(raw)
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+             if not k.casefold().startswith(("utm_", "at_")) and k.casefold() not in TRACKING_QUERY_KEYS]
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), ""))
+
+
 def original_link(story):
-    """Prefer the publisher's own page over an aggregator (Google News RSS) redirect."""
+    """Prefer the publisher's own page over an aggregator (Google News RSS) redirect; no tracking params."""
     for key in ("source_url", "link"):
         value = str(story.get(key) or "").strip()
         host = (urlparse(value).hostname or "").lower()
         if value.startswith("https://") and host and not host.endswith("news.google.com"):
-            return value
-    return str(story.get("link") or "").strip()
+            return _strip_tracking_params(value)
+    return _strip_tracking_params(str(story.get("link") or "").strip())
 
 
 def arabic_title_or_default(title, default):
@@ -495,6 +516,7 @@ def build_short_youtube_metadata(story, script):
     """Short-specific title, two-line benefit summary, numbered source and four hashtags."""
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
     seed = plan.get("headline_ar") or clean_narration(story.get("title", ""))
+    seed = re.split(r"\s*\|\s*", str(seed))[0]
     title_seed = arabic_title_or_default(seed, P["default_short_title"]).rstrip(" .،؛:؟!")
     if len(title_seed) > 45:  # simple short title; whole phrase, never an ellipsis
         title_seed = fit_title(title_seed, "", 45)
@@ -602,6 +624,8 @@ def validate_youtube_metadata(title, description, *, short=False):
     required = {P["hashtag"], "#shorts"} if short else {P["hashtag"]}
     if len(set(hashtags)) != 4 or not required.issubset(set(hashtags)):
         raise RuntimeError("هاشتاجات النشر غير مكتملة أو مكررة؛ تم إيقاف الرفع.")
+    if any(_PERSIAN_SCRIPT.search(tag) for tag in hashtags):
+        raise RuntimeError("هاشتاج بحروف غير عربية (فارسية)؛ تم إيقاف الرفع.")
     if not re.search(r"https://", description):
         raise RuntimeError("روابط المصادر غير موجودة في وصف الفيديو؛ تم إيقاف الرفع.")
     return True
@@ -1088,8 +1112,12 @@ def planned_cards(story_list, *, short=False):
         return [card], [spoken]
     script = make_planned_script(story_list)
     paragraphs = script.split("\n\n")
+    # make_planned_script emits exactly: lead headline, greeting, one paragraph per story, outro.
+    # A positional slip here bleeds one story's captions under another story's strap, so fail closed.
+    if len(paragraphs) != len(story_list) + 3:
+        raise RuntimeError("فقرات السيناريو لا تطابق الخطة؛ أوقفنا الرندر بدلاً من خلط التسميات بين الأخبار.")
     cards, spoken = [], []
-    intro_text = paragraphs[0]
+    intro_text = paragraphs[0] + " " + paragraphs[1]
     _lead_headline = story_list[0]["plan"]["headline_ar"] if P["name"] == "bytewatch" else ""
     cards.append({
         "heading": "", "title": _lead_headline, "body": "", "headline": _lead_headline, "key_number": "",
@@ -1098,7 +1126,7 @@ def planned_cards(story_list, *, short=False):
             words_per_caption=6),
     })
     spoken.append(intro_text)
-    for story, text in zip(story_list, paragraphs[1:1 + len(story_list)]):
+    for story, text in zip(story_list, paragraphs[2:2 + len(story_list)]):
         plan = story["plan"]
         _cap_text = text
         if P["name"] == "bytewatch":
@@ -1155,9 +1183,17 @@ def fit_title(lead, suffix, limit=100):
     return cut.rsplit(" ", 1)[0]
 
 
+_DATA_FEED_CREDIT = re.compile(r"api|بيانات|خلاصة|feed", re.I)
+
+
+def _named_outlet(src):
+    """Attribution must name a real outlet, never a data feed or API label."""
+    return isinstance(src, dict) and src.get("name") and not _DATA_FEED_CREDIT.search(str(src["name"]))
+
+
 def attribution_prefix(story):
     src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
-    if isinstance(src, dict) and src.get("name"):
+    if _named_outlet(src):
         from newsflow.scriptwriter import PUBLISHER_ALIASES
         return f"وفقاً لـ {PUBLISHER_ALIASES.get(str(src['name']).strip(), src['name'])}، "
     if isinstance(story.get("plan"), dict) and story["plan"].get("thin"):
@@ -1168,7 +1204,7 @@ def attribution_prefix(story):
 
 def attribution_note(story):
     src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
-    return f"وفقاً لـ {src['name']}: {src['url']}\n" if isinstance(src, dict) and src.get("name") and src.get("url") else ""
+    return f"وفقاً لـ {src['name']}: {src['url']}\n" if _named_outlet(src) and src.get("url") else ""
 
 
 def _single_source_ok(result):

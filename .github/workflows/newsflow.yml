@@ -207,11 +207,11 @@ jobs:
           CEREBRAS_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.CEREBRAS_API_KEY || '' }}
           GEMINI_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.GEMINI_API_KEY || '' }}
           OPENROUTER_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.OPENROUTER_API_KEY || '' }}
-          NEWSFLOW_LOOKBACK_HOURS: ${{ steps.cairo_schedule.outputs.lookback_hours || '72' }}
+          NEWSFLOW_LOOKBACK_HOURS: ${{ steps.cairo_schedule.outputs.lookback_hours || '24' }}
           NEWSFLOW_DEDUPE_HISTORY_ENABLED: ${{ (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]'))) && 'true' || 'false' }}
           NEWSFLOW_RECORD_DRAFT_HISTORY: ${{ (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]'))) && 'true' || 'false' }}
           NEWSFLOW_HISTORY_FILE: output/history/used_stories.json
-          NEWSFLOW_STRICT_FRESHNESS: ${{ (github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[private-stage]'))) && 'true' || 'false' }}
+          NEWSFLOW_STRICT_FRESHNESS: "true"
           FISH_AUDIO_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.FISH_AUDIO_API_KEY || '' }}
           FISH_AUDIO_REFERENCE_ID: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.FISH_AUDIO_REFERENCE_ID || '' }}
           # Free Microsoft neural Arabic voice (no key). Set NEWSFLOW_TTS_PROVIDER=fish to go back to Fish Audio.
