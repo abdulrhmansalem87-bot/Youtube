@@ -721,6 +721,10 @@ async def make_audio_edge(text, path):
     rate = os.getenv("NEWSFLOW_TTS_RATE", "+8%").strip() or "+8%"
     clean_text = prepare_tts_text(text)
     sentences = [x.strip() for x in re.split(r"(?<=[\.؟!])\s+", clean_text) if x.strip()]
+    voice_prep_on = os.getenv("NEWSFLOW_VOICE_PREP", "0").strip() == "1"  # R&D voice test, default off
+    if voice_prep_on:
+        from newsflow import voice_prep
+        sentences = voice_prep.prepare(clean_text) or sentences
     ffmpeg = shutil.which("ffmpeg")
     raw_path = path.with_name(path.stem + ".raw.mp3")
     raw_path.parent.mkdir(parents=True, exist_ok=True)
@@ -755,10 +759,11 @@ async def make_audio_edge(text, path):
                 offset += keep
                 if index < len(sentences) - 1:
                     gap = work / f"g{index:03d}.wav"
+                    gap_s = voice_prep.gap_seconds(sentences[index + 1]) if voice_prep_on else PAUSE_BETWEEN_SENTENCES
                     subprocess.run([ffmpeg, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-                                    "-t", f"{PAUSE_BETWEEN_SENTENCES:.3f}", str(gap)], check=True, capture_output=True)
+                                    "-t", f"{gap_s:.3f}", str(gap)], check=True, capture_output=True)
                     pieces.append(gap)
-                    offset += PAUSE_BETWEEN_SENTENCES
+                    offset += gap_s
             if not ok:
                 continue
             listing = work / "list.txt"

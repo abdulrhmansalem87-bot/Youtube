@@ -71,6 +71,12 @@ def pause_ms(kind: str) -> int:
     return min(PAUSE_HARD_MAX_MS, max(lo, min(hi, PAUSE_MS[kind])))
 
 
+def gap_seconds(next_sentence: str) -> float:
+    """Pause before the next sentence: the longer one when it opens with the main number, else the sentence pause."""
+    first = (str(next_sentence).split() or [""])[0]
+    return pause_ms("before_number" if re.search(r"[0-9٠-٩]", first) else "sentence") / 1000
+
+
 def words_per_second(text: str, seconds: float) -> float:
     """Measured speaking rate of a render: spoken words over audio seconds (include pauses, as the viewer hears it)."""
     if seconds <= 0:
