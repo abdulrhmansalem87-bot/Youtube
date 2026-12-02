@@ -418,6 +418,33 @@ def short_requires_plan():
     return os.getenv("NEWSFLOW_REQUIRE_PLAN", "1").strip() != "0" and not IS_TECH
 
 
+PRICE_HISTORY_FILE = "output/history/price_history.json"
+
+
+def price_plan_fallback(stories, script_plan, fetch=None, today=None, history_path=PRICE_HISTORY_FILE):
+    """NEWSFLOW_PRICE_PLAN=1 (default off): when the LLM produced no plan for any story, use the deterministic CBE price
+    stories instead (USD, KWD, SAR, EUR in that order, one per story slot). Fail-closed: if the official page fails a
+    check, nothing is returned and the Short stays blocked. Returns (stories, script_plan)."""
+    if os.getenv("NEWSFLOW_PRICE_PLAN", "").strip() != "1" or IS_TECH:
+        return stories, script_plan
+    ids = {str(s.get("id")) for s in stories}
+    planned = (script_plan or {}).get("stories") or {}
+    if any(i in planned for i in ids):
+        return stories, script_plan
+    from newsflow import price_plan
+    style = os.getenv("NEWSFLOW_FORMAT_STYLE", "A").strip().upper() or "A"
+    kwargs = {"fetch": fetch} if fetch else {}
+    built = price_plan.build_price_stories(("USD", "KWD", "SAR", "EUR"), style=style, today=today,
+                                           history_path=history_path, **kwargs)
+    count = max(1, len(stories))
+    built = built[:count]
+    if not built:
+        print("[PRICE_PLAN_BLOCKED] no price story passed the checks; nothing substituted")
+        return stories, script_plan
+    print(f"[PRICE_PLAN_USED] llm_plan_missing stories={[s['id'] for s in built]} style={style}")
+    return built, None
+
+
 def short_has_plan(story):
     plan = story.get("plan") if isinstance(story, dict) else None
     return isinstance(plan, dict) and not plan.get("thin")
@@ -2038,6 +2065,7 @@ def main():
             story["source_url"] = final_url
     # Arabic script with real numbers, a viewer-impact line and per-story hashtags (free Groq model).
     script_plan = generate_plan(stories)
+    stories, script_plan = price_plan_fallback(stories, script_plan)
     if script_plan:
         for story in stories:
             planned = script_plan["stories"].get(str(story.get("id")))
