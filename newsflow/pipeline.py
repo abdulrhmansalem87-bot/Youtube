@@ -319,8 +319,8 @@ def make_planned_script(stories):
         f"أهلاً بكم في {P['spoken']}، {count} أخبار تقنية اليوم." if IS_TECH
         else f"أهلاً بكم في {P['spoken']}، {count} أخبار اقتصادية تهمك اليوم."
     ) if count > 1 else f"أهلاً بكم في {P['spoken']}."
-    if no_greeting_on():  # R&D flag, default off: a content line replaces the boilerplate greeting (same paragraph slot)
-        greeting = f"{count} أخبار اقتصادية تهمك اليوم." if count > 1 else "خبر اقتصادي يهمك اليوم."
+    if no_greeting_on():  # R&D flag, default off: no greeting and no filler line; hook straight into the content (empty paragraph slot)
+        greeting = ""
     parts = [f"{first['headline_ar']}.", greeting]
     for index, story in enumerate(stories):
         plan = story["plan"]
@@ -784,7 +784,8 @@ EDGE_VOICE_FALLBACKS = ("ar-EG-SalmaNeural", "ar-SA-HamedNeural")
 
 def prepare_tts_text(value):
     """Make written Arabic read naturally: spell out percent signs and drop symbols voices skip or mispronounce."""
-    text = clean_narration(value)
+    from newsflow.scriptwriter import normalize_brands
+    text = normalize_brands(clean_narration(value))
     text = re.sub(r"(\d)\s*[%٪]", r"\1 في المئة", text)
     text = text.replace("%", " في المئة").replace("&", " و ").replace("$", " دولار ")
     text = re.sub(r"\s+", " ", text)
