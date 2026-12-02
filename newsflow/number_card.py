@@ -85,7 +85,8 @@ def make_number_card(number: str, label: str, supports, source: str, date_text: 
     """supports: up to 3 (label, value) pairs. source: e.g. "المصدر: البنك المركزي المصري". date_text: e.g. "٢ ديسمبر 2026"."""
     _arabic_only(label, source, date_text, *[x for pair in list(supports or [])[:3] for x in pair])
     w, h = size
-    number = broll.clean_visual_text(number)[:12]
+    number = broll.clean_visual_text(number)
+    unit = ""
     label = broll.clean_visual_text(label)[:40]
     base = Image.new("RGBA", (w, h), broll.INK + (255,))
     draw = ImageDraw.Draw(base)
@@ -94,14 +95,30 @@ def make_number_card(number: str, label: str, supports, source: str, date_text: 
     # giant number (as large as the width allows, Latin digits in the brand face)
     n_size = int(h * 0.26)
     nfont = broll._brand_font(n_size, True)
-    while n_size > 120 and draw.textlength(number, font=nfont) > avail:
+    split = re.match(r"^(\S*\d\S*)\s+([\u0600-\u06FF].*)$", number)
+    floor = 200 if split else 120
+    while n_size > floor and draw.textlength(number, font=nfont) > avail:
         n_size -= 8
         nfont = broll._brand_font(n_size, True)
+    extra = 0
+    if split and draw.textlength(number, font=nfont) > avail:
+        # Long unit ("17 مليار دولار"): the figure stays giant, the unit goes on its own line, whole, never cut.
+        number, unit = split.group(1), split.group(2)
+        n_size = int(h * 0.26)
+        nfont = broll._brand_font(n_size, True)
+        while n_size > 120 and draw.textlength(number, font=nfont) > avail:
+            n_size -= 8
+            nfont = broll._brand_font(n_size, True)
     cy = int(h * 0.30)
     draw.text((w // 2, cy), number, font=nfont, fill=broll.GOLD, anchor="mm")
+    if unit:
+        ufont = _fit_font(draw, unit, int(h * 0.07), 40, avail, heavy=True)
+        uy = cy + int(n_size * 0.55)
+        draw.text((w // 2, uy), unit, font=ufont, fill=broll.GOLD, anchor="ma", direction="rtl", language="ar")
+        extra = draw.textbbox((w // 2, uy), unit, font=ufont, anchor="ma", direction="rtl", language="ar")[3] - uy + int(h * 0.015)
     # one-line label under it
     lfont = _fit_font(draw, label, int(h * 0.062), 44, avail, heavy=True)
-    ly = cy + int(n_size * 0.62) + int(h * 0.03)
+    ly = cy + int(n_size * 0.62) + int(h * 0.03) + extra
     draw.text((w // 2, ly), label, font=lfont, fill=WHITE, anchor="ma", direction="rtl", language="ar")
     bottom = draw.textbbox((w // 2, ly), label, font=lfont, anchor="ma", direction="rtl", language="ar")[3]
     rule = bottom + int(h * 0.025)
