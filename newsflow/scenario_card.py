@@ -6,6 +6,7 @@ Additive and not wired into the pipeline.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -41,8 +42,16 @@ def _fit(draw, text, size, floor, avail, bold=True, heavy=False):
     return font
 
 
+def _arabic_only(*texts) -> None:
+    """On-screen text rule: no Latin script except the WealthRadar badge (drawn separately)."""
+    for text in texts:
+        if re.search(r"[A-Za-z]", str(text or "")):
+            raise ValueError("on-screen text must be Arabic only (no Latin letters): " + str(text)[:40])
+
+
 def make_scenario_card(results, amount: float, start_year: int, end_year: int, source: str, caveat: str,
                        out: Path, size: tuple[int, int] = (W, H)) -> Path:
+    _arabic_only(source, caveat, *[r.name_ar for r in results])
     ok = [r for r in results if getattr(r, "status", "ok") == "ok" and getattr(r, "verified", True)
           and r.end_value is not None]
     if len(ok) != len(list(results)) or len(ok) < 2:
