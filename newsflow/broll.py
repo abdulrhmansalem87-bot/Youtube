@@ -92,8 +92,28 @@ def _request_json(url: str, api_key: str) -> dict:
         time.sleep(1.5 * (attempt + 1))
 
 
+TOPIC_NEUTRAL_QUERY = "city skyline aerial dusk"
+MONEY_FOOTAGE_TOKENS = {"money", "cash", "banknote", "banknotes", "euro", "euros", "calculator", "counting", "coins", "currency",
+                        "bills", "dollar", "dollars", "wallet", "atm"}
+TOPIC_TERMS = (
+    (("نفط", "بترول", "برنت", "حقل", "روزبانك", "غاز", "طاقة", "oil", "gas", "energy", "rosebank", "crude"), "oil rig offshore platform sea"),
+    (("بريطانيا", "البريطانية", "لندن", "المملكة المتحدة", "uk", "britain", "london"), "london city skyline aerial"),
+)
+
+
+def topic_match_on() -> bool:
+    """NEWSFLOW_BROLL_TOPIC=1 (default off): the footage query also reads the spoken captions, topic words (oil, UK)
+    win over currency words, and an unmatched story gets topic-neutral footage instead of money clips."""
+    return os.getenv("NEWSFLOW_BROLL_TOPIC", "0").strip() == "1"
+
+
 def _english_query(card: dict) -> str:
     text = f"{card.get('title', '')} {card.get('body', '')}".casefold()
+    if topic_match_on() and P["name"] != "bytewatch":
+        text = f"{text} {' '.join(str(c) for c in (card.get('captions') or []))}".casefold()
+        for keys, query in TOPIC_TERMS:
+            if any(key in text for key in keys):
+                return query
     terms = (
         (("إنفيديا", "رقائق", "أشباه الموصلات", "الذكاء الاصطناعي", "معالجات", "nvidia", "semiconductor", "chip", "artificial intelligence"), "dark circuit board microchip macro"),
         (("ماير", "سفن", "السفن", "أحواض", "بناء السفن", "shipyard", "shipbuilding", "cruise ship"), "shipbuilding shipyard industrial"),
@@ -125,6 +145,8 @@ def _english_query(card: dict) -> str:
     for keys, query in terms:
         if any(key in text for key in keys):
             return query
+    if topic_match_on():
+        return TOPIC_NEUTRAL_QUERY
     return "finance economy business office"
 
 
@@ -189,6 +211,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
         _slug_tokens = set(re.split(r"[^a-z]+", _slug_name))
+        if topic_match_on() and not re.search(r"banknote|cash|dollar|euro|money|currency", query.casefold()) and _slug_tokens & MONEY_FOOTAGE_TOKENS:
+            continue  # QA run 799: an oil/UK story must not show money counting, euro notes or calculators
         if "euro" in query.casefold() and _slug_tokens & {"dollar", "dollars", "usd", "man", "boy", "hoodie", "guy"}:
             continue  # QA: a euro story must not show dollar notes or a lone unrelated person
         if set(re.split(r"[^a-z]+", _slug_name)) & GENERIC_FOOTAGE_BLOCK_TOKENS and P["name"] != "bytewatch":
