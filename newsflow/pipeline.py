@@ -1681,6 +1681,71 @@ def verify_target_channel(youtube, expected_title: str | None = None) -> str:
     return channel_id
 
 
+def hold_private(youtube, video_id: str) -> bool:
+    """Hold a video: private AND no publish time. A privacy-only update can leave status.publishAt in place, and YouTube
+    then publishes the video at that time. The body omits publishAt (an update resets unspecified fields), then the status
+    is read back; True only when it is private with no publishAt."""
+    youtube.videos().update(
+        part="status",
+        body={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}},
+    ).execute()
+    items = youtube.videos().list(part="status", id=video_id).execute().get("items", [])
+    status = items[0].get("status", {}) if items else {}
+    ok = status.get("privacyStatus") == "private" and not status.get("publishAt")
+    print(f"[HOLD_PRIVATE] {video_id} privacy={status.get('privacyStatus')} publishAt={status.get('publishAt') or 'none'} ok={ok}")
+    return ok
+
+
+def held_ids() -> set:
+    return {item.strip() for item in os.getenv("NEWSFLOW_HELD_IDS", "").replace("\n", ",").split(",") if item.strip()}
+
+
+def hold_audit(youtube, held=None, max_pages: int = 6) -> list:
+    """List every non-public upload with its privacy and publishAt (ids only, no titles), and force-hold any video in the
+    held list that is public or scheduled. Returns the findings. Never raises: an audit problem must not fail a run."""
+    held = held_ids() if held is None else set(held)
+    findings = []
+    try:
+        channels = youtube.channels().list(part="contentDetails", mine=True).execute().get("items", [])
+        playlist = channels[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, token = [], None
+        for _ in range(max_pages):
+            resp = youtube.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50,
+                                                pageToken=token).execute()
+            ids += [i["contentDetails"]["videoId"] for i in resp.get("items", [])]
+            token = resp.get("nextPageToken")
+            if not token:
+                break
+        for start in range(0, len(ids), 50):
+            batch = ids[start:start + 50]
+            for video in youtube.videos().list(part="status", id=",".join(batch)).execute().get("items", []):
+                status = video.get("status", {})
+                privacy, publish_at = status.get("privacyStatus"), status.get("publishAt") or ""
+                vid = video.get("id")
+                if privacy != "public" or publish_at:
+                    print(f"[HOLD_AUDIT] {vid} privacy={privacy} publishAt={publish_at or 'none'}")
+                    findings.append({"id": vid, "privacy": privacy, "publishAt": publish_at})
+                if vid in held and (privacy != "private" or publish_at):
+                    ok = hold_private(youtube, vid)
+                    print(f"[HOLD_AUDIT_FORCED] {vid} ok={ok}")
+                    findings.append({"id": vid, "forced": True, "ok": ok})
+        print(f"[HOLD_AUDIT_DONE] checked={len(ids)} held_list={len(held)}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[HOLD_AUDIT_ERROR] {type(exc).__name__}")
+    return findings
+
+
+def run_hold_audit(credentials=None) -> list:
+    if os.getenv("YOUTUBE_UPLOAD_ENABLED", "false").lower() != "true":
+        return []
+    try:
+        from googleapiclient.discovery import build
+        return hold_audit(build("youtube", "v3", credentials=credentials or create_youtube_credentials()))
+    except Exception as exc:  # noqa: BLE001
+        print(f"[HOLD_AUDIT_ERROR] {type(exc).__name__}")
+        return []
+
+
 def recheck_private_after_upload(youtube, video_id: str) -> None:
     """Re-read privacyStatus a while after upload. If not private: force private via the API, then fail the run."""
     import time
@@ -1694,10 +1759,7 @@ def recheck_private_after_upload(youtube, video_id: str) -> None:
     print(f"[PRIVACY_RECHECK] {video_id} privacy={current}")
     if current != "private":
         try:
-            youtube.videos().update(
-                part="status",
-                body={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}},
-            ).execute()
+            hold_private(youtube, video_id)
             print(f"[PRIVACY_FORCED_PRIVATE] {video_id}")
         except Exception as exc:
             print(f"[PRIVACY_FORCE_FAILED] {video_id} {type(exc).__name__}")
@@ -2479,10 +2541,10 @@ def main():
         links_path.write_text(json.dumps({"pairs": related_links, "api_supported": False},
                                          ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[RELATED_VIDEO_PAIRS] {len(related_links)} Short(s) -> {long_video_url}; set 'Related video' in Studio")
+        run_hold_audit(auth_credentials)  # list non-public uploads; force-hold anything on the held list
     else:
         print("[SAFE] Rendered videos remain workflow Artifacts; YouTube upload is disabled.")
 
 
 if __name__ == "__main__":
     main()
-
