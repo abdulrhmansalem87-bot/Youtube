@@ -613,10 +613,12 @@ def _post_json(url: str, payload: dict, api_key: str, service: str) -> dict:
                 continue
             detail = "; ".join(part for part in (error_code, error_message) if part)
             detail = re.sub(
-                r"(?i)(?:Bearer\s+)?(?:gsk_[A-Za-z0-9_-]{8,}|tvly-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{8,}|csk-[A-Za-z0-9_-]{8,}|AIza[A-Za-z0-9_-]{8,})",
+                r"(?i)(?:Bearer\s+)?(?:gsk_[A-Za-z0-9_-]{8,}|tvly-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{8,}|csk-[A-Za-z0-9_-]{8,}|AIza[A-Za-z0-9_-]{8,}|AQ\.[A-Za-z0-9._-]{8,})",
                 "[REDACTED]",
                 detail,
-            )[:620]
+            )
+            from newsflow.llm import redact as _redact
+            detail = _redact(detail)[:620]
             suffix = f": {detail}" if detail else ""
             raise RuntimeError(f"{service} HTTP {exc.code}{suffix}") from None
         except (URLError, TimeoutError, OSError) as exc:

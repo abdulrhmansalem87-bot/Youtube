@@ -397,7 +397,7 @@ def _generate_plan_once(stories: list[dict]) -> dict | None:
         content = response["choices"][0]["message"]["content"]
         data = json.loads(content)
     except Exception as exc:  # noqa: BLE001 - any failure falls back to the template
-        _msg = re.sub(r"(?i)(?:gsk_|sk-|csk-|AIza)[A-Za-z0-9_-]{8,}", "[REDACTED]", re.sub(r"\s+", " ", str(exc)))[:400]
+        _msg = llm.redact(re.sub(r"\s+", " ", str(exc)))[:400]
         print(f"[SCRIPTWRITER] failed ({type(exc).__name__}): {_msg}; using template script")
         return None
     by_id = {str(story.get("id")): story for story in stories}
