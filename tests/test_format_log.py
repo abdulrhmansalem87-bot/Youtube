@@ -20,9 +20,16 @@ class FormatLogTests(unittest.TestCase):
     def test_registered_style_carries_all_attributes(self):
         fl.register("a.mp4", "A", "price")
         meta = fl.meta_for("a.mp4")
-        for key in ("cuts", "voice", "pace", "background", "title_pattern"):
+        for key in ("voice", "pace", "target_wpm", "target_shots", "background", "title_pattern"):
             self.assertIn(key, meta)
         self.assertEqual(fl.with_tags(["x"], meta), ["x", "wr_style_A", "wr_topic_price"])
+
+    def test_measured_fields_are_logged(self):
+        fl.register("m.mp4", "B", "explainer", pattern="P2", shots=11, wpm=148, voice="ar-EG-ShakirNeural")
+        meta = fl.meta_for("m.mp4")
+        for key in fl.MEASURED_FIELDS:
+            self.assertIn(key, meta)
+        self.assertEqual((meta["pattern"], meta["shots"], meta["wpm"]), ("P2", 11, 148))
 
     def test_record_writes_jsonl(self):
         with tempfile.TemporaryDirectory() as d:
