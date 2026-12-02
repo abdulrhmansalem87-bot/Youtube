@@ -384,6 +384,24 @@ TEASER_HOOK_AR = P["teaser_hook"]
 TEASER_DISCLAIMER_AR = P["disclaimer"]
 
 
+SHORT_CLOSING_AR = "تابع القناة لأرقام الذهب والعملات كل يوم"
+SHORT_END_DISCLAIMER_AR = "محتوى توعوي وليس نصيحة استثمارية"
+
+
+def short_closing_on():
+    """R&D flag, default off: one 2-second closing line replaces the templated outro; the disclaimer and the
+    source are shown on the end frame instead of being spoken."""
+    return os.getenv("NEWSFLOW_SHORT_CLOSING", "0").strip() == "1" and not IS_TECH
+
+
+def short_end_source_line(story):
+    from newsflow.scriptwriter import publisher_name
+    name = publisher_name(story) if story.get("source") else ""
+    if not name or re.search(r"[A-Za-z]", name):
+        return "المصدر في وصف الفيديو"
+    return f"المصدر: {name}"
+
+
 def make_short_script(story, teaser=False):
     """Create a hook-first Arabic Short with a practical angle and engagement CTA.
 
@@ -391,6 +409,8 @@ def make_short_script(story, teaser=False):
     sends the viewer to the full video (no new facts are added in the hook)."""
     plan = story.get("plan")
     if isinstance(plan, dict):
+        if short_closing_on():
+            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {SHORT_CLOSING_AR}."
         if teaser:
             return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
         return (
@@ -1121,6 +1141,12 @@ def planned_cards(story_list, *, short=False):
             "headline": plan["headline_ar"] if IS_TECH else "", "key_number": plan.get("key_number_ar", ""),
             "captions": caption_phrases(spoken.replace(plan["headline_ar"], "", 1).lstrip(" .،:؛") if IS_TECH else spoken, words_per_caption=6),
         }
+        if short_closing_on() and spoken.endswith(SHORT_CLOSING_AR + "."):
+            main = spoken[: -len(SHORT_CLOSING_AR) - 1].rstrip()
+            card["captions"] = caption_phrases(main, words_per_caption=6)
+            end = {"heading": "", "title": SHORT_END_DISCLAIMER_AR, "body": short_end_source_line(story), "headline": "",
+                   "key_number": "", "captions": caption_phrases(SHORT_CLOSING_AR, words_per_caption=6)}
+            return [card, end], [main, SHORT_CLOSING_AR + "."]
         return [card], [spoken]
     script = make_planned_script(story_list)
     paragraphs = script.split("\n\n")
