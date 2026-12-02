@@ -1536,12 +1536,19 @@ def youtube_upload(
     youtube = build("youtube", "v3", credentials=creds)
     status = resolve_upload_privacy(privacy_override)
     target_channel_id = verify_target_channel(youtube)
+    from newsflow import format_log
+    _fmt = format_log.meta_for(video_path, title, description)
+    tags = format_log.with_tags(tags, _fmt)
     go_public = False
     scheduled_at = ""
     if publish_if_verified and routine_public():
         go_public = routine_public_gates(youtube, title)
         if go_public:
             publish_at = scheduled_publish_at()
+            if os.getenv("NEWSFLOW_PUBLISH_SLOTS", "0").strip() == "1":
+                from newsflow import publish_slots
+                publish_slots_taken = publish_slots.fetch_taken_publish_times(youtube)
+                publish_at = publish_slots.plan_publish_at(datetime.now(timezone.utc), publish_slots_taken, title)
             if publish_at:
                 scheduled_at = publish_at  # day-ahead: stays private, YouTube publishes it at this time (QA window)
             else:
@@ -1582,6 +1589,7 @@ def youtube_upload(
         raise RuntimeError("استجابة YouTube لا تطابق القناة التي تم التحقق منها؛ لن نعلن نجاح الرفع.")
     video_url = f"https://youtu.be/{video_id}"
     print(f"[UPLOAD_VERIFIED] {video_url} privacy={status} channel={target_channel_id}")
+    format_log.record(video_id, video_url, title, _fmt, scheduled_at, is_short="#shorts" in (title + description).lower() or _fmt.get("style") != "BASE")
     if scheduled_at:
         print(f"[SCHEDULED_PUBLISH] {video_id} publish_at={scheduled_at} routine_gates_passed private_until_then")
         return video_url
