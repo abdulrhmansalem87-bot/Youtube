@@ -63,6 +63,27 @@ def _candidates(pattern: str, subject: str, value: str, previous, other, qualifi
     yield "P1", f"{subject} {value}"
 
 
+def from_plan(plan, style: str, day: int, previous=None):
+    """Title from a story plan (headline_ar = asset + qualifier, key_number_ar = the number), or None.
+    None means the caller keeps its own title: missing number, Latin text or any guardrail problem."""
+    plan = plan if isinstance(plan, dict) else {}
+    subject = str(plan.get("headline_ar") or "").strip()
+    value = str(plan.get("key_number_ar") or "").strip()
+    if not subject or not value:
+        return None
+    if subject.endswith(value):
+        subject = subject[: -len(value)].rstrip(" :،-")
+    head, _, qualifier = subject.partition(" اليوم ")
+    if _:
+        subject, qualifier = head.strip(), qualifier.strip()
+    else:
+        qualifier = ""
+    try:
+        return make_title(pattern_for(style, day), subject, value, previous=previous, qualifier=qualifier)[0]
+    except ValueError:
+        return None
+
+
 def make_title(pattern: str, subject: str, value: str, previous=None, other=None, qualifier: str = "") -> tuple[str, str]:
     """Return (title, pattern_actually_used). Falls back P3->P1 when nothing changed, and to a shorter form when
     too long. Raises ValueError if even the shortest P1 form breaks a guardrail (caller keeps its own title)."""
