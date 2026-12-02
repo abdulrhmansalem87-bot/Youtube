@@ -145,6 +145,25 @@ _MASC_NOUNS = ("مناصب", "مديرين", "أشخاص", "رجال", "أيام
 _FEM_TO_MASC = {"ثلاث": "ثلاثة", "أربع": "أربعة", "خمس": "خمسة", "ست": "ستة", "سبع": "سبعة", "تسع": "تسعة", "عشر": "عشرة"}
 
 
+_GENDER_VERBS = {"أشار": "أشارت", "قال": "قالت", "أعلن": "أعلنت", "أكد": "أكدت", "صرح": "صرحت", "أضاف": "أضافت",
+                 "حذر": "حذرت", "كشف": "كشفت", "أوضح": "أوضحت", "ذكر": "ذكرت"}
+_FEM_TITLES = r"(?:وزيرة|رئيسة|مديرة|محافظة|نائبة)"
+_MASC_TITLES = r"(?:وزير|رئيس|مدير|محافظ|نائب)"
+_WORD = r"[\u0621-\u064A\u064B-\u0652]+"
+
+
+def fix_title_gender(text: str) -> str:
+    """Verb agreement right after a titled name: "وزيرة المالية ريفز أشار" -> "أشارت", "وزير المالية قالت" -> "قال".
+    Only the verb that directly follows the title and up to five name words is touched."""
+    verbs = "|".join(_GENDER_VERBS)
+    fem_to_masc = {v: k for k, v in _GENDER_VERBS.items()}
+    out = re.sub(rf"({_FEM_TITLES}(?:\s+{_WORD}){{1,5}}?)\s+({verbs})(?![\u0621-\u064A])",
+                 lambda m: f"{m.group(1)} {_GENDER_VERBS[m.group(2)]}", str(text or ""))
+    out = re.sub(rf"(?<![\u0621-\u064A])({_MASC_TITLES}(?:\s+{_WORD}){{1,2}}?)\s+({'|'.join(fem_to_masc)})(?![\u0621-\u064A])",
+                 lambda m: f"{m.group(1)} {fem_to_masc[m.group(2)]}", out)
+    return out
+
+
 def fix_arabic_text(text: str) -> str:
     """Final spell/agreement pass for narration, captions and titles (known slips only; never changes facts)."""
     out = str(text or "")
@@ -155,7 +174,7 @@ def fix_arabic_text(text: str) -> str:
     def _agree(m):
         return _FEM_TO_MASC[m.group(1)] + " " + m.group(2)
     out = re.sub(r"\b(" + "|".join(_FEM_TO_MASC) + r")\s+(" + nouns + r")\b", _agree, out)
-    return out
+    return fix_title_gender(out)
 
 
 INVENTED_CLAIM_MARKERS = (

@@ -36,6 +36,16 @@ def spell_decimals(text: str) -> str:
     return _DECIMAL.sub(lambda m: f"{m.group(1)} فاصلة {m.group(2)}", text)
 
 
+# Spoken respellings for names the Arabic voice mispronounces (spoken text only; captions and titles keep the usual spelling).
+PRONUNCIATIONS = {"روزبانك": "روز بانك"}
+
+
+def speak_names(text: str) -> str:
+    for written, spoken in PRONUNCIATIONS.items():
+        text = text.replace(written, spoken)
+    return text
+
+
 def speak_brand(text: str) -> str:
     return _BRAND.sub(BRAND_SPOKEN, text)
 
@@ -58,7 +68,7 @@ def split_long_sentence(sentence: str, max_words: int = MAX_WORDS) -> list[str]:
 
 def prepare(text: str) -> list[str]:
     """Written text -> list of sentences ready for the voice (one TTS call each)."""
-    text = speak_brand(spell_decimals(re.sub(r"\s+", " ", str(text or "")).strip()))
+    text = speak_names(speak_brand(spell_decimals(re.sub(r"\s+", " ", str(text or "")).strip())))
     sentences = [s.strip() for s in re.split(r"(?<=[\.؟!])\s+", text) if s.strip()]
     out = []
     for sentence in sentences:
