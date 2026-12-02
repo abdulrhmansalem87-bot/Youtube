@@ -474,12 +474,35 @@ def price_plan_fallback(stories, script_plan, fetch=None, today=None, history_pa
     return built, None
 
 
+def short_requires_effect():
+    """Hard rule, default on for WealthRadar (NEWSFLOW_REQUIRE_EFFECT=0 turns it off): a Short is only produced when the
+    source text itself names Egypt or the Gulf and an effect on prices, rates, imports, wages or savings. A global story
+    with no such text is blocked (fail closed). Run 807: the selector gate is default off, so nothing checked this."""
+    return os.getenv("NEWSFLOW_REQUIRE_EFFECT", "1").strip() != "0" and not IS_TECH
+
+
+def short_has_effect(story):
+    return selector_gate.named_effect(story if isinstance(story, dict) else {})
+
+
 def short_has_plan(story):
     plan = story.get("plan") if isinstance(story, dict) else None
     return isinstance(plan, dict) and not plan.get("thin")
 
 
+BOILERPLATE_RE = re.compile(r"(?:خبر|أخبار)\s+(?:اقتصادي|اقتصادية)\s+(?:يهمك|تهمك)(?:\s+اليوم)?\s*[:.،]?\s*")
+
+
+def strip_boilerplate(text: str) -> str:
+    """The generic 'خبر اقتصادي يهمك اليوم' line is never spoken in a Short."""
+    return re.sub(r"\s{2,}", " ", BOILERPLATE_RE.sub("", str(text or ""))).strip()
+
+
 def make_short_script(story, teaser=False):
+    return strip_boilerplate(_make_short_script(story, teaser))
+
+
+def _make_short_script(story, teaser=False):
     """Create a hook-first Arabic Short with a practical angle and engagement CTA.
 
     teaser=True is used when the Short accompanies a long episode: the news in seconds, then one line that
@@ -2199,6 +2222,9 @@ def main():
         if short_requires_plan() and not short_has_plan(story):
             print(f"[SHORT_BLOCKED] no validated plan for story id={story.get('id')}; template script is never used")
             raise RuntimeError("لا توجد خطة مدققة لهذا الخبر؛ لم يُنتج الـ Short (القالب القديم ممنوع).")
+        if short_requires_effect() and not short_has_effect(story):
+            print(f"[SHORT_BLOCKED] no Egypt/Gulf effect named in the source text for story id={story.get('id')}")
+            raise RuntimeError("لا يذكر نص المصدر أثراً على مصر أو الخليج؛ لم يُنتج الـ Short.")
         short_script = make_short_script(story)
         short_audio = shorts_dir / "short-1.mp3"
         short_video = shorts_dir / "short-1.mp4"
@@ -2310,6 +2336,11 @@ def main():
             _short_pool = [s_ for s_ in _short_pool if short_has_plan(s_)]
             if _no_plan or not _short_pool:
                 print(f"[SHORT_BLOCKED] no validated plan for story ids={_no_plan}; Shorts left={len(_short_pool)}; template script is never used")
+        if short_requires_effect():
+            _no_effect = [str(s_.get("id")) for s_ in _short_pool if not short_has_effect(s_)]
+            _short_pool = [s_ for s_ in _short_pool if short_has_effect(s_)]
+            if _no_effect:
+                print(f"[SHORT_BLOCKED] no Egypt/Gulf effect named in the source text for story ids={_no_effect}; Shorts left={len(_short_pool)}")
         for index, story in enumerate(_short_pool[:int(os.getenv("NEWSFLOW_SHORTS_PER_EPISODE", "2"))], start=1):
             short_script = make_short_script(story, teaser=True)  # companion Short = teaser for the long episode
             short_audio = shorts_dir / f"short-{index}.mp3"

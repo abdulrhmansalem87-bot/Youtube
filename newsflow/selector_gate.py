@@ -63,10 +63,39 @@ def is_denied_source(name_or_url: str) -> bool:
     return any(term in value for term in DENIED_SOURCE_NAMES)
 
 
+EGYPT_GULF_TERMS_EN = ("egypt", "egyptian", "cairo", "gulf", "saudi", "uae", "emirates", "emirati", "dubai", "abu dhabi", "riyadh",
+                       "kuwait", "kuwaiti", "qatar", "qatari", "bahrain", "oman")
+EFFECT_TERMS_EN = ("price", "prices", "rate", "rates", "import", "imports", "wages", "salaries", "savings", "inflation", "fuel",
+                   "pound", "currency", "dollar", "interest")
+_AR = "\u0621-\u064A"
+
+
+def _has_word(text: str, terms) -> bool:
+    """Whole-word match (Arabic terms may carry one clitic prefix), so 'عمان' does not hit inside another word."""
+    for term in terms:
+        if re.search(r"[A-Za-z]", term):
+            if re.search(r"(?<![a-z])" + re.escape(term) + r"(?![a-z])", text):
+                return True
+        elif re.search(rf"(?<![{_AR}])[وفبلك]?{re.escape(term)}(?![{_AR}])", text):
+            return True
+    return False
+
+
+def source_text(story: dict) -> str:
+    """The source's own words only (never the generated plan, which could confirm itself)."""
+    return f"{story.get('title', '')} {story.get('summary', '')} {story.get('rss_summary', '')}".casefold()
+
+
+def named_effect(story: dict) -> bool:
+    """True only when the source text names Egypt or the Gulf AND an effect word (Arabic or English). Nothing is inferred."""
+    text = source_text(story)
+    return (_has_word(text, EGYPT_GULF_TERMS) or _has_word(text, EGYPT_GULF_TERMS_EN)) and \
+           (_has_word(text, EFFECT_TERMS) or _has_word(text, EFFECT_TERMS_EN))
+
+
 def has_egypt_gulf_effect(story: dict) -> bool:
     """True only when the story's own text names Egypt/Gulf and an effect word. Nothing is inferred."""
-    text = _text(story)
-    return any(t in text for t in EGYPT_GULF_TERMS) and any(t in text for t in EFFECT_TERMS)
+    return named_effect(story)
 
 
 def mentions_egypt_gulf(story: dict) -> bool:

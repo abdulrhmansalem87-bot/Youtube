@@ -348,6 +348,8 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     _unbacked = unsupported_claim_terms(spoken_fields, src_text)
     if _unbacked and os.getenv("NEWSFLOW_CLAIM_GUARD", "1").strip() != "0":
         return _reject(story, "claim_not_in_source", "ذُكرت وقائع غير موجودة في نص المصدر (" + ", ".join(_unbacked) + "). احذف الجملة أو أعد صياغتها بما قاله المصدر حرفياً فقط.")
+    if re.search(r"(?:خبر|أخبار)\s+(?:اقتصادي|اقتصادية)\s+(?:يهمك|تهمك)", " ".join(cleaned[k] for k in ("headline_ar", "short_hook_ar", "short_body_ar"))):
+        return _reject(story, "boilerplate_line", "لا تستخدم عبارة خبر اقتصادي يهمك اليوم أو ما يشبهها؛ ابدأ بالرقم أو الواقعة مباشرة.")
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return _reject(story, "hook_rule")  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
