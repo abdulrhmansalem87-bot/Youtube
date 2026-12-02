@@ -1,6 +1,9 @@
 name: llm-probe
 # Test-only: one tiny JSON call per free fallback provider. Prints status only, never keys.
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/llm-probe.yml"
   push:
     paths:
       - ".github/workflows/llm-probe.yml"
