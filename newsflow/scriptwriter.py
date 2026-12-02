@@ -45,6 +45,7 @@ SYSTEM_PROMPT = (
     "لا تستخدم عبارات مثل: يُتوقع، من المتوقع، قد ينعكس، تهدف إلى، ضمان استقرار، عوائد إيجابية، إلا إذا وردت في النص. اكتب فقط ما قاله النص، واذكر اسم المصدر الناشر. "
     "لا تصف مخططات أو رسوماً أو صوراً ولا ما يظهر على الشاشة، ولا تستخدم صيغة وعد أو أمر للمشاهد (قارن، اكتشف، اعرف). اذكر اسم المصدر الناشر مرة واحدة فقط في السرد. "
     "10) headline_ar ترجمة أمينة ودقيقة لعنوان الخبر الأصلي بدون تغيير المعنى (لا تترجم حرفياً مصطلحاً غير مفهوم، مثل اسم نقابة أو جهة). "
+    "عنوان بسيط وقصير: headline_ar لا يزيد عن 40 حرفاً، بكلمات بسيطة يفهمها أي مشاهد، ويبدأ بالرقم أو الواقعة الأهم، بدون نقاط الحذف وبدون تغيير المعنى أو إضافة معلومة. "
     "11) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
 )
 
@@ -68,10 +69,10 @@ if IS_TECH:
     SYSTEM_PROMPT = TECH_SYSTEM_PROMPT
 
 SCHEMA_HINT = {
-    "episode_title_ar": "عنوان عربي للحلقة، أقل من 70 حرفاً، يحتوي أهم رقم إن وُجد",
+    "episode_title_ar": "عنوان عربي بسيط وقصير للحلقة، أقل من 45 حرفاً، يحتوي أهم رقم إن وُجد",
     "stories": [{
         "id": "نفس المعرف المرسل",
-        "headline_ar": "عنوان عربي أقل من 60 حرفاً",
+        "headline_ar": "عنوان عربي بسيط أقل من 40 حرفاً",
         "key_number_ar": "أهم رقم مع وحدته مثل 4.3% أو 2.1 مليار دولار، أو سلسلة فارغة",
         "narration_ar": "60 إلى 110 كلمة بالأرقام الحقيقية",
         "why_it_matters_ar": "ما الذي يعنيه الخبر للمشاهد",
@@ -294,7 +295,7 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return _reject(story, "hook_rule")  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
-        cleaned["headline_ar"] = cleaned["headline_ar"][:77].rsplit(" ", 1)[0] + "…"
+        cleaned["headline_ar"] = cleaned["headline_ar"][:80].rsplit(" ", 1)[0].rstrip("،؛:")
     cleaned["key_number_ar"] = key_number
     tags = []
     for raw in plan.get("hashtags") or []:
