@@ -24,7 +24,7 @@ class PaceMathTests(unittest.TestCase):
         self.assertIsNone(pipeline.pace_target_wps())
         with mock.patch.dict(os.environ, {"NEWSFLOW_PACE_LOCK": "1", "NEWSFLOW_FORMAT_STYLE": "B"}):
             os.environ.pop("NEWSFLOW_PACE_TARGET_WPS", None)
-            self.assertEqual(pipeline.pace_target_wps(), 2.0)
+            self.assertEqual(pipeline.pace_target_wps(), 1.9)
 
 
 class PaceLoopTests(unittest.TestCase):

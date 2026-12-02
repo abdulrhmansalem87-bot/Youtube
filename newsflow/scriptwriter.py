@@ -51,6 +51,7 @@ SYSTEM_PROMPT = (
     "short_hook_ar يبدأ في أول ثانيتين بالرقم أو النتيجة نفسها، بدون ترحيب أو مقدمة. وإن كان الخبر عن سعر الدولار أو الذهب في مصر فاستخدم في headline_ar صياغة بحث حقيقية مثل: سعر الدولار اليوم في البنك الأهلي، أو سعر الذهب عيار 21 اليوم، بشرط أن تكون الأرقام مذكورة في النص المرفق. "
     "عنوان بسيط وقصير: headline_ar لا يزيد عن 40 حرفاً، بكلمات بسيطة يفهمها أي مشاهد، ويبدأ بالرقم أو الواقعة الأهم، بدون نقاط الحذف وبدون تغيير المعنى أو إضافة معلومة. "
     "11) أعد JSON فقط بالشكل المطلوب دون أي نص آخر. "
+    "13) إلى تعني المستوى الذي وصل إليه الرقم، وبـ تعني مقدار التغير: انقل كل منهما كما في المصدر بلا تبديل (ارتفع إلى 15 مليون غير ارتفع بـ 15 مليون). "
     "12) لا تضف أي جهة فاعلة أو مطلب أو قرار أو مراجعة أو تأجيل أو تحذير لم يرد في نص الخبر، ولا تنسب لنواب أو وزراء أو شركات طلباً أو موقفاً لم يُذكر. كل جملة يجب أن يكون لها أصل في النص المرفق."
 )
 
@@ -164,9 +165,19 @@ def fix_title_gender(text: str) -> str:
     return out
 
 
+BRAND_SPELLINGS = {"غوغل": "جوجل", "قوقل": "جوجل"}  # one spelling everywhere (title, narration, voice): جوجل
+
+
+def normalize_brands(text: str) -> str:
+    out = str(text or "")
+    for variant, canonical in BRAND_SPELLINGS.items():
+        out = out.replace(variant, canonical)
+    return out
+
+
 def fix_arabic_text(text: str) -> str:
     """Final spell/agreement pass for narration, captions and titles (known slips only; never changes facts)."""
-    out = str(text or "")
+    out = normalize_brands(text)
     out = re.sub(r"\bثلات\b", "ثلاث", out)
     out = re.sub(r"\bثلاثه\b", "ثلاثة", out)
     out = out.replace("العنقود النقابي", "النقابات").replace("اليوورو", "اليورو").replace("لليوورو", "لليورو").replace("باليوورو", "باليورو")
@@ -323,6 +334,38 @@ def unsupported_claim_terms(spoken: str, source: str) -> list[str]:
     return bad
 
 
+_TO_WORDS_AR = r"(?:إلى|الى|حتى)"
+_BY_WORDS_AR = r"(?:بـ|ب|بمقدار)"
+_NUM = r"(\d[\d,]*(?:\.\d+)?)"
+
+
+def _prepositions(text: str, arabic: bool) -> dict:
+    """number -> set of 'to' / 'by' for the number directly after the preposition (level vs change)."""
+    text = normalize_digits(str(text or ""))
+    found: dict = {}
+    pats = ((rf"(?<![\u0621-\u064A])[وف]?{_TO_WORDS_AR}\s*\$?{_NUM}", "to"), (rf"(?<![\u0621-\u064A])[وف]?{_BY_WORDS_AR}\s*\$?{_NUM}", "by")) if arabic else \
+           ((rf"\b(?:rose|rises|risen|up|climbed|fell|falls|dropped|jumped|increased|decreased|grew|surged|slid|to)\s+to\s+(?:us)?\$?\s?{_NUM}", "to"),
+            (rf"\bby\s+(?:us)?\$?\s?{_NUM}", "by"))
+    for pat, label in pats:
+        for m in re.finditer(pat, text, flags=0 if arabic else re.I):
+            found.setdefault(m.group(1).replace(",", "").rstrip("."), set()).add(label)
+    return found
+
+
+def preposition_mismatches(spoken: str, source: str) -> list[str]:
+    """Numbers the spoken text gives as a change (بـ) that the source gives as a level (to / إلى), or the reverse."""
+    spoken_p = _prepositions(spoken, True)
+    source_p = _prepositions(source, False)
+    for number, labels in _prepositions(source, True).items():
+        source_p.setdefault(number, set()).update(labels)
+    bad = []
+    for number, labels in spoken_p.items():
+        src = source_p.get(number)
+        if src and (labels - src):
+            bad.append(number)
+    return bad
+
+
 def validate_story_plan(plan: dict, story: dict) -> dict | None:
     """Return a cleaned plan for one story, or None if it is unusable or invents numbers."""
     required = ("headline_ar", "narration_ar", "why_it_matters_ar", "short_hook_ar", "short_body_ar")
@@ -348,6 +391,11 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     _unbacked = unsupported_claim_terms(spoken_fields, src_text)
     if _unbacked and os.getenv("NEWSFLOW_CLAIM_GUARD", "1").strip() != "0":
         return _reject(story, "claim_not_in_source", "ذُكرت وقائع غير موجودة في نص المصدر (" + ", ".join(_unbacked) + "). احذف الجملة أو أعد صياغتها بما قاله المصدر حرفياً فقط.")
+    if re.search(r"(?:خبر|أخبار)\s+(?:اقتصادي|اقتصادية)\s+(?:يهمك|تهمك)", " ".join(cleaned[k] for k in ("headline_ar", "short_hook_ar", "short_body_ar"))):
+        return _reject(story, "boilerplate_line", "لا تستخدم عبارة خبر اقتصادي يهمك اليوم أو ما يشبهها؛ ابدأ بالرقم أو الواقعة مباشرة.")
+    _mismatch = preposition_mismatches(spoken_fields, src_text)
+    if _mismatch:
+        return _reject(story, "to_vs_by", "حافظ على إلى وبـ كما في المصدر: «إلى" + " " + _mismatch[0] + "» تعني المستوى الجديد، و«بـ " + _mismatch[0] + "» تعني مقدار التغيّر. لا تبدّل أحدهما بالآخر.")
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return _reject(story, "hook_rule")  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:
