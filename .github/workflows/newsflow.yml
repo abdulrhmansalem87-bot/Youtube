@@ -206,6 +206,7 @@ jobs:
           NEWSFLOW_GEMINI_MODEL: gemini-3.8-flash,gemini-3.5-flash-lite
           NEWSFLOW_OPENROUTER_MODEL: google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free
           NEWSFLOW_GROQ_FALLBACK_MODELS: openai/gpt-oss-20b,qwen/qwen3.8-27b
+          NEWSFLOW_HELD_IDS: 8nZqoVk7HRI,CcYjt__BLM4,rDVzJtNtU_U,yS2V-eCuteo,6w1CKLfTEF8,MhtKkWC0TwY,jSP8s_ZzPPM,TAuAuFLnFgg,Iw-71dvLIMw,OC3XCSOQHAk,qd_61jeF8sU,4HtRB7EEwJE,aK63g94x_o8,BOhAKYjM1P0,ZVuED6ZbFwk
           GROQ_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.GROQ_API_KEY || '' }}
           TAVILY_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.TAVILY_API_KEY || '' }}
           CEREBRAS_API_KEY: ${{ (github.event_name == 'schedule' || ((github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true'))) && secrets.CEREBRAS_API_KEY || '' }}
