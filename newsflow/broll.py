@@ -604,6 +604,57 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     image.save(path)
 
 
+MIN_DISTINCT_CLIPS = 3
+BROADEN_GENERIC = ("modern city skyline aerial", "business office laptop")
+
+
+def _distinct_free(candidates: list[dict], used: set) -> list[dict]:
+    seen, out = set(used or ()), []
+    for c in candidates:
+        key = str(c.get("id") or c.get("page") or c.get("url") or "").strip()
+        if key and key not in seen:
+            seen.add(key)
+            out.append(c)
+    return out
+
+
+def broaden_and_count(query: str, candidates: list[dict], used: set, need: int, search) -> tuple[list[dict], int]:
+    """When a card has fewer unused clips than shots: broaden the query (shorter forms, then generic footage) before
+    failing, then use as many distinct clips as exist (at least MIN_DISTINCT_CLIPS); extra shots reuse a clip from another
+    moment. Returns (candidates, clip_count). NEWSFLOW_BROLL_BROADEN=0 keeps the old exact-count rule."""
+    if os.getenv("NEWSFLOW_BROLL_BROADEN", "1").strip() == "0":
+        return candidates, need
+    free = len(_distinct_free(candidates, used))
+    if free >= need:
+        return candidates, need
+    words = query.split()
+    tries = []
+    for extra in (" ".join(words[:2]), words[0] if words else "", *BROADEN_GENERIC):
+        if extra and extra != query and extra not in tries:
+            tries.append(extra)
+    merged = list(candidates)
+    for extra in tries:
+        if free >= need:
+            break
+        try:
+            more = search(extra)
+        except RuntimeError:
+            continue
+        have = {str(c.get("id") or c.get("page") or c.get("url") or "") for c in merged}
+        for item in more:
+            key = str(item.get("id") or item.get("page") or item.get("url") or "")
+            if key and key not in have:
+                have.add(key)
+                merged.append(item)
+        free = len(_distinct_free(merged, used))
+    if free >= need:
+        return merged, need
+    if free >= min(MIN_DISTINCT_CLIPS, need):
+        print(f"[BROLL_BROADEN] distinct clips {free} for {need} shots; extra shots reuse a clip from another moment")
+        return merged, free
+    return merged, need  # fewer than 3: _select_distinct_candidates fails closed as before
+
+
 def _select_distinct_candidates(candidates: list[dict], count: int,
                                used_ids: set[str] | None = None) -> tuple[list[dict], set[str]]:
     """Choose a fresh Pexels source for each cut; never silently reuse a scene."""
@@ -758,6 +809,9 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                 if idx == card_index
             ]
             clip_count = min(MAX_BROLL_CLIPS_PER_CARD, len(card_shots))
+            candidates, clip_count = broaden_and_count(
+                query, candidates, used_video_ids, clip_count,
+                lambda q: _search_with_fallback(q, pexels_key, pixabay_key, portrait))
             selected, used_video_ids = _select_distinct_candidates(
                 candidates, clip_count, used_video_ids
             )
