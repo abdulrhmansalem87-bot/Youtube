@@ -20,6 +20,7 @@ class Base(unittest.TestCase):
         patcher = mock.patch.dict(os.environ, {}, clear=False)
         patcher.start()
         self.addCleanup(patcher.stop)
+        llm.reset_cooldown()  # a 429 in one test must not leave a model skipped in the next
         for key in ENV_KEYS:
             os.environ.pop(key, None)
 
