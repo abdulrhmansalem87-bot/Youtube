@@ -95,7 +95,11 @@ def _request_json(url: str, api_key: str) -> dict:
 TOPIC_NEUTRAL_QUERY = "city skyline aerial dusk"
 MONEY_FOOTAGE_TOKENS = {"money", "cash", "banknote", "banknotes", "euro", "euros", "calculator", "counting", "coins", "currency",
                         "bills", "dollar", "dollars", "wallet", "atm"}
+MARITIME_OIL_TOKENS = {"ship", "ships", "vessel", "vessels", "cargo", "port", "ports", "harbor", "harbour", "container", "containers",
+                       "tanker", "tankers", "oil", "rig", "rigs", "offshore", "sea", "ocean", "boat", "boats", "maritime", "refinery"}
 TOPIC_TERMS = (
+    (("مركز بيانات", "مراكز بيانات", "مراكز البيانات", "خوادم", "خادم", "الذكاء الاصطناعي", "ذكاء اصطناعي", "رقائق", "شريحة", "سحابة", "إنفيديا",
+      "جورجيا", "data center", "data centre", "server", "chip", "semiconductor", "cloud", "openai", "nvidia", "georgia"), "dark server room data center"),
     (("نفط", "بترول", "برنت", "حقل", "روزبانك", "غاز", "طاقة", "oil", "gas", "energy", "rosebank", "crude"), "oil rig offshore platform sea"),
     (("بريطانيا", "البريطانية", "لندن", "المملكة المتحدة", "uk", "britain", "london"), "london city skyline aerial"),
 )
@@ -211,6 +215,8 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
                 or not re.search(r"gold|bullion|jewel|necklace|sycee|ingot|pendant", _slug)):
             continue  # QA: gold stories use gold/bullion/jewellery footage, not novelty or unrelated clips
         _slug_tokens = set(re.split(r"[^a-z]+", _slug_name))
+        if topic_match_on() and re.search(r"server|data cent|chip|semiconductor|cloud", query.casefold()) and _slug_tokens & MARITIME_OIL_TOKENS:
+            continue  # QA run 807: a tech/AI/data-center story must not show ships, ports, rigs or oil clips
         if topic_match_on() and not re.search(r"banknote|cash|dollar|euro|money|currency", query.casefold()) and _slug_tokens & MONEY_FOOTAGE_TOKENS:
             continue  # QA run 799: an oil/UK story must not show money counting, euro notes or calculators
         if "euro" in query.casefold() and _slug_tokens & {"dollar", "dollars", "usd", "man", "boy", "hoodie", "guy"}:
