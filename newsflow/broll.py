@@ -507,6 +507,9 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
         _corner_tag(image, draw, key_number, _brand_font(int(grid["small"] * 1.25), True), "right", grid)
 
     headline = clean_visual_text(card.get("headline"))
+    _end_lines = card.get("end_lines")
+    if isinstance(_end_lines, list) and len(_end_lines) == 2:
+        headline = clean_visual_text(_end_lines[0])  # end frame: disclaimer strap with the source credit right under it
     arabic = len(re.findall(r"[\u0600-\u06FF]", headline))
     latin = len(re.findall(r"[A-Za-z]", headline))
     show_headline = bool(headline) and arabic >= 3 and arabic > latin * 3  # strap stays for the whole story
@@ -516,6 +519,8 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     else:
         text = clean_visual_text(card.get("title"))[:100]
 
+    if isinstance(_end_lines, list) and len(_end_lines) == 2:
+        text = clean_visual_text(_end_lines[1])[:100]
     margin = grid["margin"]
     right, limit = width - margin, width - margin * 2
     head_font = _heavy_font(int(grid["head"] * (0.98 if grid["portrait"] else 1.12)), headline[:90])
