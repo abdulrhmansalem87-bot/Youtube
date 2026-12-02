@@ -36,7 +36,9 @@ class GreetingTests(unittest.TestCase):
             s = [story("الدولار 53.99 جنيه", "53.99 جنيه", str(i)) for i in range(n)]
             out = self.script({"NEWSFLOW_NO_GREETING": "1"}, s)
             self.assertNotIn("أهلاً", out)
-            self.assertNotIn("ويلث رادار", out.split("\n\n")[1])
+            self.assertNotIn("يهمك", out)
+            self.assertNotIn("تهمك", out)
+            self.assertEqual(out.split("\n\n")[1], "")
             self.assertEqual(len(out.split("\n\n")), len(s) + 3)
 
 
