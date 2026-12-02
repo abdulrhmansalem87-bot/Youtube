@@ -605,7 +605,7 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
 
 
 MIN_DISTINCT_CLIPS = 3
-BROADEN_GENERIC = ("modern city skyline aerial", "business office laptop")
+BROADEN_GENERIC = ("modern city skyline aerial",)  # no laptop/office clips: they can show charts or trading screens
 
 
 def _distinct_free(candidates: list[dict], used: set) -> list[dict]:
