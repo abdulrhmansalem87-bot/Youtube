@@ -105,5 +105,5 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
             if any(marker in str(exc).casefold() for marker in stop_on):
                 raise
             errors.append(str(exc)[:240])
-            print(f"[LLM] {service} candidate {candidate['name']} failed: {str(exc)[:160]}")
+            print(f"[LLM] {service} candidate {candidate['name']} failed: {str(exc)[:400]}")
     raise RuntimeError(f"{service}: all LLM providers failed: " + " | ".join(errors))
