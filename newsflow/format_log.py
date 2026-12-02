@@ -48,6 +48,35 @@ def register(video_path, style: str = "BASE", topic: str = "", **attrs) -> dict:
     return meta
 
 
+ASSET_SETS = ("S1", "S2", "S3")
+STYLE_ORDER = ("A", "B", "C")
+
+
+def _day_n(day) -> int:
+    try:
+        return max(1, int(day))
+    except (TypeError, ValueError):
+        return 1
+
+
+def upload_order(day) -> list[str]:
+    """Styles in upload order on test day N (1-based). The order rotates daily, so over 3 days every style uploads
+    first, second and third once."""
+    k = (_day_n(day) - 1) % 3
+    return list(STYLE_ORDER[k:] + STYLE_ORDER[:k])
+
+
+def slot_for(style: str, day) -> str:
+    """Upload position of the style that day, "1" to "3"."""
+    return str(upload_order(day).index(style) + 1)
+
+
+def asset_set_for(style: str, day) -> str:
+    """Asset set S1/S2/S3 for the style that day. Latin square: each day the three styles use three different sets,
+    and over 3 days each style uses each set once."""
+    return ASSET_SETS[(STYLE_ORDER.index(style) + _day_n(day) - 1) % 3]
+
+
 def register_render(video_path, style: str, day, spoken, shots: int, duration_s: float) -> dict | None:
     """Register a rendered Short with its measured fields (wps from the real audio length). None for an unknown style."""
     style = str(style or "").strip().upper()
@@ -63,7 +92,8 @@ def register_render(video_path, style: str, day, spoken, shots: int, duration_s:
     return register(
         video_path, style, pattern=title_patterns.pattern_for(style, day_n), shots=int(shots), wps=wps,
         wpm=round(wps * 60), voice=os.getenv("NEWSFLOW_TTS_VOICE", STYLES[style]["voice"]),
-        slot=os.getenv("NEWSFLOW_SLOT", ""), asset_set=os.getenv("NEWSFLOW_ASSET_SET", ""),
+        slot=os.getenv("NEWSFLOW_SLOT", "") or slot_for(style, day_n),
+        asset_set=os.getenv("NEWSFLOW_ASSET_SET", "") or asset_set_for(style, day_n),
     )
 
 
