@@ -19,6 +19,17 @@ from __future__ import annotations
 import os
 import re
 
+COOLDOWN: set = set()  # candidates that answered HTTP 429 this run: skipped until the run ends
+
+
+def cooldown_on() -> bool:
+    return os.getenv("NEWSFLOW_LLM_COOLDOWN", "1").strip() != "0"  # default on, 0 disables
+
+
+def reset_cooldown() -> None:
+    COOLDOWN.clear()
+
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 DEFAULT_GROQ_FALLBACK_MODELS = "openai/gpt-oss-20b"
@@ -112,6 +123,9 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
         raise RuntimeError(f"{service}: no LLM provider key is configured")
     errors = []
     for candidate in chain:
+        if cooldown_on() and candidate["name"] in COOLDOWN:
+            errors.append(f"{candidate['name']} cooling down after HTTP 429")
+            continue
         try:
             response = post(candidate["url"], _payload_for(payload, candidate), candidate["key"], f"{service} [{candidate['name']}]")
             choices = response.get("choices") if isinstance(response, dict) else None
@@ -123,6 +137,9 @@ def chat(payload: dict, service: str, post=None, primary_model: str | None = Non
         except RuntimeError as exc:
             if any(marker in str(exc).casefold() for marker in stop_on):
                 raise
+            if cooldown_on() and "HTTP 429" in str(exc):
+                COOLDOWN.add(candidate["name"])  # one 429 and this model is left alone for the rest of the run
+                print(f"[LLM] {candidate['name']} rate limited: skipped for the rest of this run")
             errors.append(redact(str(exc))[:240])
             print(f"[LLM] {service} candidate {candidate['name']} failed: {redact(str(exc))[:400]}")
     raise RuntimeError(f"{service}: all LLM providers failed: " + " | ".join(errors))
