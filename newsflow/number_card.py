@@ -5,6 +5,7 @@ sourced data; this module invents nothing and is not wired into the pipeline.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -26,9 +27,17 @@ def _fit_font(draw, text, size, floor, avail, heavy=False):
     return font
 
 
+def _arabic_only(*texts) -> None:
+    """On-screen text rule: no Latin script except the WealthRadar badge (drawn separately)."""
+    for text in texts:
+        if re.search(r"[A-Za-z]", str(text or "")):
+            raise ValueError("on-screen text must be Arabic only (no Latin letters): " + str(text)[:40])
+
+
 def make_number_card(number: str, label: str, supports, source: str, date_text: str, out: Path,
                      size: tuple[int, int] = (W, H)) -> Path:
     """supports: up to 3 (label, value) pairs. source: e.g. "المصدر: البنك المركزي المصري". date_text: e.g. "٢ ديسمبر 2026"."""
+    _arabic_only(label, source, date_text, *[x for pair in list(supports or [])[:3] for x in pair])
     w, h = size
     number = broll.clean_visual_text(number)[:12]
     label = broll.clean_visual_text(label)[:40]
