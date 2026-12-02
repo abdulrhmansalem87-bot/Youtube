@@ -27,6 +27,19 @@ def _fit_font(draw, text, size, floor, avail, heavy=False):
     return font
 
 
+def card_source_line(story: dict, label: str = "") -> str:
+    """Arabic source line for the card. A price card names the source the plan verified (attribution_source, e.g. the
+    bank or central bank) and never falls back to a news agency; without one it points to the description."""
+    from newsflow import format_log
+    from newsflow.scriptwriter import PUBLISHER_ALIASES, publisher_name
+    src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
+    name = str(src.get("name") or "").strip() if isinstance(src, dict) else ""
+    name = PUBLISHER_ALIASES.get(name, name)
+    if not name and format_log.classify_topic(label) != "price" and story.get("source"):
+        name = publisher_name(story)
+    return "المصدر في وصف الفيديو" if not name or re.search(r"[A-Za-z]", name) else f"المصدر: {name}"
+
+
 def apply_frame0(video: Path, story: dict, seconds: float = 2.0) -> bool:
     """Show the number card over the first `seconds` of a rendered Short (frame 0 = the number), in place.
     Audio and length are untouched. Fail-open: returns False and leaves the video as it was when the plan has no
@@ -35,7 +48,6 @@ def apply_frame0(video: Path, story: dict, seconds: float = 2.0) -> bool:
     import shutil
     import subprocess
     import tempfile
-    from newsflow.scriptwriter import publisher_name
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
     number = str(plan.get("key_number_ar") or "").strip()
     label = str(plan.get("headline_ar") or "").strip()
@@ -44,8 +56,7 @@ def apply_frame0(video: Path, story: dict, seconds: float = 2.0) -> bool:
         return False
     if label.endswith(number):
         label = label[: -len(number)].rstrip(" :،-")
-    name = publisher_name(story) if story.get("source") else ""
-    source = "المصدر في وصف الفيديو" if not name or re.search(r"[A-Za-z]", name) else f"المصدر: {name}"
+    source = card_source_line(story, label)
     video = Path(video)
     with tempfile.TemporaryDirectory(prefix="wr-card0-") as temp:
         png, out = Path(temp) / "card.png", Path(temp) / "out.mp4"
