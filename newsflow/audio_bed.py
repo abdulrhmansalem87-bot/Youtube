@@ -56,6 +56,33 @@ def make_click(out: Path) -> Path:
     return out
 
 
+def apply_to(audio: Path, timing_path: Path | None = None) -> dict:
+    """Mix the bed (and one click at the first spoken number, from the word timing file) into `audio`, in place.
+    The length does not change, so caption timing stays valid. Returns the measured levels."""
+    import json
+    import os
+    audio = Path(audio)
+    clicks = []
+    if timing_path:
+        try:
+            words = json.loads(Path(timing_path).read_text(encoding="utf-8")).get("words") or []
+        except (OSError, ValueError):
+            words = []
+        for word in words:
+            if re.search(r"[0-9٠-٩]", str(word.get("t", ""))):
+                clicks = [max(0.0, float(word["s"]) - 0.05)]
+                break
+    work = audio.parent / (audio.stem + ".bedwork")
+    tmp = audio.with_name(audio.stem + ".bed.mp3")
+    try:
+        info = mix(audio, tmp, clicks, workdir=work)
+        os.replace(tmp, audio)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        tmp.unlink(missing_ok=True)
+    return info
+
+
 def mix(voice: Path, out: Path, click_times=(), workdir: Path | None = None,
         bed_db: float = BED_DB_BELOW_VOICE, click_db: float = CLICK_DB_BELOW_VOICE) -> dict:
     """Voice + bed (+ up to MAX_CLICKS clicks at the given seconds). Returns the measured levels."""

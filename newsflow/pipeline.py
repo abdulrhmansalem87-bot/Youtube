@@ -1250,6 +1250,19 @@ def _single_source_ok(result):
     return isinstance(src, dict) and bool(src.get("domain")) and result.get("decision") != "contradicted"
 
 
+def apply_short_audio_bed(audio):
+    """R&D flag, default off (NEWSFLOW_AUDIO_BED=1): quiet bed 20 dB under the voice plus one soft click at the first
+    number. Never fails the run: on any error the voice file stays as it was."""
+    if os.getenv("NEWSFLOW_AUDIO_BED", "0").strip() != "1":
+        return
+    from newsflow import audio_bed
+    try:
+        info = audio_bed.apply_to(Path(audio), _timing_path(audio))
+        print(f"[AUDIO_BED] voice_mean={info['voice_mean_db']:.1f}dB bed={info['bed_target_db']:.1f}dB clicks={info['clicks']}")
+    except Exception as exc:  # noqa: BLE001 - the bed is optional
+        print(f"[AUDIO_BED] skipped: {type(exc).__name__}")
+
+
 def make_video(title, audio, output, short=False, stories=None, portrait=None):
     # A vertical long-form video is still a regular video; only Shorts have a 180s cap.
     portrait = short if portrait is None else portrait
@@ -2054,6 +2067,7 @@ def main():
         short_audio = shorts_dir / "short-1.mp3"
         short_video = shorts_dir / "short-1.mp4"
         asyncio.run(make_audio(short_script, short_audio))
+        apply_short_audio_bed(short_audio)
         short_title, short_description, short_tags = build_short_youtube_metadata(story, short_script)
         make_video(short_title, short_audio, short_video, short=True, stories=[story])
         validate_video(short_video, short_audio, expected_short=True)
@@ -2160,6 +2174,7 @@ def main():
             short_audio = shorts_dir / f"short-{index}.mp3"
             short_video = shorts_dir / f"short-{index}.mp4"
             asyncio.run(make_audio(short_script, short_audio))
+            apply_short_audio_bed(short_audio)
             short_title, short_description, short_tags = build_short_youtube_metadata(story, short_script)
             make_video(short_title, short_audio, short_video, short=True, stories=[story])
             validate_video(short_video, short_audio, expected_short=True)
