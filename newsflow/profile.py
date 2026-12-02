@@ -38,7 +38,7 @@ _WEALTHRADAR = {
     "default_short_title": "خبر اقتصادي يهمك اليوم",
     "default_long_title": "أهم أخبار المال والأسواق اليوم",
     "long_title_multi": "{lead} | وأهم أخبار المال اليوم",
-    "long_title_one": "{lead} | التفاصيل التي تهمك",
+    "long_title_one": "{lead}",
     "short_desc_disclaimer": "محتوى إخباري وتثقيفي، وليس نصيحة استثمارية. تحقق من المصدر الأصلي قبل أي قرار مالي.",
     "long_desc_intro": "أهم أخبار المال والاقتصاد والأسواق بالأرقام، مع شرح لما تعنيه لك وروابط المصادر الأصلية.",
     "long_desc_disclaimer": (
