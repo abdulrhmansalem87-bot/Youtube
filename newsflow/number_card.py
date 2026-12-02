@@ -27,6 +27,41 @@ def _fit_font(draw, text, size, floor, avail, heavy=False):
     return font
 
 
+def apply_frame0(video: Path, story: dict, seconds: float = 2.0) -> bool:
+    """Show the number card over the first `seconds` of a rendered Short (frame 0 = the number), in place.
+    Audio and length are untouched. Fail-open: returns False and leaves the video as it was when the plan has no
+    number, a text is not Arabic, or ffmpeg fails. Nothing is invented: number and label come from the plan."""
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+    from newsflow.scriptwriter import publisher_name
+    plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
+    number = str(plan.get("key_number_ar") or "").strip()
+    label = str(plan.get("headline_ar") or "").strip()
+    ffmpeg = shutil.which("ffmpeg")
+    if not number or not label or not ffmpeg:
+        return False
+    if label.endswith(number):
+        label = label[: -len(number)].rstrip(" :،-")
+    name = publisher_name(story) if story.get("source") else ""
+    source = "المصدر في وصف الفيديو" if not name or re.search(r"[A-Za-z]", name) else f"المصدر: {name}"
+    video = Path(video)
+    with tempfile.TemporaryDirectory(prefix="wr-card0-") as temp:
+        png, out = Path(temp) / "card.png", Path(temp) / "out.mp4"
+        try:
+            make_number_card(number, label, [], source, "", png)
+            subprocess.run(
+                [ffmpeg, "-y", "-i", str(video), "-loop", "1", "-i", str(png), "-filter_complex",
+                 f"[0:v][1:v]overlay=0:0:enable='lte(t,{seconds:.2f})':shortest=1[v]", "-map", "[v]", "-map", "0:a?",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                 "-movflags", "+faststart", str(out)], check=True, capture_output=True)
+        except (ValueError, subprocess.CalledProcessError, OSError):
+            return False
+        os.replace(out, video)
+    return True
+
+
 def _arabic_only(*texts) -> None:
     """On-screen text rule: no Latin script except the WealthRadar badge (drawn separately)."""
     for text in texts:
