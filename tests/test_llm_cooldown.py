@@ -65,5 +65,20 @@ class CooldownTests(unittest.TestCase):
         self.assertEqual(sleeps, [20])
 
 
+class ModelListTests(unittest.TestCase):
+    def test_gemini_and_openrouter_accept_a_comma_list(self):
+        env = {"GROQ_API_KEY": "", "GEMINI_API_KEY": "AIzatesttesttest", "OPENROUTER_API_KEY": "sk-or-v1-testtest",
+               "NEWSFLOW_GEMINI_MODEL": "gemini-a, gemini-b,gemini-a", "NEWSFLOW_OPENROUTER_MODEL": "m1:free,m2:free"}
+        with mock.patch.dict(os.environ, env):
+            names = [c["name"] for c in llm.candidates()]
+        self.assertEqual(names, ["gemini:gemini-a", "gemini:gemini-b", "openrouter:m1:free", "openrouter:m2:free"])
+
+    def test_single_model_still_works(self):
+        env = {"GROQ_API_KEY": "", "GEMINI_API_KEY": "AIzatesttesttest", "NEWSFLOW_GEMINI_MODEL": "gemini-a"}
+        with mock.patch.dict(os.environ, env):
+            names = [c["name"] for c in llm.candidates()]
+        self.assertEqual(names[0], "gemini:gemini-a")
+
+
 if __name__ == "__main__":
     unittest.main()
