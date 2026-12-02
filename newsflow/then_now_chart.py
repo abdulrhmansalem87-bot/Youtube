@@ -7,6 +7,7 @@ wealthradar_audit.data. No inflation line until a monthly CPI source is verified
 from __future__ import annotations
 
 import calendar
+import re
 from datetime import date
 from pathlib import Path
 from typing import Callable
@@ -62,11 +63,19 @@ def _fit(draw, text, size, floor, avail, bold=True, heavy=False):
     return font
 
 
+def _arabic_only(*texts) -> None:
+    """On-screen text rule: no Latin script except the WealthRadar badge (drawn separately)."""
+    for text in texts:
+        if re.search(r"[A-Za-z]", str(text or "")):
+            raise ValueError("on-screen text must be Arabic only (no Latin letters): " + str(text)[:40])
+
+
 def make_then_now_chart(points, label: str, unit: str, source: str, date_text: str, out: Path,
                         size: tuple[int, int] = (W, H), decimals: int = 2) -> Path:
     """points: [(date, value)] oldest first, at least 2. label: e.g. "الدولار مقابل الجنيه". unit: e.g. "جنيه"."""
     if len(points) < 2:
         raise ValueError("need at least two points")
+    _arabic_only(label, unit, source, date_text)
     w, h = size
     dates = [p[0] for p in points]
     values = [float(p[1]) for p in points]
