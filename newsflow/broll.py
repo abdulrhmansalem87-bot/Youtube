@@ -484,7 +484,42 @@ def _draw_receipt(image: Image.Image, draw, receipt: dict, grid: dict) -> None:
               direction="rtl", language="ar")
 
 
-def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int = 0) -> None:
+CHIP_SECONDS = 4.0  # the stat chip (top right) is a first-seconds element, never a whole-video one
+
+
+def caption_cap_seconds(caption: str) -> float:
+    """Longest a caption may stay up: generous for slow speech and pauses, far below a frozen whole-video caption."""
+    return max(4.0, len(str(caption or "").split()) * 1.0 + 1.5)
+
+
+def plan_overlay_timeline(timeline, captions, chip_seconds: float = CHIP_SECONDS):
+    """timeline: [(caption_index, seconds)]. Returns [(caption_index or None, seconds, chip)] with the same total time.
+    A caption never outlasts its cap (the rest of its time shows no caption text), and the chip only shows during the
+    first `chip_seconds` of the card, so one frozen overlay cannot cover a whole video."""
+    out, clock = [], 0.0
+    for index, seconds in timeline:
+        seconds = float(seconds)
+        cap = caption_cap_seconds(captions[min(index, len(captions) - 1)]) if captions else None
+        pieces = [(index, seconds)]
+        if cap is not None and seconds > cap:
+            pieces = [(index, cap), (None, seconds - cap)]
+        for piece_index, piece_seconds in pieces:
+            start = clock
+            while piece_seconds > 1e-6:
+                if start < chip_seconds - 1e-6:
+                    step = min(piece_seconds, chip_seconds - start)
+                    chip = piece_index is not None and piece_index <= 1
+                else:
+                    step, chip = piece_seconds, False
+                out.append((piece_index, step, chip))
+                start += step
+                piece_seconds -= step
+            clock += 0.0
+        clock += seconds
+    return out
+
+
+def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int | None = 0, chip: bool | None = None) -> None:
     """Broadcast-style overlay on a fixed grid: a flush gradient band holds the Arabic headline (first shot of
     a story) and the caption; a quiet brand tag sits top-left and a stat chip top-right (first shots only)."""
     if not features.check("raqm"):
@@ -509,7 +544,7 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
 
     key_number = clean_visual_text(card.get("key_number"))[:14]
     _hl = clean_visual_text(card.get("headline"))
-    if key_number and caption_index <= 1 and key_number not in _hl:
+    if key_number and (chip if chip is not None else (caption_index or 0) <= 1) and key_number not in _hl:
         _corner_tag(image, draw, key_number, _brand_font(int(grid["small"] * 1.25), True), "right", grid)
 
     headline = clean_visual_text(card.get("headline"))
@@ -520,7 +555,9 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
     latin = len(re.findall(r"[A-Za-z]", headline))
     show_headline = bool(headline) and arabic >= 3 and arabic > latin * 3  # strap stays for the whole story
     captions = card.get("captions")
-    if isinstance(captions, list) and captions:
+    if caption_index is None:
+        text = ""  # past the caption's cap: no caption text
+    elif isinstance(captions, list) and captions:
         text = clean_visual_text(captions[min(caption_index, len(captions) - 1)])[:100]
     else:
         text = clean_visual_text(card.get("title"))[:100]
@@ -806,9 +843,10 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                 _timeline = [(i, _total * w / sum(_w)) for i, w in enumerate(_w)]
             else:
                 _timeline = [(i, sec) for i, (_, sec) in enumerate(card_shots)]
-            for local_index, seconds in _timeline:
-                overlay = work / f"overlay-{card_index}-{local_index:04d}.png"
-                _overlay(card, overlay, width, height, caption_index=local_index)
+            _plan = plan_overlay_timeline(_timeline, _caps if isinstance(_caps, list) and not isinstance(card.get("receipt"), dict) else None)
+            for _n, (local_index, seconds, _chip) in enumerate(_plan):
+                overlay = work / f"overlay-{card_index}-{_n:04d}.png"
+                _overlay(card, overlay, width, height, caption_index=local_index, chip=_chip)
                 escaped = str(overlay).replace("\\", "\\\\").replace("'", "\\'")
                 overlay_lines.extend([f"file '{escaped}'", f"duration {seconds:.6f}"])
             overlay_lines.append(overlay_lines[-2])
