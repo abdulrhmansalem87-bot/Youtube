@@ -784,7 +784,8 @@ EDGE_VOICE_FALLBACKS = ("ar-EG-SalmaNeural", "ar-SA-HamedNeural")
 
 def prepare_tts_text(value):
     """Make written Arabic read naturally: spell out percent signs and drop symbols voices skip or mispronounce."""
-    text = clean_narration(value)
+    from newsflow.scriptwriter import normalize_brands
+    text = normalize_brands(clean_narration(value))
     text = re.sub(r"(\d)\s*[%٪]", r"\1 في المئة", text)
     text = text.replace("%", " في المئة").replace("&", " و ").replace("$", " دولار ")
     text = re.sub(r"\s+", " ", text)
