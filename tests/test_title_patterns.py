@@ -4,32 +4,31 @@ from newsflow import title_patterns as tp
 
 
 class TitlePatternTests(unittest.TestCase):
-    def test_p1(self):
-        self.assertEqual(tp.make_title("P1", "الدولار", "48.20 جنيه"), ("الدولار اليوم 48.20 جنيه", "P1"))
+    def test_p1_asset_first_number_last(self):
+        self.assertEqual(tp.make_title("P1", "الدولار في البنوك", "48.20 جنيه"), ("الدولار في البنوك 48.20 جنيه", "P1"))
 
     def test_p3_only_when_value_changed(self):
         t, used = tp.make_title("P3", "الدولار", "48.20", previous="48.10")
         self.assertEqual(used, "P3")
-        self.assertIn("الرقم الجديد 48.20", t)
-        t, used = tp.make_title("P3", "الدولار", "48.20", previous="48.20")
-        self.assertEqual(used, "P1")
-        t, used = tp.make_title("P3", "الدولار", "48.20")
-        self.assertEqual(used, "P1")
+        self.assertTrue(t.endswith("الرقم الجديد 48.20"))
+        self.assertEqual(tp.make_title("P3", "الدولار", "48.20", previous="48.20")[1], "P1")
+        self.assertEqual(tp.make_title("P3", "الدولار", "48.20")[1], "P1")
 
-    def test_p2_with_pair(self):
+    def test_p2_statement_no_question_mark(self):
         t, used = tp.make_title("P2", "التضخم", "12%", other=("شهادة الأهلي", "18.85%"))
         self.assertEqual(used, "P2")
-        self.assertTrue(t.endswith("كام الفرق؟") and len(t) <= 55, t)
+        self.assertEqual(t, "الفرق بين التضخم وشهادة الأهلي بالأرقام")
+        self.assertNotIn("؟", t)
 
     def test_long_falls_back_and_never_over_limit(self):
-        t, used = tp.make_title("P2", "سعر جرام الذهب عيار 21", "4,350 جنيه", other=("شهادات البنك الأهلي المصري", "18.85%"))
-        self.assertLessEqual(len(t), 55)
-        self.assertEqual(used, "P1")
+        t, used = tp.make_title("P2", "سعر جرام الذهب عيار 21 في مصر", "4,350 جنيه", other=("شهادات البنك الأهلي المصري", "18.85%"))
+        self.assertLessEqual(len(t), 50)
+        self.assertEqual(used, "P2")
 
     def test_guardrails(self):
-        self.assertTrue(tp.guardrail_problems("اشتري الذهب 4000"))
-        self.assertTrue(tp.guardrail_problems("فرصة الذهب 4000"))
-        self.assertTrue(tp.guardrail_problems("الذهب اليوم"))
+        for bad in ("اشتري الذهب 4000", "فرصة الذهب 4000", "الذهب اليوم 4000", "الذهب 4000؟", "Gold 4000", "الذهب 4000 | تفاصيل"):
+            self.assertTrue(tp.guardrail_problems(bad), bad)
+        self.assertTrue(tp.guardrail_problems("الذهب عيار"))
         with self.assertRaises(ValueError):
             tp.make_title("P1", "اشتري الذهب", "4000")
 
