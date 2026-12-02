@@ -1,18 +1,18 @@
 """Title patterns for the A/B/C format test (approved via the main agent, 2026-12-02). Pure functions, no network.
 
-P1 control   "<item> اليوم <number>"
-P2 curiosity "<item> <number> و<other item> <number>: كام الفرق؟"  (or a how-much question with the number)
-P3 alert     "<item> اتحرك النهارده: الرقم الجديد <number>"  only when the value changed vs the previous sourced
+P1 control   "<item> <number>" (asset first, number last)
+P2 curiosity "الفرق بين <item> و<other item> بالأرقام" (statement, no question mark; numbers are on screen)
+P3 alert     "<item> اتحرك: الرقم الجديد <number>"  only when the value changed vs the previous sourced
              value, otherwise it falls back to P1.
-Every title is <= 55 chars, carries the number, and passes the banned-wording guardrail. The values come from the
+Every title is <= 50 chars, Arabic only, no "?", date word or "|" suffix, carries the number, and passes the banned-wording guardrail. The values come from the
 caller (sourced live data); nothing here invents a number.
 """
 from __future__ import annotations
 
 import re
 
-TITLE_LIMIT = 55
-BANNED = ("اشتري", "اشتر ", "متشتريش", "لا تشتري", "قبل ما تفوتك", "قبل أن تفوتك", "فرصة", "خطر", "وقف فورا", "وقف فورًا", "إياك")
+TITLE_LIMIT = 50
+BANNED = ("؟", "?", "|", "اليوم", "النهارده", "النهاردة", "اشتري", "اشتر ", "متشتريش", "لا تشتري", "قبل ما تفوتك", "قبل أن تفوتك", "فرصة", "خطر", "وقف فورا", "وقف فورًا", "إياك")
 _DIGIT = re.compile(r"[0-9٠-٩۰-۹]")
 
 # Day-of-test rotation of pattern per style (day 1 = first day of the 7-day test). The prose was ambiguous about
@@ -33,8 +33,10 @@ def guardrail_problems(title: str) -> list[str]:
     problems = []
     if len(title) > TITLE_LIMIT:
         problems.append(f"title is {len(title)} chars, over {TITLE_LIMIT}")
-    if not _DIGIT.search(title):
+    if not _DIGIT.search(title) and not title.endswith("بالأرقام"):
         problems.append("no number in the title")
+    if re.search(r"[A-Za-z]", title):
+        problems.append("English letters in the title")
     for word in BANNED:
         if word in title:
             problems.append(f"banned wording: {word.strip()}")
@@ -46,17 +48,15 @@ def _changed(value, previous) -> bool:
 
 
 def _candidates(pattern: str, subject: str, value: str, previous, other):
+    """Asset first, bank/country next, number last, statement style (no question mark, no date word)."""
     if pattern == "P3" and _changed(value, previous):
-        yield "P3", f"{subject} اتحرك النهارده: الرقم الجديد {value}"
         yield "P3", f"{subject} اتحرك: الرقم الجديد {value}"
+        yield "P3", f"{subject} اتحرك {value}"
     if pattern == "P2":
         if other:
-            label, other_value = other
-            yield "P2", f"{subject} {value} و{label} {other_value}: كام الفرق؟"
-            yield "P2", f"{subject} {value} و{label} {other_value}: الفرق كام؟"
-        else:
-            yield "P2", f"كام {subject} النهارده؟ الرقم {value}"
-    yield "P1", f"{subject} اليوم {value}"
+            label = other[0]
+            yield "P2", f"الفرق بين {subject} و{label} بالأرقام"
+        yield "P2", f"{subject} بالأرقام {value}"
     yield "P1", f"{subject} {value}"
 
 
