@@ -153,10 +153,10 @@ _WORD = r"[\u0621-\u064A\u064B-\u0652]+"
 
 def fix_title_gender(text: str) -> str:
     """Verb agreement right after a titled name: "وزيرة المالية ريفز أشار" -> "أشارت", "وزير المالية قالت" -> "قال".
-    Only the verb that directly follows the title and up to three name words is touched."""
+    Only the verb that directly follows the title and up to five name words is touched."""
     verbs = "|".join(_GENDER_VERBS)
     fem_to_masc = {v: k for k, v in _GENDER_VERBS.items()}
-    out = re.sub(rf"({_FEM_TITLES}(?:\s+{_WORD}){{1,3}}?)\s+({verbs})(?![\u0621-\u064A])",
+    out = re.sub(rf"({_FEM_TITLES}(?:\s+{_WORD}){{1,5}}?)\s+({verbs})(?![\u0621-\u064A])",
                  lambda m: f"{m.group(1)} {_GENDER_VERBS[m.group(2)]}", str(text or ""))
     out = re.sub(rf"(?<![\u0621-\u064A])({_MASC_TITLES}(?:\s+{_WORD}){{1,2}}?)\s+({'|'.join(fem_to_masc)})(?![\u0621-\u064A])",
                  lambda m: f"{m.group(1)} {fem_to_masc[m.group(2)]}", out)
