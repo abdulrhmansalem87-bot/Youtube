@@ -237,6 +237,10 @@ jobs:
           NEWSFLOW_SHORT_CLOSING: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_AUDIO_BED: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_NUMBER_CARD_F0: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_SHORT_END_TEMPLATE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_BROLL_TOPIC: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_NO_GREETING: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NEWSFLOW_PACE_LOCK: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           FISH_AUDIO_MODEL: s2.1-pro-free
           PEXELS_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.PEXELS_API_KEY || '' }}
           PIXABAY_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.private_test || steps.routine.outputs.routine == 'true') && secrets.PIXABAY_API_KEY || '' }}
