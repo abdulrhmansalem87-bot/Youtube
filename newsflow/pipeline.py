@@ -295,6 +295,20 @@ def has_sourced_effect(plan) -> bool:
     return True
 
 
+def no_greeting_on():
+    """NEWSFLOW_NO_GREETING=1 (default off): the long video does not open with 'أهلاً بكم في ...'. WealthRadar only."""
+    return os.getenv("NEWSFLOW_NO_GREETING", "0").strip() == "1" and not IS_TECH
+
+
+def description_number_suffix(plan) -> str:
+    """' (number)' after a headline in the description, but never a bare year or a number the headline already has."""
+    number = str((plan or {}).get("key_number_ar") or "").strip()
+    headline = str((plan or {}).get("headline_ar") or "")
+    if not number or number in headline or re.fullmatch(r"(?:19|20)\d{2}", number):
+        return ""
+    return f" ({number})"
+
+
 def make_planned_script(stories):
     """Natural Arabic bulletin from validated story plans: real numbers, one idea per story."""
     count = len(stories)
@@ -305,6 +319,8 @@ def make_planned_script(stories):
         f"أهلاً بكم في {P['spoken']}، {count} أخبار تقنية اليوم." if IS_TECH
         else f"أهلاً بكم في {P['spoken']}، {count} أخبار اقتصادية تهمك اليوم."
     ) if count > 1 else f"أهلاً بكم في {P['spoken']}."
+    if no_greeting_on():  # R&D flag, default off: a content line replaces the boilerplate greeting (same paragraph slot)
+        greeting = f"{count} أخبار اقتصادية تهمك اليوم." if count > 1 else "خبر اقتصادي يهمك اليوم."
     parts = [f"{first['headline_ar']}.", greeting]
     for index, story in enumerate(stories):
         plan = story["plan"]
@@ -658,7 +674,7 @@ def build_youtube_metadata(stories, script):
     for index, item in enumerate(stories, start=1):
         plan = item.get("plan") if isinstance(item.get("plan"), dict) else None
         if plan:
-            number = f" ({plan['key_number_ar']})" if plan.get("key_number_ar") else ""
+            number = description_number_suffix(plan)
             story_lines.append(f"{index}. {plan['headline_ar']}{number}\n{attribution_note(item)}" + (f"ماذا يعني لك؟ {plan['why_it_matters_ar']}" if has_sourced_effect(plan) else "").rstrip())
         else:
             item_title = clean_narration(item.get("title", ""))[:160]
