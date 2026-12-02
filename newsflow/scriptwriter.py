@@ -296,7 +296,9 @@ def unsupported_claim_terms(spoken: str, source: str) -> list[str]:
     spoken, source = str(spoken or ""), str(source or "")
     low = source.lower()
     bad = []
-    for arabic, english, label in CLAIM_TERMS:
+    for stems, english, label in CLAIM_TERMS:
+        # whole word, with at most one clitic prefix (و، ف، س، ب، ل، ك): "موعد" must not match "وعد"
+        arabic = r"(?<![\u0600-\u06FF])[وفسبلك]?(?:" + stems + r")"
         if re.search(arabic, spoken) and not re.search(arabic, source) and not re.search(english, low):
             bad.append(label)
     return bad
