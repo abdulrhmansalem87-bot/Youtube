@@ -19,7 +19,7 @@ def gold_bbox(img):
     w, h = img.size
     px = img.load()
     xs, ys = [], []
-    for y in range(0, h, 2):
+    for y in range(int(h * 0.10), int(h * 0.50), 2):  # hero text only, below the brand badge
         for x in range(0, w, 2):
             r, g, b = px[x, y]
             if r > 200 and 150 < g < 215 and b < 120:
