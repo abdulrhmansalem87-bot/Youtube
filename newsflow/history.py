@@ -27,7 +27,7 @@ def canonical_story_link(value: str) -> str:
     query = [
         (key, item)
         for key, item in parse_qsl(parsed.query, keep_blank_values=True)
-        if not key.casefold().startswith("utm_")
+        if not key.casefold().startswith(("utm_", "at_"))
         and key.casefold() not in TRACKING_QUERY_KEYS
     ]
     return urlunsplit((
