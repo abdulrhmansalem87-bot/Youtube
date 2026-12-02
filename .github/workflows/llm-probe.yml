@@ -1,0 +1,57 @@
+name: llm-probe
+# Test-only: one tiny JSON call per free fallback provider. Prints status only, never keys.
+on:
+  push:
+    paths:
+      - ".github/workflows/llm-probe.yml"
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Probe Gemini and OpenRouter
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NEWSFLOW_GEMINI_MODEL: gemini-3.8-flash
+          NEWSFLOW_OPENROUTER_MODEL: google/gemma-4-31b-it:free
+        run: |
+          python - <<'PY'
+          import json, os
+          from newsflow import llm
+          payload = {
+              "messages": [
+                  {"role": "system", "content": "Reply with one JSON object only."},
+                  {"role": "user", "content": "Return JSON with keys headline_ar (a short Arabic headline about the Egyptian pound dollar rate 53.99) and number (53.99)."},
+              ],
+              "temperature": 0.2,
+              "max_tokens": 400,
+              "response_format": {"type": "json_object"},
+          }
+          orig = {k: os.environ.get(k, "") for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY")}
+          env_of = {"gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
+          for name in ("gemini", "openrouter"):
+              for k, v in orig.items():
+                  os.environ[k] = v if k == env_of[name] else ""
+              os.environ["GROQ_API_KEY"] = ""
+              os.environ["CEREBRAS_API_KEY"] = ""
+              has_key = bool(orig[env_of[name]])
+              try:
+                  resp, used = llm.chat(payload, "Probe")
+                  text = resp["choices"][0]["message"]["content"]
+                  ok = False
+                  head = ""
+                  try:
+                      data = json.loads(text)
+                      ok = isinstance(data, dict) and bool(data.get("headline_ar"))
+                      head = str(data.get("headline_ar"))[:80] if ok else ""
+                  except Exception:
+                      pass
+                  print(f"[PROBE] {name} key_present={has_key} model={used} answered valid_json_plan={ok} chars={len(text)} headline={head}")
+              except Exception as exc:
+                  print(f"[PROBE] {name} key_present={has_key} FAILED {llm.redact(str(exc))[:300]}")
+          PY
