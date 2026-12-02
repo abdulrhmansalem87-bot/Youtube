@@ -84,8 +84,9 @@ def candidates(primary_model: str | None = None, groq_key: str | None = None) ->
     for name, (key_env, url, model_env, default_model) in PROVIDERS.items():
         key = os.getenv(key_env, "").strip()
         if key:
-            model = os.getenv(model_env, "").strip() or default_model
-            groups[name] = [{"name": f"{name}:{model}", "url": url, "key": key, "model": model, "groq": False}]
+            models = list(dict.fromkeys(_csv(os.getenv(model_env, "")) or [default_model]))
+            groups[name] = [{"name": f"{name}:{model}", "url": url, "key": key, "model": model, "groq": False}
+                            for model in models]
     forced = [name for name in _csv(os.getenv("NEWSFLOW_LLM_PROVIDERS", "")) if name in groups]
     order = forced + [name for name in ("groq", *PROVIDERS) if name in groups and name not in forced]
     return [item for name in order for item in groups[name]]
