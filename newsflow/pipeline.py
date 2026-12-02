@@ -417,7 +417,20 @@ SHORT_END_DISCLAIMER_AR = "محتوى توعوي وليس نصيحة استثم�
 def short_closing_on():
     """R&D flag, default off: one 2-second closing line replaces the templated outro; the disclaimer and the
     source are shown on the end frame instead of being spoken."""
-    return os.getenv("NEWSFLOW_SHORT_CLOSING", "0").strip() == "1" and not IS_TECH
+    return (os.getenv("NEWSFLOW_SHORT_CLOSING", "0").strip() == "1" or short_end_template_on()) and not IS_TECH
+
+
+SHORT_END_SPOKEN_AR = "معلومات وليست نصيحة استثمارية"
+
+
+def short_end_template_on():
+    """NEWSFLOW_SHORT_END_TEMPLATE=1 (default off), QA run 799: no follow-the-channel request. The end frame (about 2-3 s)
+    shows the disclaimer and the source credit, and the only spoken closing is the short disclaimer line."""
+    return os.getenv("NEWSFLOW_SHORT_END_TEMPLATE", "0").strip() == "1" and not IS_TECH
+
+
+def short_closing_line():
+    return SHORT_END_SPOKEN_AR if short_end_template_on() else SHORT_CLOSING_AR
 
 
 def short_end_source_line(story):
@@ -474,7 +487,7 @@ def make_short_script(story, teaser=False):
     plan = story.get("plan")
     if isinstance(plan, dict):
         if short_closing_on():
-            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {SHORT_CLOSING_AR}."
+            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {short_closing_line()}."
         if teaser:
             return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
         return (
@@ -1205,12 +1218,13 @@ def planned_cards(story_list, *, short=False):
             "headline": plan["headline_ar"] if IS_TECH else "", "key_number": plan.get("key_number_ar", ""),
             "captions": caption_phrases(spoken.replace(plan["headline_ar"], "", 1).lstrip(" .،:؛") if IS_TECH else spoken, words_per_caption=6),
         }
-        if short_closing_on() and spoken.endswith(SHORT_CLOSING_AR + "."):
-            main = spoken[: -len(SHORT_CLOSING_AR) - 1].rstrip()
+        closing = short_closing_line()
+        if short_closing_on() and spoken.endswith(closing + "."):
+            main = spoken[: -len(closing) - 1].rstrip()
             card["captions"] = caption_phrases(main, words_per_caption=6)
             end = {"heading": "", "title": SHORT_END_DISCLAIMER_AR, "body": short_end_source_line(story), "headline": "",
-                   "key_number": "", "captions": caption_phrases(SHORT_CLOSING_AR, words_per_caption=6)}
-            return [card, end], [main, SHORT_CLOSING_AR + "."]
+                   "key_number": "", "captions": caption_phrases(closing, words_per_caption=6)}
+            return [card, end], [main, closing + "."]
         return [card], [spoken]
     script = make_planned_script(story_list)
     paragraphs = script.split("\n\n")
