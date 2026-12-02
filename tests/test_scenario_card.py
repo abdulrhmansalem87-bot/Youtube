@@ -31,6 +31,11 @@ class ScenarioCardTests(unittest.TestCase):
             out = sc.make_scenario_card(GOOD, 100000, 2022, 2025, "المصدر: البنك الدولي", "حساب تقريبي على متوسط السنة", Path(d) / "s.png")
             self.assertEqual(Image.open(out).size, (1080, 1920))
 
+    def test_latin_text_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(ValueError):
+                sc.make_scenario_card(GOOD, 100000, 2022, 2025, "Source: World Bank", "ك", Path(d) / "l.png")
+
     def test_refuses_blocked_or_unverified(self):
         for bad in (R("ذهب", None, None, "blocked", False), R("شهادة", 1.0, 1.0, "ok", False)):
             with tempfile.TemporaryDirectory() as d:
