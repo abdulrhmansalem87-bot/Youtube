@@ -50,7 +50,8 @@ SYSTEM_PROMPT = (
     "لا تذكر أبداً جوجل نيوز أو خلاصة بيانات أو API كمصدر؛ اذكر الجهة الناشرة الحقيقية فقط. "
     "short_hook_ar يبدأ في أول ثانيتين بالرقم أو النتيجة نفسها، بدون ترحيب أو مقدمة. وإن كان الخبر عن سعر الدولار أو الذهب في مصر فاستخدم في headline_ar صياغة بحث حقيقية مثل: سعر الدولار اليوم في البنك الأهلي، أو سعر الذهب عيار 21 اليوم، بشرط أن تكون الأرقام مذكورة في النص المرفق. "
     "عنوان بسيط وقصير: headline_ar لا يزيد عن 40 حرفاً، بكلمات بسيطة يفهمها أي مشاهد، ويبدأ بالرقم أو الواقعة الأهم، بدون نقاط الحذف وبدون تغيير المعنى أو إضافة معلومة. "
-    "11) أعد JSON فقط بالشكل المطلوب دون أي نص آخر."
+    "11) أعد JSON فقط بالشكل المطلوب دون أي نص آخر. "
+    "12) لا تضف أي جهة فاعلة أو مطلب أو قرار أو مراجعة أو تأجيل أو تحذير لم يرد في نص الخبر، ولا تنسب لنواب أو وزراء أو شركات طلباً أو موقفاً لم يُذكر. كل جملة يجب أن يكون لها أصل في النص المرفق."
 )
 
 TECH_SYSTEM_PROMPT = (
@@ -275,6 +276,34 @@ def _feedback_text(stories: list[dict]) -> str:
     return ("\n\nملاحظات من المحاولة السابقة، صحّحها دون أن تغيّر أي رقم أو واقعة:\n" + "\n".join(notes)) if notes else ""
 
 
+# R&D: claim words that must be backed by the source. Each Arabic term needs its stem in the source text or an English
+# equivalent there. Catches things like "MPs demand extending the review" that no source sentence contained.
+CLAIM_TERMS = (
+    (r"يطالب|طالب|طالبت|طالبوا|مطالب|تطالب", r"demand|call(?:s|ed|ing)? (?:for|on)|urg(?:e|es|ed|ing)|press(?:es|ed|ing)? for|insist", "demand"),
+    (r"نواب|برلمان|مشرع|المشرعين|أعضاء مجلس", r"\bmps?\b|lawmaker|parliament|legislat|senator|congress|deputies", "lawmakers"),
+    (r"حذر|حذّر|حذرت|تحذير", r"warn|caution|alert", "warning"),
+    (r"اتهم|اتهمت|يتهم|اتهامات", r"accus|alleg|charge|blam", "accusation"),
+    (r"وعد|وعدت|تعهد|تعهدت|يتعهد", r"pledg|promis|vow|commit", "promise"),
+    (r"رفض|رفضت|يرفض", r"reject|refus|declin|den(?:y|ied|ies)|turn(?:ed)? down", "rejection"),
+    (r"وافق|وافقت|صادق|صادقت", r"approv|agree|backed|passed|endors|sign(?:ed)? off", "approval"),
+    (r"مراجعة|تقييم بيئي", r"review|assessment|audit|inquiry|probe", "review"),
+    (r"تمديد|تأجيل|يؤجل|يُؤجل|أجّل|أجلت|تأجلت", r"extend|delay|postpon|defer|push(?:ed)? back|put off|pause", "delay"),
+)
+
+
+def unsupported_claim_terms(spoken: str, source: str) -> list[str]:
+    """Labels of claim words used in the spoken text that the source text does not carry (Arabic stem or English cue)."""
+    spoken, source = str(spoken or ""), str(source or "")
+    low = source.lower()
+    bad = []
+    for stems, english, label in CLAIM_TERMS:
+        # whole word, with at most one clitic prefix (و، ف، س، ب، ل، ك): "موعد" must not match "وعد"
+        arabic = r"(?<![\u0600-\u06FF])[وفسبلك]?(?:" + stems + r")"
+        if re.search(arabic, spoken) and not re.search(arabic, source) and not re.search(english, low):
+            bad.append(label)
+    return bad
+
+
 def validate_story_plan(plan: dict, story: dict) -> dict | None:
     """Return a cleaned plan for one story, or None if it is unusable or invents numbers."""
     required = ("headline_ar", "narration_ar", "why_it_matters_ar", "short_hook_ar", "short_body_ar")
@@ -297,6 +326,9 @@ def validate_story_plan(plan: dict, story: dict) -> dict | None:
     spoken_fields = " ".join(cleaned[k] for k in ("headline_ar", "narration_ar", "short_hook_ar", "short_body_ar"))
     if any(t in spoken_fields and t not in src_text for t in INVENTED_CLAIM_MARKERS):
         return _reject(story, "invented_claim_marker", "استُخدمت عبارات (" + ", ".join(t for t in INVENTED_CLAIM_MARKERS if t in spoken_fields and t not in src_text)[:120] + ") غير موجودة في نص المصدر. احذفها أو أعد الصياغة بما في المصدر فقط.")  # forecast/cause/effect not present in the fetched text
+    _unbacked = unsupported_claim_terms(spoken_fields, src_text)
+    if _unbacked and os.getenv("NEWSFLOW_CLAIM_GUARD", "1").strip() != "0":
+        return _reject(story, "claim_not_in_source", "ذُكرت وقائع غير موجودة في نص المصدر (" + ", ".join(_unbacked) + "). احذف الجملة أو أعد صياغتها بما قاله المصدر حرفياً فقط.")
     if hook_rule.hook_problems(cleaned["short_hook_ar"]):
         return _reject(story, "hook_rule")  # owner hook rule: the promise comes first, no greeting or intro
     if len(cleaned["headline_ar"]) > 80:

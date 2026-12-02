@@ -295,6 +295,20 @@ def has_sourced_effect(plan) -> bool:
     return True
 
 
+def no_greeting_on():
+    """NEWSFLOW_NO_GREETING=1 (default off): the long video does not open with 'أهلاً بكم في ...'. WealthRadar only."""
+    return os.getenv("NEWSFLOW_NO_GREETING", "0").strip() == "1" and not IS_TECH
+
+
+def description_number_suffix(plan) -> str:
+    """' (number)' after a headline in the description, but never a bare year or a number the headline already has."""
+    number = str((plan or {}).get("key_number_ar") or "").strip()
+    headline = str((plan or {}).get("headline_ar") or "")
+    if not number or number in headline or re.fullmatch(r"(?:19|20)\d{2}", number):
+        return ""
+    return f" ({number})"
+
+
 def make_planned_script(stories):
     """Natural Arabic bulletin from validated story plans: real numbers, one idea per story."""
     count = len(stories)
@@ -305,6 +319,8 @@ def make_planned_script(stories):
         f"أهلاً بكم في {P['spoken']}، {count} أخبار تقنية اليوم." if IS_TECH
         else f"أهلاً بكم في {P['spoken']}، {count} أخبار اقتصادية تهمك اليوم."
     ) if count > 1 else f"أهلاً بكم في {P['spoken']}."
+    if no_greeting_on():  # R&D flag, default off: a content line replaces the boilerplate greeting (same paragraph slot)
+        greeting = f"{count} أخبار اقتصادية تهمك اليوم." if count > 1 else "خبر اقتصادي يهمك اليوم."
     parts = [f"{first['headline_ar']}.", greeting]
     for index, story in enumerate(stories):
         plan = story["plan"]
@@ -401,7 +417,20 @@ SHORT_END_DISCLAIMER_AR = "محتوى توعوي وليس نصيحة استثم�
 def short_closing_on():
     """R&D flag, default off: one 2-second closing line replaces the templated outro; the disclaimer and the
     source are shown on the end frame instead of being spoken."""
-    return os.getenv("NEWSFLOW_SHORT_CLOSING", "0").strip() == "1" and not IS_TECH
+    return (os.getenv("NEWSFLOW_SHORT_CLOSING", "0").strip() == "1" or short_end_template_on()) and not IS_TECH
+
+
+SHORT_END_SPOKEN_AR = "معلومات وليست نصيحة استثمارية"
+
+
+def short_end_template_on():
+    """NEWSFLOW_SHORT_END_TEMPLATE=1 (default off), QA run 799: no follow-the-channel request. The end frame (about 2-3 s)
+    shows the disclaimer and the source credit, and the only spoken closing is the short disclaimer line."""
+    return os.getenv("NEWSFLOW_SHORT_END_TEMPLATE", "0").strip() == "1" and not IS_TECH
+
+
+def short_closing_line():
+    return SHORT_END_SPOKEN_AR if short_end_template_on() else SHORT_CLOSING_AR
 
 
 def short_end_source_line(story):
@@ -458,7 +487,7 @@ def make_short_script(story, teaser=False):
     plan = story.get("plan")
     if isinstance(plan, dict):
         if short_closing_on():
-            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {SHORT_CLOSING_AR}."
+            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {short_closing_line()}."
         if teaser:
             return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
         return (
@@ -658,7 +687,7 @@ def build_youtube_metadata(stories, script):
     for index, item in enumerate(stories, start=1):
         plan = item.get("plan") if isinstance(item.get("plan"), dict) else None
         if plan:
-            number = f" ({plan['key_number_ar']})" if plan.get("key_number_ar") else ""
+            number = description_number_suffix(plan)
             story_lines.append(f"{index}. {plan['headline_ar']}{number}\n{attribution_note(item)}" + (f"ماذا يعني لك؟ {plan['why_it_matters_ar']}" if has_sourced_effect(plan) else "").rstrip())
         else:
             item_title = clean_narration(item.get("title", ""))[:160]
@@ -1189,12 +1218,13 @@ def planned_cards(story_list, *, short=False):
             "headline": plan["headline_ar"] if IS_TECH else "", "key_number": plan.get("key_number_ar", ""),
             "captions": caption_phrases(spoken.replace(plan["headline_ar"], "", 1).lstrip(" .،:؛") if IS_TECH else spoken, words_per_caption=6),
         }
-        if short_closing_on() and spoken.endswith(SHORT_CLOSING_AR + "."):
-            main = spoken[: -len(SHORT_CLOSING_AR) - 1].rstrip()
+        closing = short_closing_line()
+        if short_closing_on() and spoken.endswith(closing + "."):
+            main = spoken[: -len(closing) - 1].rstrip()
             card["captions"] = caption_phrases(main, words_per_caption=6)
             end = {"heading": "", "title": SHORT_END_DISCLAIMER_AR, "body": short_end_source_line(story), "headline": "",
-                   "key_number": "", "captions": caption_phrases(SHORT_CLOSING_AR, words_per_caption=6)}
-            return [card, end], [main, SHORT_CLOSING_AR + "."]
+                   "key_number": "", "captions": caption_phrases(closing, words_per_caption=6)}
+            return [card, end], [main, closing + "."]
         return [card], [spoken]
     script = make_planned_script(story_list)
     paragraphs = script.split("\n\n")
