@@ -20,6 +20,7 @@ import feedparser
 import yaml
 from dotenv import load_dotenv
 from PIL import Image, ImageDraw, ImageFont
+from newsflow import selector_gate
 from newsflow.profile import P, IS_TECH
 from newsflow.editorial import relevance, review_stories, upload_review_blockers
 from newsflow.history import filter_recent_repeats, load_story_history, record_story_history
@@ -118,6 +119,7 @@ def _near_duplicate(story: dict, selected: list[dict]) -> bool:
 
 def select_stories(stories: list[dict], max_stories: int):
     selected, source_counts, rejected, seen_topics = [], {}, [], set()
+    taken_assets = set()
     ordered_stories = sorted(
         stories,
         key=lambda item: (float(item.get("trend_score") or 0), float(item.get("published_ts") or 0)),
@@ -157,6 +159,12 @@ def select_stories(stories: list[dict], max_stories: int):
             rejected.append({"id": story.get("id"), "title": story.get("title"),
                              "source": story.get("source"), "reasons": ["قصة مكررة تقريباً لخبر مختار سابقاً"]})
             continue
+        if selector_gate.gate_on():  # R&D hard filter, default off
+            allowed, gate_reason = selector_gate.check(story, taken_assets)
+            if not allowed:
+                rejected.append({"id": story.get("id"), "title": story.get("title"),
+                                 "source": story.get("source"), "reasons": [gate_reason]})
+                continue
         source = story.get("source", "مصدر غير محدد")
         if source_counts.get(source, 0) >= 3:
             continue
@@ -164,6 +172,8 @@ def select_stories(stories: list[dict], max_stories: int):
         item["relevance_reason"] = reason
         selected.append(item)
         seen_topics.add(topic_key)
+        if selector_gate.gate_on() and selector_gate.asset_key(story):
+            taken_assets.add(selector_gate.asset_key(story))
         source_counts[source] = source_counts.get(source, 0) + 1
         if len(selected) >= max(clamp_max_stories(max_stories), candidate_pool_size()):
             break
@@ -2270,3 +2280,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
