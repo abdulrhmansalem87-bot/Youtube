@@ -362,6 +362,18 @@ def generate_plan(stories: list[dict]) -> dict | None:
     return merged
 
 
+def _plan_max_tokens(story_count: int) -> int:
+    """Completion budget for the plan request. Groq counts it against the per-minute token cap, so a single-story
+    request asks for less. NEWSFLOW_SCRIPTWRITER_MAX_TOKENS overrides it."""
+    try:
+        forced = int(os.getenv("NEWSFLOW_SCRIPTWRITER_MAX_TOKENS", "") or 0)
+    except ValueError:
+        forced = 0
+    if forced > 0:
+        return forced
+    return 4000 if story_count == 1 else 6000
+
+
 def _generate_plan_once(stories: list[dict]) -> dict | None:
     """Ask the LLM chain (Groq first, then free fallbacks) for an Arabic plan. Returns {'episode_title_ar', 'stories': {id: plan}} or None."""
     from newsflow import llm
@@ -372,7 +384,7 @@ def _generate_plan_once(stories: list[dict]) -> dict | None:
     payload = {
         "model": model,
         "temperature": 0.4,
-        "max_tokens": 6000,
+        "max_tokens": _plan_max_tokens(len(stories)),
         "tool_choice": "none",
         "response_format": {"type": "json_object"},
         "messages": [
@@ -385,7 +397,8 @@ def _generate_plan_once(stories: list[dict]) -> dict | None:
         content = response["choices"][0]["message"]["content"]
         data = json.loads(content)
     except Exception as exc:  # noqa: BLE001 - any failure falls back to the template
-        print(f"[SCRIPTWRITER] failed ({type(exc).__name__}); using template script")
+        _msg = re.sub(r"(?i)(?:gsk_|sk-|csk-|AIza)[A-Za-z0-9_-]{8,}", "[REDACTED]", re.sub(r"\s+", " ", str(exc)))[:400]
+        print(f"[SCRIPTWRITER] failed ({type(exc).__name__}): {_msg}; using template script")
         return None
     by_id = {str(story.get("id")): story for story in stories}
     plans = {}
