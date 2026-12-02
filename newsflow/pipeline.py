@@ -521,6 +521,13 @@ def build_short_youtube_metadata(story, script):
     if len(title_seed) > 45:  # simple short title; whole phrase, never an ellipsis
         title_seed = fit_title(title_seed, "", 45)
     title = title_seed  # QA: no "| #Shorts" noise in the title; #shorts stays in the description footer
+    if plan and os.getenv("NEWSFLOW_TITLE_PATTERNS", "0").strip() == "1":  # R&D format test, default off
+        from newsflow import title_patterns
+        try:
+            _day = int(os.getenv("NEWSFLOW_TEST_DAY", "1") or 1)
+        except ValueError:
+            _day = 1
+        title = title_patterns.from_plan(plan, os.getenv("NEWSFLOW_FORMAT_STYLE", "C").strip().upper(), _day) or title
     if plan:
         _body = plan.get("short_body_ar", "")
         if len(_body) <= 420:
