@@ -450,12 +450,40 @@ def short_requires_plan():
 PRICE_HISTORY_FILE = "output/history/price_history.json"
 
 
+def has_price_plan(story) -> bool:
+    plan = story.get("plan") if isinstance(story, dict) else None
+    return isinstance(plan, dict) and isinstance(plan.get("price"), dict) and story.get("fact_check_status") == "supported_live_data"
+
+
+def price_rescue_stories(eligible, max_stories, fetch=None, today=None, history_path=PRICE_HISTORY_FILE):
+    """NEWSFLOW_PRICE_PLAN=1 (default off): when every LLM provider is down and no story passed the LLM fact check, the
+    day's Short is built only from the official CBE page (price stories, no LLM call). Fail closed: the CBE page must
+    pass every check in price_plan, otherwise nothing is returned and the run stays blocked."""
+    if os.getenv("NEWSFLOW_PRICE_PLAN", "").strip() != "1" or IS_TECH or eligible:
+        return eligible
+    from newsflow import llm
+    if not llm.all_down():
+        return eligible
+    from newsflow import price_plan
+    style = os.getenv("NEWSFLOW_FORMAT_STYLE", "A").strip().upper() or "A"
+    kwargs = {"fetch": fetch} if fetch else {}
+    built = price_plan.build_price_stories(("USD", "KWD", "SAR", "EUR"), style=style, today=today,
+                                           history_path=history_path, **kwargs)[:max(1, int(max_stories or 1))]
+    if not built:
+        print("[PRICE_RESCUE_BLOCKED] LLM down and the CBE page did not pass the checks; nothing produced")
+        return eligible
+    print(f"[PRICE_RESCUE_USED] llm_down stories={[s['id'] for s in built]} style={style}")
+    return built
+
+
 def price_plan_fallback(stories, script_plan, fetch=None, today=None, history_path=PRICE_HISTORY_FILE):
     """NEWSFLOW_PRICE_PLAN=1 (default off): when the LLM produced no plan for any story, use the deterministic CBE price
     stories instead (USD, KWD, SAR, EUR in that order, one per story slot). Fail-closed: if the official page fails a
     check, nothing is returned and the Short stays blocked. Returns (stories, script_plan)."""
     if os.getenv("NEWSFLOW_PRICE_PLAN", "").strip() != "1" or IS_TECH:
         return stories, script_plan
+    if stories and all(has_price_plan(s) for s in stories):
+        return stories, script_plan  # already CBE price stories (rescue): nothing to substitute
     ids = {str(s.get("id")) for s in stories}
     planned = (script_plan or {}).get("stories") or {}
     if any(i in planned for i in ids):
@@ -2054,6 +2082,11 @@ def main():
         for item in deferred_stories
     ]
     editorial_report["deferred_verified_count"] = len(deferred_stories)
+    _rescued = price_rescue_stories(eligible_stories, args.max_stories)
+    if _rescued is not eligible_stories:
+        eligible_stories = _rescued
+        editorial_report["warnings"], editorial_report["warning_count"] = [], 0  # replaced by CBE price stories only
+        editorial_report["price_rescue"] = "cbe_no_llm"
     editorial_report["accepted"] = eligible_stories
     editorial_report["accepted_count"] = len(eligible_stories)
     editorial_report["status"] = "ready_for_production" if eligible_stories else "blocked"
@@ -2170,7 +2203,7 @@ def main():
         if final_url.startswith("https://"):
             story["source_url"] = final_url
     # Arabic script with real numbers, a viewer-impact line and per-story hashtags (free Groq model).
-    script_plan = generate_plan(stories)
+    script_plan = None if stories and all(has_price_plan(s) for s in stories) else generate_plan(stories)  # CBE price stories carry their plan: zero LLM calls
     stories, script_plan = price_plan_fallback(stories, script_plan)
     if script_plan:
         for story in stories:
