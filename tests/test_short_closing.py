@@ -21,7 +21,8 @@ class ShortClosingTests(unittest.TestCase):
         os.environ.pop("NEWSFLOW_SHORT_CLOSING", None)
 
     def test_default_off_keeps_old_outro(self):
-        self.assertIn(OLD_OUTRO, pipeline.make_short_script(STORY, teaser=True))
+        with mock.patch.dict(os.environ, {"NEWSFLOW_LINK_LONG_PUBLIC_ONLY": "0"}):  # old always-link behaviour
+            self.assertIn(OLD_OUTRO, pipeline.make_short_script(STORY, teaser=True))
         self.assertEqual(len(pipeline.planned_cards([STORY], short=True)[0]), 1)
 
     def test_on_replaces_whole_outro_with_one_line(self):
