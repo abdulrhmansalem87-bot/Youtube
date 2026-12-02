@@ -1296,6 +1296,9 @@ def make_video(title, audio, output, short=False, stories=None, portrait=None):
             format_log.register_render(output, os.getenv("NEWSFLOW_FORMAT_STYLE"), os.getenv("NEWSFLOW_TEST_DAY", "1"),
                                        spoken, len(cards), total_duration)
         print(f"[BROLL_RENDER_COMPLETE] cards={len(cards)} orientation={'portrait' if portrait else 'landscape'} layout=planned")
+        if short and os.getenv("NEWSFLOW_NUMBER_CARD_F0", "0").strip() == "1" and story_list:  # R&D, default off
+            from newsflow import number_card
+            print(f"[NUMBER_CARD_F0] applied={number_card.apply_frame0(output, story_list[0])}")
         return
     opening = make_opening_hook(story_list)
     cards = [{
