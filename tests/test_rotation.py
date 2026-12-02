@@ -16,6 +16,14 @@ class RotationTests(unittest.TestCase):
             self.assertEqual(len({fl.asset_set_for(s, day) for s in "ABC"}), 3)
             self.assertEqual(sorted(fl.upload_order(day)), ["A", "B", "C"])
 
+    def test_exact_table_from_the_plan(self):
+        table = {1: ("S1", "S2", "S3", ["A", "B", "C"]), 2: ("S2", "S3", "S1", ["B", "C", "A"]),
+                 3: ("S3", "S1", "S2", ["C", "A", "B"])}
+        for day in range(1, 8):
+            a, b, c, order = table[(day - 1) % 3 + 1]
+            self.assertEqual((fl.asset_set_for("A", day), fl.asset_set_for("B", day), fl.asset_set_for("C", day)), (a, b, c))
+            self.assertEqual(fl.upload_order(day), order)
+
     def test_day_1_and_cycle(self):
         self.assertEqual(fl.upload_order(1), ["A", "B", "C"])
         self.assertEqual(fl.upload_order(2), ["B", "C", "A"])
