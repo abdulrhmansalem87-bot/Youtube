@@ -164,9 +164,19 @@ def fix_title_gender(text: str) -> str:
     return out
 
 
+BRAND_SPELLINGS = {"غوغل": "جوجل", "قوقل": "جوجل"}  # one spelling everywhere (title, narration, voice): جوجل
+
+
+def normalize_brands(text: str) -> str:
+    out = str(text or "")
+    for variant, canonical in BRAND_SPELLINGS.items():
+        out = out.replace(variant, canonical)
+    return out
+
+
 def fix_arabic_text(text: str) -> str:
     """Final spell/agreement pass for narration, captions and titles (known slips only; never changes facts)."""
-    out = str(text or "")
+    out = normalize_brands(text)
     out = re.sub(r"\bثلات\b", "ثلاث", out)
     out = re.sub(r"\bثلاثه\b", "ثلاثة", out)
     out = out.replace("العنقود النقابي", "النقابات").replace("اليوورو", "اليورو").replace("لليوورو", "لليورو").replace("باليوورو", "باليورو")
