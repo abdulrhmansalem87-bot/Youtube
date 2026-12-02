@@ -190,6 +190,9 @@ def collect(max_stories: int):
                 published = entry.get("published", entry.get("updated", ""))
                 published_struct = entry.get("published_parsed") or entry.get("updated_parsed")
                 published_ts = datetime(*published_struct[:6], tzinfo=timezone.utc).timestamp() if published_struct else 0
+                if not published_ts:
+                    from newsflow.arabic_dates import parse_arabic_date
+                    published_ts = parse_arabic_date(published) or 0
                 summary = re.sub(r"<[^>]+>", " ", entry.get("summary", ""))
                 summary = re.sub(r"\s+", " ", summary).strip()[:280]
                 stories.append({
@@ -493,8 +496,8 @@ def build_short_youtube_metadata(story, script):
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
     seed = plan.get("headline_ar") or clean_narration(story.get("title", ""))
     title_seed = arabic_title_or_default(seed, P["default_short_title"]).rstrip(" .،؛:؟!")
-    if len(title_seed) > 58:
-        title_seed = title_seed[:57].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
+    if len(title_seed) > 45:  # simple short title; whole phrase, never an ellipsis
+        title_seed = fit_title(title_seed, "", 45)
     title = title_seed  # QA: no "| #Shorts" noise in the title; #shorts stays in the description footer
     if plan:
         _body = plan.get("short_body_ar", "")
@@ -533,7 +536,7 @@ def build_youtube_metadata(stories, script):
         if P["name"] == "bytewatch":
             title = episode_title if len(episode_title) <= _cap else episode_title[:_cap - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
         else:
-            title = fit_title(episode_title.split("|")[0], "", 60)
+            title = fit_title(episode_title.split("|")[0], "", 50)
     elif lead_title:
         lead_title = lead_title.rstrip(" .،؛:؟!")
         _tpl = P["long_title_multi"] if len(stories) > 1 else P["long_title_one"]
@@ -543,7 +546,7 @@ def build_youtube_metadata(stories, script):
                 lead_title = lead_title[:_room - 1].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
             title = _tpl.format(lead=lead_title)
         else:
-            title = fit_title(lead_title, " وأخبار المال اليوم" if len(stories) > 1 else "", 60)
+            title = fit_title(lead_title, " وأخبار المال اليوم" if len(stories) > 1 else "", 50)
     else:
         title = P["default_long_title"]
 
