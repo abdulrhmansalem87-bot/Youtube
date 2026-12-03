@@ -66,7 +66,10 @@ class TeaserShortTests(unittest.TestCase):
         story = {"title": "البنك المركزي يثبت أسعار الفائدة",
                  "summary": "قرر البنك تثبيت أسعار الفائدة مع استمرار متابعة التضخم وتطورات الأسواق.",
                  "source": "وكالة الأنباء"}
-        script = make_short_script(story, teaser=True)
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"NEWSFLOW_LINK_LONG_PUBLIC_ONLY": "0"}):  # old always-link behaviour
+            script = make_short_script(story, teaser=True)
         self.assertIn("الفيديو الكامل على قناة ويلث رادار", script)
         self.assertIn("ليس نصيحة استثمارية", script)
         self.assertNotIn("ابعت الفيديو", script)

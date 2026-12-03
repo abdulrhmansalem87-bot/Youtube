@@ -450,12 +450,40 @@ def short_requires_plan():
 PRICE_HISTORY_FILE = "output/history/price_history.json"
 
 
+def has_price_plan(story) -> bool:
+    plan = story.get("plan") if isinstance(story, dict) else None
+    return isinstance(plan, dict) and isinstance(plan.get("price"), dict) and story.get("fact_check_status") == "supported_live_data"
+
+
+def price_rescue_stories(eligible, max_stories, fetch=None, today=None, history_path=PRICE_HISTORY_FILE):
+    """NEWSFLOW_PRICE_PLAN=1 (default off): when every LLM provider is down and no story passed the LLM fact check, the
+    day's Short is built only from the official CBE page (price stories, no LLM call). Fail closed: the CBE page must
+    pass every check in price_plan, otherwise nothing is returned and the run stays blocked."""
+    if os.getenv("NEWSFLOW_PRICE_PLAN", "").strip() != "1" or IS_TECH or eligible:
+        return eligible
+    from newsflow import llm
+    if not llm.all_down():
+        return eligible
+    from newsflow import price_plan
+    style = os.getenv("NEWSFLOW_FORMAT_STYLE", "A").strip().upper() or "A"
+    kwargs = {"fetch": fetch} if fetch else {}
+    built = price_plan.build_price_stories(("USD", "KWD", "SAR", "EUR"), style=style, today=today,
+                                           history_path=history_path, **kwargs)[:max(1, int(max_stories or 1))]
+    if not built:
+        print("[PRICE_RESCUE_BLOCKED] LLM down and the CBE page did not pass the checks; nothing produced")
+        return eligible
+    print(f"[PRICE_RESCUE_USED] llm_down stories={[s['id'] for s in built]} style={style}")
+    return built
+
+
 def price_plan_fallback(stories, script_plan, fetch=None, today=None, history_path=PRICE_HISTORY_FILE):
     """NEWSFLOW_PRICE_PLAN=1 (default off): when the LLM produced no plan for any story, use the deterministic CBE price
     stories instead (USD, KWD, SAR, EUR in that order, one per story slot). Fail-closed: if the official page fails a
     check, nothing is returned and the Short stays blocked. Returns (stories, script_plan)."""
     if os.getenv("NEWSFLOW_PRICE_PLAN", "").strip() != "1" or IS_TECH:
         return stories, script_plan
+    if stories and all(has_price_plan(s) for s in stories):
+        return stories, script_plan  # already CBE price stories (rescue): nothing to substitute
     ids = {str(s.get("id")) for s in stories}
     planned = (script_plan or {}).get("stories") or {}
     if any(i in planned for i in ids):
@@ -498,6 +526,27 @@ def strip_boilerplate(text: str) -> str:
     return re.sub(r"\s{2,}", " ", BOILERPLATE_RE.sub("", str(text or ""))).strip()
 
 
+UPLOAD_STATE: dict = {}  # video url -> {"status": privacy status, "scheduled": bool}, filled by youtube_upload
+
+
+def long_link_expected() -> bool:
+    """A companion Short may point to the full video (spoken line and description link) only when that video will be
+    public the moment it is uploaded: routine public run, no publish delay or slots. NEWSFLOW_LINK_LONG_PUBLIC_ONLY=0
+    restores the old always-link behaviour."""
+    if os.getenv("NEWSFLOW_LINK_LONG_PUBLIC_ONLY", "1").strip() == "0":
+        return True
+    return routine_public() and not scheduled_publish_at() and os.getenv("NEWSFLOW_PUBLISH_SLOTS", "0").strip() != "1"
+
+
+def long_link_ok(long_url, long_story_ids, short_story_id) -> bool:
+    """Link a Short to a long video only when that long is public now and covers this Short's own story."""
+    if os.getenv("NEWSFLOW_LINK_LONG_PUBLIC_ONLY", "1").strip() == "0":
+        return bool(long_url)
+    state = UPLOAD_STATE.get(str(long_url or ""))
+    return bool(state) and state.get("status") == "public" and not state.get("scheduled") \
+        and str(short_story_id) in {str(i) for i in (long_story_ids or ())}
+
+
 def make_short_script(story, teaser=False):
     return strip_boilerplate(_make_short_script(story, teaser))
 
@@ -512,7 +561,8 @@ def _make_short_script(story, teaser=False):
         if short_closing_on():
             return f"{plan['short_hook_ar']} {attribution_prefix(story)}{str(plan['short_body_ar']).rstrip('. ')}. {short_closing_line()}."
         if teaser:
-            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
+            _hook = f"{TEASER_HOOK_AR} " if long_link_expected() else ""  # no "details in the full video" unless the link will exist
+            return f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} {_hook}{TEASER_DISCLAIMER_AR}"
         return (
             f"{plan['short_hook_ar']} {attribution_prefix(story)}{plan['short_body_ar']} "
             + P["short_cta"]
@@ -532,7 +582,7 @@ def _make_short_script(story, teaser=False):
     if teaser:
         return (
             f"الخبر ده ممكن يفرق في فهمك لفلوسك: {title}. "
-            f"خليني أبسطهالك: {summary} {TEASER_HOOK_AR} {TEASER_DISCLAIMER_AR}"
+            f"خليني أبسطهالك: {summary} {TEASER_HOOK_AR + ' ' if long_link_expected() else ''}{TEASER_DISCLAIMER_AR}"
         )
     return (
         f"الخبر ده ممكن يفرق في فهمك لفلوسك: {title}. "
@@ -1631,6 +1681,75 @@ def verify_target_channel(youtube, expected_title: str | None = None) -> str:
     return channel_id
 
 
+def hold_private(youtube, video_id: str) -> bool:
+    """Hold a video: private AND no publish time. A privacy-only update can leave status.publishAt in place, and YouTube
+    then publishes the video at that time. The body omits publishAt (an update resets unspecified fields), then the status
+    is read back; True only when it is private with no publishAt."""
+    youtube.videos().update(
+        part="status",
+        body={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}},
+    ).execute()
+    items = youtube.videos().list(part="status", id=video_id).execute().get("items", [])
+    status = items[0].get("status", {}) if items else {}
+    ok = status.get("privacyStatus") == "private" and not status.get("publishAt")
+    print(f"[HOLD_PRIVATE] {video_id} privacy={status.get('privacyStatus')} publishAt={status.get('publishAt') or 'none'} ok={ok}")
+    return ok
+
+
+def held_ids() -> set:
+    return {item.strip() for item in os.getenv("NEWSFLOW_HELD_IDS", "").replace("\n", ",").split(",") if item.strip()}
+
+
+def hold_audit(youtube, held=None, max_pages: int = 6) -> list:
+    """List every non-public upload with its privacy and publishAt (ids only, no titles), and force-hold any video in the
+    held list that is public or scheduled. Returns the findings. Never raises: an audit problem must not fail a run."""
+    held = held_ids() if held is None else set(held)
+    findings = []
+    try:
+        channels = youtube.channels().list(part="contentDetails", mine=True).execute().get("items", [])
+        playlist = channels[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, token = [], None
+        for _ in range(max_pages):
+            resp = youtube.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50,
+                                                pageToken=token).execute()
+            ids += [i["contentDetails"]["videoId"] for i in resp.get("items", [])]
+            token = resp.get("nextPageToken")
+            if not token:
+                break
+        for start in range(0, len(ids), 50):
+            batch = ids[start:start + 50]
+            for video in youtube.videos().list(part="status", id=",".join(batch)).execute().get("items", []):
+                status = video.get("status", {})
+                privacy, publish_at = status.get("privacyStatus"), status.get("publishAt") or ""
+                vid = video.get("id")
+                if privacy != "public" or publish_at:
+                    print(f"[HOLD_AUDIT] {vid} privacy={privacy} publishAt={publish_at or 'none'}")
+                    findings.append({"id": vid, "privacy": privacy, "publishAt": publish_at})
+                if vid in held and (privacy != "private" or publish_at):
+                    try:
+                        ok = hold_private(youtube, vid)
+                    except Exception as exc:  # noqa: BLE001
+                        ok = False
+                        print(f"[HOLD_AUDIT_FORCE_ERROR] {vid} {type(exc).__name__}")
+                    print(f"[HOLD_AUDIT_FORCED] {vid} ok={ok}")
+                    findings.append({"id": vid, "forced": True, "ok": ok})
+        print(f"[HOLD_AUDIT_DONE] checked={len(ids)} held_list={len(held)}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[HOLD_AUDIT_ERROR] {type(exc).__name__}")
+    return findings
+
+
+def run_hold_audit(credentials=None) -> list:
+    if os.getenv("YOUTUBE_UPLOAD_ENABLED", "false").lower() != "true":
+        return []
+    try:
+        from googleapiclient.discovery import build
+        return hold_audit(build("youtube", "v3", credentials=credentials or create_youtube_credentials()))
+    except Exception as exc:  # noqa: BLE001
+        print(f"[HOLD_AUDIT_ERROR] {type(exc).__name__}")
+        return []
+
+
 def recheck_private_after_upload(youtube, video_id: str) -> None:
     """Re-read privacyStatus a while after upload. If not private: force private via the API, then fail the run."""
     import time
@@ -1644,10 +1763,7 @@ def recheck_private_after_upload(youtube, video_id: str) -> None:
     print(f"[PRIVACY_RECHECK] {video_id} privacy={current}")
     if current != "private":
         try:
-            youtube.videos().update(
-                part="status",
-                body={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}},
-            ).execute()
+            hold_private(youtube, video_id)
             print(f"[PRIVACY_FORCED_PRIVATE] {video_id}")
         except Exception as exc:
             print(f"[PRIVACY_FORCE_FAILED] {video_id} {type(exc).__name__}")
@@ -1837,6 +1953,7 @@ def youtube_upload(
         raise RuntimeError("استجابة YouTube لا تطابق القناة التي تم التحقق منها؛ لن نعلن نجاح الرفع.")
     video_url = f"https://youtu.be/{video_id}"
     print(f"[UPLOAD_VERIFIED] {video_url} privacy={status} channel={target_channel_id}")
+    UPLOAD_STATE[video_url] = {"status": status, "scheduled": bool(scheduled_at)}
     format_log.record(video_id, video_url, title, _fmt, scheduled_at, is_short="#shorts" in (title + description).lower() or _fmt.get("style") != "BASE")
     if scheduled_at:
         print(f"[SCHEDULED_PUBLISH] {video_id} publish_at={scheduled_at} routine_gates_passed private_until_then")
@@ -2054,6 +2171,11 @@ def main():
         for item in deferred_stories
     ]
     editorial_report["deferred_verified_count"] = len(deferred_stories)
+    _rescued = price_rescue_stories(eligible_stories, args.max_stories)
+    if _rescued is not eligible_stories:
+        eligible_stories = _rescued
+        editorial_report["warnings"], editorial_report["warning_count"] = [], 0  # replaced by CBE price stories only
+        editorial_report["price_rescue"] = "cbe_no_llm"
     editorial_report["accepted"] = eligible_stories
     editorial_report["accepted_count"] = len(eligible_stories)
     editorial_report["status"] = "ready_for_production" if eligible_stories else "blocked"
@@ -2170,7 +2292,7 @@ def main():
         if final_url.startswith("https://"):
             story["source_url"] = final_url
     # Arabic script with real numbers, a viewer-impact line and per-story hashtags (free Groq model).
-    script_plan = generate_plan(stories)
+    script_plan = None if stories and all(has_price_plan(s) for s in stories) else generate_plan(stories)  # CBE price stories carry their plan: zero LLM calls
     stories, script_plan = price_plan_fallback(stories, script_plan)
     if script_plan:
         for story in stories:
@@ -2329,6 +2451,7 @@ def main():
     # a partial private set if one of the Short renders or source manifests fails.
     staged_shorts = []
     short_verified = {}
+    short_story_ids = {}
     if not single_long_upload:
         shorts_dir = bulletin / "shorts"
         shorts_dir.mkdir(exist_ok=True)
@@ -2372,6 +2495,7 @@ def main():
                 )
             staged_shorts.append((short_video, short_title, short_description, short_tags))
             short_verified[str(short_video)] = story.get("fact_check_status") in PUBLIC_OK_STATUSES
+            short_story_ids[str(short_video)] = str(story.get("id"))
             print(f"[SHORT_READY] {short_video} duration={short_duration:.1f}s story={story['id']}")
 
     final_blockers = upload_review_blockers(
@@ -2402,7 +2526,12 @@ def main():
         )
         related_links = []
         for short_video, short_title, short_description, short_tags in staged_shorts:
-            linked_description = append_long_video_link(short_description, long_video_url)
+            _long_ids = {str(s_.get("id")) for s_ in stories}
+            if long_link_ok(long_video_url, _long_ids, short_story_ids.get(str(short_video))):
+                linked_description = append_long_video_link(short_description, long_video_url)
+            else:
+                linked_description = short_description  # long is private/scheduled or not this story: no "full video" line
+                print(f"[LONG_LINK_OMITTED] short={short_video} long is not public now or not the same story")
             validate_youtube_metadata(short_title, linked_description, short=True)
             short_url = youtube_upload(
                 short_video, short_title, linked_description, short_tags,
@@ -2416,10 +2545,10 @@ def main():
         links_path.write_text(json.dumps({"pairs": related_links, "api_supported": False},
                                          ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[RELATED_VIDEO_PAIRS] {len(related_links)} Short(s) -> {long_video_url}; set 'Related video' in Studio")
+        run_hold_audit(auth_credentials)  # list non-public uploads; force-hold anything on the held list
     else:
         print("[SAFE] Rendered videos remain workflow Artifacts; YouTube upload is disabled.")
 
 
 if __name__ == "__main__":
     main()
-
