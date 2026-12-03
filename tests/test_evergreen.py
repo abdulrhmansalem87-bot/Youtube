@@ -159,3 +159,24 @@ class ExtraSourceTests(unittest.TestCase):
             self.assertTrue(desc.startswith(title))
             self.assertIn("محتوى تثقيفي وليس نصيحة مالية", desc)
             self.assertNotIn("أخبار اقتصادية", tags)
+
+
+class CardFitTests(unittest.TestCase):
+    def test_arabic_card_text_wraps_inside_the_frame(self):
+        from newsflow import number_card
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "c.png"
+            number_card.make_number_card("من كل 100 جنيه عائد: 80 جنيهًا صافي", "ضريبة عوائد أذون الخزانة", [], "المصدر: مصلحة الضرائب المصرية", "", out)
+            from PIL import Image
+            im = Image.open(out).convert("RGB")
+            w, h = im.size
+            # no gold pixels touch the left or right edge in the card block rows
+            for y in range(int(h * 0.1), int(h * 0.45), 4):
+                for x in (0, 1, 2, w - 3, w - 2, w - 1):
+                    r, g, b = im.getpixel((x, y))
+                    self.assertFalse(r > 150 and g > 120 and b < 130, (x, y))
+
+    def test_text_in_footage_names_blocked(self):
+        from newsflow import broll
+        for t in ("scam", "credit", "card", "document", "documents", "paper"):
+            self.assertIn(t, broll.GENERIC_FOOTAGE_BLOCK_TOKENS)
