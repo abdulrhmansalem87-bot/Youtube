@@ -21,5 +21,63 @@
       "grocery store fruit vegetables shelves",
       "supermarket checkout cashier"
     ]
+  },
+  {
+    "id": "tbills",
+    "title": "طريقة عمل أذون الخزانة المصرية",
+    "hook": "أذون الخزانة أوراق مالية حكومية تُطرح في عطاءات.",
+    "body": "يعقد البنك المركزي المصري هذه العطاءات نيابةً عن وزارة المالية. ومدتها 91 و182 و273 و364 يومًا. ويقدّم العميل عرضه عبر بنكه، بمضاعفات 25 ألف جنيه من القيمة الاسمية. وتُقبل العروض حتى أعلى عائد مقبول بحسب المبلغ المطلوب. وبعد كل جلسة، يعلن البنك المركزي أدنى عائد وأعلى عائد ومتوسط العائد المرجح.",
+    "source_name": "البنك المركزي المصري",
+    "source_url": "https://www.cbe.org.eg/ar/auctions/egp-t-bills",
+    "extra_sources": [
+      {
+        "name": "البنك المركزي المصري، نظرة عامة على العطاءات",
+        "url": "https://www.cbe.org.eg/ar/auctions/auctions-overview"
+      }
+    ],
+    "data_note": "صفحة أذون الخزانة بتاريخ 2 ديسمبر 2026",
+    "hashtags": [
+      "أذون_الخزانة",
+      "الاقتصاد_المصري",
+      "البنك_المركزي"
+    ],
+    "qa_status": "content PASS (QA 3 Dec 2026)",
+    "card": "عطاءات حكومية بآجال مختلفة",
+    "footage_queries": [
+      "bank branch customer service desk",
+      "city financial district buildings",
+      "person signing documents desk",
+      "bank building exterior city",
+      "government building exterior"
+    ]
+  },
+  {
+    "id": "tbills-tax",
+    "title": "ضريبة عوائد أذون الخزانة",
+    "hook": "عائد أذون الخزانة تُخصم منه ضريبة.",
+    "body": "تنص المادة 58 من قانون الضريبة على الدخل، بعد تعديلها بالقانون 30 لسنة 2023، على أن عوائد أذون الخزانة تخضع للضريبة بسعر 20 في المائة. وتُحسب الضريبة دون خصم أي تكاليف. ويلتزم دافع العائد بتحصيل الضريبة وتوريدها لمأمورية الضرائب. فمثلًا، من كل 100 جنيه عائد، تُحصَّل 20 جنيهًا ضريبة ويبقى 80 جنيهًا.",
+    "source_name": "مصلحة الضرائب المصرية",
+    "source_url": "https://eta.gov.eg/sites/default/files/2024-03/law_no.30-2023.pdf",
+    "extra_sources": [
+      {
+        "name": "الشركة المصرية للإيداع والقيد المركزي، الضرائب",
+        "url": "https://ecsd.org.eg/ar/خدمات/الضرائب/"
+      }
+    ],
+    "data_note": "نص القانون 30 لسنة 2023",
+    "hashtags": [
+      "أذون_الخزانة",
+      "الضريبة",
+      "الاقتصاد_المصري"
+    ],
+    "qa_status": "content PASS (QA 3 Dec 2026)",
+    "card": "من كل 100 جنيه عائد: 80 جنيهًا صافي",
+    "footage_queries": [
+      "tax documents paperwork desk",
+      "person signing documents desk",
+      "bank building exterior city",
+      "calculator and paperwork office",
+      "government building exterior"
+    ]
   }
 ]
