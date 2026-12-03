@@ -98,3 +98,34 @@ class EffectGateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FootageTests(unittest.TestCase):
+    def test_queries_only_in_evergreen_mode(self):
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": ""}):
+            self.assertEqual(ev.footage_queries(), [])
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen", "NEWSFLOW_EVERGREEN_TOPIC": "inflation"}):
+            qs = ev.footage_queries()
+            self.assertGreaterEqual(len(qs), 3)
+            self.assertTrue(all(not re.search(r"loan|bank|green|sign", q) for q in qs))
+
+    def test_card_with_source_line_keeps_topic_query(self):
+        from newsflow import broll
+        card = {"title": "المصدر: البنك المركزي المصري", "body": "محتوى تثقيفي وليس نصيحة مالية"}
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen", "NEWSFLOW_EVERGREEN_TOPIC": "inflation"}):
+            self.assertNotIn("loan", broll._english_query(card))
+            self.assertIn("supermarket", broll._english_query(card))
+
+    def test_same_shoot_counts_once_in_evergreen(self):
+        from newsflow import broll
+        c = [{"id": 1, "page": "https://www.pexels.com/video/aisle-111/"},
+             {"id": 2, "page": "https://www.pexels.com/video/aisle-222/"},
+             {"id": 3, "page": "https://www.pexels.com/video/cart-333/"}]
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen"}):
+            sel, _ = broll._select_distinct_candidates(c, 2)
+        self.assertEqual([x["id"] for x in sel], [1, 3])
+
+    def test_block_tokens_cover_green_screen_and_costume(self):
+        from newsflow import broll
+        for t in ("green", "chroma", "cosplay", "wig", "sign", "loans"):
+            self.assertIn(t, broll.GENERIC_FOOTAGE_BLOCK_TOKENS)
