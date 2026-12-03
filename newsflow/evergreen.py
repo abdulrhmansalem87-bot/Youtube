@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
-OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg")
+OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg")
 STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
 MIN_SECONDS, MAX_SECONDS = 20.0, 45.0
 MAX_TITLE = 45
@@ -49,6 +49,11 @@ def validate(topic: dict) -> None:
             raise EvergreenError(f"{topic.get('id', '?')}: missing {key}")
     if not _official(topic["source_url"]):
         raise EvergreenError(f"{topic['id']}: source is not an official host")
+    for extra in topic.get("extra_sources", []):
+        if not isinstance(extra, dict) or not extra.get("name") or not _official(extra.get("url", "")):
+            raise EvergreenError(f"{topic['id']}: extra source needs a name and an official host")
+        if re.search(r"[A-Za-z]", str(extra["name"])):
+            raise EvergreenError(f"{topic['id']}: Latin letters in an extra source name")
     spoken = " ".join(str(topic[k]) for k in ("title", "hook", "body", "source_name"))
     if re.search(r"[A-Za-z]", spoken):
         raise EvergreenError(f"{topic['id']}: Latin letters in spoken or shown text")
@@ -82,7 +87,8 @@ def build_story(topic: dict, style: str = "A") -> dict:
         "key_number_ar": str(topic.get("card") or ""),
         "hashtags": list(topic["hashtags"]),
         "deterministic": True,
-        "evergreen": {"topic": topic["id"], "data_note": topic.get("data_note", "")},
+        "evergreen": {"topic": topic["id"], "data_note": topic.get("data_note", ""),
+                      "extra_sources": [dict(x) for x in topic.get("extra_sources", [])]},
     }
     return {
         "id": f"evergreen-{topic['id']}",
