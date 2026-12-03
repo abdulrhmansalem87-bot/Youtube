@@ -129,3 +129,33 @@ class FootageTests(unittest.TestCase):
         from newsflow import broll
         for t in ("green", "chroma", "cosplay", "wig", "sign", "loans"):
             self.assertIn(t, broll.GENERIC_FOOTAGE_BLOCK_TOKENS)
+
+
+class ExtraSourceTests(unittest.TestCase):
+    def test_extra_sources_in_short_description(self):
+        story = ev.build_story([t for t in ev.load_topics() if t["id"] == "tbills"][0], "A")
+        _title, desc, _tags = pipeline.build_short_youtube_metadata(story, "")
+        self.assertIn("1. ", desc)
+        self.assertIn("2. ", desc)
+        self.assertIn("auctions-overview", desc)
+        self.assertIn("egp-t-bills", desc)
+
+    def test_extra_source_must_be_official(self):
+        with self.assertRaises(ev.EvergreenError):
+            ev.build_story(topic(extra_sources=[{"name": "موقع", "url": "https://example.com/x"}]), "A")
+        with self.assertRaises(ev.EvergreenError):
+            ev.build_story(topic(extra_sources=[{"name": "CBE", "url": "https://www.cbe.org.eg/ar/x"}]), "A")
+
+    def test_tax_topic_links_ecsd(self):
+        story = ev.build_story([t for t in ev.load_topics() if t["id"] == "tbills-tax"][0], "A")
+        _t, desc, _g = pipeline.build_short_youtube_metadata(story, "")
+        self.assertIn("ecsd.org.eg", desc)
+
+    def test_evergreen_short_description_passes_validator(self):
+        for t in ev.load_topics():
+            story = ev.build_story(t, "A")
+            title, desc, tags = pipeline.build_short_youtube_metadata(story, "")
+            pipeline.validate_youtube_metadata(title, desc, short=True)
+            self.assertTrue(desc.startswith(title))
+            self.assertIn("محتوى تثقيفي وليس نصيحة مالية", desc)
+            self.assertNotIn("أخبار اقتصادية", tags)
