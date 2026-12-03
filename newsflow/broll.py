@@ -112,6 +112,10 @@ def topic_match_on() -> bool:
 
 
 def _english_query(card: dict) -> str:
+    from newsflow import evergreen
+    _eg = evergreen.footage_queries()
+    if _eg:
+        return _eg[0]  # evergreen explainer: the reviewed topic query, not card words
     text = f"{card.get('title', '')} {card.get('body', '')}".casefold()
     if topic_match_on() and P["name"] != "bytewatch":
         text = f"{text} {' '.join(str(c) for c in (card.get('captions') or []))}".casefold()
@@ -166,6 +170,8 @@ GENERIC_FOOTAGE_BLOCK_TOKENS = {
     "screens", "monitor", "monitors", "investing", "price", "prices", "pricing", "tag", "tags", "sale", "discount",
     "rice", "vendor", "vendors", "stall", "stalls", "bazaar", "market", "philippines", "philippine", "manila",
     "buy", "sell", "stocks", "stock", "exchange",
+    "green", "chroma", "greenscreen", "cosplay", "cosplayer", "wig", "costume", "sign", "signs", "loan", "loans",
+    "cartoon", "animation", "animated",
 }
 
 
@@ -629,7 +635,10 @@ def broaden_and_count(query: str, candidates: list[dict], used: set, need: int, 
         return candidates, need
     words = query.split()
     tries = []
-    for extra in (" ".join(words[:2]), words[0] if words else "", *BROADEN_GENERIC):
+    from newsflow import evergreen
+    _eg = evergreen.footage_queries()
+    _more = tuple(_eg[1:]) if _eg else (" ".join(words[:2]), words[0] if words else "", *BROADEN_GENERIC)
+    for extra in _more:
         if extra and extra != query and extra not in tries:
             tries.append(extra)
     merged = list(candidates)
@@ -660,12 +669,19 @@ def _select_distinct_candidates(candidates: list[dict], count: int,
     """Choose a fresh Pexels source for each cut; never silently reuse a scene."""
     seen = set(used_ids or ())
     selected = []
+    from newsflow import evergreen
+    _eg = evergreen.evergreen_mode()
     for candidate in candidates:
         key = str(candidate.get("id") or candidate.get("page") or candidate.get("url") or "").strip()
         if not key or key in seen:
             continue
+        stem = "stem:" + re.sub(r"-\d+/?$", "", str(candidate.get("page", "")).rstrip("/")) if _eg and candidate.get("page") else ""
+        if stem and stem in seen:
+            continue  # evergreen: the same shoot under another file id counts once
         selected.append(candidate)
         seen.add(key)
+        if stem:
+            seen.add(stem)
         if len(selected) >= count:
             break
     if len(selected) < count and candidates and os.getenv("NEWSFLOW_PRIVATE_STAGING", "false").lower() == "true":
