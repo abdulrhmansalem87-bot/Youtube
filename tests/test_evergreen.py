@@ -180,3 +180,18 @@ class CardFitTests(unittest.TestCase):
         from newsflow import broll
         for t in ("scam", "credit", "card", "document", "documents", "paper", "flag", "flags", "banner", "emblem"):
             self.assertIn(t, broll.GENERIC_FOOTAGE_BLOCK_TOKENS)
+
+
+class ShortsOnlyTests(unittest.TestCase):
+    def test_evergreen_uploads_only_the_short_by_default(self):
+        from newsflow import pipeline
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen"}, clear=False):
+            os.environ.pop("NEWSFLOW_EG_UPLOAD_LONG", None)
+            self.assertTrue(pipeline.evergreen_shorts_only())
+            os.environ["NEWSFLOW_EG_UPLOAD_LONG"] = "1"
+            self.assertFalse(pipeline.evergreen_shorts_only())
+
+    def test_news_mode_unchanged(self):
+        from newsflow import pipeline
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "news"}, clear=False):
+            self.assertFalse(pipeline.evergreen_shorts_only())
