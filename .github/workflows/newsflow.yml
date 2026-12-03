@@ -52,6 +52,11 @@ on:
         required: false
         type: string
         default: "A"
+      eg_topic:
+        description: "Evergreen topic id (inflation, tbills, tbills-tax)"
+        required: false
+        type: string
+        default: "inflation"
       tts_rate:
         description: "R&D price-plan test render: TTS rate (A +8%, B -6%, C -16%)"
         required: false
@@ -239,7 +244,7 @@ jobs:
           NEWSFLOW_FORMAT_STYLE: ${{ inputs.format_style }}
           NEWSFLOW_TEST_DAY: "1"
           NEWSFLOW_MODE: ${{ github.event_name == 'workflow_dispatch' && 'evergreen' || '' }}
-          NEWSFLOW_EVERGREEN_TOPIC: inflation
+          NEWSFLOW_EVERGREEN_TOPIC: ${{ inputs.eg_topic || 'inflation' }}
           NEWSFLOW_VOICE_PREP: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_SHORT_CLOSING: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_AUDIO_BED: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
