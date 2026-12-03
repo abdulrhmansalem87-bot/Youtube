@@ -524,6 +524,9 @@ def short_requires_effect():
 
 
 def short_has_effect(story):
+    plan = story.get("plan") if isinstance(story, dict) else None
+    if isinstance(plan, dict) and isinstance(plan.get("evergreen"), dict):
+        return True  # an evergreen explainer is a reviewed official-source script, not news: the news-effect rule does not apply
     return selector_gate.named_effect(story if isinstance(story, dict) else {})
 
 
