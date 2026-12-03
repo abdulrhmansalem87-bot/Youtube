@@ -28,8 +28,15 @@ ASSETS = {
     "AED": ("درهم اماراتي", "الدرهم الإماراتي", (4.0, 30.0)),
     "KWD": ("دينار كويتي", "الدينار الكويتي", (60.0, 300.0)),
 }
-STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
-TARGET_SECONDS = 40.0  # the Short must land between 35 and 45 s
+STYLE_TARGET_SECONDS = {"A": 40.0, "B": 38.0, "C": 36.0}
+MIN_SECONDS = 35.0
+MAX_SECONDS = 45.0  # the render gate rejects a Short outside 35-45 s
+# Measured on the free Edge voices (rate "+8%", 0.4 s sentence gaps, Dec 2026): a number-dense CBE
+# script speaks ~1.6 words/s on the slowest voice (Salma) and ~1.85 on the fastest (Shakir, the
+# default) - far below the old prose style targets, and too spread for one rate to budget against.
+PRICE_SPOKEN_WPS_SLOW = 1.6
+PRICE_SPOKEN_WPS_FAST = 1.85
+PRICE_SPOKEN_WPS_MID = 1.72  # only to turn a style's target seconds into a word target
 MAX_JUMP = 0.10
 MAX_SPREAD = 1.03
 _TATWEEL = "\u0640"
@@ -120,6 +127,47 @@ def _fmt(value: float) -> str:
     return f"{value:.2f}"
 
 
+def _closing_words():
+    """Words in the Short's spoken closing under the current flags, so the body budget is honest."""
+    try:
+        from newsflow import pipeline
+        if pipeline.short_closing_on():
+            return len(pipeline.short_closing_line().split())
+        return len(str(pipeline.P.get("short_cta", "")).split())
+    except Exception:  # pragma: no cover - pipeline not importable in isolation
+        return 13  # the default WealthRadar outro
+
+
+def _size_body(head, others, more, tail, hook, style):
+    """The body whose spoken length fits the 35-45 s Short gate on every Edge voice, nearest the style
+    target. Sizes the comparison lines in whole currencies and the boilerplate in whole lines, and
+    budgets against the slowest and the fastest measured voice: the old prose target (2.3 wps) made a
+    72 s script on the real voice, and one rate cannot cover the per-voice spread. Never raises: when
+    nothing fits exactly, the least-bad body is returned."""
+    target = STYLE_TARGET_SECONDS.get(str(style).upper(), 38.0) * PRICE_SPOKEN_WPS_MID
+    overhead = len(hook.split()) + 2 + len(SOURCE_NAME.split()) + _closing_words()  # hook + source prefix + closing
+
+    def comparison(intro, pairs, k):
+        if not k:
+            return ""
+        parts = "، ".join(f"{name} {_fmt(value)} جنيه" for name, value in pairs[:k])
+        return f"{intro} {parts}."
+
+    best = None
+    for k1 in range(len(others) + 1):
+        for k2 in range(len(more) + 1):
+            for t in range(len(tail) + 1):
+                lines = head + [x for x in (comparison("وللمقارنة، سعر بيع", others, k1),
+                                            comparison("وسعر الشراء الرسمي اليوم لـ", more, k2)) if x] + tail[:t]
+                words = overhead + sum(len(line.split()) for line in lines)
+                violation = (max(0.0, MIN_SECONDS - words / PRICE_SPOKEN_WPS_FAST)
+                             + max(0.0, words / PRICE_SPOKEN_WPS_SLOW - MAX_SECONDS))
+                key = (round(violation, 3), abs(words - target), -(k1 + k2 + t))
+                if best is None or key < best[0]:
+                    best = (key, lines)
+    return best[1]
+
+
 def build_price_story(code: str, rates: dict, page_date: date, today: date, prior=None, style: str = "A") -> dict:
     """Story dict with a ready plan. Raises PriceDataError when the data does not pass the checks."""
     if code not in rates:
@@ -130,35 +178,21 @@ def build_price_story(code: str, rates: dict, page_date: date, today: date, prio
     number = f"{_fmt(sell)} جنيه"
     headline = f"سعر {spoken} اليوم في البنك المركزي {number}"
     hook = f"{number} هو سعر بيع {spoken} اليوم في البنك المركزي."
-    lines = [f"سعر الشراء {_fmt(buy)} جنيه، وسعر البيع {_fmt(sell)} جنيه."]
+    head = [f"سعر الشراء {_fmt(buy)} جنيه، وسعر البيع {_fmt(sell)} جنيه."]
     if prior:
         before = _fmt(float(prior["sell"]))
         if _fmt(sell) == before:
-            lines.append(f"وهو نفس آخر سعر بيع سجلناه، {before} جنيه.")
+            head.append(f"وهو نفس آخر سعر بيع سجلناه، {before} جنيه.")
         elif sell > float(prior["sell"]):
-            lines.append(f"وهذا أعلى من آخر سعر بيع سجلناه، وكان {before} جنيه.")
+            head.append(f"وهذا أعلى من آخر سعر بيع سجلناه، وكان {before} جنيه.")
         else:
-            lines.append(f"وهذا أقل من آخر سعر بيع سجلناه، وكان {before} جنيه.")
-    lines.append("هذه هي الأسعار الرسمية المعلنة اليوم على موقع البنك المركزي.")
+            head.append(f"وهذا أقل من آخر سعر بيع سجلناه، وكان {before} جنيه.")
+    head.append("هذه هي الأسعار الرسمية المعلنة اليوم على موقع البنك المركزي.")
     others = [(ASSETS[c][1], rates[c][1]) for c in ("EUR", "SAR", "AED") if c in rates and c != code][:3]
-    if others:
-        parts = "، ".join(f"{name} {_fmt(value)} جنيه" for name, value in others)
-        lines.append(f"وللمقارنة، سعر بيع {parts}.")
     more = [(ASSETS[c][1], rates[c][0]) for c in ("EUR", "SAR", "AED", "KWD", "GBP") if c in rates and c != code][:3]
-    if more:
-        parts = "، ".join(f"{name} {_fmt(value)} جنيه" for name, value in more)
-        lines.append(f"وسعر الشراء الرسمي اليوم لـ {parts}.")
-    lines.append("وقد تختلف أسعار البنوك وشركات الصرف قليلا عن السعر الرسمي.")
-    lines.append("وتتغير الأسعار خلال اليوم، فراجع المصدر الأصلي في وصف الفيديو.")
-    wps = STYLE_WPS.get(str(style).upper(), 2.0)
-    want = int(TARGET_SECONDS * wps) - len(hook.split()) - 12  # 12: source prefix and closing line
-    body, count = [], 0
-    for line in lines:
-        if count >= want and len(body) >= 1:
-            break
-        body.append(line)
-        count += len(line.split())
-    body_text = " ".join(body)
+    tail = ["وقد تختلف أسعار البنوك وشركات الصرف قليلا عن السعر الرسمي.",
+            "وتتغير الأسعار خلال اليوم، فراجع المصدر الأصلي في وصف الفيديو."]
+    body_text = " ".join(_size_body(head, others, more, tail, hook, style))
     plan = {
         "headline_ar": headline,
         "narration_ar": f"{hook} {body_text}",
@@ -173,7 +207,7 @@ def build_price_story(code: str, rates: dict, page_date: date, today: date, prio
     return {
         "id": f"cbe-{code.lower()}-{today.isoformat()}",
         "title": headline,
-        "summary": f"{hook} {lines[0]}",
+        "summary": f"{hook} {head[0]}",
         "source": SOURCE_NAME,
         "link": CBE_URL,
         "source_url": CBE_URL,
