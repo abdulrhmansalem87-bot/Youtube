@@ -1726,7 +1726,11 @@ def hold_audit(youtube, held=None, max_pages: int = 6) -> list:
                     print(f"[HOLD_AUDIT] {vid} privacy={privacy} publishAt={publish_at or 'none'}")
                     findings.append({"id": vid, "privacy": privacy, "publishAt": publish_at})
                 if vid in held and (privacy != "private" or publish_at):
-                    ok = hold_private(youtube, vid)
+                    try:
+                        ok = hold_private(youtube, vid)
+                    except Exception as exc:  # noqa: BLE001
+                        ok = False
+                        print(f"[HOLD_AUDIT_FORCE_ERROR] {vid} {type(exc).__name__}")
                     print(f"[HOLD_AUDIT_FORCED] {vid} ok={ok}")
                     findings.append({"id": vid, "forced": True, "ok": ok})
         print(f"[HOLD_AUDIT_DONE] checked={len(ids)} held_list={len(held)}")
