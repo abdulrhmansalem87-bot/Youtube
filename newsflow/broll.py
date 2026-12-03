@@ -172,7 +172,7 @@ GENERIC_FOOTAGE_BLOCK_TOKENS = {
     "buy", "sell", "stocks", "stock", "exchange",
     "green", "chroma", "greenscreen", "cosplay", "cosplayer", "wig", "costume", "sign", "signs", "loan", "loans",
     "cartoon", "animation", "animated",
-    "scam", "credit", "card", "cards", "receipt", "invoice", "newspaper", "form", "forms", "paper", "papers", "document", "documents",
+    "flag", "flags", "banner", "emblem", "anthem", "parliament", "embassy", "scam", "credit", "card", "cards", "receipt", "invoice", "newspaper", "form", "forms", "paper", "papers", "document", "documents",
 }
 
 
