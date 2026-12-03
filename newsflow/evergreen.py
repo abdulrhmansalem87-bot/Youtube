@@ -114,3 +114,16 @@ def evergreen_stories(style: str = "A", path: Path = TOPICS_FILE, wanted: str = 
         return []
     print(f"[EVERGREEN] topic={story['plan']['evergreen']['topic']} style={style} words={len(story['plan']['narration_ar'].split())}")
     return [story]
+
+
+def footage_queries(path: Path = TOPICS_FILE) -> list[str]:
+    """English footage searches of the chosen topic (first = main, rest = broadening). [] outside evergreen mode.
+    These come from the reviewed library, never from the card text, so the source line ("البنك المركزي") or a
+    caption word can not pull in loan, bank-sign or green-screen clips."""
+    if not evergreen_mode():
+        return []
+    try:
+        topic = pick_topic(load_topics(path))
+    except (EvergreenError, OSError, ValueError):
+        return []
+    return [q for q in topic.get("footage_queries", []) if isinstance(q, str) and q.strip()]
