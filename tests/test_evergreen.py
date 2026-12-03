@@ -178,5 +178,5 @@ class CardFitTests(unittest.TestCase):
 
     def test_text_in_footage_names_blocked(self):
         from newsflow import broll
-        for t in ("scam", "credit", "card", "document", "documents", "paper"):
+        for t in ("scam", "credit", "card", "document", "documents", "paper", "flag", "flags", "banner", "emblem"):
             self.assertIn(t, broll.GENERIC_FOOTAGE_BLOCK_TOKENS)
