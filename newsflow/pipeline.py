@@ -699,6 +699,13 @@ def arabic_title_or_default(title, default):
     return title if title and is_arabic_text(title, 0.6) else default
 
 
+def extra_source_lines(story, start: int = 2) -> str:
+    """Evergreen topics may list more official pages (name + link); one numbered line each, after the main source."""
+    plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
+    extras = (plan.get("evergreen") or {}).get("extra_sources") or []
+    return "".join(f"\n{n}. {x['name']}: {x['url']}" for n, x in enumerate(extras, start=start) if x.get("name") and x.get("url"))
+
+
 def build_short_youtube_metadata(story, script):
     """Short-specific title, two-line benefit summary, numbered source and four hashtags."""
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
@@ -727,11 +734,19 @@ def build_short_youtube_metadata(story, script):
     else:
         summary = clean_narration(story.get("summary", ""))[:220].rsplit(" ", 1)[0]
         why = ""
+    if isinstance(plan.get("evergreen"), dict) and plan.get("hashtags") and os.getenv("NEWSFLOW_EG_DESC", "1").strip() != "0":
+        # Evergreen explainer: search phrase first, official source(s), one-line evergreen disclaimer, 3 topic tags
+        _tags = [str(t).lstrip("#") for t in plan["hashtags"]][:2]  # the metadata validator requires exactly four hashtags: #shorts, brand, 2 topic tags
+        _desc = (
+            f"{title}\n\n{summary}\n\nالمصدر الرسمي:\n1. {_publisher_label(story)}: {original_link(story)}{extra_source_lines(story)}\n\n"
+            f"{EVERGREEN_DISCLAIMER_AR}\n\n#shorts {P['hashtag']} " + " ".join(f"#{t}" for t in _tags)
+        )
+        return title[:100], _desc[:5000], [b for b in P["base_tags_short"] if b != "أخبار اقتصادية"] + [t.replace("_", " ") for t in plan["hashtags"]]
     tag_a, tag_b = (topic_hashtags([story], 2) + list(DEFAULT_TOPIC_TAGS))[:2]
     why_line = f"ماذا يعني لك؟ {why}\n\n" if why else ""
     description = (
         f"{summary}\n\n{why_line}"
-        f"{attribution_note(story)}المصدر:\n1. {_publisher_label(story)}: {original_link(story)}\n\n"
+        f"{attribution_note(story)}المصدر:\n1. {_publisher_label(story)}: {original_link(story)}{extra_source_lines(story)}\n\n"
         + P["short_desc_disclaimer"] + "\n\n"
         f"#shorts {P['hashtag']} #{tag_a} #{tag_b}"
     )
@@ -786,6 +801,8 @@ def build_youtube_metadata(stories, script):
                 item_summary = item_summary[:277].rsplit(" ", 1)[0].rstrip("،؛:") + "…"
             story_lines.append(f"{index}. {item_title}\n{item_summary}")
         source_lines.append(f"{index}. {_publisher_label(item)}: {original_link(item)}")
+        if len(stories) == 1 and extra_source_lines(item):
+            source_lines.extend(extra_source_lines(item, 2).lstrip("\n").split("\n"))
 
     # Do not paste the entire narration into the description. That can push source
     # links and required hashtags beyond YouTube's 5,000-character limit.
