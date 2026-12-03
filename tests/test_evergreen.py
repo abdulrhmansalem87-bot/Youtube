@@ -1,0 +1,93 @@
+import json
+import os
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from newsflow import evergreen as ev
+from newsflow import pipeline
+
+
+def topic(**kw):
+    base = {"id": "t1", "title": "معنى التضخم", "hook": "التضخم يعني ارتفاع الأسعار.",
+            "body": " ".join(["كلمة"] * 50), "source_name": "البنك المركزي المصري",
+            "source_url": "https://www.cbe.org.eg/ar/x", "hashtags": ["أ", "ب", "ج"], "card": "ارتفاع عام"}
+    base.update(kw)
+    return base
+
+
+class LibraryTests(unittest.TestCase):
+    def test_shipped_topics_all_build(self):
+        for t in ev.load_topics():
+            story = ev.build_story(t, "A")
+            self.assertFalse(re.search(r"[A-Za-z]", story["plan"]["narration_ar"]))
+            self.assertTrue(pipeline.has_price_plan(story))
+
+    def test_story_shape(self):
+        s = ev.build_story(topic(), "A")
+        self.assertEqual(s["id"], "evergreen-t1")
+        self.assertEqual(s["fact_check_status"], "supported_single_source")
+        self.assertEqual(s["attribution_source"]["name"], "البنك المركزي المصري")
+        self.assertEqual(s["plan"]["headline_ar"], "معنى التضخم")
+        self.assertTrue(s["plan"]["deterministic"])
+
+
+class FailClosedTests(unittest.TestCase):
+    def bad(self, **kw):
+        with self.assertRaises(ev.EvergreenError):
+            ev.build_story(topic(**kw), "A")
+
+    def test_non_official_source(self):
+        self.bad(source_url="https://example.com/a")
+        self.bad(source_url="http://www.cbe.org.eg/a")
+        self.bad(source_url="https://cbe.org.eg.evil.com/a")
+
+    def test_latin_letters(self):
+        self.bad(body=" ".join(["كلمة"] * 49) + " CPI")
+        self.bad(source_name="CBE")
+
+    def test_title_rules(self):
+        self.bad(title="ما هو التضخم؟")
+        self.bad(title="التضخم 2026")
+        self.bad(title="ا" * 46)
+
+    def test_aggregator_source(self):
+        self.bad(source_name="جوجل نيوز")
+
+    def test_length_window(self):
+        self.bad(body="كلمة " * 10)
+        self.bad(body="كلمة " * 200)
+
+    def test_missing_and_hashtags(self):
+        self.bad(hook="")
+        self.bad(hashtags=["أ", "ب"])
+
+
+class SelectionTests(unittest.TestCase):
+    def test_pick_by_env_and_default(self):
+        topics = [topic(id="a"), topic(id="b")]
+        self.assertEqual(ev.pick_topic(topics)["id"], "a")
+        with mock.patch.dict(os.environ, {"NEWSFLOW_EVERGREEN_TOPIC": "b"}):
+            self.assertEqual(ev.pick_topic(topics)["id"], "b")
+        with self.assertRaises(ev.EvergreenError):
+            ev.pick_topic(topics, "zzz")
+
+    def test_blocked_topic_returns_empty(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "t.json"
+            f.write_text(json.dumps([topic(source_url="https://example.com")]), encoding="utf-8")
+            self.assertEqual(ev.evergreen_stories("A", path=f), [])
+
+    def test_mode_flag_and_disclaimer(self):
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen"}):
+            self.assertTrue(ev.evergreen_mode())
+            self.assertEqual(pipeline.end_disclaimer_ar(), "محتوى تثقيفي وليس نصيحة مالية")
+        with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": ""}):
+            self.assertFalse(ev.evergreen_mode())
+            self.assertEqual(pipeline.end_disclaimer_ar(), pipeline.SHORT_END_DISCLAIMER_AR)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -429,7 +429,19 @@ def short_end_template_on():
     return os.getenv("NEWSFLOW_SHORT_END_TEMPLATE", "0").strip() == "1" and not IS_TECH
 
 
+EVERGREEN_DISCLAIMER_AR = "محتوى تثقيفي وليس نصيحة مالية"
+
+
+def end_disclaimer_ar():
+    """One disclaimer wording for the end frame and the spoken closing; evergreen explainers use QA's wording."""
+    from newsflow import evergreen
+    return EVERGREEN_DISCLAIMER_AR if evergreen.evergreen_mode() else SHORT_END_DISCLAIMER_AR
+
+
 def short_closing_line():
+    from newsflow import evergreen
+    if short_end_template_on() and evergreen.evergreen_mode():
+        return EVERGREEN_DISCLAIMER_AR
     return SHORT_END_SPOKEN_AR if short_end_template_on() else SHORT_CLOSING_AR
 
 
@@ -452,6 +464,8 @@ PRICE_HISTORY_FILE = "output/history/price_history.json"
 
 def has_price_plan(story) -> bool:
     plan = story.get("plan") if isinstance(story, dict) else None
+    if isinstance(plan, dict) and isinstance(plan.get("evergreen"), dict) and story.get("fact_check_status") == "supported_single_source":
+        return True  # evergreen explainer: the plan is the reviewed script, zero LLM calls
     return isinstance(plan, dict) and isinstance(plan.get("price"), dict) and story.get("fact_check_status") == "supported_live_data"
 
 
@@ -1347,9 +1361,9 @@ def planned_cards(story_list, *, short=False):
         if short_closing_on() and spoken.endswith(closing + "."):
             main = spoken[: -len(closing) - 1].rstrip()
             card["captions"] = caption_phrases(main, words_per_caption=6)
-            end = {"heading": "", "title": SHORT_END_DISCLAIMER_AR, "body": short_end_source_line(story), "headline": "",
+            end = {"heading": "", "title": end_disclaimer_ar(), "body": short_end_source_line(story), "headline": "",
                    "key_number": "", "captions": caption_phrases(closing, words_per_caption=6),
-                   "end_lines": [SHORT_END_DISCLAIMER_AR, short_end_source_line(story)]}
+                   "end_lines": [end_disclaimer_ar(), short_end_source_line(story)]}
             return [card, end], [main, closing + "."]
         return [card], [spoken]
     script = make_planned_script(story_list)
@@ -2029,7 +2043,12 @@ def main():
     auth_credentials = None
     out = ROOT / os.getenv("NEWSFLOW_OUTPUT_DIR", "output")
     out.mkdir(parents=True, exist_ok=True)
-    stories, filtered_stories = collect(args.max_stories)
+    from newsflow import evergreen
+    if evergreen.evergreen_mode():
+        stories, filtered_stories = [], []  # evergreen: no news discovery, no LLM fact check
+        print("[MODE] evergreen explainer: news collection skipped")
+    else:
+        stories, filtered_stories = collect(args.max_stories)
     editorial_report = review_stories(stories)
     # Fetch original publisher pages even when RSS summaries are missing or truncated.
     # Only readable original article text may replace an incomplete RSS summary.
@@ -2171,6 +2190,10 @@ def main():
         for item in deferred_stories
     ]
     editorial_report["deferred_verified_count"] = len(deferred_stories)
+    if evergreen.evergreen_mode():
+        eligible_stories = evergreen.evergreen_stories(os.getenv("NEWSFLOW_FORMAT_STYLE", "A").strip().upper() or "A")
+        editorial_report["warnings"], editorial_report["warning_count"] = [], 0
+        editorial_report["evergreen"] = True
     _rescued = price_rescue_stories(eligible_stories, args.max_stories)
     if _rescued is not eligible_stories:
         eligible_stories = _rescued

@@ -1,0 +1,116 @@
+"""Evergreen explainer stories. A reviewed topic library (evergreen_topics.json) goes in, the same story/plan objects the
+Short and long renderers already read come out. No LLM call and no news discovery: the Arabic text is the fixed,
+human-reviewed script of the topic, written only from one official page.
+
+Fail closed: a topic with a non-official source host, Latin letters in anything spoken or shown, a missing field, or a
+script outside the length window raises EvergreenError and no story is built.
+Mode switch: NEWSFLOW_MODE=evergreen. Topic: NEWSFLOW_EVERGREEN_TOPIC=<id> (default: the first topic in the file).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+from urllib.parse import urlparse
+
+TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
+OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg")
+STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
+MIN_SECONDS, MAX_SECONDS = 20.0, 45.0
+MAX_TITLE = 45
+REQUIRED = ("id", "title", "hook", "body", "source_name", "source_url", "hashtags")
+
+
+class EvergreenError(ValueError):
+    """The topic cannot be used. The caller builds no story for it."""
+
+
+def evergreen_mode() -> bool:
+    return os.getenv("NEWSFLOW_MODE", "").strip().lower() == "evergreen"
+
+
+def load_topics(path: Path = TOPICS_FILE) -> list[dict]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise EvergreenError("topics file must be a list")
+    return data
+
+
+def _official(url: str) -> bool:
+    parsed = urlparse(str(url))
+    host = (parsed.hostname or "").lower()
+    return parsed.scheme == "https" and any(host == h or host.endswith("." + h) for h in OFFICIAL_HOSTS)
+
+
+def validate(topic: dict) -> None:
+    for key in REQUIRED:
+        if not topic.get(key):
+            raise EvergreenError(f"{topic.get('id', '?')}: missing {key}")
+    if not _official(topic["source_url"]):
+        raise EvergreenError(f"{topic['id']}: source is not an official host")
+    spoken = " ".join(str(topic[k]) for k in ("title", "hook", "body", "source_name"))
+    if re.search(r"[A-Za-z]", spoken):
+        raise EvergreenError(f"{topic['id']}: Latin letters in spoken or shown text")
+    if "؟" in topic["title"] or "?" in topic["title"] or re.search(r"\d", topic["title"]):
+        raise EvergreenError(f"{topic['id']}: title must have no question mark and no number or date")
+    if len(topic["title"]) > MAX_TITLE:
+        raise EvergreenError(f"{topic['id']}: title longer than {MAX_TITLE}")
+    if re.search(r"(google|news\.|feed|aggregat|جوجل)", f"{topic['source_name']} {topic['source_url']}", re.I):
+        raise EvergreenError(f"{topic['id']}: aggregator named as source")
+    if not all(isinstance(t, str) and t for t in topic["hashtags"]) or len(topic["hashtags"]) != 3:
+        raise EvergreenError(f"{topic['id']}: exactly 3 topic hashtags needed")
+
+
+def seconds_for(topic: dict, style: str) -> float:
+    words = len(f"{topic['hook']} {topic['body']}".split())
+    return words / STYLE_WPS.get(str(style).upper(), 2.0)
+
+
+def build_story(topic: dict, style: str = "A") -> dict:
+    validate(topic)
+    secs = seconds_for(topic, style)
+    if not MIN_SECONDS <= secs <= MAX_SECONDS:
+        raise EvergreenError(f"{topic['id']}: estimated {secs:.0f}s is outside {MIN_SECONDS:.0f}-{MAX_SECONDS:.0f}s")
+    name, url = topic["source_name"], topic["source_url"]
+    plan = {
+        "headline_ar": topic["title"],
+        "narration_ar": f"{topic['hook']} {topic['body']}",
+        "why_it_matters_ar": "",
+        "short_hook_ar": topic["hook"],
+        "short_body_ar": topic["body"],
+        "key_number_ar": str(topic.get("card") or ""),
+        "hashtags": list(topic["hashtags"]),
+        "deterministic": True,
+        "evergreen": {"topic": topic["id"], "data_note": topic.get("data_note", "")},
+    }
+    return {
+        "id": f"evergreen-{topic['id']}",
+        "title": topic["title"],
+        "summary": topic["hook"],
+        "source": name,
+        "link": url,
+        "source_url": url,
+        "fact_check_status": "supported_single_source",
+        "attribution_source": {"name": name, "url": url},
+        "plan": plan,
+    }
+
+
+def pick_topic(topics: list[dict], wanted: str = "") -> dict:
+    wanted = (wanted or os.getenv("NEWSFLOW_EVERGREEN_TOPIC", "")).strip()
+    for topic in topics:
+        if not wanted or topic.get("id") == wanted:
+            return topic
+    raise EvergreenError(f"topic {wanted!r} not in the library")
+
+
+def evergreen_stories(style: str = "A", path: Path = TOPICS_FILE, wanted: str = "") -> list[dict]:
+    """One story for the chosen topic, or [] (logged) when it fails a check."""
+    try:
+        story = build_story(pick_topic(load_topics(path), wanted), style)
+    except (EvergreenError, OSError, ValueError) as exc:
+        print(f"[EVERGREEN_BLOCKED] {str(exc)[:200]}")
+        return []
+    print(f"[EVERGREEN] topic={story['plan']['evergreen']['topic']} style={style} words={len(story['plan']['narration_ar'].split())}")
+    return [story]
