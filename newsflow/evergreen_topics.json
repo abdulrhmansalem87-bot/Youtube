@@ -44,11 +44,12 @@
     "qa_status": "content PASS (QA 3 Dec 2026)",
     "card": "عطاءات حكومية بآجال مختلفة",
     "footage_queries": [
-      "government building exterior daylight",
       "aerial city buildings daylight",
-      "office building glass facade",
       "people walking city street daylight",
-      "city skyline at sunrise"
+      "city skyline at sunrise",
+      "office desk laptop coffee",
+      "busy street crossing pedestrians",
+      "modern city traffic aerial"
     ]
   },
   {
@@ -73,11 +74,12 @@
     "qa_status": "content PASS (QA 3 Dec 2026)",
     "card": "من كل 100 جنيه عائد: 80 جنيهًا صافي",
     "footage_queries": [
-      "government building exterior daylight",
       "aerial city buildings daylight",
-      "office building glass facade",
       "people walking city street daylight",
-      "city skyline at sunrise"
+      "city skyline at sunrise",
+      "office desk laptop coffee",
+      "busy street crossing pedestrians",
+      "modern city traffic aerial"
     ]
   }
 ]
