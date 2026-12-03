@@ -546,6 +546,13 @@ def strip_boilerplate(text: str) -> str:
 UPLOAD_STATE: dict = {}  # video url -> {"status": privacy status, "scheduled": bool}, filled by youtube_upload
 
 
+def evergreen_shorts_only() -> bool:
+    """Evergreen runs upload only the Short (1 run = 1 upload) so the daily upload count stays small.
+    NEWSFLOW_EG_UPLOAD_LONG=1 brings the long upload back."""
+    from newsflow import evergreen
+    return evergreen.evergreen_mode() and os.getenv("NEWSFLOW_EG_UPLOAD_LONG", "0").strip() != "1"
+
+
 def long_link_expected() -> bool:
     """A companion Short may point to the full video (spoken line and description link) only when that video will be
     public the moment it is uploaded: routine public run, no publish delay or slots. NEWSFLOW_LINK_LONG_PUBLIC_ONLY=0
@@ -2551,9 +2558,10 @@ def main():
     if args.private_staging:
         print("[PRIVATE_STAGING] All media passed; uploads remain PRIVATE for owner review only.")
     _min_long = int(os.getenv("NEWSFLOW_MIN_LONG_STORIES", "0") or 0)
-    _skip_long = upload_enabled and long_story_count < _min_long
+    _shorts_only = evergreen_shorts_only()
+    _skip_long = upload_enabled and (long_story_count < _min_long or _shorts_only)
     if _skip_long:
-        print(f"[LONG_SKIPPED_TOO_SHORT] verified_stories={long_story_count} min={_min_long}; uploading Shorts only")
+        print(f"[LONG_SKIPPED] shorts_only={_shorts_only} verified_stories={long_story_count} min={_min_long}; uploading Shorts only")
         for short_video, short_title, short_description, short_tags in staged_shorts:
             validate_youtube_metadata(short_title, short_description, short=True)
             youtube_upload(
