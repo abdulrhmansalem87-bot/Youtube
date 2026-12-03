@@ -110,7 +110,23 @@ def make_number_card(number: str, label: str, supports, source: str, date_text: 
             n_size -= 8
             nfont = broll._brand_font(n_size, True)
     cy = int(h * 0.30)
-    draw.text((w // 2, cy), number, font=nfont, fill=broll.GOLD, anchor="mm")
+    if re.search(r"[\u0600-\u06FF]", number):
+        # Arabic phrase card (evergreen): right-to-left shaping, wrapped to the width, never cut at the edges.
+        a_size = int(h * 0.085)
+        while True:
+            afont = broll._heavy_font(a_size, number)
+            lines = broll._wrap(draw, number, afont, avail)
+            if (len(lines) <= 3 and all(draw.textlength(l, font=afont, direction="rtl", language="ar") <= avail for l in lines)) or a_size <= 72:
+                break
+            a_size -= 6
+        gap = int(a_size * 0.2)
+        total = len(lines) * a_size + (len(lines) - 1) * gap
+        top = cy - total // 2
+        for i, line in enumerate(lines):
+            draw.text((w // 2, top + i * (a_size + gap)), line, font=afont, fill=broll.GOLD, anchor="ma", direction="rtl", language="ar")
+        n_size = int((total / 2 + int(h * 0.02)) / 0.62)  # the label below keeps its spacing from the block
+    else:
+        draw.text((w // 2, cy), number, font=nfont, fill=broll.GOLD, anchor="mm")
     if unit:
         ufont = _fit_font(draw, unit, int(h * 0.07), 40, avail, heavy=True)
         uy = cy + int(n_size * 0.55)
