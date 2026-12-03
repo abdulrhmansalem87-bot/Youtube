@@ -13,6 +13,13 @@
       "البنك_المركزي"
     ],
     "qa_status": "content PASS (QA 10:08); trimmed per QA",
-    "card": "ارتفاع عام في مستوى الأسعار"
+    "card": "ارتفاع عام في مستوى الأسعار",
+    "footage_queries": [
+      "supermarket aisle grocery shelves",
+      "shopping cart grocery store",
+      "person shopping groceries supermarket",
+      "grocery store fruit vegetables shelves",
+      "supermarket checkout cashier"
+    ]
   }
 ]
