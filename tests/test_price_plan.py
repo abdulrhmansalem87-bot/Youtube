@@ -80,8 +80,23 @@ class PlanTests(unittest.TestCase):
 
     def test_style_sets_the_length(self):
         words = {st: len(self.story(st)["plan"]["short_body_ar"].split()) for st in "ABC"}
-        self.assertGreater(words["A"], words["C"])
-        self.assertLessEqual(words["C"], words["B"])
+        self.assertGreaterEqual(words["A"], words["B"])
+        self.assertGreaterEqual(words["B"], words["C"])
+
+    def test_body_fits_the_render_gate_on_the_measured_voice(self):
+        # The render gate rejects a Short outside 35-45 s. Budgeting by the old prose style targets
+        # (2.3 wps) produced a 72 s script on the real Edge voice; sizing against the slowest and the
+        # fastest measured voice keeps the estimated total inside the gate for every style, with and
+        # without a prior rate.
+        prefix_words = 2 + len(pp.SOURCE_NAME.split())
+        for st in "ABC":
+            for prior in (None, {"date": "2026-12-01", "buy": 53.7, "sell": 53.8}):
+                s = self.story(st, prior)
+                plan = s["plan"]
+                total = (len(plan["short_hook_ar"].split()) + prefix_words
+                         + len(plan["short_body_ar"].split()) + pp._closing_words())
+                self.assertGreaterEqual(total / pp.PRICE_SPOKEN_WPS_FAST, pp.MIN_SECONDS, (st, prior, total))
+                self.assertLessEqual(total / pp.PRICE_SPOKEN_WPS_SLOW, pp.MAX_SECONDS, (st, prior, total))
 
     def test_no_investment_wording(self):
         text = self.story()["plan"]["narration_ar"]
