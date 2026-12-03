@@ -89,5 +89,12 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(pipeline.end_disclaimer_ar(), pipeline.SHORT_END_DISCLAIMER_AR)
 
 
+class EffectGateTests(unittest.TestCase):
+    def test_evergreen_story_passes_effect_gate_news_does_not(self):
+        story = ev.build_story(topic(), "A")
+        self.assertTrue(pipeline.short_has_effect(story))
+        self.assertFalse(pipeline.short_has_effect({"title": "x", "summary": "y", "plan": {}}))
+
+
 if __name__ == "__main__":
     unittest.main()
