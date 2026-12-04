@@ -66,7 +66,7 @@ LANES = {
         "name": "أقل سعر",
         "palette": {"bg": (58, 14, 10), "accent": (244, 84, 32), "tag": (255, 200, 20)},
         "format": "old price struck out, new official price appears, one product, one number",
-        "hook": "أرخص سعر في الصفحة",
+        "hook": "السعر الرسمي اليوم",
         "footage": "A",
         "disclaimer": "الأسعار تتغير؛ تحقق من صفحة البائع.",
         "max_seconds": DEFAULT_MAX_SECONDS,
@@ -541,7 +541,12 @@ def phone_png(lane: str, path: Path, height_px: int) -> Path:
                            fill=(26, 24, 30, 255), outline=palette["tag"] + (255,), width=11)
     screen = (pad + int(width_px * 0.075), pad + int(height_px * 0.055),
               pad + width_px - int(width_px * 0.075), pad + height_px - int(height_px * 0.055))
-    draw.rounded_rectangle(screen, radius=int(width_px * 0.13), fill=(44, 40, 52, 255))
+    screen_layer = _gradient_image((screen[2] - screen[0], screen[3] - screen[1]),
+                                   _mix(palette["accent"], WHITE, 0.55), _mix(palette["bg"], INK, 0.55))
+    mask = Image.new("L", screen_layer.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, screen_layer.width - 1, screen_layer.height - 1),
+                                           radius=int(width_px * 0.12), fill=255)
+    image.paste(screen_layer.convert("RGBA"), (screen[0], screen[1]), mask)
     centre = pad + width_px / 2
     for dot in range(2):
         radius = max(4, int(width_px * 0.022))
@@ -643,9 +648,9 @@ def animated_card_frames(card: dict, lane: str, duration: float, work: Path, ind
                0.94 + 0.06 * panel_enter, min(1.0, panel_enter))
         if count_to:
             chip_enter = _ease_out((t - 0.15) / 0.35)
-            value = int(int(count_to) * _ease_out((t - 0.25) / 0.90))
+            # One number only: the chip lands on the final price, so no frame shows a wrong one.
             chip = Image.open(chip_png(lane, work / f"chip-{frame_index:04d}.png",
-                                       f"{arabic_number(value)} جنيه", 470)).convert("RGBA")
+                                       f"{arabic_number(int(count_to))} جنيه", 470)).convert("RGBA")
             _place(image, chip, SIZE[0] / 2, 800, 0.85 + 0.15 * chip_enter, min(1.0, chip_enter))
         pulse = 0.0
         for beat in (0.35, 1.15):
