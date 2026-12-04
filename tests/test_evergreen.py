@@ -96,6 +96,36 @@ class EffectGateTests(unittest.TestCase):
         self.assertFalse(pipeline.short_has_effect({"title": "x", "summary": "y", "plan": {}}))
 
 
+class NewsAnchorTests(unittest.TestCase):
+    """Owner policy, 4 Dec: no news. A topic anchored to a day is refused, a timeless one passes."""
+
+    def _topic(self, **over):
+        base = {"id": "t", "title": "ضريبة عوائد أذون الخزانة", "hook": "عائد أذون الخزانة تُخصم منه ضريبة.",
+                "body": "تنص المادة 58 على أن عوائد أذون الخزانة تخضع للضريبة بسعر 20 في المائة.",
+                "source_name": "مصلحة الضرائب المصرية", "source_url": "https://eta.gov.eg/law.pdf",
+                "hashtags": ["أذون_الخزانة", "الضريبة", "الاقتصاد_المصري"]}
+        base.update(over)
+        return base
+
+    def test_timeless_topic_passes(self):
+        ev.validate(self._topic())
+
+    def test_hook_anchored_to_today_is_refused(self):
+        with self.assertRaises(ev.EvergreenError):
+            ev.validate(self._topic(hook="أعلن البنك المركزي اليوم عن قرار جديد."))
+
+    def test_title_with_a_month_is_refused(self):
+        with self.assertRaises(ev.EvergreenError):
+            ev.validate(self._topic(title="قرار ديسمبر الجديد من المركزي"))
+
+    def test_title_with_a_year_is_refused(self):
+        with self.assertRaises(ev.EvergreenError):
+            ev.validate(self._topic(title="قرار المركزي لعام 2026 وأثره"))
+
+    def test_library_topics_all_stay_timeless(self):
+        for topic in ev.load_topics():
+            ev.validate(topic)
+
 if __name__ == "__main__":
     unittest.main()
 
