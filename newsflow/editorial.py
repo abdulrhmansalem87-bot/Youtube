@@ -234,6 +234,11 @@ def relevance(story: dict) -> tuple[bool, str]:
 
     if _has_term(relevance_title, ENERGY_INFRASTRUCTURE_ONLY_TERMS) and not _has_term(f"{relevance_title} {summary}", DIRECT_ENERGY_FINANCE_TERMS):
         return False, "تغطية لانقطاع أو بنية تحتية للطاقة دون أثر مالي مباشر؛ لا تكفي وحدها لتصنيف الخبر اقتصادياً"
+    foreign_hit = _has_term(relevance_title, FOREIGN_POLITICS_TERMS)
+    foreign_politics_or_energy = _has_term(relevance_title, FOREIGN_POLITICS_OR_ENERGY_TERMS)
+    egypt_hit = _has_term(f"{relevance_title} {summary}", EGYPT_POCKET_TERMS)
+    if foreign_hit and foreign_politics_or_energy and not egypt_hit:
+        return False, "سياسة أو طاقة خارجية بلا زاوية مصرية مباشرة؛ لا تصلح موضوعاً"
     if political_hit and not direct_finance_hit:
         return False, "عنوان سياسي عام؛ الإشارة الاقتصادية غير كافية لتصنيفه خبراً مالياً"
     if sport_hit and not title_finance_hit:
