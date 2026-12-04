@@ -947,6 +947,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
         "sources": [],
     }
     used_video_ids: set[str] = set()
+    selection_rows: list = []
     with tempfile.TemporaryDirectory(prefix="wealthradar-broll-") as temp_dir:
         work = Path(temp_dir)
         segments: list[Path] = []
