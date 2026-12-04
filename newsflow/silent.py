@@ -530,6 +530,49 @@ def arabic_number(value: int) -> str:
                    for ch in f"{int(value):,}")
 
 
+def countdown_value(offset: float, t: float, start: int = 10) -> int:
+    """The number a gift-lane countdown shows at time t of a card that starts at `offset` seconds."""
+    return max(0, min(int(start), int(start) - int(offset + max(0.0, t))))
+
+
+def draw_countdown_badge(image: Image.Image, lane: str, number: int) -> None:
+    """The countdown badge: lane-coloured disc with the Arabic-Indic number, inside the safe area."""
+    from newsflow import rendering
+
+    palette = lane_config(lane)["palette"]
+    radius = 88
+    cx = SAFE["x1"] - radius - 20
+    cy = SAFE["y0"] + radius + 210
+    draw = ImageDraw.Draw(image)
+    draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius),
+                 fill=palette["tag"] + (240,), outline=(16, 10, 20, 245), width=8)
+    text = arabic_number(int(number))
+    font = ImageFont.truetype(rendering._font_path(True), 124)
+    box = draw.textbbox((0, 0), text, font=font, **_text_kwargs(text))
+    draw.text((cx - (box[2] - box[0]) / 2 - box[0], cy - (box[3] - box[1]) / 2 - box[1]),
+              text, font=font, fill=(16, 12, 20, 255), **_text_kwargs(text))
+
+
+def overlay_frames(card: dict, lane: str, duration: float, work: Path, index: int,
+                   offset: float, start: int = 10) -> Path:
+    """The card plus its price chip and countdown badge, one transparent PNG per background frame."""
+    out = work / f"ov-{index:02d}"
+    out.mkdir(parents=True, exist_ok=True)
+    base = Image.open(card_png(card, work / f"card-{index:02d}.png", lane)["path"]).convert("RGBA")
+    count_to = card.get("count_to")
+    if count_to:
+        chip = Image.open(chip_png(lane, work / f"chip-{index:02d}.png",
+                                   f"{arabic_number(int(count_to))} جنيه", 470)).convert("RGBA")
+        _place(base, chip, SIZE[0] / 2, 800)
+    count = max(2, int(round(duration * FRAME_RATE)))
+    for frame_index in range(count):
+        frame = base.copy()
+        if card.get("countdown"):
+            draw_countdown_badge(frame, lane, countdown_value(offset, frame_index / FRAME_RATE, start))
+        frame.save(out / f"ov-{frame_index:04d}.png")
+    return out
+
+
 def phone_png(lane: str, path: Path, height_px: int) -> Path:
     """A generic phone silhouette drawn here: no logo, no real product, no brand marks."""
     palette = lane_config(lane)["palette"]
@@ -652,6 +695,8 @@ def animated_card_frames(card: dict, lane: str, duration: float, work: Path, ind
             chip = Image.open(chip_png(lane, work / f"chip-{frame_index:04d}.png",
                                        f"{arabic_number(int(count_to))} جنيه", 470)).convert("RGBA")
             _place(image, chip, SIZE[0] / 2, 800, 0.85 + 0.15 * chip_enter, min(1.0, chip_enter))
+        if card.get("countdown"):
+            draw_countdown_badge(image, lane, countdown_value(card.get("countdown_offset", 0.0), t))
         pulse = 0.0
         for beat in (0.35, 1.15):
             window = (t - beat) / 0.30
@@ -876,6 +921,7 @@ def make_silent_short(
         work = Path(temp)
         segments: list[Path] = []
         stock_index = 0
+        content_offset = 0.0
         for index, (card, duration) in enumerate(zip(cards, seconds)):
             metrics.append(check_safe_area(card_png(card, work / f"qa-{index:02d}.png", lane)))
             segment = work / f"seg-{index:02d}.mp4"
@@ -889,8 +935,13 @@ def make_silent_short(
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(source),
                 ], f"فشل تجهيز اللقطة {stock_index + 1}")
                 stock_index += 1
+                if card.get("countdown") or card.get("count_to"):
+                    overlay_dir = overlay_frames(card, lane, duration, work, index, content_offset)
+                    overlay_input = ["-framerate", str(FRAME_RATE), "-i", str(overlay_dir / "ov-%04d.png")]
+                else:
+                    overlay_input = ["-loop", "1", "-i", str(overlay_path)]
                 _run([
-                    ffmpeg, "-y", "-i", str(source), "-loop", "1", "-i", str(overlay_path),
+                    ffmpeg, "-y", "-i", str(source), *overlay_input,
                     "-filter_complex",
                     "[1:v]format=rgba,fade=in:st=0:d=0.30:alpha=1[ov];[0:v][ov]overlay=0:0:format=auto:shortest=1[v]",
                     "-map", "[v]", "-t", f"{duration:.3f}", "-an", "-r", str(FPS),
@@ -906,9 +957,12 @@ def make_silent_short(
                     "-movflags", "+faststart", str(segment),
                 ], f"فشل رندر الكارت {index + 1}")
             segments.append(segment)
+            if card.get("kind") not in ("disclaimer", "source"):
+                content_offset += duration
 
         first_frame = work / "first.png"
-        _run([ffmpeg, "-y", "-i", str(segments[0]), "-frames:v", "1", str(first_frame)], "فشل التقاط أول إطار")
+        _run([ffmpeg, "-y", "-ss", "0.9", "-i", str(segments[0]), "-frames:v", "1", str(first_frame)],
+             "فشل التقاط أول إطار")
         tail = work / "tail.mp4"
         _run([
             ffmpeg, "-y", "-loop", "1", "-i", str(first_frame), "-t", f"{LOOP_TAIL_SECONDS:.3f}",
