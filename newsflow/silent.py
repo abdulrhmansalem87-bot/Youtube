@@ -375,13 +375,34 @@ def _vignette(size: tuple[int, int]) -> Image.Image:
     return dark
 
 
-def background_frame(lane: str, index: int, seconds: float, size: tuple[int, int] = SIZE) -> Image.Image:
+def _photo_base(photo: Path, size: tuple[int, int], darken: float = 0.42) -> Image.Image:
+    """Cover-crop the licensed photo and darken it so the cards keep their contrast."""
+    width, height = size
+    image = Image.open(photo).convert("RGB")
+    scale = max(width / image.width, height / image.height)
+    image = image.resize((max(width, int(image.width * scale)), max(height, int(image.height * scale))),
+                         Image.LANCZOS)
+    left = (image.width - width) // 2
+    top = (image.height - height) // 2
+    image = image.crop((left, top, left + width, top + height))
+    image = image.filter(ImageFilter.GaussianBlur(6))
+    return Image.eval(image, lambda value: int(value * darken))
+
+
+def background_frame(lane: str, index: int, seconds: float, size: tuple[int, int] = SIZE,
+                     photo: Path | None = None) -> Image.Image:
     """One frame of the original animated layer: saturated lane gradient, glow, streak, mascot."""
     palette = lane_config(lane)["palette"]
     accent = palette["accent"]
     phase = (index / max(1.0, seconds * FRAME_RATE)) * 2 * math.pi
     width, height = size
-    image = _gradient_image(size, _mix(accent, WHITE, 0.22), _mix(accent, INK, 0.78)).convert("RGBA")
+    if photo is not None:
+        image = _photo_base(photo, size).convert("RGBA")
+        tint = _gradient_image(size, _mix(accent, WHITE, 0.10), _mix(accent, INK, 0.85)).convert("RGBA")
+        tint.putalpha(96)
+        image.alpha_composite(tint)
+    else:
+        image = _gradient_image(size, _mix(accent, WHITE, 0.22), _mix(accent, INK, 0.78)).convert("RGBA")
 
     small = (max(8, width // 4), max(8, height // 4))
     glow = Image.new("RGBA", small, (0, 0, 0, 0))
@@ -413,13 +434,13 @@ def background_frame(lane: str, index: int, seconds: float, size: tuple[int, int
     return image.convert("RGB")
 
 
-def background_frames(lane: str, seconds: float, work: Path) -> list[Path]:
+def background_frames(lane: str, seconds: float, work: Path, photo: Path | None = None) -> list[Path]:
     work.mkdir(parents=True, exist_ok=True)
     count = max(2, int(round(seconds * FRAME_RATE)))
     paths = []
     for index in range(count):
         path = work / f"bg-{index:04d}.png"
-        background_frame(lane, index, seconds).save(path)
+        background_frame(lane, index, seconds, photo=photo).save(path)
         paths.append(path)
     return paths
 
@@ -589,9 +610,10 @@ def _place(canvas: Image.Image, layer: Image.Image, cx: float, cy: float,
     canvas.alpha_composite(layer, (max(0, int(cx - layer.width / 2)), max(0, int(cy - layer.height / 2))))
 
 
-def animated_card_frames(card: dict, lane: str, duration: float, work: Path, index: int) -> Path:
+def animated_card_frames(card: dict, lane: str, duration: float, work: Path, index: int,
+                         photo: Path | None = None) -> Path:
     """One card as real motion frames: hero art and panel slide and scale in, the price counts up."""
-    backgrounds = background_frames(lane, duration, work / f"bg-{index:02d}")
+    backgrounds = background_frames(lane, duration, work / f"bg-{index:02d}", photo=photo)
     overlay = Image.open(card_png(card, work / f"panel-{index:02d}.png", lane,
                                   decorations=False)["path"]).convert("RGBA")
     from newsflow import rendering
@@ -599,8 +621,8 @@ def animated_card_frames(card: dict, lane: str, duration: float, work: Path, ind
     mark_font = ImageFont.truetype(rendering._font_path(True), 62)
     kind = card.get("kind") or "card"
     content = kind not in ("disclaimer", "source")
-    phone = Image.open(phone_png(lane, work / "phone.png", int(SIZE[1] * 0.235))).convert("RGBA") if content else None
-    tag = Image.open(tag_png(lane, work / "tag.png", 360)).convert("RGBA") if content else None
+    phone = Image.open(phone_png(lane, work / "phone.png", int(SIZE[1] * 0.30))).convert("RGBA") if content else None
+    tag = Image.open(tag_png(lane, work / "tag.png", 420)).convert("RGBA") if content else None
     count_to = card.get("count_to") if content else None
     out = work / f"final-{index:02d}"
     out.mkdir(parents=True, exist_ok=True)
@@ -610,12 +632,12 @@ def animated_card_frames(card: dict, lane: str, duration: float, work: Path, ind
         if content:
             enter = _ease_out(t / 0.45)
             if phone is not None:
-                _place(image, phone, SIZE[0] * 0.55, 700 + (1 - enter) * 210,
-                       0.88 + 0.12 * enter, min(1.0, 0.25 + enter))
+                _place(image, phone, SIZE[0] * 0.64, 690 + (1 - enter) * 240,
+                       0.86 + 0.14 * enter, min(1.0, 0.25 + enter))
             if tag is not None:
                 tag_enter = _ease_out((t - 0.08) / 0.40)
-                _place(image, tag, SIZE[0] * 0.29 + (1 - tag_enter) * 240, 520,
-                       0.80 + 0.20 * tag_enter, min(1.0, 0.20 + tag_enter))
+                _place(image, tag, SIZE[0] * 0.25 + (1 - tag_enter) * 260, 520,
+                       0.78 + 0.22 * tag_enter, min(1.0, 0.20 + tag_enter))
         panel_enter = _ease_out((t - 0.10) / 0.35)
         _place(image, overlay, SIZE[0] / 2, SIZE[1] / 2 + (1 - panel_enter) * 90,
                0.94 + 0.06 * panel_enter, min(1.0, panel_enter))
@@ -668,10 +690,10 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE,
             draw.line([(0, band_top + row), (width, band_top + row)], fill=_mix(palette["bg"], INK, 0.45) + (alpha,))
     elif kind == "disclaimer":
         minimum, max_height, baseline = DISCLAIMER_PX, int(height * 0.10), int(height * 0.50)
-        draw.rectangle((0, 0, width, height), fill=palette["bg"] + (240,))
+        draw.rectangle((0, 0, width, height), fill=palette["bg"] + (120,))
     else:
         minimum, max_height, baseline = SOURCE_PX, int(height * 0.08), int(height * 0.50)
-        draw.rectangle((0, 0, width, height), fill=palette["bg"] + (240,))
+        draw.rectangle((0, 0, width, height), fill=palette["bg"] + (120,))
 
     font_path = rendering._font_path_for_text(text, bold=(kind == "card"))
     # The two-tone headline adds a gap between its words, so the fit keeps that much room.
@@ -720,6 +742,16 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE,
     y = min(y, SAFE["y1"] - box[3])
     y = max(y, SAFE["y0"] - box[1])
 
+    if kind in ("disclaimer", "source"):
+        pad = 52
+        panel = (
+            max(SAFE["x0"] - 20, int(x + box[0] - pad)),
+            max(SAFE["y0"] - 20, int(y + box[1] - pad)),
+            min(SAFE["x1"] + 20, int(x + box[2] + pad)),
+            min(SAFE["y1"] + 20, int(y + box[3] + pad)),
+        )
+        draw.rounded_rectangle(panel, radius=44, fill=_mix(palette["accent"], INK, 0.74) + (225,),
+                               outline=palette["tag"] + (255,), width=7)
     if kind == "card":
         pad = 46 + max(6, int(font.size * 0.11))
         panel = (
@@ -819,6 +851,7 @@ def make_silent_short(
     lane: str,
     clips: list[Path] | None = None,
     music: Path | None = None,
+    photo: Path | None = None,
 ) -> Path:
     """Render the silent Short. Animation-only lanes take no clips; stock lanes take one per card."""
     ffmpeg, _ = _require_tools()
@@ -860,7 +893,7 @@ def make_silent_short(
                     "-movflags", "+faststart", str(segment),
                 ], f"فشل تركيب الكارت {index + 1}")
             else:
-                frames_dir = animated_card_frames(card, lane, duration, work, index)
+                frames_dir = animated_card_frames(card, lane, duration, work, index, photo=photo)
                 _run([
                     ffmpeg, "-y", "-framerate", str(FRAME_RATE), "-i", str(frames_dir / "bg-%04d.png"),
                     "-t", f"{duration:.3f}", "-r", str(FPS), "-an",
