@@ -37,6 +37,7 @@ HOOK_MIN_SECONDS = 2.0
 DISCLAIMER_SECONDS = 2.0
 SOURCE_SECONDS = 2.0
 LOOP_TAIL_SECONDS = 0.5
+ROUNDING_RESERVE_SECONDS = 0.2  # keeps the encoded file under the lane ceiling after frame rounding
 SHOT_MAX_SECONDS = 4.5
 SILENT_MIN_SECONDS = 6.0
 DEFAULT_MAX_SECONDS = 15.0
@@ -104,6 +105,7 @@ LANES = {
         "disclaimer": "معلومات عامة وليست نصيحة طبية.",
         "max_seconds": STEP_MAX_SECONDS,
         "hashtags": ["#العناية_بالبشرة", "#روتين", "#نصائح"],
+        "max_cards": 4,
     },
     "mens-style": {
         "number": 5,
@@ -202,7 +204,7 @@ def build_cards(lane: str, hook: str, body: str, closing: str, source_name: str)
         cards.append({"kind": "card", "text": validate_card_text(value, lane)})
     if not cards:
         raise RuntimeError("لا توجد كروت نصية للرندر؛ أوقفنا الإنتاج.")
-    cards = cards[:MAX_CARDS]
+    cards = cards[: config.get("max_cards", MAX_CARDS)]
     cards.append({"kind": "disclaimer", "text": config["disclaimer"], "seconds": DISCLAIMER_SECONDS})
     cards.append({"kind": "source", "text": source_line(source_name), "seconds": SOURCE_SECONDS})
     return cards
@@ -214,12 +216,13 @@ def plan_timeline(cards: list[dict], lane: str) -> list[float]:
     content = [card for card in cards if card.get("kind") != "disclaimer" and card.get("kind") != "source"]
     if not content:
         raise RuntimeError("لا توجد كروت محتوى قبل كارت الإخلاء.")
-    if len(content) > MAX_CARDS:
-        raise RuntimeError(f"أكثر من {MAX_CARDS} كروت في فيديو واحد.")
+    card_limit = config.get("max_cards", MAX_CARDS)
+    if len(content) > card_limit:
+        raise RuntimeError(f"أكثر من {card_limit} كروت في فيديو واحد.")
     if not any(card.get("kind") == "disclaimer" for card in cards) or not any(card.get("kind") == "source" for card in cards):
         raise RuntimeError("كارت الإخلاء وسطر المصدر إلزاميان في نهاية كل فيديو.")
     tail = DISCLAIMER_SECONDS + SOURCE_SECONDS
-    budget = config["max_seconds"] - tail - LOOP_TAIL_SECONDS
+    budget = config["max_seconds"] - tail - LOOP_TAIL_SECONDS - ROUNDING_RESERVE_SECONDS
     if budget < HOOK_MIN_SECONDS:
         raise RuntimeError("لا توجد مساحة كافية للكروت داخل سقف اللين.")
     each = min(SHOT_MAX_SECONDS, budget / len(content))
