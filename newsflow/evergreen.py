@@ -171,7 +171,7 @@ FOOTAGE_QUERY_BLOCK = re.compile(
     r"walking|portrait|face|crowd|child|family|customer|clerk|teller|coffee|cup\b|desk|laptop|keyboard|"
     r"computer|monitor|screen|paper|pen\b|notebook|whiteboard|shelf|shelves|supermarket|grocery|store|"
     r"shop|retail|sign|label|packag|\bbox|parcel|cash|banknote|coin|card\b|atm|kiosk|billboard|"
-    r"corridor|elevator|lobby|stair|chair|product|office",
+    r"corridor|elevator|lobby|stair|chair|product|office|interior|room\b|window",
     re.I,
 )
 
