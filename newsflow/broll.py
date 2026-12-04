@@ -899,6 +899,13 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             selected, used_video_ids = _select_distinct_candidates(
                 candidates, clip_count, used_video_ids
             )
+            if len(selected) < clip_count:
+                # Hard rule (owner, 4 Dec): a shot never appears twice in one video. When there are
+                # fewer distinct clips than the timeline needs we stop instead of looping one shot.
+                raise RuntimeError(
+                    f"لقطات مكررة: احتجنا {clip_count} لقطة مختلفة ولم نجد إلا {len(selected)}؛ "
+                    "أوقفنا الرندر بدل تكرار اللقطة."
+                )
 
             source_paths: list[Path] = []
             spare_pool = [
