@@ -997,6 +997,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                     "أوقفنا الرندر بدل تكرار اللقطة."
                 )
 
+            screen_card_selection(selected, query, card_index, selection_rows)
             source_paths: list[Path] = []
             spare_pool = [
                 c for c in candidates
