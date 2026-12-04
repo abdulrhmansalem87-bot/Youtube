@@ -254,6 +254,7 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
             "duration": video_duration,
             "photographer": video.get("user", {}).get("name", ""),
             "page": video.get("url", ""),
+            "thumb": video.get("image") or "",
         })
     if not candidates:
         raise RuntimeError(
