@@ -195,3 +195,37 @@ class ShortsOnlyTests(unittest.TestCase):
         from newsflow import pipeline
         with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "news"}, clear=False):
             self.assertFalse(pipeline.evergreen_shorts_only())
+
+
+class LengthEstimateTests(unittest.TestCase):
+    """The library must predict the audio the pipeline renders, not just hook+body at a guessed rate."""
+
+    MEASURED_SHORT_SECONDS = {  # real edge-tts audio of the rendered Short at the production rate (+8%), Dec 4 2026
+        "inflation": {"shakir": 35.67, "salma": 40.61},
+        "tbills": {"shakir": 40.73, "salma": 48.58},
+        "tbills-tax": {"salma": 43.38},
+        "bank-no-data-requests": {"shakir": 44.37},
+    }
+
+    def test_estimate_counts_the_attribution_and_the_closing(self):
+        t = topic()
+        hook_body = len(f"{t['hook']} {t['body']}".split())
+        self.assertGreaterEqual(ev.spoken_words(t) - hook_body, 15)
+        self.assertGreater(ev.seconds_for(t, "A"), hook_body / 2.3)
+
+    def test_estimates_stay_close_to_the_measured_audio(self):
+        for t in ev.load_topics():
+            for voice, real in self.MEASURED_SHORT_SECONDS.get(t["id"], {}).items():
+                est = ev.spoken_seconds(t, voice)
+                self.assertLessEqual(abs(est - real), 8.0, f"{t['id']} {voice}: estimated {est:.1f}s vs measured {real}s")
+
+    def test_a_topic_near_the_gate_is_reported_not_blocked(self):
+        with mock.patch("builtins.print") as printed:
+            story = ev.build_story(topic(body=" ".join(["كلمة"] * 85)), "A")
+        self.assertTrue(story["plan"]["short_body_ar"])
+        self.assertTrue(any("[EVERGREEN_LENGTH_RISK]" in str(c.args[0]) for c in printed.call_args_list))
+
+    def test_a_length_no_render_path_accepts_still_raises(self):
+        for body in ("كلمة " * 10, "كلمة " * 200):
+            with self.assertRaises(ev.EvergreenError):
+                ev.build_story(topic(body=body), "A")
