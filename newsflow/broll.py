@@ -54,7 +54,9 @@ def split_scene_durations(durations: list[float], maximum: float = MAX_SCENE_SEC
         # the final remainder exceed MAX_SCENE_SECONDS for otherwise valid audio.
         count = max(1, math.ceil(total / maximum - 1e-12))
         # Aim for ~2.2 s shots (a cut about every 2 seconds) without going below the minimum.
-        wanted = min(round(total / TARGET_SCENE_SECONDS), int(total // MIN_SCENE_SECONDS))
+        from newsflow import evergreen as _evg_cut
+        _tgt, _min = (1.7, 1.2) if _evg_cut.evergreen_mode() else (TARGET_SCENE_SECONDS, MIN_SCENE_SECONDS)
+        wanted = min(round(total / _tgt), int(total // _min))
         count = max(count, wanted)
         chunks = [
             round(total * (part + 1) / count - total * part / count, 6)
@@ -551,7 +553,8 @@ def _overlay(card: dict, path: Path, width: int, height: int, caption_index: int
 
     key_number = clean_visual_text(card.get("key_number"))[:14]
     _hl = clean_visual_text(card.get("headline"))
-    if key_number and (chip if chip is not None else (caption_index or 0) <= 1) and key_number not in _hl:
+    from newsflow import evergreen as _evg_chip
+    if key_number and not _evg_chip.evergreen_mode() and (chip if chip is not None else (caption_index or 0) <= 1) and key_number not in _hl:
         _corner_tag(image, draw, key_number, _brand_font(int(grid["small"] * 1.25), True), "right", grid)
 
     headline = clean_visual_text(card.get("headline"))
@@ -820,12 +823,34 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             card = cards[card_index]
             query = _english_query(card)
             candidates = _search_with_fallback(query, pexels_key, pixabay_key, portrait)
+            from newsflow import evergreen as _evg_mix
+            _qs = _evg_mix.footage_queries()
+            if _qs:
+                import re as _re_tone
+                _mood = _re_tone.compile(r"sunglass|laugh|smil|happy|danc|party|celebrat|cheer|excit|funny|selfie", _re_tone.I)
+                _tone = lambda lst: [c for c in lst if not _mood.search(str(c.get("page") or c.get("url") or ""))]
+                candidates = _tone(candidates)
+            if len(_qs) > 1:
+                _lists = [candidates]
+                for _extra in _qs[1:]:
+                    try:
+                        _lists.append(_tone(_search_with_fallback(_extra, pexels_key, pixabay_key, portrait)))
+                    except RuntimeError:
+                        continue
+                candidates, _seen_c = [], set()
+                for _i in range(5):
+                    for _l in _lists:
+                        if _i < min(len(_l), 5):
+                            _k = str(_l[_i].get("id") or _l[_i].get("url") or "")
+                            if _k and _k not in _seen_c:
+                                _seen_c.add(_k)
+                                candidates.append(_l[_i])
             card_shots = [
                 (shot_index, seconds)
                 for shot_index, (idx, seconds) in enumerate(scene_plan)
                 if idx == card_index
             ]
-            clip_count = min(MAX_BROLL_CLIPS_PER_CARD, len(card_shots))
+            clip_count = min(30 if _evg_mix.evergreen_mode() else MAX_BROLL_CLIPS_PER_CARD, len(card_shots))
             candidates, clip_count = broaden_and_count(
                 query, candidates, used_video_ids, clip_count,
                 lambda q: _search_with_fallback(q, pexels_key, pixabay_key, portrait))
