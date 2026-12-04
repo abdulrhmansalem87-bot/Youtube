@@ -4,11 +4,11 @@ Built against docs/NOJOOM_LANE_SPEC.md (v2). The rules that shape this module:
 
 - no voice, no dialect, soft licensed music or nothing;
 - the first two seconds carry a large on-screen hook, at most four words;
-- every video ends with a disclaimer card (last 1.5 s) and a source line "المصدر: <name>";
+- every video ends with a disclaimer card (2 s) and a source line (2 s) "المصدر: <name>";
 - text stays inside the Shorts safe area (x 90-990, y 220-1500); the hook is at least 110 px
-  tall, card text 64 px, the disclaimer 56 px, the source line 48 px;
+  tall, card text 64 px, the disclaimer 58 px, the source line 52 px;
 - stock footage is allowed only with a logged license, scenery or generic objects, and never on
-  its own: every video carries an original animated layer (the gold star and the cards);
+  its own: every video carries an original animated layer (drawn hero art, the mascot and the cards);
 - lanes 1, 4 and 7 are animation only (real products as animated cards, never photos);
 - nothing invents a fact: the caller passes the one named source and the single fact or price.
 
@@ -34,8 +34,8 @@ FRAME_RATE = 15  # the animated background is drawn at 15 fps and lifted to 30 b
 MAX_CARDS = 3
 MAX_WORDS = 4
 HOOK_MIN_SECONDS = 2.0
-DISCLAIMER_SECONDS = 1.5
-SOURCE_SECONDS = 1.0
+DISCLAIMER_SECONDS = 2.0
+SOURCE_SECONDS = 2.0
 LOOP_TAIL_SECONDS = 0.5
 SHOT_MAX_SECONDS = 4.5
 SILENT_MIN_SECONDS = 6.0
@@ -45,8 +45,8 @@ STEP_MAX_SECONDS = 18.0
 SAFE = {"x0": 90, "x1": 990, "y0": 220, "y1": 1500}
 HOOK_PX = 110
 CARD_PX = 64
-DISCLAIMER_PX = 56
-SOURCE_PX = 48
+DISCLAIMER_PX = 58
+SOURCE_PX = 52
 
 GOLD = (233, 190, 88)
 INK = (10, 12, 22)
@@ -55,7 +55,10 @@ CHANNEL_TAG = "#Shorts"
 BRAND = "نجوم"
 
 LATIN = re.compile(r"[A-Za-z]")
-VERDICT_WORDS = ("الأفضل", "أفضل", "مضمون", "يعالج", "يشفي", "الوحيد", "أرخص", "أقوى")
+VERDICT_WORDS = ("الأفضل", "أفضل", "مضمون", "يعالج", "يشفي", "الوحيد", "أقوى")
+# A price drop is a claim that needs an old price from the same official source. Without one, the
+# words that assert a fall are refused (owner decision, Dec 4 2026).
+DROP_CLAIM_WORDS = ("انخفض", "انخفاض", "خصم", "تخفيض", "أرخص من قبل")
 
 LANES = {
     "lowest-price": {
@@ -63,7 +66,7 @@ LANES = {
         "name": "أقل سعر",
         "palette": {"bg": (58, 14, 10), "accent": (244, 84, 32), "tag": (255, 200, 20)},
         "format": "old price struck out, new official price appears, one product, one number",
-        "hook": "انخفض السعر",
+        "hook": "أرخص سعر في الصفحة",
         "footage": "A",
         "disclaimer": "الأسعار تتغير؛ تحقق من صفحة البائع.",
         "max_seconds": DEFAULT_MAX_SECONDS,
@@ -155,6 +158,9 @@ def _check_no_verdict(text: str) -> None:
     for word in VERDICT_WORDS:
         if word in text:
             raise RuntimeError(f"حكم أو وعد غير مسموح في النص: {word}")
+    for word in DROP_CLAIM_WORDS:
+        if word in text:
+            raise RuntimeError(f"ادعاء انخفاض سعر بلا سعر قديم موثق: {word}")
 
 
 def validate_card_text(text: str, lane: str = "", max_words: int = MAX_WORDS) -> str:
@@ -397,8 +403,7 @@ def background_frame(lane: str, index: int, seconds: float, size: tuple[int, int
     image.alpha_composite(streak)
     image.alpha_composite(_vignette(size))
 
-    breathe = 1.0 + 0.06 * math.sin(phase * 2)
-    draw_star(image, width / 2, height * 0.26, 152 * breathe, GOLD, rotation=phase * 0.12, outline=True, face=True)
+    # The mascot is drawn per frame in the motion layer, so the background keeps only light and dots.
     for dot in range(16):
         angle = phase * 0.4 + dot * 2 * math.pi / 16
         radius = width * (0.30 + 0.14 * ((dot % 3) / 3))
@@ -433,7 +438,211 @@ def _fit_font(draw: ImageDraw.ImageDraw, text: str, path: str, max_width: int, m
     return ImageFont.truetype(path, minimum)
 
 
-def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE) -> dict:
+
+def _rotate(image: Image.Image, angle: float) -> Image.Image:
+    return image.rotate(angle, resample=Image.BICUBIC, expand=True)
+
+
+def hero_png(lane: str, path: Path, size: tuple[int, int] = SIZE) -> Path | None:
+    """Original drawn hero art for the lane, matching the approved covers.
+
+    Lane 1: a yellow price tag with a red arrow and two shopping bags. Drawn here, never photographed,
+    and never a real product photo.
+    """
+    from newsflow import rendering
+
+    rendering._require_arabic_shaping()
+    if lane != "lowest-price":
+        return None
+    width, height = size
+    palette = lane_config(lane)["palette"]
+    canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+
+    # Two bags behind the tag: simple trapezoids with a handle arc.
+    bags = Image.new("RGBA", size, (0, 0, 0, 0))
+    bag_draw = ImageDraw.Draw(bags)
+    for index, (cx, colour) in enumerate(((width * 0.66, (24, 92, 70, 255)), (width * 0.84, (18, 68, 52, 255)))):
+        top = height * (0.20 + 0.02 * index)
+        bag_w = width * 0.20
+        bag_h = height * 0.20
+        bag_draw.polygon(
+            [(cx - bag_w / 2, top), (cx + bag_w / 2, top),
+             (cx + bag_w / 2 * 0.92, top + bag_h), (cx - bag_w / 2 * 0.92, top + bag_h)],
+            fill=colour,
+        )
+        bag_draw.arc((cx - bag_w * 0.28, top - bag_h * 0.20, cx + bag_w * 0.28, top + bag_h * 0.22),
+                     180, 360, fill=(236, 236, 236, 220), width=max(4, int(width * 0.006)))
+    canvas.alpha_composite(bags)
+
+    # The price tag, tilted, with a punched hole and a red arrow pointing down.
+    tag_w, tag_h = int(width * 0.52), int(height * 0.155)
+    tag = Image.new("RGBA", (tag_w, tag_h), (0, 0, 0, 0))
+    tag_draw = ImageDraw.Draw(tag)
+    tag_draw.rounded_rectangle((6, 6, tag_w - 6, tag_h - 6), radius=int(tag_h * 0.22),
+                               fill=palette["tag"] + (255,), outline=(255, 255, 255, 255), width=8)
+    hole_r = int(tag_h * 0.075)
+    tag_draw.ellipse((tag_w * 0.10 - hole_r, tag_h / 2 - hole_r, tag_w * 0.10 + hole_r, tag_h / 2 + hole_r),
+                     fill=palette["bg"] + (255,))
+    arrow_x = tag_w * 0.62
+    tag_draw.polygon([(arrow_x - tag_h * 0.16, tag_h * 0.24), (arrow_x + tag_h * 0.16, tag_h * 0.24),
+                      (arrow_x + tag_h * 0.16, tag_h * 0.54), (arrow_x + tag_h * 0.30, tag_h * 0.54),
+                      (arrow_x, tag_h * 0.82), (arrow_x - tag_h * 0.30, tag_h * 0.54),
+                      (arrow_x - tag_h * 0.16, tag_h * 0.54)], fill=palette["accent"] + (255,))
+    tag = _rotate(tag, 8)
+    canvas.alpha_composite(tag, (int(width * 0.06), int(height * 0.155)))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(path)
+    return path
+
+
+# ---------------------------------------------------------------- motion
+
+def _ease_out(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return 1 - (1 - t) ** 3
+
+
+def arabic_number(value: int) -> str:
+    """9270 -> ٩٬٢٧٠: Arabic-Indic digits with the Arabic thousands separator."""
+    digits = "٠١٢٣٤٥٦٧٨٩"
+    return "".join(digits[int(ch)] if ch.isdigit() else ("٬" if ch == "," else ch)
+                   for ch in f"{int(value):,}")
+
+
+def phone_png(lane: str, path: Path, height_px: int) -> Path:
+    """A generic phone silhouette drawn here: no logo, no real product, no brand marks."""
+    palette = lane_config(lane)["palette"]
+    pad = 26
+    width_px = int(height_px * 0.49)
+    image = Image.new("RGBA", (width_px + pad * 2, height_px + pad * 2), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((pad, pad, pad + width_px, pad + height_px), radius=int(width_px * 0.19),
+                           fill=(26, 24, 30, 255), outline=palette["tag"] + (255,), width=11)
+    screen = (pad + int(width_px * 0.075), pad + int(height_px * 0.055),
+              pad + width_px - int(width_px * 0.075), pad + height_px - int(height_px * 0.055))
+    draw.rounded_rectangle(screen, radius=int(width_px * 0.13), fill=(44, 40, 52, 255))
+    centre = pad + width_px / 2
+    for dot in range(2):
+        radius = max(4, int(width_px * 0.022))
+        x = centre - int(width_px * 0.055) + dot * int(width_px * 0.11)
+        draw.ellipse((x - radius, pad + height_px * 0.022 - radius,
+                      x + radius, pad + height_px * 0.022 + radius), fill=(70, 66, 78, 255))
+    draw.rounded_rectangle((centre - width_px * 0.16, screen[3] - int(height_px * 0.040),
+                            centre + width_px * 0.16, screen[3] - int(height_px * 0.034)),
+                           radius=3, fill=(150, 146, 158, 255))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+    return path
+
+
+def tag_png(lane: str, path: Path, width_px: int, angle: float = -9.0) -> Path:
+    palette = lane_config(lane)["palette"]
+    height_px = int(width_px * 0.30)
+    image = Image.new("RGBA", (width_px, height_px), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((5, 5, width_px - 5, height_px - 5), radius=int(height_px * 0.24),
+                           fill=palette["tag"] + (255,), outline=(255, 255, 255, 255), width=8)
+    radius = int(height_px * 0.10)
+    draw.ellipse((width_px * 0.09 - radius, height_px / 2 - radius,
+                  width_px * 0.09 + radius, height_px / 2 + radius), fill=palette["bg"] + (255,))
+    arrow = width_px * 0.62
+    draw.polygon([(arrow - height_px * 0.13, height_px * 0.22), (arrow + height_px * 0.13, height_px * 0.22),
+                  (arrow + height_px * 0.13, height_px * 0.50), (arrow + height_px * 0.26, height_px * 0.50),
+                  (arrow, height_px * 0.80), (arrow - height_px * 0.26, height_px * 0.50),
+                  (arrow - height_px * 0.13, height_px * 0.50)], fill=palette["accent"] + (255,))
+    image = _rotate(image, angle)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+    return path
+
+
+def chip_png(lane: str, path: Path, text: str, min_width: int) -> Path:
+    from newsflow import rendering
+
+    palette = lane_config(lane)["palette"]
+    font = ImageFont.truetype(rendering._font_path(True), 96)
+    probe = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    box = probe.textbbox((0, 0), text, font=font, **_text_kwargs(text))
+    height_px = int((box[3] - box[1]) + 96 * 0.70)
+    width_px = max(min_width, int((box[2] - box[0]) + 96 * 1.10))
+    image = Image.new("RGBA", (width_px, height_px), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((6, 6, width_px - 6, height_px - 6), radius=int(height_px * 0.32),
+                           fill=palette["tag"] + (255,), outline=(16, 10, 20, 235), width=8)
+    draw.text(((width_px - (box[2] - box[0])) / 2 - box[0], (height_px - (box[3] - box[1])) / 2 - box[1]),
+              text, font=font, fill=(16, 12, 20, 255), **_text_kwargs(text))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+    return path
+
+
+def _place(canvas: Image.Image, layer: Image.Image, cx: float, cy: float,
+           scale: float = 1.0, alpha: float = 1.0) -> None:
+    if alpha <= 0.004:
+        return
+    if abs(scale - 1.0) > 0.001:
+        layer = layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))),
+                             Image.LANCZOS)
+    if alpha < 0.999:
+        layer = layer.copy()
+        layer.putalpha(layer.split()[3].point(lambda value: int(value * alpha)))
+    canvas.alpha_composite(layer, (max(0, int(cx - layer.width / 2)), max(0, int(cy - layer.height / 2))))
+
+
+def animated_card_frames(card: dict, lane: str, duration: float, work: Path, index: int) -> Path:
+    """One card as real motion frames: hero art and panel slide and scale in, the price counts up."""
+    backgrounds = background_frames(lane, duration, work / f"bg-{index:02d}")
+    overlay = Image.open(card_png(card, work / f"panel-{index:02d}.png", lane,
+                                  decorations=False)["path"]).convert("RGBA")
+    from newsflow import rendering
+
+    mark_font = ImageFont.truetype(rendering._font_path(True), 62)
+    kind = card.get("kind") or "card"
+    content = kind not in ("disclaimer", "source")
+    phone = Image.open(phone_png(lane, work / "phone.png", int(SIZE[1] * 0.235))).convert("RGBA") if content else None
+    tag = Image.open(tag_png(lane, work / "tag.png", 360)).convert("RGBA") if content else None
+    count_to = card.get("count_to") if content else None
+    out = work / f"final-{index:02d}"
+    out.mkdir(parents=True, exist_ok=True)
+    for frame_index, background in enumerate(backgrounds):
+        t = frame_index / FRAME_RATE
+        image = Image.open(background).convert("RGBA")
+        if content:
+            enter = _ease_out(t / 0.45)
+            if phone is not None:
+                _place(image, phone, SIZE[0] * 0.55, 700 + (1 - enter) * 210,
+                       0.88 + 0.12 * enter, min(1.0, 0.25 + enter))
+            if tag is not None:
+                tag_enter = _ease_out((t - 0.08) / 0.40)
+                _place(image, tag, SIZE[0] * 0.29 + (1 - tag_enter) * 240, 520,
+                       0.80 + 0.20 * tag_enter, min(1.0, 0.20 + tag_enter))
+        panel_enter = _ease_out((t - 0.10) / 0.35)
+        _place(image, overlay, SIZE[0] / 2, SIZE[1] / 2 + (1 - panel_enter) * 90,
+               0.94 + 0.06 * panel_enter, min(1.0, panel_enter))
+        if count_to:
+            chip_enter = _ease_out((t - 0.15) / 0.35)
+            value = int(int(count_to) * _ease_out((t - 0.25) / 0.90))
+            chip = Image.open(chip_png(lane, work / f"chip-{frame_index:04d}.png",
+                                       f"{arabic_number(value)} جنيه", 470)).convert("RGBA")
+            _place(image, chip, SIZE[0] / 2, 800, 0.85 + 0.15 * chip_enter, min(1.0, chip_enter))
+        pulse = 0.0
+        for beat in (0.35, 1.15):
+            window = (t - beat) / 0.30
+            if 0.0 <= window <= 1.0:
+                pulse = max(pulse, math.sin(window * math.pi))
+        draw = ImageDraw.Draw(image)
+        draw_star(image, SAFE["x0"] + 54, SAFE["y0"] + 46, 46 * (1.0 + 0.28 * pulse), GOLD,
+                  rotation=14 * pulse, outline=True)
+        mark_box = draw.textbbox((0, 0), BRAND, font=mark_font, **_text_kwargs(BRAND))
+        draw.text((SAFE["x1"] - (mark_box[2] - mark_box[0]) - mark_box[0], SAFE["y0"] - mark_box[1]),
+                  BRAND, font=mark_font, fill=GOLD + (235,), **_text_kwargs(BRAND))
+        image.convert("RGB").save(out / f"bg-{frame_index:04d}.png")
+    return out
+
+
+
+def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE,
+              decorations: bool = True) -> dict:
     """Draw one card inside the Shorts safe area and report the metrics the validator checks.
 
     Cover-level treatment rather than plain type on a dark frame: a saturated panel in the lane
@@ -452,7 +661,7 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE) ->
     safe_width = SAFE["x1"] - SAFE["x0"]
 
     if kind == "card":
-        minimum, max_height, baseline = HOOK_PX, int((SAFE["y1"] - SAFE["y0"]) * 0.42), int(height * 0.60)
+        minimum, max_height, baseline = HOOK_PX, int((SAFE["y1"] - SAFE["y0"]) * 0.40), int(height * 0.64)
         band_top = int(height * 0.40)
         for row in range(height - band_top):
             alpha = int(215 * min(1.0, row / (height * 0.22)))
@@ -467,15 +676,52 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE) ->
     font_path = rendering._font_path_for_text(text, bold=(kind == "card"))
     # The two-tone headline adds a gap between its words, so the fit keeps that much room.
     fit_width = safe_width - (int(minimum * 0.25) if kind == "card" else 0)
-    font = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
-    box = draw.textbbox((0, 0), text, font=font, **_text_kwargs(text))
+    lines = [text]
+    gap = max(8, int(minimum * 0.12))
+    if kind == "card":
+        # Big cover-style type wraps to two lines instead of shrinking below the 110 px floor.
+        probe = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
+        probe_box = draw.textbbox((0, 0), text, font=probe, **_text_kwargs(text))
+        if probe_box[2] - probe_box[0] > fit_width:
+            words = card_words(text)
+            if len(words) < 2:
+                raise RuntimeError(f"كلمة واحدة لا تدخل في العرض الآمن: {text}")
+            split = (len(words) + 1) // 2
+            lines = [" ".join(words[:split]), " ".join(words[split:])]
+    if len(lines) == 1:
+        font = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
+        box = draw.textbbox((0, 0), text, font=font, **_text_kwargs(text))
+    else:
+        budget = (max_height - gap) // 2
+        while True:
+            fonts = [_fit_font(draw, line, font_path, fit_width, budget, minimum) for line in lines]
+            font = min(fonts, key=lambda f: f.size)
+            boxes = [draw.textbbox((0, 0), line, font=font, **_text_kwargs(line)) for line in lines]
+            total = sum(b[3] - b[1] for b in boxes) + gap
+            if total <= max_height or budget <= minimum:
+                break
+            budget -= max(4, budget // 20)
+        box = (min(b[0] for b in boxes), 0, max(b[2] for b in boxes), total)
+    if kind == "card":
+        # Measure again with the outline, so the panel and the safe-area check cover the real ink.
+        stroke = max(6, int(font.size * 0.11))
+        if len(lines) == 1:
+            box = draw.textbbox((0, 0), text, font=font, stroke_width=stroke, **_text_kwargs(text))
+        else:
+            ink = [draw.textbbox((0, 0), line, font=font, stroke_width=stroke, **_text_kwargs(line))
+                   for line in lines]
+            box = (min(b[0] for b in ink), 0, max(b[2] for b in ink),
+                   sum(b[3] - b[1] for b in ink) + gap)
     text_width = box[2] - box[0]
     text_height = box[3] - box[1]
     x = SAFE["x0"] + (safe_width - text_width) // 2 - box[0]
-    y = baseline - box[1]
+    y = baseline - (box[3] - box[1]) // 2 - box[1]
+    # A wrapped headline is taller than a single line, so the block is pulled up inside the safe area.
+    y = min(y, SAFE["y1"] - box[3])
+    y = max(y, SAFE["y0"] - box[1])
 
     if kind == "card":
-        pad = 46
+        pad = 46 + max(6, int(font.size * 0.11))
         panel = (
             max(SAFE["x0"] - 20, int(x + box[0] - pad)),
             max(SAFE["y0"] - 20, int(y + box[1] - pad)),
@@ -484,33 +730,40 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE) ->
         )
         draw.rounded_rectangle(panel, radius=52, fill=_mix(palette["accent"], INK, 0.72) + (215,),
                                outline=palette["tag"] + (255,), width=9)
-        bar_width = int(text_width * 0.62)
-        bar_y = min(SAFE["y1"] - 12, panel[3] + 26)
-        draw.rounded_rectangle(
-            ((width - bar_width) // 2, bar_y, (width + bar_width) // 2, bar_y + 12),
-            radius=6, fill=palette["tag"] + (255,),
-        )
+        # no underline: the outlined panel is the frame, and a bar inside it crossed the text
 
     if kind == "card":
         # Two-tone headline like the approved covers: the first word in the lane tag colour, the rest white,
-        # both with the same thick dark outline.
+        # both with the same thick dark outline. A wrapped headline keeps the two-tone split per line.
         stroke = max(6, int(font.size * 0.11))
-        words = card_words(text)
-        head, tail = (words[0], " ".join(words[1:])) if len(words) > 1 else (text, "")
-        cursor = x
-        for part, colour in ((head, palette["tag"]), (tail, WHITE)):
-            if not part:
-                continue
-            draw.text((cursor, y), part, font=font, fill=colour + (255,), stroke_width=stroke,
-                      stroke_fill=(16, 10, 20, 240), **_text_kwargs(part))
-            part_box = draw.textbbox((0, 0), part, font=font, **_text_kwargs(part))
-            cursor += part_box[2] - part_box[0]
-            if tail:
-                cursor += int(font.size * 0.18)
+        line_y = y
+        left_edge = x + box[0]
+        for line in lines:
+            line_box = draw.textbbox((0, 0), line, font=font, stroke_width=stroke, **_text_kwargs(line))
+            line_width = line_box[2] - line_box[0]
+            line_left = left_edge + (text_width - line_width) // 2
+            # Ink top sits on line_y, so the stacked lines match the measured block height.
+            draw_y = line_y - line_box[1]
+            draw.text((line_left - line_box[0], draw_y), line, font=font, fill=WHITE + (255,),
+                      stroke_width=stroke, stroke_fill=(16, 10, 20, 240), **_text_kwargs(line))
+            words = card_words(line)
+            if len(words) > 1:
+                # Arabic reads right to left: the first word is the rightmost one.
+                head = words[0]
+                head_box = draw.textbbox((0, 0), head, font=font, stroke_width=stroke, **_text_kwargs(head))
+                head_left = line_left + line_width - (head_box[2] - head_box[0]) - head_box[0]
+                draw.text((head_left, draw_y), head, font=font, fill=palette["tag"] + (255,),
+                          stroke_width=stroke, stroke_fill=(16, 10, 20, 240), **_text_kwargs(head))
+            line_y += (line_box[3] - line_box[1]) + gap
     else:
         fill = WHITE if kind != "source" else (236, 236, 236)
         draw.text((x, y), text, font=font, fill=fill + (255,), **_text_kwargs(text))
 
+    if not decorations:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path)
+        return {"path": str(path), "kind": kind, "text": text, "size": size,
+                "box": box, "panel": None, "font_px": font.size}
     mark_font = ImageFont.truetype(rendering._font_path(True), 62)
     mark_box = draw.textbbox((0, 0), BRAND, font=mark_font, **_text_kwargs(BRAND))
     draw.text((SAFE["x1"] - (mark_box[2] - mark_box[0]) - mark_box[0], SAFE["y0"] - mark_box[1]),
@@ -586,11 +839,10 @@ def make_silent_short(
         segments: list[Path] = []
         stock_index = 0
         for index, (card, duration) in enumerate(zip(cards, seconds)):
-            overlay = card_png(card, work / f"card-{index:02d}.png", lane, SIZE)
-            metrics.append(check_safe_area(overlay))
-            overlay_path = overlay["path"]
+            metrics.append(check_safe_area(card_png(card, work / f"qa-{index:02d}.png", lane)))
             segment = work / f"seg-{index:02d}.mp4"
             if needs_stock and card.get("kind") not in ("disclaimer", "source") and stock_index < len(clips):
+                overlay_path = card_png(card, work / f"card-{index:02d}.png", lane)["path"]
                 source = work / f"clip-{index:02d}.mp4"
                 _run([
                     ffmpeg, "-y", "-stream_loop", "-1", "-i", str(clips[stock_index]),
@@ -599,24 +851,22 @@ def make_silent_short(
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(source),
                 ], f"فشل تجهيز اللقطة {stock_index + 1}")
                 stock_index += 1
-                base = source
+                _run([
+                    ffmpeg, "-y", "-i", str(source), "-loop", "1", "-i", str(overlay_path),
+                    "-filter_complex",
+                    "[1:v]format=rgba,fade=in:st=0:d=0.30:alpha=1[ov];[0:v][ov]overlay=0:0:format=auto:shortest=1[v]",
+                    "-map", "[v]", "-t", f"{duration:.3f}", "-an", "-r", str(FPS),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(segment),
+                ], f"فشل تركيب الكارت {index + 1}")
             else:
-                frames_dir = work / f"bg-{index:02d}"
-                frames = background_frames(lane, duration, frames_dir)
-                base = work / f"base-{index:02d}.mp4"
+                frames_dir = animated_card_frames(card, lane, duration, work, index)
                 _run([
                     ffmpeg, "-y", "-framerate", str(FRAME_RATE), "-i", str(frames_dir / "bg-%04d.png"),
                     "-t", f"{duration:.3f}", "-r", str(FPS), "-an",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(base),
-                ], f"فشل رندر الخلفية المتحركة {index + 1}")
-            _run([
-                ffmpeg, "-y", "-i", str(base), "-loop", "1", "-i", str(overlay_path),
-                "-filter_complex",
-                "[1:v]format=rgba,fade=in:st=0:d=0.30:alpha=1[ov];[0:v][ov]overlay=0:0:format=auto:shortest=1[v]",
-                "-map", "[v]", "-t", f"{duration:.3f}", "-an", "-r", str(FPS),
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                "-movflags", "+faststart", str(segment),
-            ], f"فشل تركيب الكارت {index + 1}")
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(segment),
+                ], f"فشل رندر الكارت {index + 1}")
             segments.append(segment)
 
         first_frame = work / "first.png"
