@@ -1,0 +1,113 @@
+name: Verify, fix description and schedule a private video
+
+# Size-and-duration check against the Drive source, description line-break fix, then
+# privacyStatus=private plus publishAt. Never sets a video public directly. Main only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals"
+        required: true
+        type: string
+      video_id:
+        description: "YouTube video id of the Private upload"
+        required: true
+        type: string
+      drive_file_id:
+        description: "Drive file id of the source render"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id the video must belong to"
+        required: true
+        type: string
+      publish_at:
+        description: "UTC time, format 2026-12-05T10:00:00Z (at least 15 minutes ahead)"
+        required: true
+        type: string
+      dry_run:
+        description: "true = check everything and send nothing"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: vfs-${{ inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  vfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+      PUBLISH_AT: ${{ inputs.publish_at }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_GARAGESENSE_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      CRED_GARAGESENSE_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      CRED_GARAGESENSE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve this channel's credentials
+        run: |
+          set -euo pipefail
+          key="$(printf '%s' "$CHANNEL" | tr '[:lower:]' '[:upper:]')"
+          id_var="CRED_${key}_ID"
+          secret_var="CRED_${key}_SECRET"
+          refresh_var="CRED_${key}_REFRESH"
+          client_id="${!id_var:-}"
+          client_secret="${!secret_var:-}"
+          refresh_token="${!refresh_var:-}"
+          if [ -z "$client_id" ] || [ -z "$client_secret" ] || [ -z "$refresh_token" ]; then
+            echo "::error::No credentials for '$CHANNEL'."
+            exit 1
+          fi
+          {
+            echo "YT_CLIENT_ID=$client_id"
+            echo "YT_CLIENT_SECRET=$client_secret"
+            echo "YT_REFRESH_TOKEN=$refresh_token"
+          } >> "$GITHUB_ENV"
+
+      - name: Authenticate to Google Cloud (WIF, repo and main only)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/245764526787/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: drive-video-reader@youtube-uploader-bot-505619.iam.gserviceaccount.com
+
+      - name: Install Drive client
+        run: pip install --quiet google-auth google-api-python-client
+
+      - name: Verify, fix description, schedule
+        run: python uploader/verify_fix_schedule.py
