@@ -833,9 +833,9 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                     except RuntimeError:
                         continue
                 candidates, _seen_c = [], set()
-                for _i in range(3):
+                for _i in range(5):
                     for _l in _lists:
-                        if _i < min(len(_l), 3):
+                        if _i < min(len(_l), 5):
                             _k = str(_l[_i].get("id") or _l[_i].get("url") or "")
                             if _k and _k not in _seen_c:
                                 _seen_c.add(_k)
