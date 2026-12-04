@@ -256,3 +256,37 @@ class RenderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GiftCountdownTests(unittest.TestCase):
+    """Lane 2 counts ten to zero on screen, so the number is a pure function of time."""
+
+    def test_countdown_starts_at_ten_and_lands_on_zero(self):
+        self.assertEqual(silent.countdown_value(0.0, 0.0), 10)
+        self.assertEqual(silent.countdown_value(0.0, 0.9), 10)
+        self.assertEqual(silent.countdown_value(0.0, 1.0), 9)
+        self.assertEqual(silent.countdown_value(3.5, 0.0), 7)
+        self.assertEqual(silent.countdown_value(3.5, 2.9), 4)
+        self.assertEqual(silent.countdown_value(7.0, 3.0), 0)
+        self.assertEqual(silent.countdown_value(20.0, 5.0), 0)
+        self.assertEqual(silent.countdown_value(0.0, -2.0), 10)
+
+    def test_the_badge_uses_arabic_digits(self):
+        self.assertEqual(silent.arabic_number(10), "١٠")
+        self.assertEqual(silent.arabic_number(0), "٠")
+
+    def test_gift_cards_fit_the_word_and_card_limits(self):
+        cards = silent.build_cards("gift-10s", "هدية في عشر ثوان", "بأقل من ١٥٠٠ جنيه",
+                                   "سماعات لاسلكية", "جوميا مصر")
+        self.assertEqual(len(cards), 5)
+        self.assertEqual(cards[-2]["text"], silent.LANES["gift-10s"]["disclaimer"])
+        self.assertEqual(cards[-1]["text"], "المصدر: جوميا مصر")
+        for card in cards[:3]:
+            self.assertLessEqual(len(silent.card_words(card["text"])), silent.MAX_WORDS)
+
+    def test_a_gift_video_plans_the_countdown_window(self):
+        cards = silent.build_cards("gift-10s", "هدية في عشر ثوان", "بأقل من ١٥٠٠ جنيه",
+                                   "سماعات لاسلكية", "جوميا مصر")
+        seconds = silent.plan_timeline(cards, "gift-10s")
+        self.assertEqual(len(seconds), 5)
+        self.assertGreaterEqual(sum(seconds[:3]), 10.0)
