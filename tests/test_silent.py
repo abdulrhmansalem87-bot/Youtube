@@ -65,7 +65,7 @@ class LaneSpecTests(unittest.TestCase):
 
 class CardTextTests(unittest.TestCase):
     def test_accepts_four_arabic_words(self):
-        self.assertEqual(silent.validate_card_text("انخفض السعر اليوم", "lowest-price"), "انخفض السعر اليوم")
+        self.assertEqual(silent.validate_card_text("سعر رسمي في الصفحة", "lowest-price"), "سعر رسمي في الصفحة")
 
     def test_refuses_latin_on_screen(self):
         with self.assertRaises(RuntimeError):
@@ -84,6 +84,16 @@ class CardTextTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 silent.validate_card_text(f"هذا {word}", "new-arrival")
 
+    def test_a_price_drop_claim_needs_an_old_price(self):
+        for claim in ("انخفض السعر", "خصم كبير", "تخفيض اليوم"):
+            with self.assertRaises(RuntimeError):
+                silent.validate_card_text(claim, "lowest-price")
+
+    def test_qualified_cheapest_on_the_page_is_allowed(self):
+        self.assertEqual(silent.validate_card_text("أرخص سعر في الصفحة", "lowest-price"),
+                         "أرخص سعر في الصفحة")
+        self.assertEqual(silent.LANES["lowest-price"]["hook"], "أرخص سعر في الصفحة")
+
     def test_source_line_needs_a_named_arabic_source(self):
         self.assertEqual(silent.source_line("هيئة الغذاء"), "المصدر: هيئة الغذاء")
         for bad in ("", "   ", "FDA"):
@@ -91,13 +101,13 @@ class CardTextTests(unittest.TestCase):
                 silent.source_line(bad)
 
     def test_build_cards_ends_with_disclaimer_and_source(self):
-        cards = silent.build_cards("lowest-price", "انخفض السعر", "سعر رسمي", "", "صفحة الصانع")
+        cards = silent.build_cards("lowest-price", "سعر رسمي في الصفحة", "سعر رسمي", "", "صفحة الصانع")
         self.assertEqual([card["kind"] for card in cards], ["card", "card", "disclaimer", "source"])
         self.assertEqual(cards[-2]["text"], silent.LANES["lowest-price"]["disclaimer"])
         self.assertEqual(cards[-1]["text"], "المصدر: صفحة الصانع")
 
     def test_build_cards_caps_content_at_three(self):
-        cards = silent.build_cards("lowest-price", "انخفض السعر", "سعر رسمي", "رقم واحد", "صفحة الصانع")
+        cards = silent.build_cards("lowest-price", "سعر رسمي في الصفحة", "سعر رسمي", "رقم واحد", "صفحة الصانع")
         self.assertEqual(len([card for card in cards if card["kind"] == "card"]), silent.MAX_CARDS)
 
 
