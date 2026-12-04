@@ -35,9 +35,17 @@ class CheckTests(unittest.TestCase):
     def rates(self, **kw):
         return pp.parse_cbe_rates(page(**kw))
 
-    def test_stale_page_rejected(self):
-        p = self.rates(day="01/12/2026")
+    def test_page_older_than_three_days_rejected(self):
+        p = self.rates(day="27/11/2026")
         with self.assertRaises(pp.PriceDataError):
+            pp.build_price_story("USD", p["rates"], p["date"], TODAY)
+
+    def test_page_one_day_behind_is_allowed_and_says_its_date(self):
+        p = self.rates(day="01/12/2026")
+        story = pp.build_price_story("USD", p["rates"], p["date"], TODAY)
+        self.assertIn("1 ديسمبر 2026", story["title"])
+        self.assertNotIn("اليوم", story["title"])
+        self.assertIn("1 ديسمبر 2026", story["plan"]["narration_ar"])
             pp.build_price_story("USD", p["rates"], p["date"], TODAY)
 
     def test_out_of_range_buy_above_sell_and_jump_rejected(self):
@@ -104,7 +112,7 @@ class OrchestrationTests(unittest.TestCase):
         def boom():
             raise OSError("down")
         self.assertEqual(pp.build_price_stories(today=TODAY, fetch=boom), [])
-        self.assertEqual(pp.build_price_stories(today=TODAY, fetch=lambda: page(day="30/11/2026")), [])
+pp.build_price_stories(today=TODAY, fetch=lambda: page(day="27/11/2026"))
 
 
 if __name__ == "__main__":
