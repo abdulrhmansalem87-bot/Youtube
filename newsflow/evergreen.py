@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
 OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg")
 STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
-MIN_SECONDS, MAX_SECONDS = 20.0, 45.0
+MIN_SECONDS, MAX_SECONDS = 20.0, 60.0  # Shorts ceiling raised to 60s for sourced detail
 MAX_TITLE = 60
 REQUIRED = ("id", "title", "hook", "body", "source_name", "source_url", "hashtags")
 
