@@ -371,6 +371,7 @@ jobs:
             for x in script.txt metadata.json upload_kit.txt; do [ -f "$d/$x" ] && cp "$d/$x" "$Q/$n/$x" || true; done
           done
           cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
+          find output -name 'clips_selection.jpg' | sort | while read -r f; do cp "$f" "$Q/selection_$(echo "$f" | tr '/' '_')"; done
           find output -name 'script.txt' | sort | while read -r f; do cp "$f" "$Q/script_$(echo "$f" | tr '/' '_')"; done
           find output -name 'source_text.txt' | sort | while read -r f; do cp "$f" "$Q/$(echo "$f" | tr '/' '_')"; done
           echo "[QA_BUNDLE] built locally; uploaded as a short-lived artifact, not pushed to the public repo"
