@@ -825,11 +825,16 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             candidates = _search_with_fallback(query, pexels_key, pixabay_key, portrait)
             from newsflow import evergreen as _evg_mix
             _qs = _evg_mix.footage_queries()
+            if _qs:
+                import re as _re_tone
+                _mood = _re_tone.compile(r"sunglass|laugh|smil|happy|danc|party|celebrat|cheer|excit|funny|selfie", _re_tone.I)
+                _tone = lambda lst: [c for c in lst if not _mood.search(str(c.get("page") or c.get("url") or ""))]
+                candidates = _tone(candidates)
             if len(_qs) > 1:
                 _lists = [candidates]
                 for _extra in _qs[1:]:
                     try:
-                        _lists.append(_search_with_fallback(_extra, pexels_key, pixabay_key, portrait))
+                        _lists.append(_tone(_search_with_fallback(_extra, pexels_key, pixabay_key, portrait)))
                     except RuntimeError:
                         continue
                 candidates, _seen_c = [], set()
