@@ -10,7 +10,9 @@ Environment:
   TITLE, DESCRIPTION                                  Arabic text, exactly as QA passed it
   CATEGORY_ID                                         YouTube category id, default 26
   VIDEO_PATH                                          local file, or
-  DRIVE_FILE_ID + GDRIVE_SA_JSON                      fetch from Drive with a service account
+  DRIVE_FILE_ID                                       fetch from Drive with Application Default Credentials
+                                                      (Workload Identity Federation, no stored key)
+  FETCH_ONLY=true                                     stop after the fetch, upload nothing
 """
 
 import json
@@ -61,14 +63,12 @@ def channel_of(token):
 def fetch_from_drive():
     """Download the video with a service account. Needs google-auth and the Drive API client."""
     try:
-        from google.oauth2 import service_account
         from googleapiclient.discovery import build
         from googleapiclient.http import MediaIoBaseDownload
     except ImportError:
         sys.exit("DRIVE_FILE_ID is set but google-auth / google-api-python-client are not installed")
-    info = json.loads(need("GDRIVE_SA_JSON"))
-    creds = service_account.Credentials.from_service_account_info(
-        info, scopes=["https://www.googleapis.com/auth/drive.readonly"])
+    import google.auth
+    creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/drive.readonly"])
     service = build("drive", "v3", credentials=creds, cache_discovery=False)
     file_id = need("DRIVE_FILE_ID")
     meta = service.files().get(fileId=file_id, fields="name,mimeType,size").execute()
@@ -126,6 +126,9 @@ def main():
         video_path = fetch_from_drive()
     if not video_path or not os.path.exists(video_path):
         sys.exit("no video file: set VIDEO_PATH or DRIVE_FILE_ID")
+    if os.environ.get("FETCH_ONLY", "").strip().lower() == "true":
+        print("fetch only: stopping before upload; nothing was sent to YouTube")
+        return
 
     result = upload(token, video_path)
     video_id = result.get("id")
