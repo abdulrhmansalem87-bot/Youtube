@@ -86,7 +86,7 @@
     "id": "bank-no-data-requests",
     "title": "البنك لن يطلب بياناتك بالتليفون",
     "hook": "البنك المركزي لا يطلب بياناتك البنكية بأي وسيلة اتصال.",
-    "body": "يؤكد البنك المركزي المصري أنه لا يتعامل مباشرة مع عملاء البنوك، ولا يطلب أي معلومات شخصية أو بنكية بأي وسيلة اتصال. ويحذر من الرسائل والروابط والمكالمات التي ينتحل أصحابها صفة موظفي البنك المركزي أو أحد البنوك. ويشدد على سرية رقم البطاقة وتاريخ انتهائها والرقم السري ورمز التحقق والرقم القومي. ولن تطلب البنوك تحديث بياناتك إلا في مقرها أو عبر تطبيقاتها الآمنة مثل الإنترنت البنكي. وإذا وصلتك محاولة، أبلغ بنكك فوراً.",
+    "body": "ويحذر المركزي من الرسائل والروابط والمكالمات التي ينتحل أصحابها صفة موظفي البنك المركزي أو أحد البنوك. ويشدد على سرية رقم البطاقة وتاريخ انتهائها والرقم السري ورمز التحقق والرقم القومي. ولن تطلب البنوك تحديث بياناتك إلا في مقرها أو عبر تطبيقاتها الآمنة مثل الإنترنت البنكي. وإذا وصلتك محاولة، أبلغ بنكك فوراً.",
     "source_name": "البنك المركزي المصري",
     "source_url": "https://www.cbe.org.eg/ar/news-publications/news/2024/10/16/13/44/the-central-bank-of-egypt-asserts-on-the-importance-of-protecting-banking-and-personal-information",
     "data_note": "بيان البنك المركزي المصري بتاريخ 16 أكتوبر 2024",
@@ -95,28 +95,28 @@
       "البنك_المركزي",
       "الاقتصاد_المصري"
     ],
-    "qa_status": "PASS - فحص الجودة 2026-12-04",
+    "qa_status": "PASS - فحص الجودة 2026-12-04 (النص المختصر بعد فحص الطول)",
     "card": "لا بيانات بنكية عبر الاتصال",
     "footage_queries": [
-      "woman talking on phone indoors",
-      "man answering phone call office",
       "glass office building low angle",
       "woman looking out office window",
       "office window skyline",
       "aerial city skyline",
-      "man thinking at desk office",
-      "woman reading at home sofa",
+      "man walking office corridor",
       "city traffic aerial",
       "river city aerial",
-      "handshake business meeting",
-      "sunrise over city aerial"
+      "sunrise over city aerial",
+      "empty modern office interior",
+      "city bridge aerial",
+      "tall buildings looking up",
+      "clouds over city timelapse"
     ]
   },
   {
     "id": "bank-complaint-rights",
     "title": "حقك في شكوى البنك",
     "hook": "بنكك ملزم بالرد على شكواك في مدة محددة.",
-    "body": "تلزم تعليمات حماية حقوق العملاء الصادرة عن البنك المركزي المصري كل بنك بوحدة مستقلة لحل الشكاوى. ويمكنك تقديم الشكوى عبر مركز الاتصال أو موقع البنك أو الفرع أو البريد الإلكتروني. ويسلمك البنك الرقم المرجعي فوراً أو خلال يومي عمل كحد أقصى. ويجب أن يرد خلال 15 يوم عمل من استلامها، فيما عدا الشكاوى المتعلقة بمعاملات مع جهات خارجية. وإذا لم يصلك رد أو لم تقبل الرد الثاني، يحق لك تصعيد الشكوى إلى البنك المركزي.",
+    "body": "على كل بنك وحدة مستقلة لحل الشكاوى. ويمكنك تقديم الشكوى عبر مركز الاتصال أو موقع البنك أو الفرع. ويسلمك البنك الرقم المرجعي فوراً أو خلال يومي عمل. ويجب أن يرد خلال 15 يوم عمل، فيما عدا الشكاوى المتعلقة بمعاملات مع جهات خارجية. وإذا لم يصلك رد أو لم تقبل الرد الثاني، يحق لك تصعيد الشكوى إلى البنك المركزي.",
     "source_name": "البنك المركزي المصري",
     "source_url": "https://www.cbe.org.eg/ar/consumer-protection/know-your-rights",
     "data_note": "صفحة اعرف حقوقك بتاريخ 23 مارس 2023",
@@ -125,7 +125,7 @@
       "البنك_المركزي",
       "الاقتصاد_المصري"
     ],
-    "qa_status": "PASS - فحص الجودة 2026-12-04 (بعد تصحيح سطر التصعيد)",
+    "qa_status": "PASS - فحص الجودة 2026-12-04 (النص المختصر بعد فحص الطول)",
     "card": "الرد خلال 15 يوم عمل غالباً",
     "footage_queries": [
       "glass office building low angle",
@@ -146,7 +146,7 @@
     "id": "egypt-international-reserves",
     "title": "احتياطيات مصر الدولية",
     "hook": "احتياطيات مصر الدولية هي صمام الأمان أمام الأزمات الخارجية.",
-    "body": "صافي الاحتياطيات الدولية هو الأصول الأجنبية القابلة للتداول التي تحتفظ بها مصر خارج حدودها لتضمن وفاءها بالتزاماتها. ويدير البنك المركزي المصري هذه الاحتياطيات. وتتكون من أصول بالعملات الأجنبية، وودائع، وأوراق مالية، وذهب، وحقوق السحب الخاصة من صندوق النقد الدولي. وتحد من آثار الصدمات الخارجية وتدعم ثقة الأسواق. وتقوم إدارتها على الأمان ثم السيولة ثم تحسين العائد، ويعلن البنك رصيدها شهرياً.",
+    "body": "صافي الاحتياطيات الدولية هو الأصول الأجنبية القابلة للتداول التي تحتفظ بها مصر خارج حدودها لتضمن وفاءها بالتزاماتها. ويديرها البنك المركزي المصري. وتتكون من أصول بالعملات الأجنبية، وودائع، وأوراق مالية، وذهب، وحقوق السحب الخاصة من صندوق النقد الدولي. وتقوم إدارتها على الأمان ثم السيولة ثم تحسين العائد.",
     "source_name": "البنك المركزي المصري",
     "source_url": "https://www.cbe.org.eg/ar/markets/international-reserves",
     "data_note": "صفحة الاحتياطيات الدولية، آخر تحديث 5 أبريل 2023؛ الرصيد الحالي غير مذكور عمداً",
@@ -155,21 +155,21 @@
       "البنك_المركزي",
       "الاقتصاد_المصري"
     ],
-    "qa_status": "PASS - فحص الجودة 2026-12-04",
+    "qa_status": "PASS - فحص الجودة 2026-12-04 (النص المختصر بعد فحص الطول)",
     "card": "أمان ثم سيولة ثم عائد",
     "footage_queries": [
-      "container port aerial",
-      "cargo ship sea aerial",
-      "aerial city skyline",
+      "glass office building low angle",
+      "woman looking out office window",
       "office window skyline",
-      "businessman walking city",
-      "port cranes sunset",
-      "oil tanker ship sea",
-      "aerial highway traffic",
+      "aerial city skyline",
+      "man walking office corridor",
+      "city traffic aerial",
       "river city aerial",
       "sunrise over city aerial",
-      "man thinking at desk office",
-      "glass office building low angle"
+      "empty modern office interior",
+      "city bridge aerial",
+      "tall buildings looking up",
+      "clouds over city timelapse"
     ]
   }
 ]
