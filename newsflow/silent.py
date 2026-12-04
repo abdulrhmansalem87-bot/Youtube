@@ -61,7 +61,7 @@ LANES = {
     "lowest-price": {
         "number": 1,
         "name": "أقل سعر",
-        "palette": {"bg": (26, 10, 8), "accent": (232, 64, 32), "tag": (255, 196, 0)},
+        "palette": {"bg": (58, 14, 10), "accent": (244, 84, 32), "tag": (255, 200, 20)},
         "format": "old price struck out, new official price appears, one product, one number",
         "hook": "انخفض السعر",
         "footage": "A",
@@ -72,9 +72,9 @@ LANES = {
     "gift-10s": {
         "number": 2,
         "name": "هدية في عشر ثوان",
-        "palette": {"bg": (24, 10, 34), "accent": (214, 62, 165), "tag": (255, 170, 220)},
+        "palette": {"bg": (52, 12, 76), "accent": (222, 62, 176), "tag": (255, 180, 226)},
         "format": "on-screen countdown ten to zero, one gift pick under a stated budget",
-        "hook": "هدية مناسبة في عشر ثوان",
+        "hook": "هدية في عشر ثوان",
         "footage": "A+B",
         "disclaimer": "الاقتراح للإلهام وليس توصية شراء.",
         "max_seconds": DEFAULT_MAX_SECONDS,
@@ -83,7 +83,7 @@ LANES = {
     "quiet-home": {
         "number": 3,
         "name": "بيت هادئ",
-        "palette": {"bg": (6, 26, 30), "accent": (46, 196, 176), "tag": (255, 206, 140)},
+        "palette": {"bg": (8, 54, 62), "accent": (40, 206, 184), "tag": (255, 210, 150)},
         "format": "calm macro loop, one sentence per shot, calmest close-up first",
         "hook": "هدوء البيت",
         "footage": "B+A",
@@ -94,7 +94,7 @@ LANES = {
     "care-routine": {
         "number": 4,
         "name": "روتين العناية",
-        "palette": {"bg": (34, 12, 18), "accent": (255, 120, 140), "tag": (140, 220, 255)},
+        "palette": {"bg": (86, 20, 40), "accent": (255, 110, 132), "tag": (150, 226, 255)},
         "format": "numbered one two three steps, order only, no result claims",
         "hook": "ثلاث خطوات فقط",
         "footage": "A",
@@ -105,7 +105,7 @@ LANES = {
     "mens-style": {
         "number": 5,
         "name": "أناقة الرجل",
-        "palette": {"bg": (12, 12, 14), "accent": (198, 160, 90), "tag": (240, 240, 240)},
+        "palette": {"bg": (26, 24, 20), "accent": (214, 172, 92), "tag": (245, 245, 245)},
         "format": "one detail per Short, this-versus-that cards",
         "hook": "تفصيل يغيّر الإطلالة",
         "footage": "A+B",
@@ -116,7 +116,7 @@ LANES = {
     "outdoor": {
         "number": 6,
         "name": "خارج المنزل",
-        "palette": {"bg": (8, 20, 40), "accent": (92, 170, 255), "tag": (255, 170, 90)},
+        "palette": {"bg": (10, 44, 92), "accent": (74, 168, 255), "tag": (255, 176, 92)},
         "format": "one place or gear fact in one scene, one figure with its source",
         "hook": "",
         "footage": "B+A",
@@ -127,7 +127,7 @@ LANES = {
     "new-arrival": {
         "number": 7,
         "name": "وصل حديثا",
-        "palette": {"bg": (6, 18, 42), "accent": (40, 210, 220), "tag": (255, 255, 255)},
+        "palette": {"bg": (8, 34, 84), "accent": (36, 216, 226), "tag": (255, 255, 255)},
         "format": "three spec cards from the maker page, no verdict",
         "hook": "وصل حديثا",
         "footage": "A",
@@ -287,7 +287,8 @@ def star_points(cx: float, cy: float, outer: float, inner: float, rotation: floa
     return points
 
 
-def draw_star(image: Image.Image, cx: float, cy: float, outer: float, color=GOLD, rotation: float = 0.0) -> None:
+def draw_star(image: Image.Image, cx: float, cy: float, outer: float, color=GOLD, rotation: float = 0.0,
+              outline: bool = False, face: bool = False) -> None:
     """The five-point gold star that is the channel's brand character.
 
     Drawn on a tile around the star rather than on a full-size layer: a full-frame blur per frame
@@ -306,46 +307,104 @@ def draw_star(image: Image.Image, cx: float, cy: float, outer: float, color=GOLD
     glow = Image.new("RGBA", tile_size, (0, 0, 0, 0))
     ImageDraw.Draw(glow).polygon(points, fill=color + (150,))
     tile.alpha_composite(glow.filter(ImageFilter.GaussianBlur(outer * 0.30)))
-    ImageDraw.Draw(tile).polygon(points, fill=color + (255,))
+    star_draw = ImageDraw.Draw(tile)
+    if outline:
+        star_draw.polygon(points, fill=color + (255,), outline=(20, 14, 6, 255), width=max(3, int(outer * 0.06)))
+    else:
+        star_draw.polygon(points, fill=color + (255,))
+    if face:
+        eyes = ImageDraw.Draw(tile)
+        eye_r = max(2, int(outer * 0.10))
+        for side in (-1, 1):
+            ex = cx - left + side * outer * 0.22
+            ey = cy - top - outer * 0.08
+            eyes.ellipse((ex - eye_r, ey - eye_r * 1.3, ex + eye_r, ey + eye_r * 1.3), fill=(30, 20, 10, 255))
+            eyes.ellipse((ex - eye_r * 0.35, ey - eye_r * 0.9, ex + eye_r * 0.2, ey - eye_r * 0.2),
+                         fill=(255, 255, 255, 235))
+        mouth_r = max(2, int(outer * 0.09))
+        mx = cx - left
+        my = cy - top + outer * 0.24
+        eyes.ellipse((mx - mouth_r, my - mouth_r, mx + mouth_r, my + mouth_r), fill=(120, 40, 30, 255))
     image.alpha_composite(tile, (left, top))
 
 
+_GRADIENT_CACHE: dict = {}
+
+
+def _mix(a, b, t: float):
+    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+
+def _gradient_image(size: tuple[int, int], top, bottom, angle: float = 0.55) -> Image.Image:
+    """A two-stop diagonal gradient drawn small and scaled up: smooth, and cheap per frame."""
+    key = (size, top, bottom, round(angle, 3))
+    cached = _GRADIENT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    width, height = 36, 64
+    strip = Image.new("RGB", (width, height))
+    pixels = strip.load()
+    for y in range(height):
+        for x in range(width):
+            t = (x / (width - 1)) * angle + (y / (height - 1)) * (1 - angle)
+            pixels[x, y] = _mix(top, bottom, t)
+    image = strip.resize(size, Image.BICUBIC)
+    _GRADIENT_CACHE[key] = image
+    return image
+
+
+def _vignette(size: tuple[int, int]) -> Image.Image:
+    key = (size, "vignette")
+    cached = _GRADIENT_CACHE.get(key)
+    if cached is not None:
+        return cached
+    small = (max(8, size[0] // 6), max(8, size[1] // 6))
+    mask = Image.new("L", small, 0)
+    ImageDraw.Draw(mask).ellipse((-small[0] * 0.25, -small[1] * 0.15,
+                                  small[0] * 1.25, small[1] * 1.15), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(small[0] // 8)).resize(size, Image.BILINEAR)
+    dark = Image.new("RGBA", size, (0, 0, 0, 0))
+    dark.putalpha(mask.point(lambda v: int((255 - v) * 0.55)))
+    _GRADIENT_CACHE[key] = dark
+    return dark
+
+
 def background_frame(lane: str, index: int, seconds: float, size: tuple[int, int] = SIZE) -> Image.Image:
-    """One frame of the original animated background: gradient, drifting glow, breathing star."""
-    config = lane_config(lane)
-    palette = config["palette"]
-    width, height = size
+    """One frame of the original animated layer: saturated lane gradient, glow, streak, mascot."""
+    palette = lane_config(lane)["palette"]
+    accent = palette["accent"]
     phase = (index / max(1.0, seconds * FRAME_RATE)) * 2 * math.pi
-    base = palette["bg"]
-    lift = 0.18 + 0.10 * math.sin(phase)
-    # The vertical gradient is drawn on a narrow strip and scaled up: identical on screen, and
-    # it keeps a fifteen-second background at a few hundred draw calls instead of tens of thousands.
-    strip = Image.new("RGB", (8, 160), base)
-    strip_draw = ImageDraw.Draw(strip)
-    for row in range(160):
-        t = row / 159
-        shade = 1.0 - 0.55 * t
-        colour = tuple(min(255, int(channel * shade + 255 * lift * (1 - t))) for channel in base)
-        strip_draw.line([(0, row), (7, row)], fill=colour)
-    image = strip.resize(size, Image.BILINEAR).convert("RGBA")
+    width, height = size
+    image = _gradient_image(size, _mix(accent, WHITE, 0.22), _mix(accent, INK, 0.78)).convert("RGBA")
+
     small = (max(8, width // 4), max(8, height // 4))
     glow = Image.new("RGBA", small, (0, 0, 0, 0))
-    glow_radius = int(small[0] * (0.42 + 0.03 * math.sin(phase)))
+    radius = int(small[0] * (0.44 + 0.04 * math.sin(phase)))
     ImageDraw.Draw(glow).ellipse(
-        (small[0] // 2 - glow_radius, int(small[1] * 0.34) - glow_radius,
-         small[0] // 2 + glow_radius, int(small[1] * 0.34) + glow_radius),
-        fill=palette["accent"] + (60,),
+        (small[0] // 2 - radius, int(small[1] * 0.28) - radius,
+         small[0] // 2 + radius, int(small[1] * 0.28) + radius),
+        fill=_mix(accent, WHITE, 0.35) + (110,),
     )
-    glow = glow.filter(ImageFilter.GaussianBlur(20)).resize(size, Image.BILINEAR)
-    image = Image.alpha_composite(image, glow)
+    image.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18)).resize(size, Image.BILINEAR))
+
+    streak = Image.new("RGBA", size, (0, 0, 0, 0))
+    offset = int(width * (0.10 * math.sin(phase * 0.7)))
+    ImageDraw.Draw(streak).polygon(
+        [(width * 0.05 + offset, height), (width * 0.34 + offset, height),
+         (width * 0.62 + offset, 0), (width * 0.33 + offset, 0)],
+        fill=(255, 255, 255, 26),
+    )
+    image.alpha_composite(streak)
+    image.alpha_composite(_vignette(size))
+
     breathe = 1.0 + 0.06 * math.sin(phase * 2)
-    draw_star(image, width / 2, height * 0.30, 120 * breathe, GOLD, rotation=phase * 0.15)
-    for dot in range(14):
-        angle = phase * 0.5 + dot * 2 * math.pi / 14
-        radius = width * (0.30 + 0.12 * ((dot % 3) / 3))
+    draw_star(image, width / 2, height * 0.26, 152 * breathe, GOLD, rotation=phase * 0.12, outline=True, face=True)
+    for dot in range(16):
+        angle = phase * 0.4 + dot * 2 * math.pi / 16
+        radius = width * (0.30 + 0.14 * ((dot % 3) / 3))
         x = width / 2 + radius * math.cos(angle)
-        y = height * 0.62 + radius * 0.6 * math.sin(angle)
-        ImageDraw.Draw(image).ellipse((x - 4, y - 4, x + 4, y + 4), fill=palette["tag"] + (110,))
+        y = height * 0.58 + radius * 0.55 * math.sin(angle)
+        ImageDraw.Draw(image).ellipse((x - 5, y - 5, x + 5, y + 5), fill=palette["tag"] + (120,))
     return image.convert("RGB")
 
 
@@ -364,7 +423,7 @@ def background_frames(lane: str, seconds: float, work: Path) -> list[Path]:
 
 def _fit_font(draw: ImageDraw.ImageDraw, text: str, path: str, max_width: int, max_height: int,
               minimum: int) -> ImageFont.FreeTypeFont:
-    size = min(190, max(minimum, 150))
+    size = min(230, max(minimum, 170))
     while size >= minimum:
         font = ImageFont.truetype(path, size)
         box = draw.textbbox((0, 0), text, font=font, **_text_kwargs(text))
@@ -375,11 +434,16 @@ def _fit_font(draw: ImageDraw.ImageDraw, text: str, path: str, max_width: int, m
 
 
 def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE) -> dict:
-    """Draw one card inside the Shorts safe area and report the metrics the validator checks."""
+    """Draw one card inside the Shorts safe area and report the metrics the validator checks.
+
+    Cover-level treatment rather than plain type on a dark frame: a saturated panel in the lane
+    colour, big outlined white text, an accent underline and the gold star badge.
+    """
     from newsflow import rendering
 
     rendering._require_arabic_shaping()
     config = lane_config(lane)
+    palette = config["palette"]
     width, height = size
     kind = card.get("kind") or "card"
     text = str(card.get("text") or "").strip()
@@ -388,33 +452,70 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE) ->
     safe_width = SAFE["x1"] - SAFE["x0"]
 
     if kind == "card":
-        minimum, max_height, baseline = HOOK_PX, int((SAFE["y1"] - SAFE["y0"]) * 0.55), int(height * 0.56)
-        band_top = int(height * 0.42)
+        minimum, max_height, baseline = HOOK_PX, int((SAFE["y1"] - SAFE["y0"]) * 0.42), int(height * 0.60)
+        band_top = int(height * 0.40)
         for row in range(height - band_top):
-            alpha = int(205 * min(1.0, row / (height * 0.18)))
-            draw.line([(0, band_top + row), (width, band_top + row)], fill=config["palette"]["bg"] + (alpha,))
+            alpha = int(215 * min(1.0, row / (height * 0.22)))
+            draw.line([(0, band_top + row), (width, band_top + row)], fill=_mix(palette["bg"], INK, 0.45) + (alpha,))
     elif kind == "disclaimer":
         minimum, max_height, baseline = DISCLAIMER_PX, int(height * 0.10), int(height * 0.50)
-        draw.rectangle((0, 0, width, height), fill=config["palette"]["bg"] + (235,))
+        draw.rectangle((0, 0, width, height), fill=palette["bg"] + (240,))
     else:
         minimum, max_height, baseline = SOURCE_PX, int(height * 0.08), int(height * 0.50)
-        draw.rectangle((0, 0, width, height), fill=config["palette"]["bg"] + (235,))
+        draw.rectangle((0, 0, width, height), fill=palette["bg"] + (240,))
 
     font_path = rendering._font_path_for_text(text, bold=(kind == "card"))
-    font = _fit_font(draw, text, font_path, safe_width, max_height, minimum)
+    # The two-tone headline adds a gap between its words, so the fit keeps that much room.
+    fit_width = safe_width - (int(minimum * 0.25) if kind == "card" else 0)
+    font = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
     box = draw.textbbox((0, 0), text, font=font, **_text_kwargs(text))
     text_width = box[2] - box[0]
+    text_height = box[3] - box[1]
     x = SAFE["x0"] + (safe_width - text_width) // 2 - box[0]
     y = baseline - box[1]
-    fill = WHITE if kind != "source" else (232, 232, 232)
-    draw.text((x + 3, y + 3), text, font=font, fill=(0, 0, 0, 170), **_text_kwargs(text))
-    draw.text((x, y), text, font=font, fill=fill + (255,), **_text_kwargs(text))
 
-    mark_size = 64
-    mark_font = ImageFont.truetype(rendering._font_path(True), mark_size)
+    if kind == "card":
+        pad = 46
+        panel = (
+            max(SAFE["x0"] - 20, int(x + box[0] - pad)),
+            max(SAFE["y0"] - 20, int(y + box[1] - pad)),
+            min(SAFE["x1"] + 20, int(x + box[2] + pad)),
+            min(SAFE["y1"] + 20, int(y + box[3] + pad)),
+        )
+        draw.rounded_rectangle(panel, radius=52, fill=_mix(palette["accent"], INK, 0.72) + (215,),
+                               outline=palette["tag"] + (255,), width=9)
+        bar_width = int(text_width * 0.62)
+        bar_y = min(SAFE["y1"] - 12, panel[3] + 26)
+        draw.rounded_rectangle(
+            ((width - bar_width) // 2, bar_y, (width + bar_width) // 2, bar_y + 12),
+            radius=6, fill=palette["tag"] + (255,),
+        )
+
+    if kind == "card":
+        # Two-tone headline like the approved covers: the first word in the lane tag colour, the rest white,
+        # both with the same thick dark outline.
+        stroke = max(6, int(font.size * 0.11))
+        words = card_words(text)
+        head, tail = (words[0], " ".join(words[1:])) if len(words) > 1 else (text, "")
+        cursor = x
+        for part, colour in ((head, palette["tag"]), (tail, WHITE)):
+            if not part:
+                continue
+            draw.text((cursor, y), part, font=font, fill=colour + (255,), stroke_width=stroke,
+                      stroke_fill=(16, 10, 20, 240), **_text_kwargs(part))
+            part_box = draw.textbbox((0, 0), part, font=font, **_text_kwargs(part))
+            cursor += part_box[2] - part_box[0]
+            if tail:
+                cursor += int(font.size * 0.18)
+    else:
+        fill = WHITE if kind != "source" else (236, 236, 236)
+        draw.text((x, y), text, font=font, fill=fill + (255,), **_text_kwargs(text))
+
+    mark_font = ImageFont.truetype(rendering._font_path(True), 62)
     mark_box = draw.textbbox((0, 0), BRAND, font=mark_font, **_text_kwargs(BRAND))
     draw.text((SAFE["x1"] - (mark_box[2] - mark_box[0]) - mark_box[0], SAFE["y0"] - mark_box[1]),
-              BRAND, font=mark_font, fill=GOLD + (220,), **_text_kwargs(BRAND))
+              BRAND, font=mark_font, fill=GOLD + (235,), **_text_kwargs(BRAND))
+    draw_star(image, SAFE["x0"] + 54, SAFE["y0"] + 46, 46, GOLD, outline=True)
 
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path)
