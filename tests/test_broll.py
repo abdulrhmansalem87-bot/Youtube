@@ -207,5 +207,43 @@ class BrollPlanningTests(unittest.TestCase):
                         _download('https://cdn.example/bad.mp4', root / 'bad.mp4')
 
 
+class SelectionFaceGateTests(unittest.TestCase):
+    """Owner rule, 4 Dec: no close-up faces. The selection is screened on thumbnails before any render."""
+
+    def _image(self, size=(120, 120)):
+        from PIL import Image
+        return Image.new("RGB", size, (90, 90, 90))
+
+    def test_close_face_refuses_before_render(self):
+        from newsflow import broll
+        with patch.object(broll, "_load_thumb", return_value=self._image()), \
+                patch.object(broll, "face_fraction", return_value=0.4):
+            with self.assertRaises(RuntimeError):
+                broll.screen_card_selection([{"thumb": "t", "page": "p"}], "q", 0, [])
+
+    def test_wide_shot_passes_and_keeps_rows(self):
+        from newsflow import broll
+        rows = []
+        with patch.object(broll, "_load_thumb", return_value=self._image()), \
+                patch.object(broll, "face_fraction", return_value=0.03):
+            out = broll.screen_card_selection([{"thumb": "t", "page": "p"}], "q", 1, rows)
+        self.assertEqual(len(out), 1)
+        self.assertIs(out, rows)
+
+    def test_selection_sheet_is_written(self):
+        import tempfile
+        from pathlib import Path
+        from newsflow import broll
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "clips_selection.jpg"
+            written = broll.write_selection_sheet([(0, 0, "query", self._image())], path)
+            self.assertEqual(written, path)
+            self.assertTrue(path.is_file())
+            self.assertGreater(path.stat().st_size, 500)
+
+    def test_no_thumb_means_no_sheet(self):
+        from newsflow import broll
+        self.assertIsNone(broll.write_selection_sheet([], Path("/tmp/none.jpg")))
+
 if __name__ == "__main__":
     unittest.main()
