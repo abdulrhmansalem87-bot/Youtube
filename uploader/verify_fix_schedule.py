@@ -7,7 +7,7 @@ Then: description re-split into title / source / disclaimer / hashtags lines (te
 and privacyStatus=private plus publishAt. It never sets a video public directly.
 This is a size-and-duration check only. Frames are not viewed.
 """
-import json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = "https://www.googleapis.com/youtube/v3"
@@ -40,6 +40,19 @@ def iso_seconds(s):
     return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + float(m.group(3) or 0)
 
 
+def mp4_duration(path):
+    data = open(path, "rb").read()
+    i = data.find(b"mvhd")
+    if i < 0:
+        sys.exit("cannot read source duration (no mvhd box)")
+    ver = data[i + 4]
+    if ver == 1:
+        ts = int.from_bytes(data[i + 24:i + 28], "big"); dur = int.from_bytes(data[i + 28:i + 36], "big")
+    else:
+        ts = int.from_bytes(data[i + 16:i + 20], "big"); dur = int.from_bytes(data[i + 20:i + 24], "big")
+    return dur / ts
+
+
 def drive_source():
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaIoBaseDownload
@@ -54,7 +67,7 @@ def drive_source():
         done = False
         while not done:
             _, done = dl.next_chunk()
-    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).decode().strip()
+    out = mp4_duration(path)
     return int(meta["size"]), float(out), meta["name"]
 
 
