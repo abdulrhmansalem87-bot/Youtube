@@ -152,6 +152,17 @@ SECURITY_OR_CRIME_TERMS = (
 )
 
 
+# Owner policy (4 Dec): no news at all on the channel. A headline anchored to a specific day is an event
+# story, so it is refused before any finance test runs. Evergreen explainers and the daily price lane are
+# built elsewhere and do not pass through here.
+NEWS_EVENT_PATTERN = re.compile(
+    r"يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر"
+    r"|اليوم|أمس|غدا|غداً|الأسبوع الماضي|هذا الأسبوع|الشهر الماضي|هذا الشهر|عاجل|20\d\d"
+    r"|\b(?:january|february|march|april|may|june|july|august|september|october|november|december|breaking|today|yesterday)\b",
+    re.I,
+)
+
+
 def _has_term(text: str, terms: tuple[str, ...]) -> bool:
     value = (text or "").casefold()
     for term in terms:
@@ -224,6 +235,8 @@ def relevance(story: dict) -> tuple[bool, str]:
         return _bytewatch_relevance(story)
     title = str(story.get("title", "")).strip()
     relevance_title = _headline_for_relevance(title)
+    if NEWS_EVENT_PATTERN.search(relevance_title):
+        return False, "عنوان مرتبط بيوم محدد: القناة تنشر شروحاً دائمة لا أخباراً"
     summary = str(story.get("summary", "")).strip()
     category = str(story.get("category", "")).strip().casefold()
     title_finance_hit = _has_term(relevance_title, FINANCE_TITLE_TERMS)
