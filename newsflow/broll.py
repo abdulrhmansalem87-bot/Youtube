@@ -845,7 +845,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                 for shot_index, (idx, seconds) in enumerate(scene_plan)
                 if idx == card_index
             ]
-            clip_count = min(MAX_BROLL_CLIPS_PER_CARD, len(card_shots))
+            clip_count = min(30 if _evg_mix.evergreen_mode() else MAX_BROLL_CLIPS_PER_CARD, len(card_shots))
             candidates, clip_count = broaden_and_count(
                 query, candidates, used_video_ids, clip_count,
                 lambda q: _search_with_fallback(q, pexels_key, pixabay_key, portrait))
