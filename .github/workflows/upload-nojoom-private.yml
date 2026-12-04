@@ -22,6 +22,16 @@ on:
         required: true
         default: "assets/nojoom/nojoom_lane1_v5.mp4"
         type: string
+      parts_glob:
+        description: "Glob of the base64 part files that make up the video"
+        required: false
+        default: "assets/nojoom/v5.b64.part*"
+        type: string
+      expected_sha256:
+        description: "sha256 the decoded video must match before any upload"
+        required: false
+        default: "8bba86ff807dfc4b395688dea90e96a62453a71ed596d885393f09921af547c6"
+        type: string
       expected_channel_id:
         description: "The UC... id this upload must land on"
         required: true
@@ -50,6 +60,8 @@ jobs:
       DESCRIPTION: ${{ inputs.description }}
       CATEGORY_ID: ${{ inputs.category_id }}
       VIDEO_PATH: ${{ inputs.video_path }}
+      PARTS_GLOB: ${{ inputs.parts_glob }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
       YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -65,9 +77,9 @@ jobs:
       - name: Assemble the video from base64 parts
         run: |
           set -euo pipefail
-          cat assets/nojoom/v5.b64.part* > "$RUNNER_TEMP/v5.b64"
+          cat $PARTS_GLOB > "$RUNNER_TEMP/v5.b64"
           base64 -d "$RUNNER_TEMP/v5.b64" > "$VIDEO_PATH"
-          echo "8bba86ff807dfc4b395688dea90e96a62453a71ed596d885393f09921af547c6  $VIDEO_PATH" | sha256sum -c -
+          echo "$EXPECTED_SHA256  $VIDEO_PATH" | sha256sum -c -
           ls -l "$VIDEO_PATH"
       - name: Check the file is there
         run: |
