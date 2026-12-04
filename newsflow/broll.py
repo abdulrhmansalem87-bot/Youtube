@@ -182,6 +182,10 @@ GENERIC_FOOTAGE_BLOCK_TOKENS = {
 GENERIC_FOOTAGE_BLOCK_TOKENS |= {
     "corridor", "hallway", "elevator", "lift", "billboard", "projector", "projection",
     "led", "display", "laptop", "keyboard", "atm", "kiosk", "cashpoint",
+    # QA 4 Dec: the shots the frame checks kept catching - writing, boards, packaging and retail.
+    "paper", "pen", "pencil", "notebook", "whiteboard", "blackboard", "chalkboard",
+    "cardboard", "box", "boxes", "parcel", "package", "packaging", "label", "labels",
+    "shelf", "shelves", "supermarket", "grocery", "groceries", "aisle", "retail",
 }
 
 
