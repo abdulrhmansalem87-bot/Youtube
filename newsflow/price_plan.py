@@ -3,7 +3,7 @@ comes out: headline_ar, key_number_ar, attribution_source, hook, body and the st
 
 The Arabic text is fixed templates filled with the sourced numbers only (buy, sell, the previous saved value and
 the CBE values of other currencies). Nothing is estimated and nothing is advice. Fail closed: a page that is
-not today's (Cairo), a value outside its plausible range, buy above sell, or a jump of more than 10 percent
+older than three days, a value outside its plausible range, buy above sell, or a jump of more than 10 percent
 against the previous saved value raises PriceDataError and no story is built for that currency.
 Source page: the CBE exchange rates table (plain HTML, Arabic).
 """
@@ -31,6 +31,7 @@ ASSETS = {
 STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
 TARGET_SECONDS = 40.0  # the Short must land between 35 and 45 s
 MAX_JUMP = 0.10
+MAX_PAGE_LAG_DAYS = 3  # a page this old is stale: the lane publishes nothing rather than an old number
 MAX_SPREAD = 1.03
 _TATWEEL = "\u0640"
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
@@ -72,13 +73,25 @@ def parse_cbe_rates(html: str) -> dict:
     return {"date": page_date, "rates": rates}
 
 
+ARABIC_MONTHS = ("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+                 "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
+
+
+def _arabic_day(day: date) -> str:
+    """The page's own date, spoken plainly: '3 ديسمبر 2026'."""
+    return f"{day.day} {ARABIC_MONTHS[day.month - 1]} {day.year}"
+
+
 def cairo_today() -> date:
     return datetime.now(ZoneInfo("Africa/Cairo")).date()
 
 
 def check_rate(code: str, buy: float, sell: float, page_date: date, today: date, prior=None) -> None:
-    if page_date != today:
-        raise PriceDataError(f"{code}: the page is dated {page_date}, today is {today}")
+    lag = (today - page_date).days
+    if lag < 0:
+        raise PriceDataError(f"{code}: the page is dated {page_date}, after today {today}")
+    if lag > MAX_PAGE_LAG_DAYS:
+        raise PriceDataError(f"{code}: the page is dated {page_date}, {lag} days before today {today}")
     low, high = ASSETS[code][2]
     if not (low <= buy <= high and low <= sell <= high):
         raise PriceDataError(f"{code}: value outside {low}-{high}")
@@ -128,8 +141,10 @@ def build_price_story(code: str, rates: dict, page_date: date, today: date, prio
     check_rate(code, buy, sell, page_date, today, prior)
     spoken = ASSETS[code][1]
     number = f"{_fmt(sell)} جنيه"
-    headline = f"سعر {spoken} اليوم في البنك المركزي {number}"
-    hook = f"{number} هو سعر بيع {spoken} اليوم في البنك المركزي."
+    current = page_date == today
+    when = "اليوم" if current else _arabic_day(page_date)
+    headline = f"سعر {spoken} {when} في البنك المركزي {number}"
+    hook = f"{number} هو سعر بيع {spoken} {when} في البنك المركزي."
     lines = [f"سعر الشراء {_fmt(buy)} جنيه، وسعر البيع {_fmt(sell)} جنيه."]
     if prior:
         before = _fmt(float(prior["sell"]))
@@ -139,7 +154,10 @@ def build_price_story(code: str, rates: dict, page_date: date, today: date, prio
             lines.append(f"وهذا أعلى من آخر سعر بيع سجلناه، وكان {before} جنيه.")
         else:
             lines.append(f"وهذا أقل من آخر سعر بيع سجلناه، وكان {before} جنيه.")
-    lines.append("هذه هي الأسعار الرسمية المعلنة اليوم على موقع البنك المركزي.")
+    if current:
+        lines.append("هذه هي الأسعار الرسمية المعلنة اليوم على موقع البنك المركزي.")
+    else:
+        lines.append(f"هذه أسعار {when} المعلنة على موقع البنك المركزي، ولم يصدر تحديث أحدث حتى الآن.")
     others = [(ASSETS[c][1], rates[c][1]) for c in ("EUR", "SAR", "AED") if c in rates and c != code][:3]
     if others:
         parts = "، ".join(f"{name} {_fmt(value)} جنيه" for name, value in others)
@@ -147,7 +165,7 @@ def build_price_story(code: str, rates: dict, page_date: date, today: date, prio
     more = [(ASSETS[c][1], rates[c][0]) for c in ("EUR", "SAR", "AED", "KWD", "GBP") if c in rates and c != code][:3]
     if more:
         parts = "، ".join(f"{name} {_fmt(value)} جنيه" for name, value in more)
-        lines.append(f"وسعر الشراء الرسمي اليوم لـ {parts}.")
+    lines.append(f"وسعر الشراء الرسمي {when} للعملات التالية: {parts}.")
     lines.append("وقد تختلف أسعار البنوك وشركات الصرف قليلا عن السعر الرسمي.")
     lines.append("وتتغير الأسعار خلال اليوم، فراجع المصدر الأصلي في وصف الفيديو.")
     wps = STYLE_WPS.get(str(style).upper(), 2.0)
