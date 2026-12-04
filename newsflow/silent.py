@@ -750,16 +750,16 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE,
     fit_width = safe_width - (int(minimum * 0.25) if kind == "card" else 0)
     lines = [text]
     gap = max(8, int(minimum * 0.12))
-    if kind == "card":
-        # Big cover-style type wraps to two lines instead of shrinking below the 110 px floor.
-        probe = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
-        probe_box = draw.textbbox((0, 0), text, font=probe, **_text_kwargs(text))
-        if probe_box[2] - probe_box[0] > fit_width:
-            words = card_words(text)
-            if len(words) < 2:
-                raise RuntimeError(f"كلمة واحدة لا تدخل في العرض الآمن: {text}")
-            split = (len(words) + 1) // 2
-            lines = [" ".join(words[:split]), " ".join(words[split:])]
+    # Any kind wraps to two lines rather than shrinking below its px floor: a long lane disclaimer
+    # (lane 3) has to stay at 56 px and still fit the safe width.
+    probe = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
+    probe_box = draw.textbbox((0, 0), text, font=probe, **_text_kwargs(text))
+    if probe_box[2] - probe_box[0] > fit_width:
+        words = card_words(text)
+        if len(words) < 2:
+            raise RuntimeError(f"كلمة واحدة لا تدخل في العرض الآمن: {text}")
+        split = (len(words) + 1) // 2
+        lines = [" ".join(words[:split]), " ".join(words[split:])]
     if len(lines) == 1:
         font = _fit_font(draw, text, font_path, fit_width, max_height, minimum)
         box = draw.textbbox((0, 0), text, font=font, **_text_kwargs(text))
@@ -839,7 +839,18 @@ def card_png(card: dict, path: Path, lane: str, size: tuple[int, int] = SIZE,
             line_y += (line_box[3] - line_box[1]) + gap
     else:
         fill = WHITE if kind != "source" else (236, 236, 236)
-        draw.text((x, y), text, font=font, fill=fill + (255,), **_text_kwargs(text))
+        if len(lines) == 1:
+            draw.text((x, y), text, font=font, fill=fill + (255,), **_text_kwargs(text))
+        else:
+            # A wrapped disclaimer line is stacked and centred inside the measured block.
+            line_y = y
+            for line in lines:
+                line_box = draw.textbbox((0, 0), line, font=font, **_text_kwargs(line))
+                line_width = line_box[2] - line_box[0]
+                line_left = x + box[0] + (text_width - line_width) // 2
+                draw.text((line_left - line_box[0], line_y - line_box[1]), line, font=font,
+                          fill=fill + (255,), **_text_kwargs(line))
+                line_y += (line_box[3] - line_box[1]) + gap
 
     if not decorations:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -961,7 +972,7 @@ def make_silent_short(
                 content_offset += duration
 
         first_frame = work / "first.png"
-        _run([ffmpeg, "-y", "-ss", "0.9", "-i", str(segments[0]), "-frames:v", "1", str(first_frame)],
+        _run([ffmpeg, "-y", "-ss", "0", "-i", str(segments[0]), "-frames:v", "1", str(first_frame)],
              "فشل التقاط أول إطار")
         tail = work / "tail.mp4"
         _run([
