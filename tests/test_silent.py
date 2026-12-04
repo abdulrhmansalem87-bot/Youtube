@@ -90,9 +90,9 @@ class CardTextTests(unittest.TestCase):
                 silent.validate_card_text(claim, "lowest-price")
 
     def test_qualified_cheapest_on_the_page_is_allowed(self):
-        self.assertEqual(silent.validate_card_text("أرخص سعر في الصفحة", "lowest-price"),
-                         "أرخص سعر في الصفحة")
-        self.assertEqual(silent.LANES["lowest-price"]["hook"], "أرخص سعر في الصفحة")
+        self.assertEqual(silent.validate_card_text("السعر الرسمي اليوم", "lowest-price"),
+                         "السعر الرسمي اليوم")
+        self.assertEqual(silent.LANES["lowest-price"]["hook"], "السعر الرسمي اليوم")
 
     def test_source_line_needs_a_named_arabic_source(self):
         self.assertEqual(silent.source_line("هيئة الغذاء"), "المصدر: هيئة الغذاء")
@@ -238,7 +238,7 @@ class RenderTests(unittest.TestCase):
     def test_animation_only_lane_renders_a_closed_silent_loop(self):
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
-            cards = silent.build_cards("lowest-price", "انخفض السعر", "سعر رسمي واحد", "", "صفحة الصانع")
+            cards = silent.build_cards("lowest-price", "السعر الرسمي اليوم", "سعر رسمي واحد", "", "صفحة الصانع")
             output = work / "short.mp4"
             silent.make_silent_short(cards, output, "lowest-price")
             report = silent.validate_silent_short(output, "lowest-price")
