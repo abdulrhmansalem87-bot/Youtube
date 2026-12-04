@@ -19,6 +19,23 @@ OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capma
 STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
 MIN_SECONDS, MAX_SECONDS = 20.0, 60.0  # Shorts ceiling raised to 60s for sourced detail
 MAX_TITLE = 60
+# Owner policy (4 Dec): the channel explains things that stay true; it does not cover events. A title or
+# hook anchored to a day is news, so the topic is refused even when its source is official.
+NEWS_ANCHOR = re.compile(
+    r"يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر"
+    r"|اليوم|أمس|غدا|غداً|الأسبوع الماضي|هذا الأسبوع|الشهر الماضي|هذا الشهر|عاجل|20\d\d"
+    r"|\b(?:january|february|march|april|may|june|july|august|september|october|november|december|breaking|today|yesterday)\b",
+    re.I,
+)
+REQUIRED = ("id", "title", "hook", "body", "source_name", "source_url", "hashtags")
+
+
+class EvergreenError(ValueError):
+    """The topic cannot be used. The caller builds no story for it."""
+
+
+def evergreen_mode() -> bool:
+    return os.getenv("NEWSFLOW_MODE", "").strip().lower() == "evergreen"
 REQUIRED = ("id", "title", "hook", "body", "source_name", "source_url", "hashtags")
 
 
@@ -61,6 +78,8 @@ def validate(topic: dict) -> None:
         raise EvergreenError(f"{topic['id']}: title must have no question mark and no hashtag")
     if len(topic["title"]) > MAX_TITLE:
         raise EvergreenError(f"{topic['id']}: title longer than {MAX_TITLE}")
+    if NEWS_ANCHOR.search(f"{topic['title']} {topic['hook']}"):
+        raise EvergreenError(f"{topic['id']}: title or hook is anchored to a news event")
     if re.search(r"(google|news\.|feed|aggregat|جوجل)", f"{topic['source_name']} {topic['source_url']}", re.I):
         raise EvergreenError(f"{topic['id']}: aggregator named as source")
     if not all(isinstance(t, str) and t for t in topic["hashtags"]) or len(topic["hashtags"]) != 3:
