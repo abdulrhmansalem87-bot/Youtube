@@ -859,10 +859,31 @@ def parse_forced_clips(raw: str, portrait: bool) -> dict:
     return groups
 
 
-def forced_selection(ids: list[str], api_key: str, portrait: bool) -> list[dict]:
+def _forced_pixabay(clip_id: str, key: str) -> dict:
+    """Rebuild one Pixabay clip chosen by an earlier QA run, by its id. Fails closed when it is gone."""
+    from newsflow import pixabay
+    params = urllib.parse.urlencode({"key": key, "id": clip_id.split("-", 1)[1]})
+    hits = pixabay._request_json(f"{pixabay.PIXABAY_API}?{params}").get("hits") or []
+    if not hits:
+        raise RuntimeError(f"forced clip {clip_id} is no longer on Pixabay; render stopped.")
+    hit = hits[0]
+    videos = hit.get("videos") or {}
+    for size in pixabay.SIZE_ORDER:
+        item = videos.get(size) or {}
+        if item.get("url") and min(int(item.get("width") or 0), int(item.get("height") or 0)) >= pixabay.MIN_SHORT_SIDE:
+            return {"id": clip_id, "url": item["url"], "duration": float(hit.get("duration") or 0),
+                    "photographer": str(hit.get("user") or ""), "page": str(hit.get("pageURL") or ""),
+                    "provider": "Pixabay"}
+    raise RuntimeError(f"forced clip {clip_id} has no usable file; render stopped.")
+
+
+def forced_selection(ids: list[str], api_key: str, portrait: bool, pixabay_key: str = "") -> list[dict]:
     """Rebuild the exact clips an earlier QA run chose, by Pexels id. Fails closed on anything it cannot resolve."""
     selected = []
     for clip_id in ids:
+        if clip_id.startswith("pixabay-") and pixabay_key:
+            selected.append(_forced_pixabay(clip_id, pixabay_key))
+            continue
         if not clip_id.isdigit():
             raise RuntimeError(f"forced clip {clip_id} is not a Pexels id; render stopped.")
         video = _request_json(f"https://api.pexels.com/videos/videos/{clip_id}", api_key)
@@ -1083,7 +1104,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             if forced_groups:
                 if card_index not in forced_groups:
                     raise RuntimeError("scene plan changed since the QA run; render stopped instead of picking new clips.")
-                selected = forced_selection(forced_groups[card_index], api_key, portrait)
+                selected = forced_selection(forced_groups[card_index], api_key, portrait, pixabay_key)
                 clip_count = len(selected)
                 used_video_ids = set(used_video_ids) | {str(c.get("id")) for c in selected}
             else:
@@ -1136,9 +1157,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                     "source_page": chosen.get("page"),
                 })
 
-            clip_log.append(f"{card_index}:" + ",".join(
-                str(c.get("id")) if c.get("provider", "Pexels") == "Pexels" else f"{c.get('provider')}-{c.get('id')}"
-                for c in selected))
+            clip_log.append(f"{card_index}:" + ",".join(str(c.get("id")) for c in selected))
             # One shot per ~2.2 s. Distinct clips come first; when a card has more shots than
             # clips, later shots reuse a clip from a different moment, mirrored, with another motion.
             loop_durations = [seconds for _, seconds in card_shots]
