@@ -1192,4 +1192,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
         f"unique_sources={len(used_video_ids)} scene_max={MAX_SCENE_SECONDS}s "
         f"orientation={manifest['orientation']}"
     )
+    sheet_path = write_selection_sheet(selection_rows, output.with_name("clips_selection.jpg"))
+    if sheet_path:
+        print(f"[BROLL_SELECTION_SHEET] {sheet_path.name} clips={len(selection_rows)}")
     return output
