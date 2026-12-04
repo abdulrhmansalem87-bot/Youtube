@@ -251,6 +251,34 @@ def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
     return candidates[:40]
 
 
+def _probe_video(path: Path) -> bool:
+    """True only when the file is a real decodable video with a video stream and nonzero duration."""
+    if not path.is_file() or path.stat().st_size < 20_000:
+        return False
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        return True
+    try:
+        result = subprocess.run(
+            [ffprobe, "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=codec_type,duration",
+             "-of", "default=noprint_wrappers=1", str(path)],
+            capture_output=True, text=True, timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    if result.returncode != 0 or "codec_type=video" not in result.stdout:
+        return False
+    duration = 0.0
+    for line in result.stdout.splitlines():
+        if line.startswith("duration="):
+            try:
+                duration = float(line.split("=", 1)[1])
+            except ValueError:
+                duration = 0.0
+    return duration > 0.0
+
+
 def _download(url: str, destination: Path) -> None:
     """Download atomically, retry transient failures, and reuse a 30-day local asset cache."""
     cache_root = Path(os.getenv("NEWSFLOW_BROLL_CACHE_DIR", "output/broll-cache"))
@@ -260,7 +288,10 @@ def _download(url: str, destination: Path) -> None:
     def valid(path: Path) -> bool:
         if not path.is_file() or path.stat().st_size < 20_000:
             return False
-        return (time.time() - path.stat().st_mtime) < 30 * 24 * 60 * 60
+        if (time.time() - path.stat().st_mtime) >= 30 * 24 * 60 * 60:
+            return False
+        # A cached file can be truncated or not a video at all; never reuse one that ffprobe rejects.
+        return _probe_video(path)
 
     if valid(cache_path):
         shutil.copy2(cache_path, destination)
@@ -859,18 +890,40 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             )
 
             source_paths: list[Path] = []
+            spare_pool = [
+                c for c in candidates
+                if str(c.get("id") or c.get("url")) not in used_video_ids
+                and str(c.get("id") or c.get("url")) not in {str(s.get("id") or s.get("url")) for s in selected}
+            ]
             for clip_index, candidate in enumerate(selected):
                 source = work / f"source-{card_index}-{clip_index}.mp4"
-                _download(candidate["url"], source)
+                chosen = None
+                for attempt_candidate in [candidate] + spare_pool:
+                    try:
+                        _download(attempt_candidate["url"], source)
+                    except RuntimeError as exc:
+                        print(f"[BROLL_CLIP_SKIPPED] download failed ({type(exc).__name__}); trying the next candidate")
+                        continue
+                    if not _probe_video(source):
+                        print("[BROLL_CLIP_SKIPPED] downloaded clip is not a decodable video; trying the next candidate")
+                        continue
+                    chosen = attempt_candidate
+                    break
+                if chosen is None:
+                    raise RuntimeError(
+                        "لم نجد لقطة B-roll صالحة للقراءة لهذه القصة؛ أوقفنا الرندر بدل استخدام ملف تالف."
+                    )
+                if chosen is not candidate:
+                    selected[clip_index] = chosen
                 source_paths.append(source)
                 manifest["sources"].append({
                     "card_index": card_index,
                     "scene_index": clip_index + 1,
                     "query": query,
-                    "video_id": candidate.get("id"),
-                    "provider": candidate.get("provider", "Pexels"),
-                    "photographer": candidate.get("photographer"),
-                    "source_page": candidate.get("page"),
+                    "video_id": chosen.get("id"),
+                    "provider": chosen.get("provider", "Pexels"),
+                    "photographer": chosen.get("photographer"),
+                    "source_page": chosen.get("page"),
                 })
 
             # One shot per ~2.2 s. Distinct clips come first; when a card has more shots than
