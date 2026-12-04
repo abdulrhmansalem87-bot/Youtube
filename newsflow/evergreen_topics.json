@@ -98,11 +98,18 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04",
     "card": "لا بيانات بنكية عبر الاتصال",
     "footage_queries": [
-      "woman walking city street daylight",
-      "man sitting cafe thinking",
-      "city skyline at sunrise",
-      "people talking outdoors cafe",
-      "aerial city buildings daylight"
+      "woman talking on phone indoors",
+      "man answering phone call office",
+      "glass office building low angle",
+      "woman looking out office window",
+      "office window skyline",
+      "aerial city skyline",
+      "man thinking at desk office",
+      "woman reading at home sofa",
+      "city traffic aerial",
+      "river city aerial",
+      "handshake business meeting",
+      "sunrise over city aerial"
     ]
   },
   {
@@ -119,13 +126,20 @@
       "الاقتصاد_المصري"
     ],
     "qa_status": "PASS - فحص الجودة 2026-12-04 (بعد تصحيح سطر التصعيد)",
-    "card": "الرد خلال 15 يوم عمل",
+    "card": "الرد خلال 15 يوم عمل غالباً",
     "footage_queries": [
-      "two people talking at table",
-      "woman thinking near window",
-      "aerial city traffic daylight",
-      "people walking city street daylight",
-      "city skyline at sunrise"
+      "glass office building low angle",
+      "woman looking out office window",
+      "office window skyline",
+      "aerial city skyline",
+      "man walking office corridor",
+      "city traffic aerial",
+      "river city aerial",
+      "sunrise over city aerial",
+      "empty modern office interior",
+      "city bridge aerial",
+      "tall buildings looking up",
+      "clouds over city timelapse"
     ]
   },
   {
@@ -144,11 +158,18 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04",
     "card": "أمان ثم سيولة ثم عائد",
     "footage_queries": [
-      "aerial city skyline sunrise",
-      "river aerial sunrise",
-      "city skyline at night",
-      "aerial city buildings daylight",
-      "busy street crossing pedestrians"
+      "container port aerial",
+      "cargo ship sea aerial",
+      "aerial city skyline",
+      "office window skyline",
+      "businessman walking city",
+      "port cranes sunset",
+      "oil tanker ship sea",
+      "aerial highway traffic",
+      "river city aerial",
+      "sunrise over city aerial",
+      "man thinking at desk office",
+      "glass office building low angle"
     ]
   }
 ]
