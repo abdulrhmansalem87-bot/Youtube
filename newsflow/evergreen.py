@@ -75,6 +75,9 @@ def seconds_for(topic: dict, style: str) -> float:
 def build_story(topic: dict, style: str = "A") -> dict:
     validate(topic)
     secs = seconds_for(topic, style)
+    hook_secs = len(topic["hook"].split()) / STYLE_WPS.get(str(style).upper(), 2.0)
+    if hook_secs > 3.0:
+        print(f"[qa] {topic['id']}: hook runs {hook_secs:.1f}s, aim for 3s", flush=True)
     if not MIN_SECONDS <= secs <= MAX_SECONDS:
         raise EvergreenError(f"{topic['id']}: estimated {secs:.0f}s is outside {MIN_SECONDS:.0f}-{MAX_SECONDS:.0f}s")
     name, url = topic["source_name"], topic["source_url"]
