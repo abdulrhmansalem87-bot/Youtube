@@ -792,17 +792,95 @@ def face_fraction(image) -> float:
     return widest / float(grey.shape[1] or 1)
 
 
+PERSON_SLUG_WORDS = frozenset({
+    "man", "woman", "men", "women", "people", "person", "persons", "girl", "boy", "child", "children", "kid",
+    "kids", "baby", "couple", "family", "crowd", "group", "friends", "student", "students", "worker", "workers",
+    "walking", "running", "runner", "jogging", "pedestrian", "pedestrians", "tourist", "tourists", "hiker",
+    "swimmer", "dancer", "model", "portrait", "face", "faces", "smiling", "hand", "hands", "finger", "fingers",
+    "legs", "feet", "stairs", "staircase", "corridor", "street", "streets", "city", "urban", "town", "village",
+    "downtown", "road", "traffic", "market", "bazaar", "aerial", "skyline", "rooftop", "rooftops", "building",
+    "buildings", "architecture", "crosswalk", "sidewalk", "bridge",
+})
+
+
+def slug_has_person_word(candidate: dict) -> bool:
+    """The Pexels page slug names what is in the clip; any person or street word rules the clip out."""
+    slug = str(candidate.get("page") or "").rstrip("/").rsplit("/", 1)[-1].casefold()
+    return bool(set(re.split(r"[^a-z]+", slug)) & PERSON_SLUG_WORDS)
+
+
+def person_present(image) -> bool:
+    """Whole-body person detector (OpenCV HOG) on the thumbnail. False when OpenCV is unavailable."""
+    try:
+        import cv2
+        import numpy as np
+        hog = cv2.HOGDescriptor()
+        hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+        arr = np.array(image.convert("RGB"))[:, :, ::-1].copy()
+        _, weights = hog.detectMultiScale(arr, winStride=(8, 8), padding=(8, 8), scale=1.05)
+        return any(float(w) >= 0.8 for w in (weights.flatten() if hasattr(weights, "flatten") else weights))
+    except Exception:
+        return False
+
+
 def drop_faced_candidates(candidates: list[dict], scan: int = 40) -> list[dict]:
-    """Remove candidates whose thumbnail shows a close face, so the selection picks clean footage instead of stopping."""
+    """Remove candidates that show a person: a close face, a whole-body figure, or a person word in the clip slug."""
+    from newsflow import evergreen as _evg_people
+    strict = _evg_people.evergreen_mode()
     kept = []
     for position, candidate in enumerate(candidates):
+        if strict and slug_has_person_word(candidate):
+            print(f"[BROLL_PERSON_SKIPPED] slug {candidate.get('page') or candidate.get('id')}")
+            continue
         if position < scan:
             image = _load_thumb(str(candidate.get("thumb") or ""))
-            if image is not None and face_fraction(image) > FACE_MAX_FRACTION:
+            if image is not None and (face_fraction(image) > FACE_MAX_FRACTION or (strict and person_present(image))):
                 print(f"[BROLL_FACE_SKIPPED] {candidate.get('page') or candidate.get('id')}")
                 continue
         kept.append(candidate)
     return kept
+
+
+def parse_forced_clips(raw: str, portrait: bool) -> dict:
+    """NEWSFLOW_FORCED_CLIPS: 'P=0:id,id;1:id|L=0:id,id' -> {card_index: [ids]} for this orientation."""
+    wanted = "P" if portrait else "L"
+    groups = {}
+    for part in str(raw or "").split("|"):
+        part = part.strip()
+        if not part.startswith(wanted + "="):
+            continue
+        for chunk in part[2:].split(";"):
+            if ":" not in chunk:
+                continue
+            card, ids = chunk.split(":", 1)
+            ids = [i.strip() for i in ids.split(",") if i.strip()]
+            if card.strip().isdigit() and ids:
+                groups[int(card)] = ids
+    return groups
+
+
+def forced_selection(ids: list[str], api_key: str, portrait: bool) -> list[dict]:
+    """Rebuild the exact clips an earlier QA run chose, by Pexels id. Fails closed on anything it cannot resolve."""
+    selected = []
+    for clip_id in ids:
+        if not clip_id.isdigit():
+            raise RuntimeError(f"forced clip {clip_id} is not a Pexels id; render stopped.")
+        video = _request_json(f"https://api.pexels.com/videos/videos/{clip_id}", api_key)
+        files = [(int(f.get("width") or 0) * int(f.get("height") or 0), f.get("link")) for f in video.get("video_files", [])
+                 if f.get("link") and min(int(f.get("width") or 0), int(f.get("height") or 0)) >= 720
+                 and ((int(f.get("height") or 0) > int(f.get("width") or 0)) == bool(portrait))]
+        if not files:
+            raise RuntimeError(f"forced clip {clip_id} has no file in the needed orientation; render stopped.")
+        files.sort(reverse=True)
+        selected.append({
+            "id": video.get("id"),
+            "url": files[0][1],
+            "duration": float(video.get("duration") or 0),
+            "photographer": video.get("user", {}).get("name", ""),
+            "page": video.get("url", ""),
+            "thumb": video.get("image") or "",
+        })
+    return selected
 
 
 def screen_card_selection(selected: list[dict], query: str, card_index: int,
@@ -962,6 +1040,8 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
     }
     used_video_ids: set[str] = set()
     selection_rows: list = []
+    forced_groups = parse_forced_clips(os.getenv("NEWSFLOW_FORCED_CLIPS", ""), portrait)
+    clip_log: list[str] = []
     with tempfile.TemporaryDirectory(prefix="wealthradar-broll-") as temp_dir:
         work = Path(temp_dir)
         segments: list[Path] = []
@@ -1000,9 +1080,16 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
             candidates, clip_count = broaden_and_count(
                 query, candidates, used_video_ids, clip_count,
                 lambda q: _search_with_fallback(q, pexels_key, pixabay_key, portrait))
-            selected, used_video_ids = _select_distinct_candidates(
-                drop_faced_candidates(candidates), clip_count, used_video_ids
-            )
+            if forced_groups:
+                if card_index not in forced_groups:
+                    raise RuntimeError("scene plan changed since the QA run; render stopped instead of picking new clips.")
+                selected = forced_selection(forced_groups[card_index], api_key, portrait)
+                clip_count = len(selected)
+                used_video_ids = set(used_video_ids) | {str(c.get("id")) for c in selected}
+            else:
+                selected, used_video_ids = _select_distinct_candidates(
+                    drop_faced_candidates(candidates), clip_count, used_video_ids
+                )
             if len(selected) < clip_count:
                 # Hard rule (owner, 4 Dec): a shot never appears twice in one video. When there are
                 # fewer distinct clips than the timeline needs we stop instead of looping one shot.
@@ -1049,6 +1136,9 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                     "source_page": chosen.get("page"),
                 })
 
+            clip_log.append(f"{card_index}:" + ",".join(
+                str(c.get("id")) if c.get("provider", "Pexels") == "Pexels" else f"{c.get('provider')}-{c.get('id')}"
+                for c in selected))
             # One shot per ~2.2 s. Distinct clips come first; when a card has more shots than
             # clips, later shots reuse a clip from a different moment, mirrored, with another motion.
             loop_durations = [seconds for _, seconds in card_shots]
@@ -1206,6 +1296,9 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
         f"unique_sources={len(used_video_ids)} scene_max={MAX_SCENE_SECONDS}s "
         f"orientation={manifest['orientation']}"
     )
+    clips_text = ("P=" if portrait else "L=") + ";".join(clip_log)
+    print(f"[BROLL_CLIPS] {clips_text}")
+    output.with_name("clips_used.txt").write_text(clips_text, encoding="utf-8")
     sheet_path = write_selection_sheet(selection_rows, output.with_name("clips_selection.jpg"))
     if sheet_path:
         print(f"[BROLL_SELECTION_SHEET] {sheet_path.name} clips={len(selection_rows)}")
