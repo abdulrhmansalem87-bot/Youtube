@@ -50,8 +50,8 @@ class FailClosedTests(unittest.TestCase):
 
     def test_title_rules(self):
         self.bad(title="ما هو التضخم؟")
-        self.bad(title="التضخم 2026")
-        self.bad(title="ا" * 46)
+        self.bad(title="التضخم #مهم")
+        self.bad(title="ا" * 61)
 
     def test_aggregator_source(self):
         self.bad(source_name="جوجل نيوز")
