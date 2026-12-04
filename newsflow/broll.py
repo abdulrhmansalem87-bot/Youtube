@@ -783,13 +783,26 @@ def face_fraction(image) -> float:
         cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
         if cascade.empty():
             return 0.0
-        faces = cascade.detectMultiScale(grey, scaleFactor=1.15, minNeighbors=5, minSize=(24, 24))
+        faces = cascade.detectMultiScale(grey, scaleFactor=1.1, minNeighbors=8, minSize=(32, 32))
     except Exception:
         return 0.0
     if len(faces) == 0:
         return 0.0
     widest = max(int(face[2]) for face in faces)
     return widest / float(grey.shape[1] or 1)
+
+
+def drop_faced_candidates(candidates: list[dict], scan: int = 40) -> list[dict]:
+    """Remove candidates whose thumbnail shows a close face, so the selection picks clean footage instead of stopping."""
+    kept = []
+    for position, candidate in enumerate(candidates):
+        if position < scan:
+            image = _load_thumb(str(candidate.get("thumb") or ""))
+            if image is not None and face_fraction(image) > FACE_MAX_FRACTION:
+                print(f"[BROLL_FACE_SKIPPED] {candidate.get('page') or candidate.get('id')}")
+                continue
+        kept.append(candidate)
+    return kept
 
 
 def screen_card_selection(selected: list[dict], query: str, card_index: int,
@@ -988,7 +1001,7 @@ def render_broll_video(cards: list[dict], durations: list[float], audio: Path,
                 query, candidates, used_video_ids, clip_count,
                 lambda q: _search_with_fallback(q, pexels_key, pixabay_key, portrait))
             selected, used_video_ids = _select_distinct_candidates(
-                candidates, clip_count, used_video_ids
+                drop_faced_candidates(candidates), clip_count, used_video_ids
             )
             if len(selected) < clip_count:
                 # Hard rule (owner, 4 Dec): a shot never appears twice in one video. When there are
