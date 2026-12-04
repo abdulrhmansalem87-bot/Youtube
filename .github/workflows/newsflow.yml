@@ -48,13 +48,13 @@ on:
         type: string
         default: "48"
   schedule:
-    # Cairo winter (UTC+2): 3 PM, 7 PM, 10 PM
+    # Cairo winter (UTC+2): 3 PM and 10 PM, collect-only.
+    # The 7 PM Cairo routine publish lane is off (owner decision, Dec 4 2026): the channel is now
+    # نجوم (silent product/lifestyle), so no financial or news render uploads from a schedule.
     - cron: "0 13 * * *"
-    - cron: "0 17 * * *"
     - cron: "0 20 * * *"
-    # Cairo summer (UTC+3): 3 PM, 7 PM, 10 PM
+    # Cairo summer (UTC+3): 3 PM and 10 PM, collect-only.
     - cron: "0 12 * * *"
-    - cron: "0 16 * * *"
     - cron: "0 19 * * *"
 
 permissions:
