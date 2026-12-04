@@ -717,7 +717,7 @@ def build_short_youtube_metadata(story, script):
     """Short-specific title, two-line benefit summary, numbered source and four hashtags."""
     plan = story.get("plan") if isinstance(story.get("plan"), dict) else {}
     seed = plan.get("headline_ar") or clean_narration(story.get("title", ""))
-    seed = re.split(r"\s*\|\s*", str(seed))[0]
+    seed = str(seed)  # QA: keep the whole title, including any source tail after "|"
     title_seed = arabic_title_or_default(seed, P["default_short_title"]).rstrip(" .،؛:؟!")
     if len(title_seed) > 45:  # simple short title; whole phrase, never an ellipsis
         title_seed = fit_title(title_seed, "", 45)
