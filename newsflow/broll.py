@@ -747,6 +747,95 @@ def _select_distinct_candidates(candidates: list[dict], count: int,
     return selected, seen
 
 
+# Pre-render clip screen (owner rule, 4 Dec): no close-up faces, no one looking at the camera, no
+# identifiable person. Thumbnails are checked before any ffmpeg work, so a bad selection costs minutes
+# instead of a full render.
+FACE_MAX_FRACTION = 0.10
+SELECTION_SHEET_COLUMNS = 6
+SELECTION_SHEET_THUMB = 220
+
+
+def _load_thumb(url: str, width: int = 480):
+    """Small JPEG of the chosen clip, or None when the provider gave no thumbnail."""
+    if not url:
+        return None
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "newsflow/1.0"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            image = Image.open(response).convert("RGB")
+    except Exception:
+        return None
+    if image.width > width:
+        image = image.resize((width, max(1, round(image.height * width / image.width))))
+    return image
+
+
+def face_fraction(image) -> float:
+    """Widest detected face as a fraction of the frame width. 0.0 when OpenCV is unavailable."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return 0.0
+    try:
+        grey = np.array(image.convert("L"))
+        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        if cascade.empty():
+            return 0.0
+        faces = cascade.detectMultiScale(grey, scaleFactor=1.15, minNeighbors=5, minSize=(24, 24))
+    except Exception:
+        return 0.0
+    if len(faces) == 0:
+        return 0.0
+    widest = max(int(face[2]) for face in faces)
+    return widest / float(grey.shape[1] or 1)
+
+
+def screen_card_selection(selected: list[dict], query: str, card_index: int,
+                          rows: list | None = None) -> list:
+    """Refuse a card's clip selection when a close face is in shot, before the render starts."""
+    collected = rows if rows is not None else []
+    offenders = []
+    for index, candidate in enumerate(selected):
+        image = _load_thumb(str(candidate.get("thumb") or ""))
+        if image is None:
+            continue
+        collected.append((card_index, index, query, image))
+        fraction = face_fraction(image)
+        if fraction > FACE_MAX_FRACTION:
+            offenders.append((index, fraction, str(candidate.get("page") or "")))
+    if offenders:
+        for _, _, page in offenders:
+            print(f"[BROLL_FACE_REFUSED] {page}")
+        detail = ", ".join(f"لقطة {index + 1}" for index, _, _ in offenders)
+        raise RuntimeError(
+            f"اختيار اللقطات فيه وجوه قريبة ({detail})؛ أوقفنا الرندر قبل المونتاج."
+        )
+    return collected
+
+
+def write_selection_sheet(rows: list, path: Path):
+    """One contact sheet of every clip the render chose, so the selection is reviewed as one image."""
+    if not rows:
+        return None
+    columns = SELECTION_SHEET_COLUMNS
+    size = SELECTION_SHEET_THUMB
+    lines = math.ceil(len(rows) / columns)
+    sheet = Image.new("RGB", (columns * size, lines * size), (16, 16, 16))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default()
+    for position, (card_index, index, query, image) in enumerate(rows):
+        tile = image.copy()
+        tile.thumbnail((size, size))
+        left = (position % columns) * size
+        top = (position // columns) * size
+        sheet.paste(tile, (left, top))
+        draw.text((left + 4, top + 4), f"{card_index + 1}.{index + 1}", fill=(255, 40, 40), font=font)
+        draw.text((left + 4, top + size - 14), str(query)[:34], fill=(255, 255, 255), font=font)
+    sheet.save(path, quality=85)
+    return path
+
+
 def shot_motion_filter(style: str, width: int, height: int, seconds: float) -> str:
     """Gentle zoom or pan over one shot. The input must already be overscanned (MOTION_OVERSCAN x the frame).
     The text overlay is composited afterwards, so only the footage moves."""
