@@ -178,6 +178,13 @@ GENERIC_FOOTAGE_BLOCK_TOKENS = {
 }
 
 
+# QA: screens, keyboards, billboards and corridors are out of bounds for every story.
+GENERIC_FOOTAGE_BLOCK_TOKENS |= {
+    "corridor", "hallway", "elevator", "lift", "billboard", "projector", "projection",
+    "led", "display", "laptop", "keyboard", "atm", "kiosk", "cashpoint",
+}
+
+
 def _search_videos(query: str, api_key: str, portrait: bool) -> list[dict]:
     params = urllib.parse.urlencode({
         "query": query,
