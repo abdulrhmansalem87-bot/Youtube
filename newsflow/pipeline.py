@@ -746,7 +746,7 @@ def build_short_youtube_metadata(story, script):
         _tags = [str(t).lstrip("#") for t in plan["hashtags"]][:2]  # the metadata validator requires exactly four hashtags: #shorts, brand, 2 topic tags
         _desc = (
             f"{title}\n\n{summary}\n\nالمصدر الرسمي:\n1. {_publisher_label(story)}: {original_link(story)}{extra_source_lines(story)}\n\n"
-            f"{EVERGREEN_DISCLAIMER_AR}\n\n#shorts {P['hashtag']} " + " ".join(f"#{t}" for t in _tags)
+            f"{EVERGREEN_DISCLAIMER_AR}\nلقطات الفيديو: Pexels (Pexels License)\n\n#shorts {P['hashtag']} " + " ".join(f"#{t}" for t in _tags)
         )
         return title[:100], _desc[:5000], [b for b in P["base_tags_short"] if b != "أخبار اقتصادية"] + [t.replace("_", " ") for t in plan["hashtags"]]
     tag_a, tag_b = (topic_hashtags([story], 2) + list(DEFAULT_TOPIC_TAGS))[:2]
