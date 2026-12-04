@@ -1974,6 +1974,10 @@ def youtube_upload(
     youtube = build("youtube", "v3", credentials=creds)
     status = resolve_upload_privacy(privacy_override)
     target_channel_id = verify_target_channel(youtube)
+    blocker = recent_upload_blocker(youtube, title)
+    if blocker:
+        print(f"[UPLOAD_SKIP] {blocker} title={title[:60]} - the channel already has this video; nothing uploaded")
+        return
     from newsflow import format_log
     _fmt = format_log.meta_for(video_path, title, description)
     tags = format_log.with_tags(tags, _fmt)
