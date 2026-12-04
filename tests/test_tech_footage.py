@@ -12,7 +12,7 @@ class TechFootageTests(unittest.TestCase):
             self.assertEqual(broll._english_query(card), "dark server room data center")
 
     def test_maritime_and_money_clips_dropped_for_tech_query(self):
-        slugs = ("container-ship-at-port", "oil-rig-offshore", "euro-banknotes", "server-room-rack", "data-center-corridor")
+"data-center-aisle"
 
         def fake(url, key):
             return {"videos": [{"id": i, "duration": 30, "url": f"https://www.pexels.com/video/{s}-{i}/",
