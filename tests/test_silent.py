@@ -47,6 +47,13 @@ class LaneSpecTests(unittest.TestCase):
         for lane in ("lowest-price", "gift-10s", "quiet-home", "mens-style", "outdoor"):
             self.assertEqual(silent.LANES[lane]["max_seconds"], silent.DEFAULT_MAX_SECONDS)
 
+    def test_every_lane_hook_fits_four_words(self):
+        for lane in silent.LANE_ORDER:
+            hook = silent.LANES[lane]["hook"]
+            if hook:
+                self.assertLessEqual(len(silent.card_words(hook)), silent.MAX_WORDS, lane)
+        self.assertEqual(silent.LANES["gift-10s"]["hook"], "هدية في عشر ثوان")
+
     def test_animation_only_lanes_never_take_stock(self):
         for lane in ("lowest-price", "care-routine", "new-arrival"):
             self.assertEqual(silent.LANES[lane]["footage"], "A")
