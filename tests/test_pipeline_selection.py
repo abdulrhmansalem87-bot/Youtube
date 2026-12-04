@@ -71,8 +71,8 @@ class PipelineSelectionTests(unittest.TestCase):
                 "id": "gold-uae",
                 "link": "https://publisher.example/gold-uae",
                 "published": "2026-11-16",
-                "title": "سعر الذهب اليوم في الإمارات الأربعاء 11 نوفمبر 2026",
-                "summary": "تحديث أسعار الذهب في الإمارات خلال تعاملات اليوم.",
+                "title": "سعر الذهب في الإمارات يسجل 315 درهماً للجرام",
+                "summary": "تحديث أسعار الذهب في الإمارات مع توضيح حركة الأسعار.",
                 "source": "CNBC عربية - أسواق المال",
                 "category": "أسواق المال",
             },
@@ -113,8 +113,8 @@ class PipelineSelectionTests(unittest.TestCase):
                 "id": "gold-egypt",
                 "link": "https://publisher.example/gold-egypt",
                 "published": "2026-11-16",
-                "title": "سعر الذهب اليوم في مصر يسجل ارتفاعاً",
-                "summary": "تحديث يومي لأسعار الذهب في السوق المصرية خلال التعاملات مع توضيح حركة الأسعار.",
+                "title": "سعر الذهب في مصر يسجل ارتفاعاً",
+                "summary": "تحديث لأسعار الذهب في السوق المصرية مع توضيح حركة الأسعار.",
                 "source": "CNBC عربية",
                 "category": "أسواق المال",
             },
@@ -122,8 +122,8 @@ class PipelineSelectionTests(unittest.TestCase):
                 "id": "gold-uae",
                 "link": "https://publisher.example/gold-uae",
                 "published": "2026-11-16",
-                "title": "أسعار الذهب اليوم في الإمارات",
-                "summary": "تحديث يومي لأسعار الذهب في السوق الإماراتية خلال التعاملات مع توضيح حركة الأسعار.",
+                "title": "أسعار الذهب في الإمارات",
+                "summary": "تحديث لأسعار الذهب في السوق الإماراتية مع توضيح حركة الأسعار.",
                 "source": "CNBC عربية",
                 "category": "أسواق المال",
             },
@@ -131,8 +131,8 @@ class PipelineSelectionTests(unittest.TestCase):
                 "id": "gold-jordan",
                 "link": "https://publisher.example/gold-jordan",
                 "published": "2026-11-16",
-                "title": "أسعار الذهب اليوم في الأردن",
-                "summary": "تحديث يومي لأسعار الذهب في السوق الأردنية خلال التعاملات مع توضيح حركة الأسعار.",
+                "title": "أسعار الذهب في الأردن",
+                "summary": "تحديث لأسعار الذهب في السوق الأردنية مع توضيح حركة الأسعار.",
                 "source": "CNBC عربية",
                 "category": "أسواق المال",
             },
@@ -151,6 +151,23 @@ class PipelineSelectionTests(unittest.TestCase):
         self.assertEqual(rejected, [])
 
 
+class DatedHeadlineIsNewsTests(unittest.TestCase):
+    """Owner policy, 4 Dec: a headline anchored to a day is news, whatever its subject. Daily prices come
+    from the official price lane, not from news headlines."""
+
+    def test_dated_gold_headline_is_refused(self):
+        stories = [{
+            "id": "gold-uae",
+            "link": "https://publisher.example/gold-uae",
+            "published": "2026-11-16",
+            "title": "سعر الذهب اليوم في الإمارات الأربعاء 11 نوفمبر 2026",
+            "summary": "تحديث أسعار الذهب في الإمارات خلال تعاملات اليوم.",
+            "source": "CNBC عربية - أسواق المال",
+            "category": "أسواق المال",
+        }]
+        selected, rejected = select_stories(stories, 4)
+        self.assertEqual(selected, [])
+        self.assertEqual([item["id"] for item in rejected], ["gold-uae"])
 class AudioDurationTests(unittest.TestCase):
     def test_main_episode_stays_within_four_to_eight_minutes(self):
         for duration in (240, 300, 360, 480):
