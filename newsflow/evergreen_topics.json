@@ -98,12 +98,12 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04",
     "card": "لا بيانات بنكية عبر الاتصال",
     "footage_queries": [
-      "aerial city skyline sunrise",
-      "clouds sky timelapse",
-      "river aerial sunrise",
-      "desert dunes aerial",
-      "sea waves aerial daylight",
-      "aerial city buildings daylight"
+      "woman talking on phone indoors",
+      "hands holding smartphone close up",
+      "man answering phone call office",
+      "typing on keyboard close up",
+      "office window skyline",
+      "aerial city skyline"
     ]
   },
   {
@@ -120,14 +120,14 @@
       "الاقتصاد_المصري"
     ],
     "qa_status": "PASS - فحص الجودة 2026-12-04 (بعد تصحيح سطر التصعيد)",
-    "card": "الرد خلال 15 يوم عمل",
+    "card": "الرد خلال 15 يوم عمل غالباً",
     "footage_queries": [
-      "aerial city skyline sunrise",
-      "clouds sky timelapse",
-      "river aerial sunrise",
-      "desert dunes aerial",
-      "sea waves aerial daylight",
-      "aerial city buildings daylight"
+      "hands holding smartphone close up",
+      "typing on keyboard close up",
+      "office window skyline",
+      "woman working at desk laptop",
+      "man thinking at desk office",
+      "aerial city skyline"
     ]
   },
   {
@@ -146,12 +146,12 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04",
     "card": "أمان ثم سيولة ثم عائد",
     "footage_queries": [
-      "aerial city skyline sunrise",
-      "clouds sky timelapse",
-      "river aerial sunrise",
-      "desert dunes aerial",
-      "sea waves aerial daylight",
-      "aerial city buildings daylight"
+      "container port aerial",
+      "cargo ship sea aerial",
+      "aerial city skyline",
+      "office window skyline",
+      "businessman walking city",
+      "port cranes sunset"
     ]
   }
 ]
