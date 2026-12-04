@@ -329,5 +329,21 @@ class EditorialReviewTests(unittest.TestCase):
         self.assertEqual(report["accepted_count"], 0)
 
 
+class NewsEventBlockTests(unittest.TestCase):
+    """Owner policy, 4 Dec: no news. A headline anchored to a day never becomes a story."""
+
+    def test_dated_headline_is_refused(self):
+        from newsflow import editorial
+        ok, reason = editorial.relevance({"title": "البنك المركزي يعلن اليوم قراراً جديداً عن الفائدة",
+                                          "summary": "قرار يخص الفائدة والبنوك"})
+        self.assertFalse(ok)
+        self.assertIn("لا أخباراً", reason)
+
+    def test_year_in_headline_is_refused(self):
+        from newsflow import editorial
+        ok, _ = editorial.relevance({"title": "موازنة 2026 وأثرها على الأسعار",
+                                     "summary": "الموازنة والأسعار والبنوك"})
+        self.assertFalse(ok)
+
 if __name__ == "__main__":
     unittest.main()
