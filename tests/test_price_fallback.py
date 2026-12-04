@@ -46,7 +46,7 @@ class PriceFallbackTests(unittest.TestCase):
         stale = [{"id": "a"}]
         with mock.patch.dict(os.environ, {"NEWSFLOW_PRICE_PLAN": "1"}), tempfile.TemporaryDirectory() as d:
             from datetime import timedelta
-today=TODAY + timedelta(days=5)
+            out = pipeline.price_plan_fallback(stale, None, fetch=fetch, today=TODAY + timedelta(days=5),
                                                history_path=str(Path(d) / "h.json"))
         self.assertEqual(out, (stale, None))
 
