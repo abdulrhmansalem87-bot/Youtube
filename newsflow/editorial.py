@@ -72,6 +72,28 @@ PUBLISHER_BRANDING_SUFFIX = re.compile(
 
 def _headline_for_relevance(value: str) -> str:
     return PUBLISHER_BRANDING_SUFFIX.sub("", str(value or "")).strip()
+FOREIGN_POLITICS_TERMS = (
+    # Owner rule, 4 Dec 2026: no foreign politics or foreign energy stories. A foreign story is
+    # only usable when the Egyptian pocket angle is the subject, not the country.
+    "بريطانيا", "البريطاني", "بريطانية", "أمريكا", "الأمريكي", "الأمريكية", "الولايات المتحدة",
+    "واشنطن", "روسيا", "الروسي", "الروسية", "موسكو", "الكرملين", "ترامب", "ترمب", "بايدن",
+    "البيت الأبيض", "الديمقراطيين", "الجمهوريين", "أوروبا", "الأوروبي", "فرنسا", "ألمانيا",
+    "الصين", "الصيني", "الهند", "اليابان", "كندا", "أستراليا",
+    "britain", "british", "america", "american", "russia", "russian", "kremlin", "washington",
+    "trump", "biden", "democrats", "republicans", "europe", "european", "china", "chinese",
+)
+FOREIGN_POLITICS_OR_ENERGY_TERMS = (
+    "سياسة", "سياسي", "سياسية", "انتخابات", "الانتخابات", "حكومة", "رئيس", "الرئيس",
+    "برلمان", "الكونغرس", "وزير الخارجية", "عقوبات", "حرب", "نفط", "النفط", "غاز", "الغاز",
+    "طاقة", "الطاقة", "بترول", "أنابيب", "أوبك", "برميل",
+    "politics", "political", "election", "government", "president", "parliament", "sanctions",
+    "war", "oil", "gas", "energy", "opec", "pipeline",
+)
+EGYPT_POCKET_TERMS = (
+    "مصر", "المصري", "المصرية", "الجنيه", "البنك المركزي المصري", "الموازنة العامة",
+    "الدعم", "الجمارك المصرية", "البورصة المصرية", "الضرائب المصرية",
+    "egypt", "egyptian", "egp",
+)
 POLITICAL_TITLE_TERMS = (
     "هزيمة", "صراع سياسي", "صراع انتخابي", "انتخابات", "الانتخابات",
     "الكونغرس", "ترمب", "ترامب", "رئيس", "الرئيس", "سياسي", "سياسية",
