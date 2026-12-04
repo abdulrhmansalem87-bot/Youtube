@@ -1932,6 +1932,9 @@ def youtube_upload(
     video_path: Path, title: str, description: str, tags: list[str],
     privacy_override: str | None = None, credentials=None, publish_if_verified: bool = False
 ):
+    if os.getenv("NEWSFLOW_HOLD_UPLOAD", "0").strip() == "1":
+        print("[HOLD_UPLOAD] frame-check render: nothing uploaded, the video stays in the QA artifact.")
+        return
     if os.getenv("YOUTUBE_UPLOAD_ENABLED", "false").lower() != "true":
         print("[SAFE] رفع يوتيوب معطل. الفيديو محفوظ كـ Artifact.")
         return
