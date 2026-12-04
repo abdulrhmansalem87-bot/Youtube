@@ -67,6 +67,11 @@ on:
         required: false
         type: string
         default: "+8%"
+      clip_list:
+        description: "Clip ids from a QA run (clips_used.txt). The run then uses exactly that footage. Empty = normal selection."
+        required: false
+        type: string
+        default: ""
   schedule:
     # Cairo winter (UTC+2): 3 PM, 7 PM, 10 PM
     - cron: "0 13 * * *"
@@ -251,6 +256,7 @@ jobs:
           NEWSFLOW_MODE: ${{ github.event_name == 'workflow_dispatch' && 'evergreen' || '' }}
           NEWSFLOW_EVERGREEN_TOPIC: ${{ inputs.eg_topic || 'inflation' }}
           NEWSFLOW_HOLD_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.hold_upload && '1' || '0' }}
+          NEWSFLOW_FORCED_CLIPS: ${{ github.event_name == 'workflow_dispatch' && inputs.clip_list || '' }}
           NEWSFLOW_VOICE_PREP: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_SHORT_CLOSING: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_AUDIO_BED: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
@@ -372,6 +378,7 @@ jobs:
           done
           cp -r output/editorial_review.json "$Q/" 2>/dev/null || true
           find output -name 'clips_selection.jpg' | sort | while read -r f; do cp "$f" "$Q/selection_$(echo "$f" | tr '/' '_')"; done
+          find output -name 'clips_used.txt' | sort | while read -r f; do cp "$f" "$Q/$(echo "$f" | tr '/' '_')"; done
           find output -name 'script.txt' | sort | while read -r f; do cp "$f" "$Q/script_$(echo "$f" | tr '/' '_')"; done
           find output -name 'source_text.txt' | sort | while read -r f; do cp "$f" "$Q/$(echo "$f" | tr '/' '_')"; done
           echo "[QA_BUNDLE] built locally; uploaded as a short-lived artifact, not pushed to the public repo"
