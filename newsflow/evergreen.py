@@ -125,14 +125,60 @@ def evergreen_stories(style: str = "A", path: Path = TOPICS_FILE, wanted: str = 
     return [story]
 
 
+NEUTRAL_FOOTAGE_QUERIES = (
+    "river water surface ripples close up",
+    "leaves sunlight close up",
+    "clouds moving over hills timelapse",
+    "rain drops on window glass",
+    "empty road at sunrise",
+    "stone wall texture close up",
+    "wheat field swaying wind",
+    "ocean waves crashing shore",
+    "sunset sky gradient clouds",
+    "mountain fog valley wide",
+    "desert dunes wind ripples",
+    "glass building low angle sky",
+    "night sky stars timelapse",
+    "water drop on leaf macro",
+    "sunlight through forest trees",
+    "abstract light streaks night",
+    "marble texture surface close up",
+    "concrete architecture geometry",
+    "snow falling quiet street",
+    "lake reflection still water",
+)
+FOOTAGE_QUERY_BLOCK = re.compile(
+    r"person|people|men\b|man\b|woman|women|businessm|hands?\b|worker|pedestrian|passenger|commuter|"
+    r"walking|portrait|face|crowd|child|family|customer|clerk|teller|coffee|cup\b|desk|laptop|keyboard|"
+    r"computer|monitor|screen|paper|pen\b|notebook|whiteboard|shelf|shelves|supermarket|grocery|store|"
+    r"shop|retail|sign|label|packag|\bbox|parcel|cash|banknote|coin|card\b|atm|kiosk|billboard|"
+    r"corridor|elevator|lobby|stair|chair|product|office",
+    re.I,
+)
+
+
 def footage_queries(path: Path = TOPICS_FILE) -> list[str]:
-    """English footage searches of the chosen topic (first = main, rest = broadening). [] outside evergreen mode.
-    These come from the reviewed library, never from the card text, so the source line ("البنك المركزي") or a
-    caption word can not pull in loan, bank-sign or green-screen clips."""
+    """English footage searches of the chosen topic: never people, faces, text in shot, retail or screens.
+    Topic queries that name any of those are dropped here, then the reviewed neutral pool fills the list so a
+    20-60s explainer always has more distinct clips than shots."""
     if not evergreen_mode():
         return []
     try:
         topic = pick_topic(load_topics(path))
     except (EvergreenError, OSError, ValueError):
         return []
-    return [q for q in topic.get("footage_queries", []) if isinstance(q, str) and q.strip()]
+    picked = [q for q in topic.get("footage_queries", []) if isinstance(q, str) and q.strip()]
+    kept = [q for q in picked if not FOOTAGE_QUERY_BLOCK.search(q)]
+    out: list[str] = []
+    for q in kept + list(NEUTRAL_FOOTAGE_QUERIES):
+        if q not in out:
+            out.append(q)
+    trimmed: list[str] = []
+    aerial = 0
+    for q in out:
+        if re.search(r"aerial|from above", q, re.I):
+            aerial += 1
+            if aerial > 4:
+                continue
+        trimmed.append(q)
+    return trimmed
