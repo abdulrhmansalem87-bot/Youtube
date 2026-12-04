@@ -114,7 +114,9 @@ class FootageTests(unittest.TestCase):
         card = {"title": "المصدر: البنك المركزي المصري", "body": "محتوى تثقيفي وليس نصيحة مالية"}
         with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen", "NEWSFLOW_EVERGREEN_TOPIC": "inflation"}):
             self.assertNotIn("loan", broll._english_query(card))
-            self.assertIn("supermarket", broll._english_query(card))
+            q = broll._english_query(card)
+            self.assertFalse(ev.FOOTAGE_QUERY_BLOCK.search(q))
+            self.assertIn(q, ev.footage_queries())
 
     def test_same_shoot_counts_once_in_evergreen(self):
         from newsflow import broll
