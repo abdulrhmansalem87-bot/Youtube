@@ -184,7 +184,7 @@ class BrollPlanningTests(unittest.TestCase):
             root = Path(directory)
             target = root / 'clip.mp4'
             cache = root / 'cache'
-            with patch.dict('os.environ', {'NEWSFLOW_BROLL_CACHE_DIR': str(cache)}):
+            with patch.dict('os.environ', {'NEWSFLOW_BROLL_CACHE_DIR': str(cache)}), patch('newsflow.broll._probe_video', return_value=True):
                 with patch('newsflow.broll.urllib.request.urlopen', side_effect=[urllib.error.URLError('temporary'), Response(payload)]) as opened, patch('newsflow.broll.time.sleep'):
                     _download('https://cdn.example/clip.mp4', target)
                 self.assertEqual(opened.call_count, 2)
