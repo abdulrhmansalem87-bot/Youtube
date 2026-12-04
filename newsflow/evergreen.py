@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
-"fra.gov.eg", "ecsd.org.eg", "sama.gov.sa")
+OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg", "sama.gov.sa")
 STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
 MIN_SECONDS, MAX_SECONDS = 20.0, 60.0  # Shorts ceiling raised to 60s for sourced detail
 MAX_TITLE = 60
