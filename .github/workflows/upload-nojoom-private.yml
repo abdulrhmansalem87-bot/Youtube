@@ -75,5 +75,14 @@ jobs:
           test -f "$VIDEO_PATH" || { echo "::error::no file at $VIDEO_PATH"; exit 1; }
           ls -l "$VIDEO_PATH"
 
+      - name: Restore the description line breaks
+        run: |
+          set -euo pipefail
+          printf '%s' "$DESCRIPTION" | sed 's/ | /\n/g' > "$RUNNER_TEMP/desc.txt"
+          wc -l "$RUNNER_TEMP/desc.txt"
+
       - name: Upload as private
-        run: python uploader/upload_private.py
+        run: |
+          set -euo pipefail
+          export DESCRIPTION="$(cat "$RUNNER_TEMP/desc.txt")"
+          python uploader/upload_private.py
