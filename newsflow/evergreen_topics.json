@@ -15,11 +15,14 @@
     "qa_status": "content PASS (QA 10:08); trimmed per QA",
     "card": "ارتفاع عام في مستوى الأسعار",
     "footage_queries": [
-      "supermarket aisle grocery shelves",
-      "shopping cart grocery store",
-      "person shopping groceries supermarket",
-      "grocery store fruit vegetables shelves",
-      "supermarket checkout cashier"
+      "supermarket shelves with products",
+      "shopping cart in grocery aisle",
+      "hands holding paper shopping bag",
+      "vegetables on kitchen table",
+      "people crossing busy city street",
+      "bus interior passengers daytime",
+      "warehouse shelves with boxes",
+      "family cooking in kitchen"
     ]
   },
   {
@@ -44,12 +47,14 @@
     "qa_status": "content PASS (QA 3 Dec 2026)",
     "card": "عطاءات حكومية بآجال مختلفة",
     "footage_queries": [
-      "aerial city buildings daylight",
-      "people walking city street daylight",
-      "city skyline at sunrise",
-      "office desk laptop coffee",
-      "busy street crossing pedestrians",
-      "modern city traffic aerial"
+      "bank lobby interior with counter",
+      "person standing at bank teller window",
+      "marble columns government building",
+      "businessman in suit walking through lobby",
+      "calculator on desk close up",
+      "office desk drawer close up",
+      "city skyline daylight wide",
+      "subway station passengers"
     ]
   },
   {
@@ -74,12 +79,14 @@
     "qa_status": "content PASS (QA 3 Dec 2026)",
     "card": "من كل 100 جنيه عائد: 80 جنيهًا صافي",
     "footage_queries": [
-      "aerial city buildings daylight",
-      "people walking city street daylight",
-      "city skyline at sunrise",
-      "office desk laptop coffee",
-      "busy street crossing pedestrians",
-      "modern city traffic aerial"
+      "tax office building exterior",
+      "office interior window light",
+      "people walking in office hallway",
+      "street market stalls daytime",
+      "traffic lights city night",
+      "office meeting room empty chairs",
+      "elevator doors office building",
+      "rooftop city view daytime"
     ]
   },
   {
