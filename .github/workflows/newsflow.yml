@@ -57,6 +57,11 @@ on:
         required: false
         type: string
         default: "inflation"
+      hold_upload:
+        description: "Frame-check render: build the video and QA artifact but upload nothing to YouTube."
+        required: false
+        type: boolean
+        default: false
       tts_rate:
         description: "R&D price-plan test render: TTS rate (A +8%, B -6%, C -16%)"
         required: false
@@ -245,6 +250,7 @@ jobs:
           NEWSFLOW_TEST_DAY: "1"
           NEWSFLOW_MODE: ${{ github.event_name == 'workflow_dispatch' && 'evergreen' || '' }}
           NEWSFLOW_EVERGREEN_TOPIC: ${{ inputs.eg_topic || 'inflation' }}
+          NEWSFLOW_HOLD_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.hold_upload && '1' || '0' }}
           NEWSFLOW_VOICE_PREP: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_SHORT_CLOSING: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           NEWSFLOW_AUDIO_BED: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
