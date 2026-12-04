@@ -84,7 +84,7 @@
   },
   {
     "id": "bank-no-data-requests",
-    "title": "البنك لن يطلب بياناتك بالتليفون",
+    "title": "البنك لن يطلب بياناتك عبر الهاتف",
     "hook": "البنك المركزي لا يطلب بياناتك البنكية بأي وسيلة اتصال.",
     "body": "ويحذر المركزي من الرسائل والروابط والمكالمات التي ينتحل أصحابها صفة موظفي البنك المركزي أو أحد البنوك. ويشدد على سرية رقم البطاقة وتاريخ انتهائها والرقم السري ورمز التحقق والرقم القومي. ولن تطلب البنوك تحديث بياناتك إلا في مقرها أو عبر تطبيقاتها الآمنة مثل الإنترنت البنكي. وإذا وصلتك محاولة، أبلغ بنكك فوراً.",
     "source_name": "البنك المركزي المصري",
@@ -98,18 +98,18 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04 (النص المختصر بعد فحص الطول)",
     "card": "لا بيانات بنكية عبر الاتصال",
     "footage_queries": [
-      "glass office building low angle",
-      "woman looking out office window",
-      "office window skyline",
-      "aerial city skyline",
-      "man walking office corridor",
-      "city traffic aerial",
-      "river city aerial",
-      "sunrise over city aerial",
-      "empty modern office interior",
-      "city bridge aerial",
-      "tall buildings looking up",
-      "clouds over city timelapse"
+      "business people walking through modern lobby",
+      "office desk with lamp and chair",
+      "coffee cup on office desk close up",
+      "office chair beside window with blinds",
+      "person walking up office staircase",
+      "modern office reception area interior",
+      "glass partition wall in office interior",
+      "office interior with plants and daylight",
+      "downtown city aerial view daytime",
+      "highway traffic from above",
+      "river bank aerial view city",
+      "timelapse clouds above rooftops"
     ]
   },
   {
