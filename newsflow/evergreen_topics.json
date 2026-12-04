@@ -99,9 +99,9 @@
     "card": "لا بيانات بنكية عبر الاتصال",
     "footage_queries": [
       "woman talking on phone indoors",
-      "hands holding smartphone close up",
       "man answering phone call office",
-      "typing on keyboard close up",
+      "woman looking out office window",
+      "coffee cup on desk morning",
       "office window skyline",
       "aerial city skyline"
     ]
@@ -122,11 +122,11 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04 (بعد تصحيح سطر التصعيد)",
     "card": "الرد خلال 15 يوم عمل غالباً",
     "footage_queries": [
-      "hands holding smartphone close up",
-      "typing on keyboard close up",
-      "office window skyline",
-      "woman working at desk laptop",
+      "woman looking out office window",
+      "coffee cup on desk morning",
       "man thinking at desk office",
+      "woman working at desk laptop",
+      "office window skyline",
       "aerial city skyline"
     ]
   },
