@@ -1,0 +1,56 @@
+name: Drive folder check (list only)
+
+# Proves the workflow can read the shared video folder through Workload Identity
+# Federation (no stored key). Lists file names, types and sizes. Downloads nothing,
+# uploads nothing, writes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder_id:
+        description: "Drive folder id to list"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Authenticate to Google Cloud (WIF, repo-restricted)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/245764526787/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: drive-video-reader@youtube-uploader-bot-505619.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+
+      - name: List the folder
+        env:
+          FOLDER_ID: ${{ inputs.folder_id }}
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          token = os.environ["TOKEN"]
+          q = "'%s' in parents and trashed = false" % os.environ["FOLDER_ID"]
+          url = "https://www.googleapis.com/drive/v3/files?" + urllib.parse.urlencode({
+              "q": q, "pageSize": "200", "fields": "files(name,mimeType,size)",
+              "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"})
+          req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+          files = json.load(urllib.request.urlopen(req)).get("files", [])
+          print("files visible in folder: %d" % len(files))
+          for f in sorted(files, key=lambda x: x["name"]):
+              print("  %s | %s | %s bytes" % (f["name"], f["mimeType"], f.get("size")))
+          # Anything outside the folder must be invisible: count files without the parent filter.
+          url2 = "https://www.googleapis.com/drive/v3/files?" + urllib.parse.urlencode({
+              "pageSize": "1000", "fields": "files(id,name,mimeType,parents)"})
+          req2 = urllib.request.Request(url2, headers={"Authorization": "Bearer " + token})
+          allf = json.load(urllib.request.urlopen(req2)).get("files", [])
+          print("files visible to this identity anywhere: %d" % len(allf))
+          PY
