@@ -18,7 +18,7 @@ TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
 OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg")
 STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
 MIN_SECONDS, MAX_SECONDS = 20.0, 45.0
-MAX_TITLE = 45
+MAX_TITLE = 60
 REQUIRED = ("id", "title", "hook", "body", "source_name", "source_url", "hashtags")
 
 
@@ -57,8 +57,8 @@ def validate(topic: dict) -> None:
     spoken = " ".join(str(topic[k]) for k in ("title", "hook", "body", "source_name"))
     if re.search(r"[A-Za-z]", spoken):
         raise EvergreenError(f"{topic['id']}: Latin letters in spoken or shown text")
-    if "؟" in topic["title"] or "?" in topic["title"] or re.search(r"\d", topic["title"]):
-        raise EvergreenError(f"{topic['id']}: title must have no question mark and no number or date")
+    if "؟" in topic["title"] or "?" in topic["title"] or "#" in topic["title"]:
+        raise EvergreenError(f"{topic['id']}: title must have no question mark and no hashtag")
     if len(topic["title"]) > MAX_TITLE:
         raise EvergreenError(f"{topic['id']}: title longer than {MAX_TITLE}")
     if re.search(r"(google|news\.|feed|aggregat|جوجل)", f"{topic['source_name']} {topic['source_url']}", re.I):
