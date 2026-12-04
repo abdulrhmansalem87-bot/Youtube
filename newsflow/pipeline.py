@@ -1476,7 +1476,7 @@ def _named_outlet(src):
 
 def _according_to(name) -> str:
     name = str(name).strip()
-    return f"وفقاً لل{name[2:]}" if name.startswith("ال") and len(name) > 3 else f"وفقاً لـ {name}"
+else f"وفقاً ل{name}"
 
 
 def attribution_prefix(story):
