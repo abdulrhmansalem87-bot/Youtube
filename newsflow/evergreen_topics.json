@@ -98,10 +98,11 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04",
     "card": "لا بيانات بنكية عبر الاتصال",
     "footage_queries": [
-      "woman walking city street daylight",
-      "man sitting cafe thinking",
-      "city skyline at sunrise",
-      "people talking outdoors cafe",
+      "aerial city skyline sunrise",
+      "clouds sky timelapse",
+      "river aerial sunrise",
+      "desert dunes aerial",
+      "sea waves aerial daylight",
       "aerial city buildings daylight"
     ]
   },
@@ -121,11 +122,12 @@
     "qa_status": "PASS - فحص الجودة 2026-12-04 (بعد تصحيح سطر التصعيد)",
     "card": "الرد خلال 15 يوم عمل",
     "footage_queries": [
-      "two people talking at table",
-      "woman thinking near window",
-      "aerial city traffic daylight",
-      "people walking city street daylight",
-      "city skyline at sunrise"
+      "aerial city skyline sunrise",
+      "clouds sky timelapse",
+      "river aerial sunrise",
+      "desert dunes aerial",
+      "sea waves aerial daylight",
+      "aerial city buildings daylight"
     ]
   },
   {
@@ -145,10 +147,11 @@
     "card": "أمان ثم سيولة ثم عائد",
     "footage_queries": [
       "aerial city skyline sunrise",
+      "clouds sky timelapse",
       "river aerial sunrise",
-      "city skyline at night",
-      "aerial city buildings daylight",
-      "busy street crossing pedestrians"
+      "desert dunes aerial",
+      "sea waves aerial daylight",
+      "aerial city buildings daylight"
     ]
   }
 ]
