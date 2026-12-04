@@ -1933,6 +1933,31 @@ def maybe_publish_public(youtube, video_id: str, title: str, verified: bool) -> 
         return False
 
 
+def recent_upload_blocker(youtube, title: str) -> str:
+    """Refuse an upload when the channel already carries this title, whatever its privacy status.
+
+    Duplicates were eating daily upload slots: the same topic went up three to six times a day.
+    A failed lookup never blocks the upload; it only prints that the check was unavailable.
+    """
+    try:
+        chans = youtube.channels().list(part="contentDetails", mine=True).execute().get("items", [])
+        uploads = chans[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, token = [], None
+        for _ in range(2):  # 100 most recent uploads catches same-day duplicates
+            resp = youtube.playlistItems().list(part="contentDetails", playlistId=uploads,
+                                                maxResults=50, pageToken=token).execute()
+            ids += [i["contentDetails"]["videoId"] for i in resp.get("items", [])]
+            token = resp.get("nextPageToken")
+            if not token:
+                break
+        vids = youtube.videos().list(part="snippet", id=",".join(ids)).execute().get("items", []) if ids else []
+        if is_duplicate_title(title, [v["snippet"]["title"] for v in vids]):
+            return "duplicate_title"
+    except Exception as exc:  # noqa: BLE001
+        print(f"[DUP_CHECK_UNAVAILABLE] {type(exc).__name__}; the upload is not blocked by this check")
+    return ""
+
+
 def youtube_upload(
     video_path: Path, title: str, description: str, tags: list[str],
     privacy_override: str | None = None, credentials=None, publish_if_verified: bool = False
