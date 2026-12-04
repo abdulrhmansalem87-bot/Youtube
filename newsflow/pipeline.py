@@ -719,8 +719,8 @@ def build_short_youtube_metadata(story, script):
     seed = plan.get("headline_ar") or clean_narration(story.get("title", ""))
     seed = str(seed)  # QA: keep the whole title, including any source tail after "|"
     title_seed = arabic_title_or_default(seed, P["default_short_title"]).rstrip(" .،؛:؟!")
-    if len(title_seed) > 45:  # simple short title; whole phrase, never an ellipsis
-        title_seed = fit_title(title_seed, "", 45)
+    if len(title_seed) > 60:  # short title up to 60 chars; whole phrase, never an ellipsis
+        title_seed = fit_title(title_seed, "", 60)
     title = title_seed  # QA: no "| #Shorts" noise in the title; #shorts stays in the description footer
     if plan and os.getenv("NEWSFLOW_TITLE_PATTERNS", "0").strip() == "1":  # R&D format test, default off
         from newsflow import title_patterns
