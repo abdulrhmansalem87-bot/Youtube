@@ -46,7 +46,6 @@ class CheckTests(unittest.TestCase):
         self.assertIn("1 ديسمبر 2026", story["title"])
         self.assertNotIn("اليوم", story["title"])
         self.assertIn("1 ديسمبر 2026", story["plan"]["narration_ar"])
-            pp.build_price_story("USD", p["rates"], p["date"], TODAY)
 
     def test_out_of_range_buy_above_sell_and_jump_rejected(self):
         for kw in ({"usd": ("5.38", "5.39")}, {"usd": ("54.5", "53.9")}):
@@ -112,7 +111,7 @@ class OrchestrationTests(unittest.TestCase):
         def boom():
             raise OSError("down")
         self.assertEqual(pp.build_price_stories(today=TODAY, fetch=boom), [])
-pp.build_price_stories(today=TODAY, fetch=lambda: page(day="27/11/2026"))
+        self.assertEqual(pp.build_price_stories(today=TODAY, fetch=lambda: page(day="27/11/2026")), [])
 
 
 if __name__ == "__main__":
