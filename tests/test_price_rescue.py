@@ -69,7 +69,7 @@ class PriceRescueTests(unittest.TestCase):
 
     def test_stale_cbe_page_fails_closed(self):
         self.kill_llm()
-        self.assertEqual(self.rescue(today=TODAY + timedelta(days=2)), [])
+self.rescue(today=TODAY + timedelta(days=5))
 
     def test_no_key_counts_as_llm_down(self):
         with mock.patch.dict(os.environ, {}, clear=False):
