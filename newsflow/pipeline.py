@@ -429,7 +429,7 @@ def short_end_template_on():
     return os.getenv("NEWSFLOW_SHORT_END_TEMPLATE", "0").strip() == "1" and not IS_TECH
 
 
-EVERGREEN_DISCLAIMER_AR = "محتوى تثقيفي وليس نصيحة مالية"
+EVERGREEN_DISCLAIMER_AR = "محتوى تعليمي، وليس نصيحة استثمارية"
 
 
 def end_disclaimer_ar():
@@ -1474,15 +1474,20 @@ def _named_outlet(src):
     return isinstance(src, dict) and src.get("name") and not _DATA_FEED_CREDIT.search(str(src["name"]))
 
 
+def _according_to(name) -> str:
+    name = str(name).strip()
+    return f"وفقاً لل{name[2:]}" if name.startswith("ال") and len(name) > 3 else f"وفقاً لـ {name}"
+
+
 def attribution_prefix(story):
     src = story.get("attribution_source") if story.get("fact_check_status") in ("supported_single_source", "supported_live_data") else None
     if _named_outlet(src):
         from newsflow.scriptwriter import PUBLISHER_ALIASES
-        return f"وفقاً لـ {PUBLISHER_ALIASES.get(str(src['name']).strip(), src['name'])}، "
+        return f"{_according_to(PUBLISHER_ALIASES.get(str(src['name']).strip(), src['name']))}، "
     if isinstance(story.get("plan"), dict) and story["plan"].get("thin"):
         return ""  # the thin narration already names the publisher
     from newsflow.scriptwriter import publisher_name
-    return f"وفقاً لـ {publisher_name(story)}، " if story.get("source") else ""
+    return f"{_according_to(publisher_name(story))}، " if story.get("source") else ""
 
 
 def attribution_note(story):
