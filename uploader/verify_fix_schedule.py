@@ -133,7 +133,9 @@ def main():
     call(API + "/videos?part=snippet", token, method="PUT", body={"id": vid, "snippet": snippet})
     status = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids") if k in st}
     status.update({"privacyStatus": "private", "publishAt": publish_at})
-    call(API + "/videos?part=status", token, method="PUT", body={"id": vid, "status": status})
+    print("sending status:", json.dumps(status))
+    resp = call(API + "/videos?part=status", token, method="PUT", body={"id": vid, "status": status})
+    print("response status:", json.dumps(resp.get("status")))
     a = call(API + "/videos?part=snippet,status&id=" + urllib.parse.quote(vid), token)["items"][0]
     print("read back: privacy=%s publishAt=%s title=%s" % (a["status"]["privacyStatus"], a["status"].get("publishAt"), a["snippet"]["title"]))
     print("read back description:\n" + a["snippet"]["description"])
