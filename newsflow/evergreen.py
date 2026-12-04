@@ -3,12 +3,14 @@ Short and long renderers already read come out. No LLM call and no news discover
 human-reviewed script of the topic, written only from one official page.
 
 Fail closed: a topic with a non-official source host, Latin letters in anything spoken or shown, a missing field, or a
-script outside the length window raises EvergreenError and no story is built.
+script that no render path can fit raises EvergreenError and no story is built. A topic whose estimated spoken length
+falls outside the pipeline's 35-45 s render gate still builds, and prints an [EVERGREEN_LENGTH_RISK] line with the trim.
 Mode switch: NEWSFLOW_MODE=evergreen. Topic: NEWSFLOW_EVERGREEN_TOPIC=<id> (default: the first topic in the file).
 """
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -16,8 +18,16 @@ from urllib.parse import urlparse
 
 TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
 OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg")
-STYLE_WPS = {"A": 2.3, "B": 2.0, "C": 1.8}
-MIN_SECONDS, MAX_SECONDS = 20.0, 45.0
+# The Short the pipeline renders speaks the hook, the attribution, the body and the closing or CTA line,
+# so the length check has to count all of them. The rates are measured effective words per second over the
+# whole spoken Short on the production Edge voices at the pipeline rate (+8%, 0.4 s between sentences):
+# Shakir 1.87-2.19 and Salma 1.56-1.75 across the shipped topics (Dec 2026). The midpoints below predict
+# the rendered audio to within about 4 seconds; the render gate measures the real thing.
+SPOKEN_WPS = {"shakir": 2.0, "salma": 1.7}
+MIN_SECONDS, MAX_SECONDS = 35.0, 45.0  # the pipeline's render gate for the Short audio
+SANITY_MIN_SECONDS, SANITY_MAX_SECONDS = 20.0, 60.0  # no render path accepts a Short outside this
+ATTRIBUTION_WORDS_FALLBACK = 5
+TAIL_WORDS_FALLBACK = 12
 MAX_TITLE = 45
 REQUIRED = ("id", "title", "hook", "body", "source_name", "source_url", "hashtags")
 
@@ -67,16 +77,55 @@ def validate(topic: dict) -> None:
         raise EvergreenError(f"{topic['id']}: exactly 3 topic hashtags needed")
 
 
-def seconds_for(topic: dict, style: str) -> float:
-    words = len(f"{topic['hook']} {topic['body']}".split())
-    return words / STYLE_WPS.get(str(style).upper(), 2.0)
+def _tail_words() -> int:
+    """Words the pipeline speaks after the body: the closing line or the CTA."""
+    try:
+        from newsflow import pipeline
+        text = pipeline.short_closing_line() if pipeline.short_closing_on() else pipeline.P["short_cta"]
+        return max(0, len(str(text).split()))
+    except Exception:  # noqa: BLE001 - the estimate must still work without the pipeline
+        return TAIL_WORDS_FALLBACK
+
+
+def _attribution_words(topic: dict) -> int:
+    """Words the pipeline speaks between the hook and the body to name the source."""
+    try:
+        from newsflow import pipeline
+        story = {"source": topic.get("source_name", ""), "fact_check_status": "supported_single_source",
+                 "attribution_source": {"name": topic.get("source_name", ""), "url": topic.get("source_url", "")},
+                 "plan": {}}
+        return len(pipeline.attribution_prefix(story).split())
+    except Exception:  # noqa: BLE001
+        return ATTRIBUTION_WORDS_FALLBACK
+
+
+def spoken_words(topic: dict) -> int:
+    """Every word the rendered Short speaks: hook, attribution, body and the closing or CTA line."""
+    return len(f"{topic['hook']} {topic['body']}".split()) + _attribution_words(topic) + _tail_words()
+
+
+def spoken_seconds(topic: dict, voice: str = "shakir") -> float:
+    """Real spoken seconds of the Short the pipeline will render, at the measured rate of that voice."""
+    rate = SPOKEN_WPS.get(str(voice).lower(), SPOKEN_WPS["shakir"])
+    return spoken_words(topic) / rate
+
+
+def seconds_for(topic: dict, style: str = "A") -> float:
+    """Estimated seconds of the rendered Short on the primary voice. Style does not change the spoken text."""
+    return spoken_seconds(topic, "shakir")
 
 
 def build_story(topic: dict, style: str = "A") -> dict:
     validate(topic)
-    secs = seconds_for(topic, style)
-    if not MIN_SECONDS <= secs <= MAX_SECONDS:
-        raise EvergreenError(f"{topic['id']}: estimated {secs:.0f}s is outside {MIN_SECONDS:.0f}-{MAX_SECONDS:.0f}s")
+    secs = spoken_seconds(topic, "shakir")
+    if not SANITY_MIN_SECONDS <= secs <= SANITY_MAX_SECONDS:
+        raise EvergreenError(f"{topic['id']}: estimated {secs:.0f}s is outside {SANITY_MIN_SECONDS:.0f}-{SANITY_MAX_SECONDS:.0f}s")
+    for voice in ("shakir", "salma"):
+        est = spoken_seconds(topic, voice)
+        if not MIN_SECONDS <= est <= MAX_SECONDS:
+            over = max(0, math.ceil(spoken_words(topic) - MAX_SECONDS * SPOKEN_WPS[voice]))
+            print(f"[EVERGREEN_LENGTH_RISK] {topic['id']}: {est:.0f}s on the {voice} voice is outside the "
+                  f"{MIN_SECONDS:.0f}-{MAX_SECONDS:.0f}s render gate" + (f"; trim about {over} words" if over else ""))
     name, url = topic["source_name"], topic["source_url"]
     plan = {
         "headline_ar": topic["title"],
