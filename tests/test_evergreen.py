@@ -83,7 +83,7 @@ class SelectionTests(unittest.TestCase):
     def test_mode_flag_and_disclaimer(self):
         with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": "evergreen"}):
             self.assertTrue(ev.evergreen_mode())
-            self.assertEqual(pipeline.end_disclaimer_ar(), "محتوى تثقيفي وليس نصيحة مالية")
+            self.assertEqual(pipeline.end_disclaimer_ar(), "محتوى تعليمي، وليس نصيحة استثمارية")
         with mock.patch.dict(os.environ, {"NEWSFLOW_MODE": ""}):
             self.assertFalse(ev.evergreen_mode())
             self.assertEqual(pipeline.end_disclaimer_ar(), pipeline.SHORT_END_DISCLAIMER_AR)
@@ -157,7 +157,7 @@ class ExtraSourceTests(unittest.TestCase):
             title, desc, tags = pipeline.build_short_youtube_metadata(story, "")
             pipeline.validate_youtube_metadata(title, desc, short=True)
             self.assertTrue(desc.startswith(title))
-            self.assertIn("محتوى تثقيفي وليس نصيحة مالية", desc)
+            self.assertIn("محتوى تعليمي، وليس نصيحة استثمارية", desc)
             self.assertNotIn("أخبار اقتصادية", tags)
 
 
