@@ -21,8 +21,8 @@ from datetime import datetime, timedelta, timezone
 API = "https://www.googleapis.com/youtube/v3"
 CHANNELS = {
     "nojoom": ("UCVblnk8Gg2eWhB5-6KN-RZw", "NOJOOM"),
-    "bytewatch": ("UC1mu2hpYay3zg8BrhcfPnOQ", "BW"),
-    "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CASHCOMPASS"),
+
+    "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CASHCOMPASS"),    "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CASHCOMPASS"),
 }
 
 UNPLANNED_WINDOW_DAYS = 7
