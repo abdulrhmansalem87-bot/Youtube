@@ -1,6 +1,6 @@
-"""Audit the audience setting on every video of the wired channels, and fix made-for-kids
-except on Scribble Pals. DRY_RUN=true only reports. Privacy, publishAt and the other status
-fields are preserved and read back after every change."""
+"""Inventory every video on the seven lane channels, read the audience setting and the comment
+state, and clear made-for-kids except on Scribble Pals. Privacy and publishAt are preserved and
+read back. DRY_RUN=true only reports."""
 import json, os, urllib.parse, urllib.request
 
 API = "https://www.googleapis.com/youtube/v3/"
@@ -12,22 +12,14 @@ CHANNELS = [
     ("GARAGESENSE", "UCF25Ed2ke-I5MjZxmAArPiA"),
     ("WHYWORKS", "UCbv6yKBTDLA10tZucUWXXMA"),
     ("SCRIBBLEPALS", "UCU5Zws0aPi-WxxVCQKLVYHw"),
-    ("BW", "UC1mu2hpYay3zg8BrhcfPnOQ"),
 ]
 SKIP_FIX = {"SCRIBBLEPALS"}
-DRY = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
-
-
-def creds(key):
-    if key == "BW":
-        return (os.environ["BW_YOUTUBE_CLIENT_ID"], os.environ["BW_YOUTUBE_CLIENT_SECRET"],
-                os.environ["BW_YOUTUBE_REFRESH_TOKEN"])
-    return (os.environ["CRED_%s_ID" % key], os.environ["CRED_%s_SECRET" % key],
-            os.environ["CRED_%s_REFRESH" % key])
+DRY = os.environ.get("DRY_RUN", "true").strip().lower() == "true"
 
 
 def token(key):
-    i, s, r = creds(key)
+    i, s, r = (os.environ["CRED_%s_ID" % key], os.environ["CRED_%s_SECRET" % key],
+               os.environ["CRED_%s_REFRESH" % key])
     form = urllib.parse.urlencode({"client_id": i, "client_secret": s, "refresh_token": r,
                                    "grant_type": "refresh_token"}).encode()
     return json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form)))["access_token"]
@@ -46,17 +38,27 @@ def call(url, tok, method="GET", body=None):
         return {"__error": "HTTP %s: %s" % (e.code, e.read().decode()[:300])}
 
 
+def comments_state(tok, vid):
+    r = call(API + "commentThreads?" + urllib.parse.urlencode({"part": "id", "videoId": vid, "maxResults": 1}), tok)
+    if "__error" in r:
+        e = r["__error"]
+        if "commentsDisabled" in e or "403" in e:
+            return "closed"
+        return "unknown"
+    return "open"
+
+
+vids_total = 0
 fixed = 0
-seen = 0
 for key, expected in CHANNELS:
     try:
         tok = token(key)
     except Exception as e:
-        print("ERR token %s %s" % (key, e))
+        print("ERR token %s %s" % (key, str(e)[:120]))
         continue
     ch = call(API + "channels?part=id,snippet,contentDetails&mine=true", tok)
     if "__error" in ch or not ch.get("items"):
-        print("ERR channel %s %s" % (key, ch.get("__error")))
+        print("ERR channel %s %s" % (key, str(ch.get("__error"))[:150]))
         continue
     c = ch["items"][0]
     if c["id"] != expected:
@@ -75,18 +77,19 @@ for key, expected in CHANNELS:
         if not page:
             break
     for i in range(0, len(ids), 50):
-        r = call(API + "videos?" + urllib.parse.urlencode({"part": "snippet,status", "id": ",".join(ids[i:i + 50])}), tok)
+        r = call(API + "videos?" + urllib.parse.urlencode({"part": "snippet,status,statistics", "id": ",".join(ids[i:i + 50])}), tok)
         for v in r.get("items", []):
-            seen += 1
+            vids_total += 1
             st, sn = v["status"], v["snippet"]
-            mfk = st.get("madeForKids")
-            decl = st.get("selfDeclaredMadeForKids")
-            print("AUDIT %s %s mfk=%s decl=%s privacy=%s publishAt=%s title=%s" % (
-                key, v["id"], mfk, decl, st.get("privacyStatus"), st.get("publishAt"), sn["title"]))
+            mfk, decl = st.get("madeForKids"), st.get("selfDeclaredMadeForKids")
+            cs = comments_state(tok, v["id"])
+            print("INV %s %s privacy=%s publishAt=%s published=%s mfk=%s decl=%s comments=%s views=%s title=%s" % (
+                key, v["id"], st.get("privacyStatus"), st.get("publishAt"), sn.get("publishedAt"),
+                mfk, decl, cs, v.get("statistics", {}).get("viewCount"), sn["title"]))
             if mfk is not True and decl is not True:
                 continue
             if key in SKIP_FIX:
-                print("SKIP %s %s (Scribble Pals left as is)" % (key, v["id"]))
+                print("SKIP %s %s scribble pals left as is" % (key, v["id"]))
                 continue
             if DRY:
                 print("WOULDFIX %s %s" % (key, v["id"]))
@@ -99,11 +102,11 @@ for key, expected in CHANNELS:
             if "__error" in resp:
                 print("ERR fix %s %s %s" % (key, v["id"], resp["__error"]))
                 continue
-            back = call(API + "videos?" + urllib.parse.urlencode({"part": "status", "id": v["id"]}), tok)
-            b = back["items"][0]["status"]
-            ok = (b.get("privacyStatus") == st.get("privacyStatus") and b.get("publishAt") == st.get("publishAt"))
-            print("FIXED %s %s mfk=%s decl=%s privacy=%s publishAt=%s state_preserved=%s" % (
-                key, v["id"], b.get("madeForKids"), b.get("selfDeclaredMadeForKids"),
-                b.get("privacyStatus"), b.get("publishAt"), ok))
+            back = call(API + "videos?" + urllib.parse.urlencode({"part": "status", "id": v["id"]}), tok)["items"][0]["status"]
+            cs2 = comments_state(tok, v["id"])
+            ok = back.get("privacyStatus") == st.get("privacyStatus") and back.get("publishAt") == st.get("publishAt")
+            print("FIXED %s %s old_mfk=%s new_decl=%s privacy=%s publishAt=%s state_preserved=%s comments_after=%s" % (
+                key, v["id"], mfk, back.get("selfDeclaredMadeForKids"), back.get("privacyStatus"),
+                back.get("publishAt"), ok, cs2))
             fixed += 1
-print("SUMMARY seen=%d fixed=%d dry=%s" % (seen, fixed, DRY))
+print("SUMMARY videos=%d fixed=%d dry=%s" % (vids_total, fixed, DRY))
