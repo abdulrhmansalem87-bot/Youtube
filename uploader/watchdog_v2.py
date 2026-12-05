@@ -1,0 +1,156 @@
+"""Read-only publishing watchdog.
+
+Compares config/publish_plan.json with what YouTube says about each video.
+Only GET requests. Never uploads, edits, schedules, deletes or changes visibility.
+Exit 1 (so GitHub emails its failure notice) when:
+  - a planned publish time has passed (10+ min) and the video is not public, or
+  - a future planned video is not private+scheduled for the planned time, or
+  - a planned video cannot be found on the channel the token belongs to,
+  - a planned video went public before its planned time, or
+  - a video on the channel went public in the last 7 days and is not in the plan.
+Environment per channel: NOJOOM_* = YT_CLIENT_ID/SECRET/REFRESH_TOKEN, BW_* the same for ByteWatch.
+"""
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+API = "https://www.googleapis.com/youtube/v3"
+CHANNELS = {
+    "nojoom": ("UCVblnk8Gg2eWhB5-6KN-RZw", "NOJOOM"),
+    "bytewatch": ("UC1mu2hpYay3zg8BrhcfPnOQ", "BW"),
+    "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CASHCOMPASS"),
+}
+
+UNPLANNED_WINDOW_DAYS = 7
+
+
+def get(url, token=None, form=None):
+    headers = {"Authorization": "Bearer " + token} if token else {}
+    data = urllib.parse.urlencode(form).encode() if form else None
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers)) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as exc:
+        sys.exit("HTTP %s from %s: %s" % (exc.code, url.split("?")[0], exc.read().decode()[:300]))
+
+
+def token_for(prefix):
+    parts = [os.environ.get(prefix + "_" + k, "").strip() for k in ("ID", "SECRET", "REFRESH")]
+    if not all(parts):
+        return None
+    out = get("https://oauth2.googleapis.com/token", form={
+        "client_id": parts[0], "client_secret": parts[1], "refresh_token": parts[2], "grant_type": "refresh_token"})
+    return out["access_token"]
+
+
+def parse(ts):
+    return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def unplanned_public(token, expected_id, planned_ids, now, problems):
+    """Flag videos that went public recently without being in the plan."""
+    playlist = "UU" + expected_id[2:]
+    res = get(API + "/playlistItems?part=snippet&maxResults=50&playlistId=" + playlist, token)
+    recent = []
+    for it in res.get("items", []):
+        snip = it.get("snippet", {})
+        vid = (snip.get("resourceId") or {}).get("videoId")
+        published = snip.get("publishedAt")
+        if not vid or not published:
+            continue
+        try:
+            if parse(published[:19] + "Z") < now - timedelta(days=UNPLANNED_WINDOW_DAYS):
+                continue
+        except ValueError:
+            continue
+        recent.append(vid)
+    fresh = [v for v in recent if v not in planned_ids]
+    for n in range(0, len(fresh), 50):
+        chunk = fresh[n:n + 50]
+        res = get(API + "/videos?part=status,snippet&id=" + ",".join(chunk), token)
+        for v in res.get("items", []):
+            st, snip = v["status"], v["snippet"]
+            if st.get("privacyStatus") != "public":
+                continue
+            published = snip.get("publishedAt", "?")
+            problems.append("%s %s (%s): public since %s but not in the plan" % (
+                expected_id, v["id"], snip.get("title", ""), published))
+
+
+def main():
+    plan = json.load(open("config/publish_plan.json", encoding="utf-8"))
+    now = datetime.now(timezone.utc)
+    problems, notes = [], []
+    by_channel = {}
+    for item in plan["videos"]:
+        by_channel.setdefault(item["channel"], []).append(item)
+    planned_ids = set(i["id"] for i in plan["videos"])
+    for channel, items in by_channel.items():
+        expected_id, prefix = CHANNELS[channel]
+        token = token_for(prefix)
+        if not token:
+            problems.append("%s: no credentials, cannot check %d planned videos" % (channel, len(items)))
+            continue
+        mine = get(API + "/channels?part=id&mine=true", token)
+        ids = [c["id"] for c in mine.get("items", [])]
+        if expected_id not in ids:
+            problems.append("%s: token belongs to %s, expected %s" % (channel, ids, expected_id))
+            continue
+        vids = {}
+        keys = [i["id"] for i in items]
+        for n in range(0, len(keys), 50):
+            res = get(API + "/videos?part=status,snippet&id=" + ",".join(keys[n:n + 50]), token)
+            for v in res.get("items", []):
+                vids[v["id"]] = v
+        for item in items:
+            v = vids.get(item["id"])
+            label = "%s %s (%s)" % (channel, item["id"], item.get("title", ""))
+            if not v:
+                problems.append(label + ": not found on the channel")
+                continue
+            if v["snippet"].get("channelId") != expected_id:
+                problems.append(label + ": belongs to another channel")
+                continue
+            st = v["status"]
+            when = parse(item["publish_at"])
+            privacy = st.get("privacyStatus")
+            if when + timedelta(minutes=10) <= now:
+                if privacy != "public":
+                    problems.append("%s: planned %s, but it is %s (missed publish)" % (label, item["publish_at"], privacy))
+                else:
+                    went = v["snippet"].get("publishedAt")
+                    if went:
+                        try:
+                            if parse(went[:19] + "Z") < when - timedelta(minutes=1):
+                                problems.append("%s: published %s, plan says %s (published early)" % (label, went, item["publish_at"]))
+                                continue
+                        except ValueError:
+                            pass
+                    notes.append(label + ": public as planned")
+            else:
+                got = st.get("publishAt")
+                if privacy != "private" or not got:
+                    problems.append("%s: planned %s, but it is %s with no schedule" % (label, item["publish_at"], privacy))
+                elif parse(got[:19] + "Z") != when:
+                    problems.append("%s: scheduled %s, plan says %s" % (label, got, item["publish_at"]))
+                else:
+                    notes.append(label + ": scheduled " + got)
+        unplanned_public(token, expected_id, planned_ids, now, problems)
+    upcoming = [i for i in plan["videos"] if now < parse(i["publish_at"]) <= now + timedelta(hours=30)]
+    if not upcoming:
+        print("::warning::Nothing in the plan is due in the next 30 hours.")
+    for line in notes:
+        print("ok:", line)
+    for line in problems:
+        print("::error::" + line)
+    if problems:
+        sys.exit(1)
+    print("watchdog ok: %d planned videos match" % len(plan["videos"]))
+
+
+if __name__ == "__main__":
+    main()
