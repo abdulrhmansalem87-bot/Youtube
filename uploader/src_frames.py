@@ -1,10 +1,10 @@
-"""Read-only: download the three source renders from Drive and print frames (base64 jpg) at fixed seconds."""
+"""Read-only: download one source render from Drive and print frames (base64 jpg) at fixed seconds."""
 import base64, subprocess
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 import google.auth
 
-JOBS = [("focuslab", "1AE8vx_-5BoVuTPxq5OT7ZlKJw4N9StpE")]
+JOBS = [("whyworks", "1xuTxyr3uTvv187O4uc-7b-jNgv-rJHOX")]
 creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/drive.readonly"])
 svc = build("drive", "v3", credentials=creds, cache_discovery=False)
 for name, fid in JOBS:
