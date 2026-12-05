@@ -4,7 +4,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 import google.auth
 
-JOBS = [("specscope", "1IO9MdpLxaD5oJjP0ZQYyqFmI6GOdGJfr"), ("cashcompass", "1CtN7hUFLgQNO3dZ-7l4E-6U_JoOM83tz"), ("craftbite", "1LrbvoX-VMlja9OJb_5b9JYhBxPa7eRY-")]
+JOBS = [("focuslab", "1AE8vx_-5BoVuTPxq5OT7ZlKJw4N9StpE")]
 creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/drive.readonly"])
 svc = build("drive", "v3", credentials=creds, cache_discovery=False)
 for name, fid in JOBS:
