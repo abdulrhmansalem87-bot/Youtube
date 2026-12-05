@@ -1,9 +1,7 @@
 """Read-only: fetch the processed-file thumbnails of the three scheduled videos with each channel's own token and print them as base64."""
 import base64, json, os, sys, urllib.error, urllib.parse, urllib.request
 
-JOBS = [("SPECSCOPE", "UCAlm2UMRK0u4BFwCApV6MBA", "pY0Cae1XsxU"),
-        ("CASHCOMPASS", "UC92ypg2KR1jh7OuVWyKIRpQ", "0_INnx0X_e8"),
-        ("CRAFTBITE", "UCwNnH4H7Z7Hd3S_pSzmNHvw", "NbgTI0GcU9w")]
+JOBS = [("FOCUSLAB", "UCl95NhcYMFCBpUFK0c1pdrA", "n6ZS51ahCiE")]
 
 
 def get(url, token=None):
