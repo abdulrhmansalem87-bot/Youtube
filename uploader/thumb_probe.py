@@ -1,7 +1,7 @@
-"""Read-only: fetch the processed-file thumbnails of one uploaded video with its channel's own token and print them as base64."""
+"""Read-only: fetch the processed-file thumbnails of the three scheduled videos with each channel's own token and print them as base64."""
 import base64, json, os, sys, urllib.error, urllib.parse, urllib.request
 
-JOBS = [("WHYWORKS", "UCbv6yKBTDLA10tZucUWXXMA", "JsCvgVj2_ko")]
+JOBS = [("CASHCOMPASS", "UC92ypg2KR1jh7OuVWyKIRpQ", "7nfGI7c4zUM")]
 
 
 def get(url, token=None):
