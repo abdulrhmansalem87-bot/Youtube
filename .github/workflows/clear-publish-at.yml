@@ -1,0 +1,85 @@
+name: Clear scheduled publish time (private videos only)
+
+# Removes publishAt from one or more videos without touching title, description,
+# category or privacy. It refuses any video that is not private.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id the videos must belong to"
+        required: true
+        type: string
+      video_ids:
+        description: "Video ids, comma separated"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      VIDEO_IDS: ${{ inputs.video_ids }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_GARAGESENSE_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      CRED_GARAGESENSE_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      CRED_GARAGESENSE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve this channel's credentials
+        run: |
+          set -euo pipefail
+          key="$(printf '%s' "$CHANNEL" | tr '[:lower:]' '[:upper:]')"
+          id_var="CRED_${key}_ID"
+          secret_var="CRED_${key}_SECRET"
+          refresh_var="CRED_${key}_REFRESH"
+          client_id="${!id_var:-}"
+          client_secret="${!secret_var:-}"
+          refresh_token="${!refresh_var:-}"
+          if [ -z "$client_id" ] || [ -z "$client_secret" ] || [ -z "$refresh_token" ]; then
+            echo "::error::No credentials for '$CHANNEL'."
+            exit 1
+          fi
+          {
+            echo "YT_CLIENT_ID=$client_id"
+            echo "YT_CLIENT_SECRET=$client_secret"
+            echo "YT_REFRESH_TOKEN=$refresh_token"
+          } >> "$GITHUB_ENV"
+          echo "credentials loaded for $CHANNEL"
+
+      - name: Clear publish time
+        run: python uploader/clear_publish_at.py
