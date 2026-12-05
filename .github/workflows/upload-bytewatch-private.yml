@@ -1,0 +1,101 @@
+name: Upload a ByteWatch Short (private only)
+
+# One job, one file, always private.
+# Owner-approved (Dec 5, 2026): ByteWatch videos built outside its render pipeline upload
+# PRIVATE through this workflow, on the ByteWatch channel only. There is no publish path
+# here: going public stays a reviewed manual step in Studio. It touches no other video and
+# no other workflow. It refuses any channel other than UC1mu2hpYay3zg8BrhcfPnOQ.
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Arabic title, exactly as QA passed it"
+        required: true
+        type: string
+      description:
+        description: "Description, exactly as QA passed it, source line and hashtags included (lines separated by ' | ')"
+        required: true
+        type: string
+      video_path:
+        description: "Path of the finished file inside this repository"
+        required: true
+        type: string
+      parts_glob:
+        description: "Glob of the base64 part files that make up the video"
+        required: true
+        type: string
+      expected_sha256:
+        description: "sha256 the decoded video must match before any upload"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "Must be the ByteWatch channel id"
+        required: true
+        default: "UC1mu2hpYay3zg8BrhcfPnOQ"
+        type: string
+      category_id:
+        description: "YouTube category id (28 = Science and Technology)"
+        required: false
+        default: "28"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-bytewatch-private
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      TITLE: ${{ inputs.title }}
+      DESCRIPTION: ${{ inputs.description }}
+      CATEGORY_ID: ${{ inputs.category_id }}
+      VIDEO_PATH: ${{ inputs.video_path }}
+      PARTS_GLOB: ${{ inputs.parts_glob }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+      YT_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Only the ByteWatch channel
+        run: |
+          set -euo pipefail
+          if [ "$EXPECTED_CHANNEL_ID" != "UC1mu2hpYay3zg8BrhcfPnOQ" ]; then
+            echo "::error::this workflow uploads to ByteWatch only"
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Assemble the video from base64 parts
+        run: |
+          set -euo pipefail
+          cat $PARTS_GLOB > "$RUNNER_TEMP/v.b64"
+          base64 -d "$RUNNER_TEMP/v.b64" > "$RUNNER_TEMP/video.mp4"
+          echo "$EXPECTED_SHA256  $RUNNER_TEMP/video.mp4" | sha256sum -c -
+          ls -l "$RUNNER_TEMP/video.mp4"
+
+      - name: Restore the description line breaks
+        run: |
+          set -euo pipefail
+          printf '%s' "$DESCRIPTION" | sed 's/ | /\n/g' > "$RUNNER_TEMP/desc.txt"
+          wc -l "$RUNNER_TEMP/desc.txt"
+
+      - name: Upload as private
+        run: |
+          set -euo pipefail
+          export DESCRIPTION="$(cat "$RUNNER_TEMP/desc.txt")"
+          export VIDEO_PATH="$RUNNER_TEMP/video.mp4"
+          python uploader/upload_private.py
