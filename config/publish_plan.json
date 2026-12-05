@@ -1,5 +1,5 @@
 {
- "note": "Publish plan checked by publish-watchdog. Times are UTC (19:10 Cairo in winter). Update when a video is scheduled.",
+ "note": "Publish plan checked by publish-watchdog. Times are UTC (19:10 Cairo in winter / 19:00 for cashcompass). Update when a video is scheduled.",
  "videos": [
   {
    "channel": "nojoom",
@@ -42,6 +42,54 @@
    "id": "4F_HrBxsl5Q",
    "publish_at": "2026-12-08T17:10:00Z",
    "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "euI4QBnIAl0",
+   "publish_at": "2026-12-07T17:00:00Z",
+   "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "E2OL6aGr3J8",
+   "publish_at": "2026-12-08T17:00:00Z",
+   "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "EpHhXiM9GU4",
+   "publish_at": "2026-12-09T17:00:00Z",
+   "title": "عندك صندوق طوارئ؟"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "WSpgy7fSwps",
+   "publish_at": "2026-12-10T17:00:00Z",
+   "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "bG1SzeHkWL0",
+   "publish_at": "2026-12-11T17:00:00Z",
+   "title": "تلات خطوات قبل أي استثمار وأشهر غلطة"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "Wd0EexHWc0I",
+   "publish_at": "2026-12-12T17:00:00Z",
+   "title": "غلطتين بيخسّروك فلوسك"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "qH9zpZC2xk0",
+   "publish_at": "2026-12-13T17:00:00Z",
+   "title": "الترتيب الصح: طوارئ، تعلم، استثمار"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "0_INnx0X_e8",
+   "publish_at": "2026-12-14T17:00:00Z",
+   "title": "يعني إيه تضخم؟"
   }
  ]
 }
