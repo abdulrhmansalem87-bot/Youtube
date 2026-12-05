@@ -1,0 +1,39 @@
+name: Publish watchdog v2 (read-only)
+
+# Reads YouTube (GET only) and compares it with config/publish_plan.json.
+# Fails the run when a planned video missed its publish time or lost its schedule,
+# so GitHub's own failure notice fires. Never uploads, edits, schedules or deletes.
+on:
+  schedule:
+    # 19:30 UTC = 21:30 Cairo in winter (after the 19:10 publish slot), 22:30 in summer.
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NOJOOM_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      NOJOOM_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      NOJOOM_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare YouTube with the plan
+        run: python3 uploader/watchdog_v2.py
