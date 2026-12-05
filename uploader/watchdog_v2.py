@@ -25,7 +25,7 @@ CHANNELS = {
     "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CASHCOMPASS"),
 }
 
-UNPLANNED_WINDOW_DAYS = 7
+UNPLANNED_WINDOW_HOURS = 26
 
 
 def get(url, token=None, form=None):
@@ -51,7 +51,7 @@ def parse(ts):
     return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
-def unplanned_public(token, expected_id, planned_ids, now, problems):
+def unplanned_public(token, expected_id, planned_ids, now, problems, notes):
     """Flag videos that went public recently without being in the plan."""
     playlist = "UU" + expected_id[2:]
     res = get(API + "/playlistItems?part=snippet&maxResults=50&playlistId=" + playlist, token)
@@ -63,7 +63,7 @@ def unplanned_public(token, expected_id, planned_ids, now, problems):
         if not vid or not published:
             continue
         try:
-            if parse(published[:19] + "Z") < now - timedelta(days=UNPLANNED_WINDOW_DAYS):
+            if parse(published[:19] + "Z") < now - timedelta(days=7):
                 continue
         except ValueError:
             continue
@@ -77,8 +77,16 @@ def unplanned_public(token, expected_id, planned_ids, now, problems):
             if st.get("privacyStatus") != "public":
                 continue
             published = snip.get("publishedAt", "?")
-            problems.append("%s %s (%s): public since %s but not in the plan" % (
-                expected_id, v["id"], snip.get("title", ""), published))
+            label = "%s %s (%s): public since %s but not in the plan" % (
+                expected_id, v["id"], snip.get("title", ""), published)
+            try:
+                fresh_publish = parse(published[:19] + "Z") >= now - timedelta(hours=UNPLANNED_WINDOW_HOURS)
+            except ValueError:
+                fresh_publish = False
+            if fresh_publish:
+                problems.append(label)
+            else:
+                notes.append("old unplanned public: " + label)
 
 
 def main():
@@ -139,7 +147,7 @@ def main():
                     problems.append("%s: scheduled %s, plan says %s" % (label, got, item["publish_at"]))
                 else:
                     notes.append(label + ": scheduled " + got)
-        unplanned_public(token, expected_id, planned_ids, now, problems)
+        unplanned_public(token, expected_id, planned_ids, now, problems, notes)
     upcoming = [i for i in plan["videos"] if now < parse(i["publish_at"]) <= now + timedelta(hours=30)]
     if not upcoming:
         print("::warning::Nothing in the plan is due in the next 30 hours.")
