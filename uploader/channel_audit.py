@@ -1,68 +1,82 @@
-"""Read-only audit of one channel: every upload with state, dates, views, likes, size and duration.
-Prints one VIDEO line per video (json) and DUPTITLE lines for titles that appear more than once."""
-import json, os, urllib.parse, urllib.request
-from collections import defaultdict
+"""Read-only audit of one channel's uploads.
 
-KEY = os.environ.get("AUDIT_KEY", "BW")
-API = "https://www.googleapis.com/youtube/v3/"
+Prints one line per video with: id, title, privacy, publishAt, a plain status
+label (public / scheduled / private / unlisted), description length, duration,
+views and upload time. Nothing is written back to YouTube.
+
+Inputs (env):
+  CHANNEL              channel key used to pick the credential set (default: bytewatch)
+  EXPECTED_CHANNEL_ID  the UC... id the token must resolve to
+"""
+import json, os, sys, urllib.error, urllib.parse, urllib.request
+
+CHANNEL = (os.environ.get("CHANNEL") or "bytewatch").strip().lower()
+EXPECTED = (os.environ.get("EXPECTED_CHANNEL_ID") or "UC1mu2hpYay3zg8BrhcfPnOQ").strip()
+KEY = CHANNEL.upper()
 
 
-def token():
+def get(url, token=None):
+    headers = {"Authorization": "Bearer " + token} if token else {}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit("HTTP %s on %s: %s" % (e.code, url, e.read().decode()[:300]))
+
+
+def access_token():
     form = urllib.parse.urlencode({
-        "client_id": os.environ["%s_YOUTUBE_CLIENT_ID" % KEY],
-        "client_secret": os.environ["%s_YOUTUBE_CLIENT_SECRET" % KEY],
-        "refresh_token": os.environ["%s_YOUTUBE_REFRESH_TOKEN" % KEY],
+        "client_id": os.environ["CRED_%s_ID" % KEY],
+        "client_secret": os.environ["CRED_%s_SECRET" % KEY],
+        "refresh_token": os.environ["CRED_%s_REFRESH" % KEY],
         "grant_type": "refresh_token"}).encode()
-    r = urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form))
-    return json.load(r)["access_token"]
+    with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form)) as r:
+        return json.loads(r.read())["access_token"]
 
 
-def api(path, tok, **params):
-    url = API + path + "?" + urllib.parse.urlencode(params)
-    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})))
+def status_label(privacy, publish_at):
+    if privacy == "public":
+        return "public"
+    if privacy == "unlisted":
+        return "unlisted"
+    return "scheduled" if publish_at else "private"
 
 
-tok = token()
-ch = api("channels", tok, part="id,snippet,contentDetails,statistics", mine="true")["items"][0]
-print("CHANNEL", ch["id"], ch["snippet"]["title"])
-print("CHANNELSTATS", json.dumps(ch.get("statistics", {}), ensure_ascii=False))
-uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+tok = access_token()
+chan = get("https://www.googleapis.com/youtube/v3/channels?part=contentDetails,statistics&mine=true", tok)
+item = chan["items"][0]
+if item["id"] != EXPECTED:
+    sys.exit("channel mismatch: token is %s, expected %s" % (item["id"], EXPECTED))
+uploads = item["contentDetails"]["relatedPlaylists"]["uploads"]
+print("CHANNEL", item["id"], CHANNEL)
+print("CHANNELSTATS", json.dumps(item.get("statistics", {})))
+
 ids, page = [], None
 while True:
-    p = {"part": "contentDetails", "playlistId": uploads, "maxResults": 50}
+    url = "https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=" + uploads
     if page:
-        p["pageToken"] = page
-    r = api("playlistItems", tok, **p)
-    ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
-    page = r.get("nextPageToken")
+        url += "&pageToken=" + page
+    res = get(url, tok)
+    ids += [i["contentDetails"]["videoId"] for i in res.get("items", [])]
+    page = res.get("nextPageToken")
     if not page:
         break
 print("TOTAL", len(ids))
-rows = []
-for i in range(0, len(ids), 50):
-    r = api("videos", tok, part="snippet,status,statistics,fileDetails,contentDetails", id=",".join(ids[i:i + 50]))
-    for v in r.get("items", []):
-        s, st = v["snippet"], v["status"]
-        rows.append({
+
+for start in range(0, len(ids), 50):
+    chunk = ids[start:start + 50]
+    res = get("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,statistics,contentDetails&id=" + ",".join(chunk), tok)
+    for v in res.get("items", []):
+        snip, st = v["snippet"], v["status"]
+        print("VIDEO", json.dumps({
             "id": v["id"],
-            "title": s["title"],
+            "title": snip.get("title"),
             "privacy": st.get("privacyStatus"),
             "publishAt": st.get("publishAt"),
-            "uploadStatus": st.get("uploadStatus"),
-            "publishedAt": s.get("publishedAt"),
-            "views": v.get("statistics", {}).get("viewCount"),
-            "likes": v.get("statistics", {}).get("likeCount"),
-            "comments": v.get("statistics", {}).get("commentCount"),
+            "status": status_label(st.get("privacyStatus"), st.get("publishAt")),
+            "descriptionLen": len(snip.get("description") or ""),
+            "descriptionFirstLine": (snip.get("description") or "").split("\n")[0],
             "duration": v.get("contentDetails", {}).get("duration"),
-            "size": (v.get("fileDetails") or {}).get("fileSize"),
-            "madeForKids": st.get("selfDeclaredMadeForKids"),
-        })
-rows.sort(key=lambda r: (r["publishedAt"] or ""))
-for r in rows:
-    print("VIDEO", json.dumps(r, ensure_ascii=False))
-d = defaultdict(list)
-for r in rows:
-    d[r["title"].strip()].append(r)
-for t, g in d.items():
-    if len(g) > 1:
-        print("DUPTITLE", json.dumps(t, ensure_ascii=False), json.dumps(g, ensure_ascii=False))
+            "views": v.get("statistics", {}).get("viewCount"),
+            "uploadedAt": snip.get("publishedAt"),
+        }, ensure_ascii=False))
