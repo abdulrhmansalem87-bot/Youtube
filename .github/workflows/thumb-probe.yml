@@ -1,0 +1,41 @@
+name: Thumbnail probe (read only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_GARAGESENSE_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      CRED_GARAGESENSE_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      CRED_GARAGESENSE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe
+        run: python uploader/thumb_probe.py
