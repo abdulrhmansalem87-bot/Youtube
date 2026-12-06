@@ -37,8 +37,10 @@
       "videos": 20
     },
     {
+      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+      "channelTitle": "ByteWatch",
       "prefix": "BW",
-      "skipped": "no credentials"
+      "videos": 15
     }
   ],
   "mode": "list",
@@ -67,7 +69,7 @@
       "tags": 5,
       "title": "اغسل إيديك قبل الأكل",
       "uploadStatus": "processed",
-      "views": "203"
+      "views": "204"
     },
     {
       "duration": "PT25S",
@@ -106,7 +108,7 @@
       "tags": 8,
       "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
       "uploadStatus": "processed",
-      "views": "42"
+      "views": "44"
     },
     {
       "duration": "PT26S",
@@ -249,7 +251,7 @@
       "tags": 6,
       "title": "فلوسك في الدرج آمنة؟ ١٠٠ جنيه بقوا ٨٩",
       "uploadStatus": "processed",
-      "views": "39"
+      "views": "40"
     },
     {
       "duration": "PT27S",
@@ -288,7 +290,7 @@
       "tags": 5,
       "title": "نومك وتركيزك",
       "uploadStatus": "processed",
-      "views": "466"
+      "views": "469"
     },
     {
       "duration": "PT28S",
@@ -314,7 +316,7 @@
       "tags": 5,
       "title": "إزاي بيتكون قوس قزح؟",
       "uploadStatus": "processed",
-      "views": "89"
+      "views": "90"
     },
     {
       "duration": "PT27S",
@@ -561,7 +563,7 @@
       "tags": 7,
       "title": "طريقة عمل أذون الخزانة المصرية",
       "uploadStatus": "processed",
-      "views": "12"
+      "views": "11"
     },
     {
       "duration": "PT33S",
@@ -588,6 +590,201 @@
       "title": "معنى التضخم اقتصاديًا",
       "uploadStatus": "processed",
       "views": "5"
+    },
+    {
+      "duration": "PT24S",
+      "id": "9pnEs_fq_zA",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "publishedAt": "2026-12-05T17:10:28Z",
+      "tags": 0,
+      "title": "ما هو الذكاء التوليدي؟",
+      "uploadStatus": "processed",
+      "views": "85"
+    },
+    {
+      "duration": "PT5M58S",
+      "id": "4F_HrBxsl5Q",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": "2026-12-08T17:10:00Z",
+      "publishedAt": "2026-12-05T12:07:22Z",
+      "tags": 0,
+      "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT27S",
+      "id": "YjcZVg9HTiY",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-12-04T11:53:10Z",
+      "tags": 0,
+      "title": "رسالتك لا يستطيع أحد قراءتها",
+      "uploadStatus": "processed",
+      "views": "1"
+    },
+    {
+      "duration": "PT26S",
+      "id": "swtJAW1ddiU",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "publishedAt": "2026-12-03T10:30:28Z",
+      "tags": 0,
+      "title": "ما هو نموذج اللغة",
+      "uploadStatus": "processed",
+      "views": "640"
+    },
+    {
+      "duration": "PT26S",
+      "id": "UWSoX0OHCXc",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-12-03T10:28:36Z",
+      "tags": 0,
+      "title": "ما هو نموذج اللغة؟",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT30S",
+      "id": "jHouGmkg3o0",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T15:07:00Z",
+      "tags": 5,
+      "title": "iCloud Keychain من آبل: تشفير 256-bit وحماية",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT35S",
+      "id": "-JIYm-Lco0I",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T15:04:58Z",
+      "tags": 5,
+      "title": "تحديث GTA VI من روكستار يصلح مشكلة الإطارات",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT1M58S",
+      "id": "Jo9m0sBEwgA",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T15:02:56Z",
+      "tags": 8,
+      "title": "تحديث ضخم لـ GTA VI من… | وأهم أخبار التقنية اليوم",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT31S",
+      "id": "5ZXI8qWecTQ",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T14:39:12Z",
+      "tags": 5,
+      "title": "طريقة بسيطة لنسخ ملفات iPhone و iPad إلى USB",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT1M24S",
+      "id": "yQOAF6ik1is",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T14:37:10Z",
+      "tags": 8,
+      "title": "طريقة بسيطة لنسخ ملفات iPhone و… | التفاصيل التي تهمك",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT30S",
+      "id": "q7_IOHS8lns",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T14:08:26Z",
+      "tags": 5,
+      "title": "بدائل للمتصفح: 5 خيارات بديلة عن Google Chrome",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT1M26S",
+      "id": "-jRlnZMQkiE",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T14:06:24Z",
+      "tags": 7,
+      "title": "بدائل للمتصفح: 5 خيارات بديلة عن… | التفاصيل التي تهمك",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT41S",
+      "id": "i10VdCOxWWQ",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T13:45:00Z",
+      "tags": 5,
+      "title": "أمازون تطلق تطبيقات مكتبية بالذكاء الاصطناعي",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT34S",
+      "id": "RfMAEVQOOcY",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T13:42:58Z",
+      "tags": 5,
+      "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "duration": "PT3M45S",
+      "id": "PcuFNMC2ZIc",
+      "madeForKids": false,
+      "prefix": "BW",
+      "privacyStatus": "private",
+      "publishAt": null,
+      "publishedAt": "2026-11-30T13:40:56Z",
+      "tags": 8,
+      "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
+      "uploadStatus": "processed",
+      "views": "0"
     }
   ]
 }
