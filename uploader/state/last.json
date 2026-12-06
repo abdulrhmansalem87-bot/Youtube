@@ -2,22 +2,169 @@
   "channels": [
     {
       "found": [
-        "euI4QBnIAl0"
+        "kUL_DVYDfA4",
+        "AK6i3PWBuvM"
+      ],
+      "prefix": "CRAFTBITE",
+      "requested": [
+        "kUL_DVYDfA4",
+        "AK6i3PWBuvM"
+      ]
+    },
+    {
+      "found": [
+        "t5zynrqON3I"
+      ],
+      "prefix": "SPECSCOPE",
+      "requested": [
+        "t5zynrqON3I"
+      ]
+    },
+    {
+      "found": [
+        "euI4QBnIAl0",
+        "E2OL6aGr3J8",
+        "EpHhXiM9GU4",
+        "WSpgy7fSwps",
+        "bG1SzeHkWL0"
       ],
       "prefix": "CASHCOMPASS",
       "requested": [
-        "euI4QBnIAl0"
+        "euI4QBnIAl0",
+        "E2OL6aGr3J8",
+        "EpHhXiM9GU4",
+        "WSpgy7fSwps",
+        "bG1SzeHkWL0"
       ]
     }
   ],
   "mode": "videos",
   "videos": [
     {
+      "categoryId": "26",
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/kUL_DVYDfA4/default.jpg?sqp=CISz1NgG&rs=AOn4CLDqmHNey3VvVF3J0XXVEXVS0pziUg",
+      "definition": "hd",
+      "descriptionLength": 362,
+      "duration": "PT52S",
+      "embeddable": true,
+      "fileSize": "5472677",
+      "hashtagsInDescription": [
+        "#مطبخ",
+        "#حفظ_الأكل",
+        "#نصائح_المطبخ",
+        "#التلاجة",
+        "#CraftBite"
+      ],
+      "id": "kUL_DVYDfA4",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/kUL_DVYDfA4/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLDyEiaWwSgzYQH-COixFD8jWTcJAg",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T08:30:00Z",
+      "publishedAt": "2026-12-06T07:34:49Z",
+      "tags": [
+        "CraftBite",
+        "الأكل بيبوظ",
+        "التلاجة",
+        "حفظ الأكل",
+        "حفظ الطعام",
+        "كرافت بايت",
+        "مطبخ",
+        "نصائح المطبخ"
+      ],
+      "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "26",
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/AK6i3PWBuvM/default.jpg?sqp=CISz1NgG&rs=AOn4CLBDVeL4MiuzNx6PmSC55XDNrtueXg",
+      "definition": "hd",
+      "descriptionLength": 198,
+      "duration": "PT25S",
+      "embeddable": true,
+      "fileSize": "1636033",
+      "hashtagsInDescription": [
+        "#كرافت_بايت",
+        "#طبخ",
+        "#وصفات",
+        "#طعام"
+      ],
+      "id": "AK6i3PWBuvM",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/AK6i3PWBuvM/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLBV0e_mvk_xK4lMFqlq8-rs6ABz9A",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T11:30:00Z",
+      "publishedAt": "2026-12-04T12:09:06Z",
+      "tags": [
+        "بقايا الأكل",
+        "تخزين الطعام",
+        "توعية",
+        "سلامة الغذاء",
+        "مطبخ"
+      ],
+      "title": "الأكل الباقي",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "28",
+      "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+      "channelTitle": "SpecScope",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/t5zynrqON3I/default.jpg?sqp=CISz1NgG&rs=AOn4CLDnWbagbz7wxMpvecGoRdIpjEXyDA",
+      "definition": "hd",
+      "descriptionLength": 270,
+      "duration": "PT57S",
+      "embeddable": true,
+      "fileSize": "6391620",
+      "hashtagsInDescription": [
+        "#شحن_الموبايل",
+        "#البطارية",
+        "#نصائح_تقنية",
+        "#حرارة_الموبايل",
+        "#SpecScope"
+      ],
+      "id": "t5zynrqON3I",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/t5zynrqON3I/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLCrNKMvaag-X3AH5y3cDieJVpZPKw",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T08:40:00Z",
+      "publishedAt": "2026-12-06T07:35:12Z",
+      "tags": [
+        "SpecScope",
+        "البطارية",
+        "بطارية الموبايل",
+        "حرارة الموبايل",
+        "سخونة الموبايل",
+        "شاحن الموبايل",
+        "شحن الموبايل",
+        "نصائح تقنية"
+      ],
+      "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
       "categoryId": "27",
       "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
       "channelTitle": "CashCompass",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/euI4QBnIAl0/default.jpg?sqp=CNiw1NgG&rs=AOn4CLCta_iKiM6vFXPQrpf6UVHlvaBmSQ",
+      "defaultThumb": "https://i9.ytimg.com/vi/euI4QBnIAl0/default.jpg?sqp=CISz1NgG&rs=AOn4CLBWuLAXMDu2kax79Q8UARDFAmbEyg",
       "definition": "hd",
       "descriptionLength": 544,
       "duration": "PT1M15S",
@@ -28,7 +175,7 @@
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/euI4QBnIAl0/maxresdefault.jpg?sqp=CNiw1NgG&rs=AOn4CLAinNxbDCBMNPnqxYmrE2PSjs3wFw",
+      "maxresThumb": "https://i9.ytimg.com/vi/euI4QBnIAl0/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLB_7pCBp7RPqIcOEHtg9xCrasS4Pg",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
       "publishAt": "2026-12-06T11:20:00Z",
@@ -42,6 +189,140 @@
         "تضخم الحضر"
       ],
       "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "27",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/E2OL6aGr3J8/default.jpg?sqp=CISz1NgG&rs=AOn4CLAYXa9Mq1_QFmmSeZ3_I59BfhYruQ",
+      "definition": "hd",
+      "descriptionLength": 647,
+      "duration": "PT1M26S",
+      "embeddable": true,
+      "fileSize": "17820980",
+      "hashtagsInDescription": [],
+      "id": "E2OL6aGr3J8",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/E2OL6aGr3J8/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLBjN-Uw1xa_gDr1B12cAg4g63pYRg",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T14:20:00Z",
+      "publishedAt": "2026-12-05T18:52:08Z",
+      "tags": [
+        "الاقتصاد المصري",
+        "البنك المركزي",
+        "التضخم",
+        "العائد الحقيقي",
+        "الفايدة",
+        "شهادات البنك"
+      ],
+      "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "27",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/EpHhXiM9GU4/default.jpg?sqp=CISz1NgG&rs=AOn4CLAUOqbjNTo0qpsAtpLprzbYV3FVDg",
+      "definition": "hd",
+      "descriptionLength": 341,
+      "duration": "PT1M18S",
+      "embeddable": true,
+      "fileSize": "15793668",
+      "hashtagsInDescription": [],
+      "id": "EpHhXiM9GU4",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/EpHhXiM9GU4/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLAbHM1RCzyZGuKoy5qvjajf6ihVww",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T16:50:00Z",
+      "publishedAt": "2026-12-05T18:52:33Z",
+      "tags": [
+        "أمان مالي",
+        "الادخار",
+        "صندوق الطوارئ",
+        "كاش كومباس",
+        "مصاريف",
+        "ميزانية"
+      ],
+      "title": "عندك صندوق طوارئ؟",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "27",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/WSpgy7fSwps/default.jpg?sqp=CISz1NgG&rs=AOn4CLBQqDx5XqvcBHToa8Eq5D_6cru9-A",
+      "definition": "hd",
+      "descriptionLength": 327,
+      "duration": "PT1M21S",
+      "embeddable": true,
+      "fileSize": "15898643",
+      "hashtagsInDescription": [],
+      "id": "WSpgy7fSwps",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/WSpgy7fSwps/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLCY6s_ULWVX8Cp5APtT9guaSXa49A",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T19:20:00Z",
+      "publishedAt": "2026-12-05T19:25:33Z",
+      "tags": [
+        "الأجور",
+        "الأسعار",
+        "الاقتصاد المصري",
+        "التضخم",
+        "التضخم في مصر",
+        "الراتب",
+        "القوة الشرائية",
+        "كاش كومباس"
+      ],
+      "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "27",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/bG1SzeHkWL0/default.jpg?sqp=CISz1NgG&rs=AOn4CLCY_h3FI3WZVIZ9GawlU2ovS25y9Q",
+      "definition": "hd",
+      "descriptionLength": 332,
+      "duration": "PT1M11S",
+      "embeddable": true,
+      "fileSize": "14266587",
+      "hashtagsInDescription": [],
+      "id": "bG1SzeHkWL0",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/bG1SzeHkWL0/maxresdefault.jpg?sqp=CISz1NgG&rs=AOn4CLCxk49BOHv1br8Bryn6TgwWrWGCgA",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T21:34:00Z",
+      "publishedAt": "2026-12-05T18:53:29Z",
+      "tags": [
+        "الاستثمار",
+        "التخطيط المالي",
+        "المخاطر",
+        "خطوات الاستثمار",
+        "كاش كومباس",
+        "نصيحة مالية"
+      ],
+      "title": "تلات خطوات قبل أي استثمار وأشهر غلطة",
       "uploadStatus": "processed",
       "views": "0"
     }
