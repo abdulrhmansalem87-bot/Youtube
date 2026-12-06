@@ -1,0 +1,65 @@
+name: Tag audit (read only, plus a targeted tag restore)
+
+# Default: read the newest video on every channel and print its tag count.
+# With set_channel/set_video/set_tags: read that video, set its tags, write the full snippet back,
+# then re-read and confirm the title and description did not change.
+
+on:
+  workflow_dispatch:
+    inputs:
+      set_channel:
+        description: "channel to write (blank = audit only)"
+        required: false
+        default: ""
+      set_video:
+        description: "video id to write (blank = audit only)"
+        required: false
+        default: ""
+      set_tags:
+        description: "comma separated tags"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CASHCOMPASS_YOUTUBE_CLIENT_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CASHCOMPASS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CASHCOMPASS_YOUTUBE_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRAFTBITE_YOUTUBE_CLIENT_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRAFTBITE_YOUTUBE_CLIENT_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRAFTBITE_YOUTUBE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      FOCUSLAB_YOUTUBE_CLIENT_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      FOCUSLAB_YOUTUBE_CLIENT_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      FOCUSLAB_YOUTUBE_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      SPECSCOPE_YOUTUBE_CLIENT_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      SPECSCOPE_YOUTUBE_CLIENT_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      SPECSCOPE_YOUTUBE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      WHYWORKS_YOUTUBE_CLIENT_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_YOUTUBE_CLIENT_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_YOUTUBE_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run
+        env:
+          SC: ${{ inputs.set_channel }}
+          SV: ${{ inputs.set_video }}
+          ST: ${{ inputs.set_tags }}
+        run: |
+          cd uploader
+          python tag_audit.py --set-channel "$SC" --set-video "$SV" --set-tags "$ST"
