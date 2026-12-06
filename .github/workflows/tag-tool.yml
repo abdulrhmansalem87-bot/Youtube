@@ -1,0 +1,79 @@
+name: Tag tool (read or restore tags)
+
+# Reads a video's full snippet, then writes it back complete. Never sends a partial
+# snippet, so tags and languages are never dropped by a write.
+# mode=audit: list every channel's videos with their tag count.
+# mode=set:   read one video, set its tags, and print before/after plus a title/description check.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "audit | set"
+        required: true
+        default: "audit"
+      channel:
+        description: "nojoom | bytewatch | cashcompass | craftbite | focuslab | specscope | whyworks (blank = all, audit only)"
+        required: false
+        default: ""
+      video_id:
+        description: "video id (mode=set)"
+        required: false
+        default: ""
+      tags:
+        description: "comma separated tags (mode=set)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  tagtool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH }}
+      BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH }}
+      CASHCOMPASS_YOUTUBE_CLIENT_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CASHCOMPASS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CASHCOMPASS_YOUTUBE_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH }}
+      CRAFTBITE_YOUTUBE_CLIENT_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRAFTBITE_YOUTUBE_CLIENT_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRAFTBITE_YOUTUBE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH }}
+      FOCUSLAB_YOUTUBE_CLIENT_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      FOCUSLAB_YOUTUBE_CLIENT_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      FOCUSLAB_YOUTUBE_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH }}
+      SPECSCOPE_YOUTUBE_CLIENT_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      SPECSCOPE_YOUTUBE_CLIENT_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      SPECSCOPE_YOUTUBE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH }}
+      WHYWORKS_YOUTUBE_CLIENT_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_YOUTUBE_CLIENT_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_YOUTUBE_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run the tag tool
+        env:
+          MODE: ${{ inputs.mode }}
+          CHANNEL: ${{ inputs.channel }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          TAGS: ${{ inputs.tags }}
+        run: |
+          cd uploader
+          if [ "$MODE" = "set" ]; then
+            python tag_tool.py --channel "$CHANNEL" --video-id "$VIDEO_ID" --tags "$TAGS"
+          else
+            if [ -n "$CHANNEL" ]; then
+              python tag_tool.py --audit --channel "$CHANNEL"
+            else
+              python tag_tool.py --audit
+            fi
+          fi
