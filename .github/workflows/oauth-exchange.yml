@@ -1,0 +1,48 @@
+name: OAuth exchange (one channel)
+
+# Takes one authorization code and stores an encrypted refresh token for one channel.
+# The code arrives as the OAUTH_CODE repo secret and is used once.
+# Nothing secret is printed: the refresh token is masked and stored encrypted in
+# config/tokens/<channel>.enc, and this workflow commits that file.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "nojoom | bytewatch | cashcompass"
+        required: true
+        default: "bytewatch"
+      probe_video_id:
+        description: "optional video id for a no-op update test"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      PROBE_VIDEO_ID: ${{ inputs.probe_video_id }}
+      OAUTH_CODE: ${{ secrets.OAUTH_CODE }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Exchange
+        run: python uploader/oauth_exchange.py
+      - name: Store the encrypted token
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/tokens
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "Store encrypted refresh token for ${{ inputs.channel }}"
+          git push
