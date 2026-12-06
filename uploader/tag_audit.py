@@ -113,30 +113,83 @@ def read_snippet(token, vid):
     return v["items"][0]["snippet"]
 
 
+def all_videos(token):
+    st, ch = call("channels?part=contentDetails&mine=true", token)
+    if st != 200 or not ch.get("items"):
+        return None, "channel HTTP %s" % st
+    uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids = []
+    page = ""
+    while True:
+        st, pl = call("playlistItems?part=contentDetails&maxResults=50&playlistId=" + uploads + page, token)
+        if st != 200:
+            return None, "playlist HTTP %s" % st
+        ids += [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+        nxt = pl.get("nextPageToken")
+        if not nxt:
+            break
+        page = "&pageToken=" + nxt
+    out = []
+    for i in range(0, len(ids), 50):
+        chunk = ids[i:i + 50]
+        st, v = call("videos?part=snippet&id=" + ",".join(chunk), token)
+        if st != 200:
+            return None, "videos HTTP %s" % st
+        for it in v.get("items", []):
+            sn = it["snippet"]
+            out.append({"id": it["id"], "tags": len(sn.get("tags") or []),
+                        "title": sn.get("title", ""), "published": sn.get("publishedAt", "")[:10]})
+    out.sort(key=lambda r: r["published"], reverse=True)
+    return out, ""
+
+
 def audit():
-    print("%-12s %-13s %-5s %s" % ("channel", "video", "tags", "title"))
+    print("%-12s %-13s %-5s %-11s %s" % ("channel", "video", "tags", "published", "title"))
     for name in ["nojoom"] + list(PREFIXES):
         token, err = access_token(name)
         if not token:
-            print("%-12s %-13s %-5s %s" % (name, "-", "-", "NO TOKEN: " + str(err)))
+            print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", "NO TOKEN: " + str(err)))
             continue
-        vid, ctitle = newest_video(token)
-        if not vid:
-            print("%-12s %-13s %-5s %s" % (name, "-", "-", ctitle))
+        rows, err = all_videos(token)
+        if rows is None:
+            print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", err))
             continue
-        snip = read_snippet(token, vid)
-        print("%-12s %-13s %-5d %s" % (name, vid, len(snip.get("tags") or []), snip.get("title", "")[:60]))
+        for r in rows:
+            print("%-12s %-13s %-5d %-11s %s" % (name, r["id"], r["tags"], r["published"], r["title"][:70]))
 
 
-def set_tags(channel, vid, tags):
+def read_one(channel, vid):
     token, err = access_token(channel)
     if not token:
         raise SystemExit("no token for %s: %s" % (channel, err))
+    sn = read_snippet(token, vid)
+    print("video:", vid)
+    print("title:", sn.get("title"))
+    print("tags count:", len(sn.get("tags") or []))
+    print("tags:", json.dumps(sn.get("tags") or [], ensure_ascii=False))
+    print("published:", sn.get("publishedAt"))
+    print("categoryId:", sn.get("categoryId"))
+    print("description first 400:", (sn.get("description") or "")[:400])
+
+
+def set_tags(channel, vid, _unused=None):
+    token, err = access_token(channel)
+    if not token:
+        raise SystemExit("no token for %s: %s" % (channel, err))
+    path = Path(__file__).resolve().parent.parent / "config" / "tags" / (vid + ".json")
+    if not path.exists():
+        raise SystemExit("missing tag file %s - refusing to write: an empty tag list would clear this video's tags" % path)
+    wanted = [t.strip() for t in json.loads(path.read_text(encoding="utf-8")) if t.strip()]
+    if not wanted:
+        raise SystemExit("tag file %s is empty - refusing to write" % path)
     before = read_snippet(token, vid)
     body = {k: before[k] for k in FIELDS if k in before}
-    body["tags"] = [t.strip() for t in tags.split(",") if t.strip()]
+    print("tags file:", path.name)
+    print("sending %d tags: %s" % (len(wanted), json.dumps(wanted, ensure_ascii=False)))
+    body["tags"] = wanted
     st, res = call("videos?part=snippet", token, "PUT", {"id": vid, "snippet": body})
-    print("update HTTP", st, res.get("msg", ""))
+    print("raw response:", json.dumps(res, ensure_ascii=False)[:800])
+    print("update HTTP", st)
     after = read_snippet(token, vid)
     print("tags:", len(before.get("tags") or []), "->", len(after.get("tags") or []), after.get("tags"))
     print("title unchanged:", before.get("title") == after.get("title"),
@@ -149,9 +202,13 @@ def main():
     ap.add_argument("--set-channel")
     ap.add_argument("--set-video")
     ap.add_argument("--set-tags")
+    ap.add_argument("--read-channel")
+    ap.add_argument("--read-video")
     a = ap.parse_args()
-    if a.set_channel and a.set_video and a.set_tags:
-        set_tags(a.set_channel, a.set_video, a.set_tags)
+    if a.set_channel and a.set_video:
+        set_tags(a.set_channel, a.set_video)
+    elif a.read_channel and a.read_video:
+        read_one(a.read_channel, a.read_video)
     else:
         audit()
 
