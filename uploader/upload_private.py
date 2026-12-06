@@ -90,7 +90,7 @@ def upload(token, video_path):
     description = need("DESCRIPTION")
     meta = {
         "snippet": {"title": title, "description": description, "categoryId": os.environ.get("CATEGORY_ID") or "26"},
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": os.environ.get("MADE_FOR_KIDS", "true" if os.environ.get("CHANNEL", "").lower() == "scribblepals" else "false").lower() == "true"},
     }
     boundary = "b" + uuid.uuid4().hex
     body = b"".join([
