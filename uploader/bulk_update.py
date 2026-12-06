@@ -1,0 +1,200 @@
+"""Bulk update for one channel: apply the same kind of change to a list of videos.
+
+Inputs (environment, set by the workflow):
+  CHANNEL         nagoum | bytewatch | cashcompass
+  CHANGES_FILE    path to a JSON list, one object per video:
+                    {"id": "...", "title": "...", "description": "...",
+                     "privacy": "private|unlisted|public", "made_for_kids": true|false}
+                  Only the keys present are changed; everything else is left alone.
+  DRY_RUN         "1" (default) prints the plan and changes nothing. "0" writes.
+
+Safety rules built in:
+  * refuses to touch a video whose channelId is not the expected channel
+  * never deletes anything and never touches publishAt
+  * refuses to change the privacy of a video that is already public (skip + note)
+  * stops at the first quota/permission error instead of hammering the API
+  * public logs: for a video that is not public it prints no title, no description
+    text and no publish time - only lengths, a short hash and set/none
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+CHANNELS = {
+    "nagoum": ("UCVblnk8Gg2eWhB5-6KN-RZw", "CRED_NAGOUM"),
+    "bytewatch": ("UC1mu2hpYay3zg8BrhcfPnOQ", "CRED_BYTEWATCH"),
+    "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CRED_CASHCOMPASS"),
+}
+
+
+def api(path, token, method="GET", body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(
+        "https://www.googleapis.com/youtube/v3/" + path,
+        data=data,
+        method=method,
+        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        text = e.read().decode()[:400]
+        if e.code in (403, 429):
+            sys.exit("STOP: HTTP %s on %s (quota or permission): %s" % (e.code, path, text))
+        sys.exit("HTTP %s on %s: %s" % (e.code, path, text))
+
+
+TOKEN_FILES = {"CRED_NAGOUM": "nojoom", "CRED_BYTEWATCH": "bytewatch", "CRED_CASHCOMPASS": "cashcompass"}
+
+
+def refresh_token(prefix):
+    """The channel refresh token: from the CRED_* secret if set, else the encrypted store."""
+    direct = (os.environ.get(prefix + "_REFRESH") or "").strip()
+    if direct:
+        return direct
+    name = TOKEN_FILES.get(prefix)
+    path = os.path.join("config", "tokens", "%s.enc" % name) if name else ""
+    if not path or not os.path.exists(path):
+        sys.exit("no refresh token: %s_REFRESH is empty and %s does not exist" % (prefix, path))
+    out = subprocess.run(
+        ["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-base64", "-A",
+         "-pass", "env:TOKEN_STORE_KEY", "-in", path],
+        check=True, capture_output=True, text=True,
+    )
+    return out.stdout.strip()
+
+
+def access_token(prefix):
+    form = urllib.parse.urlencode(
+        {
+            "client_id": os.environ[prefix + "_ID"],
+            "client_secret": os.environ[prefix + "_SECRET"],
+            "refresh_token": refresh_token(prefix),
+            "grant_type": "refresh_token",
+        }
+    ).encode()
+    with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form)) as r:
+        return json.loads(r.read())["access_token"]
+
+
+def h(text):
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:8]
+
+
+def describe(vid, item):
+    st, sn = item["status"], item["snippet"]
+    return "%s privacy=%s scheduled_time=%s made_for_kids=%s title_len=%d title_sha=%s desc_len=%d desc_sha=%s" % (
+        vid,
+        st.get("privacyStatus"),
+        "set" if st.get("publishAt") else "none",
+        st.get("madeForKids"),
+        len(sn.get("title", "")),
+        h(sn.get("title")),
+        len(sn.get("description", "")),
+        h(sn.get("description")),
+    )
+
+
+channel = (os.environ.get("CHANNEL") or "").strip().lower()
+if channel not in CHANNELS:
+    sys.exit("CHANNEL must be one of: " + ", ".join(sorted(CHANNELS)))
+expected_id, prefix = CHANNELS[channel]
+changes_file = os.environ.get("CHANGES_FILE") or ""
+if not changes_file or not os.path.exists(changes_file):
+    sys.exit("CHANGES_FILE not found: %r" % changes_file)
+dry_run = (os.environ.get("DRY_RUN", "1").strip() or "1") != "0"
+
+changes = json.load(open(changes_file, encoding="utf-8"))
+if not isinstance(changes, list) or not changes:
+    sys.exit("CHANGES_FILE must be a non-empty JSON list")
+
+print("channel=%s expected_id=%s videos=%d dry_run=%s file=%s" % (channel, expected_id, len(changes), dry_run, changes_file))
+token = access_token(prefix)
+
+changed = skipped = 0
+for entry in changes:
+    vid = (entry.get("id") or "").strip()
+    if not vid:
+        print("SKIP (no id) entry:", json.dumps(entry, ensure_ascii=False)[:120])
+        skipped += 1
+        continue
+    before = api("videos?part=snippet,status&id=" + vid, token)
+    if not before.get("items"):
+        print("SKIP %s: no such video on this account" % vid)
+        skipped += 1
+        continue
+    item = before["items"][0]
+    if item["snippet"].get("channelId") != expected_id:
+        print("SKIP %s: belongs to channel %s, not %s" % (vid, item["snippet"].get("channelId"), expected_id))
+        skipped += 1
+        continue
+    print("BEFORE", describe(vid, item))
+
+    snip, status = {}, {}
+    if "title" in entry:
+        snip["title"] = entry["title"]
+    if "description" in entry:
+        snip["description"] = entry["description"]
+    if snip:
+        snip["categoryId"] = item["snippet"].get("categoryId", "27")
+    if "privacy" in entry:
+        want = entry["privacy"]
+        if want not in ("private", "unlisted", "public"):
+            print("SKIP %s: privacy %r not allowed" % (vid, want))
+            skipped += 1
+            continue
+        current = item["status"].get("privacyStatus")
+        if current == "public" and want != "public":
+            print("SKIP %s: already public, privacy left alone (rule: public videos are never unlisted or deleted by us)" % vid)
+            skipped += 1
+            continue
+        status["privacyStatus"] = want
+    if "made_for_kids" in entry:
+        status["madeForKids"] = bool(entry["made_for_kids"])
+
+    if not snip and not status:
+        print("SKIP %s: nothing to change" % vid)
+        skipped += 1
+        continue
+
+    plan = []
+    if "title" in entry:
+        plan.append("title_len=%d title_sha=%s" % (len(entry["title"]), h(entry["title"])))
+    if "description" in entry:
+        plan.append("desc_len=%d desc_sha=%s" % (len(entry["description"]), h(entry["description"])))
+    if status:
+        plan.append("status=" + json.dumps(status, sort_keys=True))
+    print("PLAN  ", vid, " | ".join(plan))
+
+    if dry_run:
+        continue
+
+    body = {"id": vid}
+    if snip:
+        body["snippet"] = snip
+    if status:
+        body["status"] = status
+    api("videos?part=snippet,status", token, "PUT", body)
+    after = api("videos?part=snippet,status&id=" + vid, token)["items"][0]
+    print("AFTER ", describe(vid, after))
+    problems = []
+    if "title" in entry and after["snippet"].get("title") != entry["title"]:
+        problems.append("title did not stick")
+    if "description" in entry and after["snippet"].get("description") != entry["description"]:
+        problems.append("description did not stick")
+    if "privacy" in status and after["status"].get("privacyStatus") != status["privacyStatus"]:
+        problems.append("privacy did not stick")
+    if "madeForKids" in status and after["status"].get("madeForKids") != status["madeForKids"]:
+        problems.append("made_for_kids did not stick")
+    if problems:
+        print("WARN  ", vid, "; ".join(problems))
+    else:
+        changed += 1
+
+print("done: changed=%d skipped=%d dry_run=%s" % (changed, skipped, dry_run))
