@@ -164,6 +164,11 @@ def audit():
             sum(1 for r in rows if r["privacy"] == "unlisted"),
             sum(1 for r in rows if r["privacy"] == "private")))
         print("ZEROS %s: %s" % (name, ", ".join("%s(%s)" % (r["id"], r["privacy"]) for r in zero) or "none"))
+        counts = {}
+        for r in rows:
+            counts[r["published"]] = counts.get(r["published"], 0) + 1
+        top = sorted(counts.items(), reverse=True)[:5]
+        print("BYDATE %s: %s" % (name, " ".join("%s=%d" % (d, c) for d, c in top)))
 
 
 def read_one(channel, vid):
