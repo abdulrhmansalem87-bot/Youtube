@@ -75,7 +75,7 @@ jobs:
       - name: Resolve the ByteWatch token from token_store
         env:
           TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
-          BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH }}
+          BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
         run: |
           python - >> "$GITHUB_ENV" <<'PY'
           import os
