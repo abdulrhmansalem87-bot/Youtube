@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -93,6 +95,95 @@ def _arrow(draw, cfg, w, h):
     draw.polygon([(tip, ay), (tip - head_len, ay - half), (tip - head_len, ay + half)], fill=gold)
 
 
+class CoverImageError(ValueError):
+    """Raised when a source image fails the pre-render gate (size or burned-in Latin text)."""
+
+
+def detect_latin_text(path: Path) -> list[str] | None:
+    """Words of Latin letters (>= min_letters) with OCR confidence >= min_confidence.
+
+    Returns None when OCR is unavailable, so the caller can decide whether to fail closed.
+    """
+    rules = CONFIG["image_rules"]["latin_text_detection"]
+    exe = shutil.which(str(rules.get("tool", "tesseract")))
+    if not exe:
+        return None
+    try:
+        out = subprocess.run(
+            [exe, str(path), "-", "-l", str(rules.get("lang", "eng")), "tsv"],
+            capture_output=True, text=True, timeout=120,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if out.returncode != 0:
+        return None
+    found = []
+    for line in out.stdout.splitlines()[1:]:
+        cells = line.split("\t")
+        if len(cells) < 12:
+            continue
+        word, conf = cells[11].strip(), cells[10].strip()
+        try:
+            score = float(conf)
+        except ValueError:
+            continue
+        if score < float(rules.get("min_confidence", 60)):
+            continue
+        if word in [str(item) for item in rules.get("ignore_words", [])]:
+            continue
+        if len(re.findall(r"[A-Za-z]", word)) >= int(rules.get("min_letters", 3)):
+            found.append(word)
+    return found
+
+
+def check_image(path: Path, source: str = "", text_confirmed: bool = False) -> dict:
+    """Pre-render gate for any image placed in a video or a cover.
+
+    Blocks: short side < min_short_side_px, burned-in Latin (English) text, or a source that is not
+    the brand library / the manufacturer page. Fail-closed when OCR is unavailable unless the caller
+    confirms with text_confirmed=True (that confirmation is recorded in the returned report).
+    """
+    rules = CONFIG["image_rules"]
+    path = Path(path)
+    if not path.is_file():
+        raise CoverImageError(f"الصورة غير موجودة: {path}")
+    with Image.open(path) as probe:
+        width, height = probe.size
+    short_side = min(width, height)
+    report = {"file": path.name, "width": width, "height": height, "short_side": short_side}
+    if short_side < int(rules["min_short_side_px"]):
+        raise CoverImageError(
+            f"{path.name}: أصغر بُعد {short_side}px أقل من {rules['min_short_side_px']}px؛ ممنوع تدخل الفيديو أو الغلاف."
+        )
+    if source:
+        allowed = [str(item) for item in rules.get("allowed_sources", [])]
+        blocked = [str(item) for item in rules.get("blocked_sources", [])]
+        if source in blocked:
+            raise CoverImageError(f"{path.name}: المصدر ({source}) ممنوع؛ استخدم مكتبة البراند أو صفحة المصنّع.")
+        if allowed and source not in allowed:
+            raise CoverImageError(f"{path.name}: مصدر غير معتمد ({source}).")
+        report["source"] = source
+    skip_text = source and source in [str(item) for item in rules.get("latin_text_detection", {}).get("skip_sources", [])]
+    if rules.get("no_burned_in_latin_text") and not skip_text:
+        words = detect_latin_text(path)
+        if words is None:
+            if not text_confirmed:
+                raise CoverImageError(
+                    f"{path.name}: تعذر فحص النص المحروق (OCR غير متاح). لازم تأكيد يدوي إن الصورة من غير نص إنجليزي."
+                )
+            report["latin_text"] = "confirmed_clean_by_caller"
+        elif words and text_confirmed:
+            report["latin_text"] = "overridden_by_caller: " + "، ".join(words[:6])
+        elif words:
+            raise CoverImageError(f"{path.name}: فيه نص إنجليزي محروق في الصورة: {'، '.join(words[:6])}")
+        else:
+            report["latin_text"] = "clean"
+    elif skip_text:
+        report["latin_text"] = "skipped_own_render"
+    report["status"] = "pass"
+    return report
+
+
 def make_cover(number: str, word: str, line: str, out: Path, orientation: str = "16x9") -> Path:
     layout = CONFIG["layouts"][orientation]
     w, h = layout["size"]
@@ -148,15 +239,24 @@ def density(path: Path) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="WealthRadar cover template")
-    ap.add_argument("--number", required=True)
-    ap.add_argument("--word", required=True)
+    ap.add_argument("--number")
+    ap.add_argument("--word")
     ap.add_argument("--line", default="")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
     ap.add_argument("--orientation", choices=["16x9", "9x16"], default="16x9")
     ap.add_argument("--config", default=str(CONFIG_PATH), help="path to cover_config.json")
+    ap.add_argument("--check-image", help="only run the pre-render image gate on this file")
+    ap.add_argument("--image-source", default="", help="brand_library | manufacturer_page | own_render | own_photo")
+    ap.add_argument("--no-text-confirmed", action="store_true", help="caller confirms no burned-in Latin text (used when OCR is unavailable)")
     args = ap.parse_args()
     if Path(args.config) != CONFIG_PATH:
         load_config(Path(args.config))
+    if args.check_image:
+        report = check_image(Path(args.check_image), args.image_source, args.no_text_confirmed)
+        print(json.dumps(report, ensure_ascii=False))
+        return
+    if not args.number or not args.word or not args.out:
+        ap.error("--number و--word و--out مطلوبين لإنشاء الغلاف (أو استخدم --check-image).")
     out = make_cover(args.number, args.word, args.line, Path(args.out), args.orientation)
     print(f"{out}  density={density(out)}%")
 
