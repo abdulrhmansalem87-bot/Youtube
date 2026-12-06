@@ -67,13 +67,27 @@ jobs:
       CRED_NOJOOM_REFRESH_ALT: ${{ secrets.YOUTUBE_REFRESH }}
       CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
       CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
-      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
-      CRED_BW_REFRESH_ALT: ${{ secrets.BW_YOUTUBE_REFRESH }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve the ByteWatch token from token_store
+        env:
+          TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+          BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH }}
+        run: |
+          python - >> "$GITHUB_ENV" <<'PY'
+          import os
+          tok = ""
+          try:
+              from uploader.token_store import load
+              tok = load("bytewatch") or ""
+          except Exception as exc:
+              pass
+          print("CRED_BW_REFRESH=" + tok)
+          print("CRED_BW_REFRESH_ALT=" + (os.environ.get("BW_YOUTUBE_REFRESH") or ""))
+          PY
       - name: Reschedule
         env:
           MODE: ${{ inputs.mode }}
