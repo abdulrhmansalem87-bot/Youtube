@@ -1,14 +1,194 @@
 {
-  "CRAFTBITE": [
-    {
-      "id": "kUL_DVYDfA4",
-      "tags": ["مطبخ", "حفظ الأكل", "نصائح المطبخ", "التلاجة", "حفظ الطعام", "الأكل بيبوظ", "كرافت بايت", "CraftBite"]
-    }
-  ],
-  "SPECSCOPE": [
-    {
-      "id": "t5zynrqON3I",
-      "tags": ["شحن الموبايل", "البطارية", "نصائح تقنية", "حرارة الموبايل", "سخونة الموبايل", "شاحن الموبايل", "بطارية الموبايل", "SpecScope"]
-    }
-  ]
+ "SPECSCOPE": [
+  {
+   "id": "F5qhuGleI70",
+   "tags": [
+    "شحن_سريع",
+    "شواحن",
+    "تقنية",
+    "SpecScope"
+   ]
+  },
+  {
+   "id": "taRaeMB761A",
+   "tags": [
+    "شحن_سريع",
+    "شواحن",
+    "تقنية",
+    "SpecScope"
+   ]
+  },
+  {
+   "id": "Gyfl0f0DrlE",
+   "tags": [
+    "يو_إس_بي",
+    "كابلات",
+    "تقنية",
+    "SpecScope"
+   ]
+  },
+  {
+   "id": "4eGgfHdok-8",
+   "tags": [
+    "واي_فاي",
+    "شبكات",
+    "تقنية",
+    "SpecScope"
+   ]
+  },
+  {
+   "id": "t1-KpwuBCp0",
+   "tags": [
+    "واي_فاي",
+    "شبكات",
+    "تقنية",
+    "SpecScope"
+   ]
+  }
+ ],
+ "FOCUSLAB": [
+  {
+   "id": "GPuXnfvjHMQ",
+   "tags": [
+    "إجهاد_العين",
+    "الشاشات",
+    "الرمش",
+    "FocusLab"
+   ]
+  },
+  {
+   "id": "7al8t6ujN2Y",
+   "tags": [
+    "إجهاد_العين",
+    "الشاشات",
+    "الصحة",
+    "FocusLab"
+   ]
+  },
+  {
+   "id": "Tc1rqdftivQ",
+   "tags": [
+    "النشاط_البدني",
+    "الصحة",
+    "الرياضة",
+    "FocusLab"
+   ]
+  },
+  {
+   "id": "jszhYM2JTu4",
+   "tags": [
+    "النشاط_البدني",
+    "المشي",
+    "الصحة",
+    "FocusLab"
+   ]
+  }
+ ],
+ "WHYWORKS": [
+  {
+   "id": "86BQ_Rmqtv0",
+   "tags": [
+    "الزهرة",
+    "الفضاء",
+    "ناسا",
+    "WhyWorks"
+   ]
+  },
+  {
+   "id": "FSg7taLEdv0",
+   "tags": [
+    "الغلاف_الجوي",
+    "الفضاء",
+    "علوم",
+    "WhyWorks"
+   ]
+  },
+  {
+   "id": "IQWaxPoZ7ws",
+   "tags": [
+    "الأوزون",
+    "الغلاف_الجوي",
+    "علوم",
+    "WhyWorks"
+   ]
+  }
+ ],
+ "CASHCOMPASS": [
+  {
+   "id": "LkjhHv74QfI",
+   "tags": [
+    "التضخم",
+    "الأسعار",
+    "مصر",
+    "CashCompass"
+   ]
+  },
+  {
+   "id": "emmRWIvV77Q",
+   "tags": [
+    "التضخم",
+    "الاقتصاد",
+    "مصر",
+    "CashCompass"
+   ]
+  },
+  {
+   "id": "MJSjsDrZXY0",
+   "tags": [
+    "التقييم_الائتماني",
+    "قروض",
+    "مصاري",
+    "CashCompass"
+   ]
+  },
+  {
+   "id": "wr5mLNGqDF0",
+   "tags": [
+    "التقييم_الائتماني",
+    "مصاري",
+    "مصر",
+    "CashCompass"
+   ]
+  },
+  {
+   "id": "euI4QBnIAl0",
+   "tags": []
+  },
+  {
+   "id": "WSpgy7fSwps",
+   "tags": []
+  },
+  {
+   "id": "qH9zpZC2xk0",
+   "tags": []
+  },
+  {
+   "id": "Wd0EexHWc0I",
+   "tags": []
+  },
+  {
+   "id": "bG1SzeHkWL0",
+   "tags": []
+  },
+  {
+   "id": "km0E7jCAEqE",
+   "tags": []
+  },
+  {
+   "id": "EpHhXiM9GU4",
+   "tags": []
+  },
+  {
+   "id": "E2OL6aGr3J8",
+   "tags": []
+  },
+  {
+   "id": "0_INnx0X_e8",
+   "tags": [
+    "تعليم_مالي",
+    "استثمار",
+    "ادخار"
+   ]
+  }
+ ]
 }
