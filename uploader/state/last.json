@@ -1,0 +1,89 @@
+{
+  "channels": [
+    {
+      "found": [
+        "kUL_DVYDfA4"
+      ],
+      "prefix": "CRAFTBITE",
+      "requested": [
+        "kUL_DVYDfA4"
+      ]
+    },
+    {
+      "found": [
+        "t5zynrqON3I"
+      ],
+      "prefix": "SPECSCOPE",
+      "requested": [
+        "t5zynrqON3I"
+      ]
+    }
+  ],
+  "mode": "videos",
+  "videos": [
+    {
+      "categoryId": "26",
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/kUL_DVYDfA4/default.jpg?sqp=CPyk1NgG&rs=AOn4CLArYM3-tKQ29skjGLvGA3kvabbbZw",
+      "definition": "hd",
+      "descriptionLength": 362,
+      "duration": "PT52S",
+      "embeddable": true,
+      "fileSize": "5472677",
+      "hashtagsInDescription": [
+        "#مطبخ",
+        "#حفظ_الأكل",
+        "#نصائح_المطبخ",
+        "#التلاجة",
+        "#CraftBite"
+      ],
+      "id": "kUL_DVYDfA4",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/kUL_DVYDfA4/maxresdefault.jpg?sqp=CPyk1NgG&rs=AOn4CLB45uSn5CzHdULJQu65igjlq7rCcg",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T11:00:00Z",
+      "publishedAt": "2026-12-06T07:34:49Z",
+      "tags": [],
+      "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "28",
+      "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+      "channelTitle": "SpecScope",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/t5zynrqON3I/default.jpg?sqp=CPyk1NgG&rs=AOn4CLCg1VbggMSs5KFQ6Q0ve4kWZA4KRw",
+      "definition": "hd",
+      "descriptionLength": 270,
+      "duration": "PT57S",
+      "embeddable": true,
+      "fileSize": "6391620",
+      "hashtagsInDescription": [
+        "#شحن_الموبايل",
+        "#البطارية",
+        "#نصائح_تقنية",
+        "#حرارة_الموبايل",
+        "#SpecScope"
+      ],
+      "id": "t5zynrqON3I",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/t5zynrqON3I/maxresdefault.jpg?sqp=CPyk1NgG&rs=AOn4CLD071fRqIOT8DjFyaILHB8-TsqdqQ",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-06T12:00:00Z",
+      "publishedAt": "2026-12-06T07:35:12Z",
+      "tags": [],
+      "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
+      "uploadStatus": "processed",
+      "views": "0"
+    }
+  ]
+}
