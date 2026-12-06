@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals"
+        description: "nojoom | craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals"
         required: true
         type: string
       expected_channel_id:
@@ -48,6 +48,9 @@ jobs:
       CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
       CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
       CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_NOJOOM_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      CRED_NOJOOM_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
       CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
       CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
       CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
@@ -70,6 +73,11 @@ jobs:
           client_id="${!id_var:-}"
           client_secret="${!secret_var:-}"
           refresh_token="${!refresh_var:-}"
+          # nojoom keeps its newest grant in config/tokens/nojoom.enc (the repo's own consent flow),
+          # not in a secret, so decrypt that file when it exists.
+          if [ -f "config/tokens/${CHANNEL}.enc" ]; then
+            refresh_token="$(openssl enc -d -aes-256-cbc -pbkdf2 -salt -base64 -A -pass env:TOKEN_STORE_KEY -in "config/tokens/${CHANNEL}.enc")"
+          fi
           if [ -z "$client_id" ] || [ -z "$client_secret" ] || [ -z "$refresh_token" ]; then
             echo "::error::No credentials for '$CHANNEL'."
             exit 1
