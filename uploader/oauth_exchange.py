@@ -30,6 +30,10 @@ import urllib.request
 NAMES = ("nojoom", "bytewatch", "cashcompass")
 REDIRECT = "https://abdulrhmansalem87-bot.github.io/Youtube/oauth.html"
 
+# Every snippet field the video already has goes back on any write. The API clears a
+# snippet field you leave out, which is how a "no-op" update wipes tags.
+SNIPPET_FIELDS = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+
 
 def token_request(form):
     data = urllib.parse.urlencode(form).encode()
@@ -107,11 +111,14 @@ if probe:
         print("PROBE read failed: HTTP", st, json.dumps(item)[:200])
     else:
         v = item["items"][0]
-        body = {
-            "id": probe,
-            "snippet": {"title": v["snippet"]["title"], "description": v["snippet"]["description"],
-                        "categoryId": v["snippet"].get("categoryId", "27")},
-        }
-        st2, res = api("videos?part=snippet,status", access, "PUT", body)
+        before = {k: v["snippet"][k] for k in SNIPPET_FIELDS if k in v["snippet"]}
+        st2, res = api("videos?part=snippet", access, "PUT", {"id": probe, "snippet": before})
+        st3, after_item = api("videos?part=snippet&id=" + probe, access)
+        after = after_item["items"][0]["snippet"] if st3 == 200 and after_item.get("items") else {}
         print("PROBE update HTTP", st2, "on", probe, "privacy", v["status"].get("privacyStatus"),
               "->", "OK (token can write)" if st2 == 200 else json.dumps(res)[:200])
+        print("PROBE fields sent:", ",".join(sorted(before)),
+              "| tags", len(before.get("tags") or []), "->", len(after.get("tags") or []) if after else "?")
+        changed = [k for k in SNIPPET_FIELDS if k in before and after and before[k] != after.get(k)]
+        if changed:
+            print("PROBE CHANGED", ",".join(changed))
