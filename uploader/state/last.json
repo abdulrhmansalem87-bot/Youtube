@@ -2,13 +2,11 @@
   "channels": [
     {
       "found": [
-        "wr5mLNGqDF0",
-        "qH9zpZC2xk0"
+        "wr5mLNGqDF0"
       ],
       "prefix": "CASHCOMPASS",
       "requested": [
-        "wr5mLNGqDF0",
-        "qH9zpZC2xk0"
+        "wr5mLNGqDF0"
       ]
     }
   ],
@@ -19,9 +17,9 @@
       "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
       "channelTitle": "CashCompass",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/wr5mLNGqDF0/default.jpg?sqp=CMjW19gG&rs=AOn4CLBpYbzxvw2c9hch3nylsP7zUCNnpQ",
+      "defaultThumb": "https://i9.ytimg.com/vi/wr5mLNGqDF0/default.jpg?sqp=CPTY19gG&rs=AOn4CLBVu4YWhXyHruKBEw-ZqosBrzYMGQ",
       "definition": "hd",
-      "descriptionLength": 349,
+      "descriptionLength": 352,
       "duration": "PT32S",
       "embeddable": false,
       "fileSize": "3754332",
@@ -34,46 +32,13 @@
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/wr5mLNGqDF0/maxresdefault.jpg?sqp=CMjW19gG&rs=AOn4CLBIEluBPgQwCyV6djB1S5_xQINGkQ",
+      "maxresThumb": "https://i9.ytimg.com/vi/wr5mLNGqDF0/maxresdefault.jpg?sqp=CPTY19gG&rs=AOn4CLCqQG266QdPmurbKJLOTccJ6EgpAg",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
-      "publishAt": null,
+      "publishAt": "2026-12-07T16:50:00Z",
       "publishedAt": "2026-12-06T11:42:35Z",
       "tags": [],
       "title": "٧ عوامل بتحدد درجتك الائتمانية: اعرفهم واحد واحد قبل ما تطلب قرض",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/qH9zpZC2xk0/default.jpg?sqp=CMjW19gG&rs=AOn4CLBJp224vjfLk_WO63cOBb-T640rIQ",
-      "definition": "hd",
-      "descriptionLength": 488,
-      "duration": "PT1M20S",
-      "embeddable": false,
-      "fileSize": "16171125",
-      "hashtagsInDescription": [],
-      "id": "qH9zpZC2xk0",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/qH9zpZC2xk0/maxresdefault.jpg?sqp=CMjW19gG&rs=AOn4CLAAWh85JO10ct0ZrcliUfQHTda0UA",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-05T18:54:23Z",
-      "tags": [
-        "الاستثمار",
-        "التخطيط المالي",
-        "التعلم",
-        "ترتيب الأولويات",
-        "صندوق الطوارئ",
-        "فلوس"
-      ],
-      "title": "الترتيب الصح: طوارئ، تعلم، استثمار",
       "uploadStatus": "processed",
       "views": "0"
     }
