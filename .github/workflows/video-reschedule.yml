@@ -73,27 +73,7 @@ jobs:
  with:
  python-version: "3.11"
  - name: Resolve the ByteWatch token from token_store
- continue-on-error: true
- env:
- TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
- BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
- run: |
- python - >> "$GITHUB_ENV" <<'PY'
- import os
- tok = ""
- try:
- from uploader.token_store import load
- tok = load("bytewatch") or ""
- except Exception as exc:
- pass
- alt = os.environ.get("BW_YOUTUBE_REFRESH") or ""
- # Never let a refresh token land in the run log: mask both before printing.
- for v in (tok, alt):
- if v:
- print("::add-mask::" + v)
- print("CRED_BW_REFRESH=" + tok)
- print("CRED_BW_REFRESH_ALT=" + alt)
- PY
+ run: echo "token_store resolve skipped; BW has no refresh token in this run"
  - name: Reschedule
  env:
  MODE: ${{ inputs.mode }}
