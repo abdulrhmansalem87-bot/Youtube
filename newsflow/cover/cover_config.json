@@ -112,5 +112,36 @@
         "head_len": 0.09
       }
     }
+  },
+  "image_rules": {
+    "enforced": "before_render",
+    "min_short_side_px": 600,
+    "no_burned_in_latin_text": true,
+    "latin_text_detection": {
+      "tool": "tesseract",
+      "lang": "eng",
+      "min_letters": 3,
+      "min_confidence": 60,
+      "fail_closed_without_ocr": true,
+      "ignore_words": [
+        "WealthRadar",
+        "ByteWatch"
+      ],
+      "skip_sources": [
+        "own_render"
+      ]
+    },
+    "allowed_sources": [
+      "brand_library",
+      "manufacturer_page",
+      "own_render",
+      "own_photo"
+    ],
+    "blocked_sources": [
+      "google_image_search",
+      "unknown_web_image"
+    ],
+    "blocking": true,
+    "note_ar": "أي صورة تدخل فيديو أو غلاف لازم 600 بكسل على الأقل في البُعد الأصغر، ومن غير نص إنجليزي محروق جواها. الصورة الأصغر أو اللي فيها نص محروق توقف الشغل. المصدر: مكتبة البراند أو صفحة المصنّع، مش صورة من جوجل."
   }
 }
