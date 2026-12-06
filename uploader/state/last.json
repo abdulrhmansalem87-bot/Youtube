@@ -1,210 +1,188 @@
 {
   "channels": [
     {
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "prefix": "WHYWORKS",
-      "title": "WhyWorks",
-      "uploadsPlaylist": "UUbv6yKBTDLA10tZucUWXXMA"
+      "found": [
+        "euI4QBnIAl0"
+      ],
+      "prefix": "CASHCOMPASS",
+      "requested": [
+        "euI4QBnIAl0"
+      ]
+    },
+    {
+      "found": [
+        "AK6i3PWBuvM",
+        "kUL_DVYDfA4"
+      ],
+      "prefix": "CRAFTBITE",
+      "requested": [
+        "AK6i3PWBuvM",
+        "kUL_DVYDfA4"
+      ]
+    },
+    {
+      "found": [
+        "t5zynrqON3I"
+      ],
+      "prefix": "SPECSCOPE",
+      "requested": [
+        "t5zynrqON3I"
+      ]
     }
   ],
-  "mode": "channel",
+  "mode": "videos",
   "videos": [
     {
       "categoryId": "27",
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "channelTitle": "WhyWorks",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/B-40EQRfdh4/default.jpg?sqp=CLiO1dgG&rs=AOn4CLAHKn2yZXLcnphYVQ6qeL4mni876w",
+      "defaultThumb": "https://i.ytimg.com/vi/euI4QBnIAl0/default.jpg",
       "definition": "hd",
-      "descriptionLength": 280,
-      "duration": "PT39S",
+      "descriptionLength": 544,
+      "duration": "PT1M15S",
       "embeddable": true,
-      "fileSize": "4325508",
-      "hashtagsInDescription": [
-        "#المشتري",
-        "#الفضاء",
-        "#ناسا",
-        "#WhyWorks"
-      ],
-      "id": "B-40EQRfdh4",
+      "fileSize": "15384666",
+      "hashtagsInDescription": [],
+      "id": "euI4QBnIAl0",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/B-40EQRfdh4/maxresdefault.jpg?sqp=CLiO1dgG&rs=AOn4CLAQgIhViqOYOaWowQhP5UoVWdO7HQ",
-      "privacyStatus": "private",
+      "maxresThumb": "https://i.ytimg.com/vi/euI4QBnIAl0/maxresdefault.jpg",
+      "privacyStatus": "public",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-06T11:25:17Z",
-      "tags": [],
-      "title": "تلات أرقام عن المشتري: ٩.٩ ساعة في اليوم و١٢ سنة في السنة و١١٥ قمر",
+      "publishedAt": "2026-12-06T11:20:31Z",
+      "tags": [
+        "أسعار الطعام",
+        "الأسعار في مصر",
+        "الاقتصاد المصري",
+        "التضخم",
+        "الكشري",
+        "تضخم الحضر"
+      ],
+      "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪",
       "uploadStatus": "processed",
       "views": "0"
     },
     {
-      "categoryId": "27",
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "channelTitle": "WhyWorks",
+      "categoryId": "26",
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/l8tyE6mJR2g/default.jpg?sqp=CLiO1dgG&rs=AOn4CLCOYsUcOVzY2AN3HuzVJ_AN1_g3Hg",
+      "defaultThumb": "https://i.ytimg.com/vi/AK6i3PWBuvM/default.jpg",
       "definition": "hd",
-      "descriptionLength": 277,
-      "duration": "PT37S",
-      "embeddable": true,
-      "fileSize": "4550673",
-      "hashtagsInDescription": [
-        "#المشتري",
-        "#الفضاء",
-        "#ناسا",
-        "#WhyWorks"
-      ],
-      "id": "l8tyE6mJR2g",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/l8tyE6mJR2g/maxresdefault.jpg?sqp=CLiO1dgG&rs=AOn4CLAP-B0CLjW5_mB11td8vzj7TNUFHw",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-06T11:24:46Z",
-      "tags": [],
-      "title": "١٠٠٠ أرض جوه المشتري: أكبر كوكب في المجموعة وأقدمهم ويومه ٩.٩ ساعة",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "channelTitle": "WhyWorks",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/Kd6YdRqyGBw/default.jpg?sqp=CLiO1dgG&rs=AOn4CLB9VxfFko7ZdJPBU_uHjtj8s9cWLQ",
-      "definition": "hd",
-      "descriptionLength": 303,
-      "duration": "PT33S",
-      "embeddable": true,
-      "fileSize": "4928439",
-      "hashtagsInDescription": [
-        "#الزهرة",
-        "#الفضاء",
-        "#ناسا",
-        "#WhyWorks"
-      ],
-      "id": "Kd6YdRqyGBw",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/Kd6YdRqyGBw/maxresdefault.jpg?sqp=CLiO1dgG&rs=AOn4CLABvfm0ddERj1Q-7vn0IimvFrlK9A",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-06T11:23:39Z",
-      "tags": [],
-      "title": "الزهرة أسخن كوكب في المجموعة الشمسية رغم إن عطارد أقرب للشمس",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "channelTitle": "WhyWorks",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/43UU-poux5g/default.jpg?sqp=CLiO1dgG&rs=AOn4CLCAO4jkg6Ci9YWshlFFB2BMW_zzcQ",
-      "definition": "hd",
-      "descriptionLength": 301,
-      "duration": "PT37S",
-      "embeddable": true,
-      "fileSize": "5776908",
-      "hashtagsInDescription": [
-        "#الزهرة",
-        "#الفضاء",
-        "#ناسا",
-        "#WhyWorks"
-      ],
-      "id": "43UU-poux5g",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/43UU-poux5g/maxresdefault.jpg?sqp=CLiO1dgG&rs=AOn4CLBHKR_U8uH0YbweoK4tRQZsfDubIg",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-06T11:23:17Z",
-      "tags": [],
-      "title": "الزهرة أسخن من عطارد مع إنها أبعد عن الشمس؟ الأرقام بتفسر المفاجأة",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "28",
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "channelTitle": "WhyWorks",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/JsCvgVj2_ko/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 151,
+      "descriptionLength": 198,
       "duration": "PT25S",
       "embeddable": true,
-      "fileSize": "1946072",
+      "fileSize": "1636033",
       "hashtagsInDescription": [
-        "#علوم",
-        "#ليه",
-        "#شرح_علمي"
+        "#كرافت_بايت",
+        "#طبخ",
+        "#وصفات",
+        "#طعام"
       ],
-      "id": "JsCvgVj2_ko",
+      "id": "AK6i3PWBuvM",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/JsCvgVj2_ko/maxresdefault.jpg",
+      "maxresThumb": "https://i.ytimg.com/vi/AK6i3PWBuvM/maxresdefault.jpg",
       "privacyStatus": "public",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-05T17:00:14Z",
+      "publishedAt": "2026-12-06T11:30:13Z",
       "tags": [
-        "شرح علمي",
-        "ضوء",
-        "علوم",
-        "فيزياء",
-        "قوس قزح"
+        "بقايا الأكل",
+        "تخزين الطعام",
+        "توعية",
+        "سلامة الغذاء",
+        "مطبخ"
       ],
-      "title": "إزاي بيتكون قوس قزح؟",
+      "title": "ليه الأكل الباقي بيبوظ أسرع في التلاجة؟",
       "uploadStatus": "processed",
-      "views": "93"
+      "views": "0"
+    },
+    {
+      "categoryId": "26",
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "comments": "0",
+      "defaultThumb": "https://i.ytimg.com/vi/kUL_DVYDfA4/default.jpg",
+      "definition": "hd",
+      "descriptionLength": 362,
+      "duration": "PT52S",
+      "embeddable": true,
+      "fileSize": "5472677",
+      "hashtagsInDescription": [
+        "#مطبخ",
+        "#حفظ_الأكل",
+        "#نصائح_المطبخ",
+        "#التلاجة",
+        "#CraftBite"
+      ],
+      "id": "kUL_DVYDfA4",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i.ytimg.com/vi/kUL_DVYDfA4/maxresdefault.jpg",
+      "privacyStatus": "public",
+      "processingStatus": "succeeded",
+      "publishAt": null,
+      "publishedAt": "2026-12-06T08:30:23Z",
+      "tags": [
+        "CraftBite",
+        "الأكل بيبوظ",
+        "التلاجة",
+        "حفظ الأكل",
+        "حفظ الطعام",
+        "كرافت بايت",
+        "مطبخ",
+        "نصائح المطبخ"
+      ],
+      "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+      "uploadStatus": "processed",
+      "views": "40"
     },
     {
       "categoryId": "28",
-      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
-      "channelTitle": "WhyWorks",
+      "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+      "channelTitle": "SpecScope",
       "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/sG5W7LyZ0IE/default.jpg",
+      "defaultThumb": "https://i.ytimg.com/vi/t5zynrqON3I/default.jpg",
       "definition": "hd",
-      "descriptionLength": 148,
-      "duration": "PT27S",
+      "descriptionLength": 270,
+      "duration": "PT57S",
       "embeddable": true,
-      "fileSize": "2172851",
+      "fileSize": "6391620",
       "hashtagsInDescription": [
-        "#واي_وركس",
-        "#علوم",
-        "#فيزياء",
-        "#شرح"
+        "#شحن_الموبايل",
+        "#البطارية",
+        "#نصائح_تقنية",
+        "#حرارة_الموبايل",
+        "#SpecScope"
       ],
-      "id": "sG5W7LyZ0IE",
+      "id": "t5zynrqON3I",
       "license": "youtube",
-      "likes": "0",
+      "likes": "1",
       "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/sG5W7LyZ0IE/maxresdefault.jpg",
+      "maxresThumb": "https://i.ytimg.com/vi/t5zynrqON3I/maxresdefault.jpg",
       "privacyStatus": "public",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-03T10:41:50Z",
+      "publishedAt": "2026-12-06T08:40:09Z",
       "tags": [
-        "السماء الزرقاء",
-        "شرح علمي",
-        "ضوء",
-        "علوم",
-        "فيزياء"
+        "SpecScope",
+        "البطارية",
+        "بطارية الموبايل",
+        "حرارة الموبايل",
+        "سخونة الموبايل",
+        "شاحن الموبايل",
+        "شحن الموبايل",
+        "نصائح تقنية"
       ],
-      "title": "لماذا السماء زرقاء",
+      "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
       "uploadStatus": "processed",
-      "views": "0"
+      "views": "76"
     }
   ]
 }
