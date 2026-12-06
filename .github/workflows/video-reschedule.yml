@@ -87,7 +87,7 @@ jobs:
           git config user.name "video-reschedule-bot"
           git config user.email "video-reschedule-bot@users.noreply.github.com"
           git add uploader/state
-          git diff --cached --quiet && echo "no change to commit" && exit 0
+          if git diff --cached --quiet; then echo "no change to commit"; exit 0; fi
           git commit -m "video reschedule $(date -u +%FT%TZ)"
           git pull --rebase --autostash origin main
           git push
