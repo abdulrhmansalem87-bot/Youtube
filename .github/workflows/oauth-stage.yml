@@ -1,11 +1,17 @@
-name: OAuth stage (verify before use)
+name: OAuth stage and promote (verify before use)
 
-# Exchanges one consent code into a staged token and verifies channel, scopes and Analytics.
-# It never replaces the working token and never prints a token or code.
+# Two steps, both manual:
+#   mode=stage    one consent code in, checks channel + scopes + Analytics, saves <channel>.staged.enc
+#   mode=promote  re-checks the staged token, then replaces <channel>.enc and drops the staged file
+# The working token is never replaced unless every check passes. No token or code is printed.
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "stage | promote"
+        required: true
+        default: "stage"
       channel:
         description: "nojoom | bytewatch"
         required: true
@@ -15,10 +21,11 @@ permissions:
   contents: write
 
 jobs:
-  stage:
+  oauth:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      MODE: ${{ inputs.mode }}
       CHANNEL: ${{ inputs.channel }}
       OAUTH_CODE: ${{ secrets.OAUTH_CODE }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
@@ -29,13 +36,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Stage
+      - name: Run
         run: python uploader/oauth_stage.py
-      - name: Save staged token
+      - name: Save token state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config/tokens/*.staged.enc
-          git diff --cached --quiet && echo "nothing staged" && exit 0
-          git commit -m "Stage verified token for ${{ inputs.channel }}"
+          git add -A config/tokens
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "OAuth ${{ inputs.mode }} for ${{ inputs.channel }}"
           git push
