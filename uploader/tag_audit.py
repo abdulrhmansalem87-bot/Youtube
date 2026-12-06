@@ -139,7 +139,9 @@ def all_videos(token):
             sn = it["snippet"]
             out.append({"id": it["id"], "tags": len(sn.get("tags") or []),
                         "title": sn.get("title", ""), "published": sn.get("publishedAt", "")[:10],
-                        "privacy": (it.get("status") or {}).get("privacyStatus", "?")})
+                        "privacy": (it.get("status") or {}).get("privacyStatus", "?"),
+                        "publish_at": (it.get("status") or {}).get("publishAt", ""),
+                        "published_full": sn.get("publishedAt", "")})
     out.sort(key=lambda r: r["published"], reverse=True)
     return out, ""
 
@@ -172,7 +174,9 @@ def audit():
         recent = set(d for d, _ in top[:2])
         for r in rows:
             if r["published"] in recent:
-                print("DAYLINE %s %s %s %s %s" % (name, r["id"], r.get("published_full") or r["published"], r["privacy"], r["title"][:70]))
+                print("DAYLINE %s %s published=%s publishAt=%s %s %s" % (
+                    name, r["id"], r.get("published_full") or r["published"],
+                    r.get("publish_at") or "-", r["privacy"], r["title"][:60]))
 
 
 def read_one(channel, vid):
