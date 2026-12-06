@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
       TOKEN_PREFIX: ${{ inputs.token_prefix }}
       CHANGES_FILE: ${{ inputs.changes_file }}
       DRY_RUN: ${{ inputs.dry_run }}
