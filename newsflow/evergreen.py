@@ -17,7 +17,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 TOPICS_FILE = Path(__file__).with_name("evergreen_topics.json")
-OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg")
+# أُضيف ٦ ديسمبر ٢٠٢٦ — تغطية الخليج ضمن استراتيجية القناة (مصر + الخليج)، الجهة الرسمية السعودية
+OFFICIAL_HOSTS = ("cbe.org.eg", "nbe.com.eg", "mof.gov.eg", "eta.gov.eg", "capmas.gov.eg", "fra.gov.eg", "ecsd.org.eg", "sama.gov.sa")
 # The Short the pipeline renders speaks the hook, the attribution, the body and the closing or CTA line,
 # so the length check has to count all of them. The rates are measured effective words per second over the
 # whole spoken Short on the production Edge voices at the pipeline rate (+8%, 0.4 s between sentences):
