@@ -1,0 +1,50 @@
+name: Bulk update (one channel)
+
+# Applies one batch of changes to a list of videos on a single channel.
+# The batch lives in a JSON file in the repo (see uploader/changes_example.json).
+# Dry run by default: it prints BEFORE and PLAN lines and writes nothing until
+# dry_run is set to 0.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "nagoum | bytewatch | cashcompass"
+        required: true
+        default: "bytewatch"
+      changes_file:
+        description: "path to the JSON list of changes"
+        required: true
+        default: "uploader/changes_example.json"
+      dry_run:
+        description: "1 = print the plan only, 0 = write"
+        required: true
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  bulk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      CHANGES_FILE: ${{ inputs.changes_file }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CRED_NAGOUM_ID: ${{ secrets.CRED_NAGOUM_ID }}
+      CRED_NAGOUM_SECRET: ${{ secrets.CRED_NAGOUM_SECRET }}
+      CRED_NAGOUM_REFRESH: ${{ secrets.CRED_NAGOUM_REFRESH }}
+      CRED_BYTEWATCH_ID: ${{ secrets.CRED_BYTEWATCH_ID }}
+      CRED_BYTEWATCH_SECRET: ${{ secrets.CRED_BYTEWATCH_SECRET }}
+      CRED_BYTEWATCH_REFRESH: ${{ secrets.CRED_BYTEWATCH_REFRESH }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CRED_CASHCOMPASS_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CRED_CASHCOMPASS_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CRED_CASHCOMPASS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bulk update
+        run: python uploader/bulk_update.py
