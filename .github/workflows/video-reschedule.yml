@@ -1,0 +1,93 @@
+name: Video reschedule (publishAt only)
+
+# MODE=list  : list every channel's newest videos with privacy and publishAt.
+# MODE=apply : set status.publishAt from a plan file, keeping the video private so it
+#              goes public at the slot. Reads every video back and fails on a mismatch.
+# Never touches a public video, never changes the title, description or tags.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list | apply"
+        required: true
+        default: "list"
+        type: string
+      count:
+        description: "how many newest videos per channel (mode=list)"
+        required: false
+        default: "20"
+        type: string
+      plan_file:
+        description: "path to the plan JSON (mode=apply)"
+        required: false
+        default: "uploader/reschedule_plan.json"
+        type: string
+      dry_run:
+        description: "1 = plan only, 0 = write"
+        required: true
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-reschedule
+  cancel-in-progress: false
+
+jobs:
+  reschedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_REFRESH_ALT: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_REFRESH_ALT: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_REFRESH_ALT: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_REFRESH_ALT: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_REFRESH_ALT: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH }}
+      CRED_NOJOOM_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_NOJOOM_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_NOJOOM_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      CRED_NOJOOM_REFRESH_ALT: ${{ secrets.YOUTUBE_REFRESH }}
+      CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_REFRESH_ALT: ${{ secrets.BW_YOUTUBE_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reschedule
+        env:
+          MODE: ${{ inputs.mode }}
+          COUNT: ${{ inputs.count }}
+          PLAN_FILE: ${{ inputs.plan_file }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python uploader/video_reschedule.py
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "video-reschedule-bot"
+          git config user.email "video-reschedule-bot@users.noreply.github.com"
+          git add uploader/state
+          git diff --cached --quiet && echo "no change to commit" && exit 0
+          git commit -m "video reschedule $(date -u +%FT%TZ)"
+          git pull --rebase --autostash origin main
+          git push
