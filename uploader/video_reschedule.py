@@ -180,10 +180,14 @@ def do_apply():
     if not os.path.exists(plan_path):
         sys.exit("plan file not found: %s" % plan_path)
     plan = json.load(open(plan_path, encoding="utf-8"))
+    if isinstance(plan.get("plan"), dict):
+        plan = plan["plan"]
     dry = (os.environ.get("DRY_RUN", "1").strip() or "1") != "0"
     out = {"mode": "apply", "plan": plan_path, "dry_run": dry, "channels": [], "videos": []}
     now = datetime.datetime.now(datetime.timezone.utc)
     for prefix, entries in plan.items():
+        if not isinstance(entries, list):
+            continue
         tok = token(prefix)
         if not tok:
             out["channels"].append({"prefix": prefix, "skipped": "no credentials"})
