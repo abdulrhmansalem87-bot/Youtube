@@ -44,6 +44,10 @@ def api(path, token, method="GET", body=None):
         sys.exit("HTTP %s on %s: %s" % (e.code, path, text))
 
 
+def h(text):
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:8]
+
+
 def access_token(prefix):
     form = urllib.parse.urlencode(
         {
@@ -84,9 +88,9 @@ if not isinstance(changes, list) or not changes:
     sys.exit("CHANGES_FILE must be a non-empty JSON list")
 
 token = access_token(prefix)
-st, chans = api("channels?part=snippet&mine=true", token)
-if st != 200 or not chans.get("items"):
-    sys.exit("channels mine=true failed: HTTP %s" % st)
+chans = api("channels?part=snippet&mine=true", token)
+if not chans.get("items"):
+    sys.exit("channels mine=true returned no items for %s" % prefix)
 mine = chans["items"][0]
 expected_id = mine["id"]
 print("token_prefix=%s channel=%s (%s) videos=%d dry_run=%s file=%s" % (
