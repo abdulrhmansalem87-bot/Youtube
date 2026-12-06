@@ -41,6 +41,10 @@ on:
         description: "YouTube category id (26 = Howto & Style)"
         required: false
         default: "26"
+      thumbnail_path:
+        description: "repo path to the cover image (jpg/png, 1280x720, max 2 MB); blank = leave YouTube's frame"
+        required: false
+        default: ""
       fetch_only:
         description: "true = fetch the Drive file and stop before any upload"
         required: false
@@ -66,6 +70,7 @@ jobs:
       CATEGORY_ID: ${{ inputs.category_id }}
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       FETCH_ONLY: ${{ inputs.fetch_only }}
+      THUMBNAIL_PATH: ${{ inputs.thumbnail_path }}
       CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
       CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
       CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
@@ -128,3 +133,7 @@ jobs:
 
       - name: Upload as private
         run: python uploader/upload_private.py
+
+      - name: Set custom thumbnail
+        if: ${{ inputs.thumbnail_path != '' }}
+        run: python uploader/set_thumbnail.py
