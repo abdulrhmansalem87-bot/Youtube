@@ -1,0 +1,447 @@
+{
+  "assignments": [
+    {
+      "id": "kUL_DVYDfA4",
+      "new": "2026-12-06T09:30:00Z",
+      "old": "2026-12-06T11:00:00Z",
+      "prefix": "CRAFTBITE",
+      "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع"
+    },
+    {
+      "id": "AK6i3PWBuvM",
+      "new": "2026-12-06T12:30:00Z",
+      "old": "none",
+      "prefix": "CRAFTBITE",
+      "title": "الأكل الباقي"
+    },
+    {
+      "id": "t5zynrqON3I",
+      "new": "2026-12-06T10:40:00Z",
+      "old": "2026-12-06T12:00:00Z",
+      "prefix": "SPECSCOPE",
+      "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل"
+    },
+    {
+      "id": "euI4QBnIAl0",
+      "new": "2026-12-06T08:40:00Z",
+      "old": "2026-12-07T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪"
+    },
+    {
+      "id": "E2OL6aGr3J8",
+      "new": "2026-12-06T11:40:00Z",
+      "old": "2026-12-08T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟"
+    },
+    {
+      "id": "EpHhXiM9GU4",
+      "new": "2026-12-06T14:40:00Z",
+      "old": "2026-12-09T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "عندك صندوق طوارئ؟"
+    },
+    {
+      "id": "WSpgy7fSwps",
+      "new": "2026-12-06T17:10:00Z",
+      "old": "2026-12-10T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك"
+    },
+    {
+      "id": "bG1SzeHkWL0",
+      "new": "2026-12-06T19:40:00Z",
+      "old": "2026-12-11T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "تلات خطوات قبل أي استثمار وأشهر غلطة"
+    },
+    {
+      "id": "Wd0EexHWc0I",
+      "new": "2026-12-06T21:34:00Z",
+      "old": "2026-12-12T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "غلطتين بيخسّروك فلوسك"
+    },
+    {
+      "id": "qH9zpZC2xk0",
+      "new": "2026-12-07T05:40:00Z",
+      "old": "2026-12-13T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "الترتيب الصح: طوارئ، تعلم، استثمار"
+    },
+    {
+      "id": "0_INnx0X_e8",
+      "new": "2026-12-07T08:40:00Z",
+      "old": "2026-12-14T17:00:00Z",
+      "prefix": "CASHCOMPASS",
+      "title": "يعني إيه تضخم؟"
+    },
+    {
+      "id": "km0E7jCAEqE",
+      "new": "2026-12-07T11:40:00Z",
+      "old": "none",
+      "prefix": "CASHCOMPASS",
+      "title": "الرقم اللي بيفرحك مش هو اللي في جيبك"
+    },
+    {
+      "id": "lmPdsVGoIak",
+      "new": "2026-12-06T11:00:00Z",
+      "old": "2026-12-06T17:10:00Z",
+      "prefix": "NOJOOM",
+      "title": "٣ لقطات هادئة من بيكسابي"
+    },
+    {
+      "id": "xalj-Cdm6Xs",
+      "new": "2026-12-06T14:00:00Z",
+      "old": "2026-12-07T17:10:00Z",
+      "prefix": "NOJOOM",
+      "title": "نقطتان لعناية سوار سيكو"
+    },
+    {
+      "id": "SBNSqmdOOYk",
+      "new": "2026-12-06T16:30:00Z",
+      "old": "2026-12-08T17:10:00Z",
+      "prefix": "NOJOOM",
+      "title": "٣ خطوات صباحية للعناية بالبشرة من كليفلاند كلينك"
+    },
+    {
+      "id": "USFD1PnjYWU",
+      "new": "2026-12-06T19:00:00Z",
+      "old": "2026-12-11T17:10:00Z",
+      "prefix": "NOJOOM",
+      "title": "مواصفات سماعة سوني WH-1000XM6"
+    },
+    {
+      "id": "fLAiBiCvhkE",
+      "new": "2026-12-06T21:30:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "1 nojoom lane1 v5"
+    },
+    {
+      "id": "aXjxqSfER64",
+      "new": "2026-12-07T05:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "2 nojoom lane1 v5"
+    },
+    {
+      "id": "pYLEHKXJZCM",
+      "new": "2026-12-07T08:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "4 nojoom lane1 v5"
+    },
+    {
+      "id": "WIFJc85DkKs",
+      "new": "2026-12-07T11:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "5 nojoom lane1 v5 youtube"
+    },
+    {
+      "id": "GSb3OepUqPE",
+      "new": "2026-12-07T14:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "سعر سامسونج مصر الرسمي: 9270 جنيهًا (ديسمبر 2026)"
+    },
+    {
+      "id": "axFb7nNNcfE",
+      "new": "2026-12-07T16:30:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "سماعات لاسلكية بأقل من 1500 جنيه على جوميا مصر"
+    },
+    {
+      "id": "Q0vMtUfVaYA",
+      "new": "2026-12-07T19:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "٣ لقطات هادئة من بيكسابي"
+    },
+    {
+      "id": "VsmZInM-AX4",
+      "new": "2026-12-07T21:30:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "٣ خطوات للعناية بالبشرة من كليفلاند كلينك"
+    },
+    {
+      "id": "rrnw0R3VLLk",
+      "new": "2026-12-08T05:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "تفصيل السوار في ٢ خامات من سيكو"
+    },
+    {
+      "id": "Sr8xBeA819o",
+      "new": "2026-12-08T08:00:00Z",
+      "old": "none",
+      "prefix": "NOJOOM",
+      "title": "وصل حديثا: سماعة سوني WH-1000XM6"
+    },
+    {
+      "id": "4F_HrBxsl5Q",
+      "new": "2026-12-06T11:10:00Z",
+      "old": "2026-12-08T17:10:00Z",
+      "prefix": "BW",
+      "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه"
+    },
+    {
+      "id": "PcuFNMC2ZIc",
+      "new": "2026-12-06T14:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار"
+    },
+    {
+      "id": "RfMAEVQOOcY",
+      "new": "2026-12-06T16:40:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار"
+    },
+    {
+      "id": "i10VdCOxWWQ",
+      "new": "2026-12-06T19:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "أمازون تطلق تطبيقات مكتبية بالذكاء الاصطناعي"
+    },
+    {
+      "id": "-jRlnZMQkiE",
+      "new": "2026-12-06T21:32:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "بدائل للمتصفح: 5 خيارات بديلة عن… | التفاصيل التي "
+    },
+    {
+      "id": "q7_IOHS8lns",
+      "new": "2026-12-07T05:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "بدائل للمتصفح: 5 خيارات بديلة عن Google Chrome"
+    },
+    {
+      "id": "yQOAF6ik1is",
+      "new": "2026-12-07T08:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "طريقة بسيطة لنسخ ملفات iPhone و… | التفاصيل التي ت"
+    },
+    {
+      "id": "5ZXI8qWecTQ",
+      "new": "2026-12-07T11:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "طريقة بسيطة لنسخ ملفات iPhone و iPad إلى USB"
+    },
+    {
+      "id": "Jo9m0sBEwgA",
+      "new": "2026-12-07T14:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "تحديث ضخم لـ GTA VI من… | وأهم أخبار التقنية اليوم"
+    },
+    {
+      "id": "-JIYm-Lco0I",
+      "new": "2026-12-07T16:40:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "تحديث GTA VI من روكستار يصلح مشكلة الإطارات"
+    },
+    {
+      "id": "jHouGmkg3o0",
+      "new": "2026-12-07T19:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "iCloud Keychain من آبل: تشفير 256-bit وحماية"
+    },
+    {
+      "id": "UWSoX0OHCXc",
+      "new": "2026-12-07T21:32:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "ما هو نموذج اللغة؟"
+    },
+    {
+      "id": "YjcZVg9HTiY",
+      "new": "2026-12-08T05:10:00Z",
+      "old": "none",
+      "prefix": "BW",
+      "title": "رسالتك لا يستطيع أحد قراءتها"
+    }
+  ],
+  "generated": "2026-12-06T08:04:44Z",
+  "mode": "plan",
+  "plan": {
+    "BW": [
+      {
+        "id": "4F_HrBxsl5Q",
+        "publish_at": "2026-12-06T11:10:00Z"
+      },
+      {
+        "id": "PcuFNMC2ZIc",
+        "publish_at": "2026-12-06T14:10:00Z"
+      },
+      {
+        "id": "RfMAEVQOOcY",
+        "publish_at": "2026-12-06T16:40:00Z"
+      },
+      {
+        "id": "i10VdCOxWWQ",
+        "publish_at": "2026-12-06T19:10:00Z"
+      },
+      {
+        "id": "-jRlnZMQkiE",
+        "publish_at": "2026-12-06T21:32:00Z"
+      },
+      {
+        "id": "q7_IOHS8lns",
+        "publish_at": "2026-12-07T05:10:00Z"
+      },
+      {
+        "id": "yQOAF6ik1is",
+        "publish_at": "2026-12-07T08:10:00Z"
+      },
+      {
+        "id": "5ZXI8qWecTQ",
+        "publish_at": "2026-12-07T11:10:00Z"
+      },
+      {
+        "id": "Jo9m0sBEwgA",
+        "publish_at": "2026-12-07T14:10:00Z"
+      },
+      {
+        "id": "-JIYm-Lco0I",
+        "publish_at": "2026-12-07T16:40:00Z"
+      },
+      {
+        "id": "jHouGmkg3o0",
+        "publish_at": "2026-12-07T19:10:00Z"
+      },
+      {
+        "id": "UWSoX0OHCXc",
+        "publish_at": "2026-12-07T21:32:00Z"
+      },
+      {
+        "id": "YjcZVg9HTiY",
+        "publish_at": "2026-12-08T05:10:00Z"
+      }
+    ],
+    "CASHCOMPASS": [
+      {
+        "id": "euI4QBnIAl0",
+        "publish_at": "2026-12-06T08:40:00Z"
+      },
+      {
+        "id": "E2OL6aGr3J8",
+        "publish_at": "2026-12-06T11:40:00Z"
+      },
+      {
+        "id": "EpHhXiM9GU4",
+        "publish_at": "2026-12-06T14:40:00Z"
+      },
+      {
+        "id": "WSpgy7fSwps",
+        "publish_at": "2026-12-06T17:10:00Z"
+      },
+      {
+        "id": "bG1SzeHkWL0",
+        "publish_at": "2026-12-06T19:40:00Z"
+      },
+      {
+        "id": "Wd0EexHWc0I",
+        "publish_at": "2026-12-06T21:34:00Z"
+      },
+      {
+        "id": "qH9zpZC2xk0",
+        "publish_at": "2026-12-07T05:40:00Z"
+      },
+      {
+        "id": "0_INnx0X_e8",
+        "publish_at": "2026-12-07T08:40:00Z"
+      },
+      {
+        "id": "km0E7jCAEqE",
+        "publish_at": "2026-12-07T11:40:00Z"
+      }
+    ],
+    "CRAFTBITE": [
+      {
+        "id": "kUL_DVYDfA4",
+        "publish_at": "2026-12-06T09:30:00Z"
+      },
+      {
+        "id": "AK6i3PWBuvM",
+        "publish_at": "2026-12-06T12:30:00Z"
+      }
+    ],
+    "NOJOOM": [
+      {
+        "id": "lmPdsVGoIak",
+        "publish_at": "2026-12-06T11:00:00Z"
+      },
+      {
+        "id": "xalj-Cdm6Xs",
+        "publish_at": "2026-12-06T14:00:00Z"
+      },
+      {
+        "id": "SBNSqmdOOYk",
+        "publish_at": "2026-12-06T16:30:00Z"
+      },
+      {
+        "id": "USFD1PnjYWU",
+        "publish_at": "2026-12-06T19:00:00Z"
+      },
+      {
+        "id": "fLAiBiCvhkE",
+        "publish_at": "2026-12-06T21:30:00Z"
+      },
+      {
+        "id": "aXjxqSfER64",
+        "publish_at": "2026-12-07T05:00:00Z"
+      },
+      {
+        "id": "pYLEHKXJZCM",
+        "publish_at": "2026-12-07T08:00:00Z"
+      },
+      {
+        "id": "WIFJc85DkKs",
+        "publish_at": "2026-12-07T11:00:00Z"
+      },
+      {
+        "id": "GSb3OepUqPE",
+        "publish_at": "2026-12-07T14:00:00Z"
+      },
+      {
+        "id": "axFb7nNNcfE",
+        "publish_at": "2026-12-07T16:30:00Z"
+      },
+      {
+        "id": "Q0vMtUfVaYA",
+        "publish_at": "2026-12-07T19:00:00Z"
+      },
+      {
+        "id": "VsmZInM-AX4",
+        "publish_at": "2026-12-07T21:30:00Z"
+      },
+      {
+        "id": "rrnw0R3VLLk",
+        "publish_at": "2026-12-08T05:00:00Z"
+      },
+      {
+        "id": "Sr8xBeA819o",
+        "publish_at": "2026-12-08T08:00:00Z"
+      }
+    ],
+    "SPECSCOPE": [
+      {
+        "id": "t5zynrqON3I",
+        "publish_at": "2026-12-06T10:40:00Z"
+      }
+    ]
+  }
+}
