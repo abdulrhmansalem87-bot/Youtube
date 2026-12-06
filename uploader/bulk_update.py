@@ -1,7 +1,7 @@
 """Bulk update for one channel: apply the same kind of change to a list of videos.
 
 Inputs (environment, set by the workflow):
-  CHANNEL         nagoum | bytewatch | cashcompass
+  TOKEN_PREFIX    the secret prefix of the channel, e.g. BW_YOUTUBE
   CHANGES_FILE    path to a JSON list, one object per video:
                     {"id": "...", "title": "...", "description": "...",
                      "privacy": "private|unlisted|public", "made_for_kids": true|false}
@@ -26,13 +26,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-CHANNELS = {
-    "nagoum": ("UCVblnk8Gg2eWhB5-6KN-RZw", "CRED_NAGOUM"),
-    "bytewatch": ("UC1mu2hpYay3zg8BrhcfPnOQ", "CRED_BYTEWATCH"),
-    "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CRED_CASHCOMPASS"),
-}
-
-
 def api(path, token, method="GET", body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(
@@ -51,41 +44,17 @@ def api(path, token, method="GET", body=None):
         sys.exit("HTTP %s on %s: %s" % (e.code, path, text))
 
 
-TOKEN_FILES = {"CRED_NAGOUM": "nojoom", "CRED_BYTEWATCH": "bytewatch", "CRED_CASHCOMPASS": "cashcompass"}
-
-
-def refresh_token(prefix):
-    """The channel refresh token: from the CRED_* secret if set, else the encrypted store."""
-    direct = (os.environ.get(prefix + "_REFRESH") or "").strip()
-    if direct:
-        return direct
-    name = TOKEN_FILES.get(prefix)
-    path = os.path.join("config", "tokens", "%s.enc" % name) if name else ""
-    if not path or not os.path.exists(path):
-        sys.exit("no refresh token: %s_REFRESH is empty and %s does not exist" % (prefix, path))
-    out = subprocess.run(
-        ["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-base64", "-A",
-         "-pass", "env:TOKEN_STORE_KEY", "-in", path],
-        check=True, capture_output=True, text=True,
-    )
-    return out.stdout.strip()
-
-
 def access_token(prefix):
     form = urllib.parse.urlencode(
         {
-            "client_id": os.environ[prefix + "_ID"],
-            "client_secret": os.environ[prefix + "_SECRET"],
-            "refresh_token": refresh_token(prefix),
+            "client_id": os.environ[prefix + "_CLIENT_ID"],
+            "client_secret": os.environ[prefix + "_CLIENT_SECRET"],
+            "refresh_token": os.environ[prefix + "_REFRESH"],
             "grant_type": "refresh_token",
         }
     ).encode()
     with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form)) as r:
         return json.loads(r.read())["access_token"]
-
-
-def h(text):
-    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:8]
 
 
 def describe(vid, item):
@@ -102,10 +71,9 @@ def describe(vid, item):
     )
 
 
-channel = (os.environ.get("CHANNEL") or "").strip().lower()
-if channel not in CHANNELS:
-    sys.exit("CHANNEL must be one of: " + ", ".join(sorted(CHANNELS)))
-expected_id, prefix = CHANNELS[channel]
+prefix = (os.environ.get("TOKEN_PREFIX") or "").strip()
+if not prefix:
+    sys.exit("TOKEN_PREFIX is required, e.g. BW_YOUTUBE (see the token inventory workflow)")
 changes_file = os.environ.get("CHANGES_FILE") or ""
 if not changes_file or not os.path.exists(changes_file):
     sys.exit("CHANGES_FILE not found: %r" % changes_file)
@@ -115,8 +83,14 @@ changes = json.load(open(changes_file, encoding="utf-8"))
 if not isinstance(changes, list) or not changes:
     sys.exit("CHANGES_FILE must be a non-empty JSON list")
 
-print("channel=%s expected_id=%s videos=%d dry_run=%s file=%s" % (channel, expected_id, len(changes), dry_run, changes_file))
 token = access_token(prefix)
+st, chans = api("channels?part=snippet&mine=true", token)
+if st != 200 or not chans.get("items"):
+    sys.exit("channels mine=true failed: HTTP %s" % st)
+mine = chans["items"][0]
+expected_id = mine["id"]
+print("token_prefix=%s channel=%s (%s) videos=%d dry_run=%s file=%s" % (
+    prefix, expected_id, mine["snippet"].get("title", "-"), len(changes), dry_run, changes_file))
 
 changed = skipped = 0
 for entry in changes:
