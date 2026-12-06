@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals"
+        description: "craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals | bytewatch"
         required: true
         type: string
       video_id:
@@ -73,11 +73,16 @@ jobs:
       CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
       CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
       CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_BYTEWATCH_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BYTEWATCH_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BYTEWATCH_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Resolve this channel's credentials
+        env:
+          TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
         run: |
           set -euo pipefail
           key="$(printf '%s' "$CHANNEL" | tr '[:lower:]' '[:upper:]')"
@@ -87,6 +92,9 @@ jobs:
           client_id="${!id_var:-}"
           client_secret="${!secret_var:-}"
           refresh_token="${!refresh_var:-}"
+          if [ "$key" = "BYTEWATCH" ]; then
+            refresh_token="$(python3 -c 'from uploader.token_store import load;print(load("bytewatch") or "")' 2>/dev/null || true)"
+          fi
           if [ -z "$client_id" ] || [ -z "$client_secret" ] || [ -z "$refresh_token" ]; then
             echo "::error::No credentials for '$CHANNEL'."
             exit 1
