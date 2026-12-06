@@ -14,6 +14,16 @@ on:
         description: "The UC... id the token must resolve to"
         required: true
         type: string
+      probe_id:
+        description: "Optional: a public ByteWatch video id to run the token scope probe on"
+        required: false
+        default: ""
+        type: string
+      draft_id:
+        description: "Optional: a private ByteWatch draft id for the unlisted probe"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -34,6 +44,8 @@ jobs:
       CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
       CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
       CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      TEST_ID: ${{ inputs.probe_id }}
+      DRAFT_ID: ${{ inputs.draft_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,3 +53,39 @@ jobs:
           python-version: "3.11"
       - name: Print stats
         run: python3 uploader/channel_stats.py
+      - name: Token scope probe
+        if: ${{ inputs.probe_id != '' }}
+        run: |
+          python3 - <<'PYPROBE'
+          import json,os,urllib.request,urllib.error,urllib.parse
+          API="https://www.googleapis.com/youtube/v3"
+          def tok():
+              f=urllib.parse.urlencode({"client_id":os.environ["BW_ID"],"client_secret":os.environ["BW_SECRET"],"refresh_token":os.environ["BW_REFRESH"],"grant_type":"refresh_token"}).encode()
+              return json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token",data=f)))["access_token"]
+          def call(p,t,m="GET",b=None):
+              d=json.dumps(b).encode() if b is not None else None
+              r=urllib.request.Request(API+"/"+p,data=d,method=m,headers={"Authorization":"Bearer "+t,"Content-Type":"application/json"})
+              try:
+                  with urllib.request.urlopen(r) as x:
+                      raw=x.read()
+                      return x.status,(json.loads(raw) if raw else {})
+              except urllib.error.HTTPError as e:
+                  return e.code,e.read().decode()[:300]
+          T=os.environ["TEST_ID"]; D=os.environ.get("DRAFT_ID","")
+          t=tok(); print("TOKEN ok")
+          st,r=call("videos?part=snippet,status&id="+T,t); print("READ",st)
+          it=r["items"][0]; sn=it["snippet"]; sg=it["status"]
+          print("TITLE",sn["title"]); print("PRIVACY",sg["privacyStatus"],"MFK",sg.get("madeForKids"),"SDMFK",sg.get("selfDeclaredMadeForKids"))
+          st,r=call("videos?part=snippet",t,"PUT",{"id":T,"snippet":{"title":sn["title"],"categoryId":sn.get("categoryId","27"),"description":sn.get("description","")}}); print("SNIPPET_UPDATE",st,"" if st==200 else str(r)[:250])
+          st,r=call("videos?part=status",t,"PUT",{"id":T,"status":{"privacyStatus":sg["privacyStatus"],"selfDeclaredMadeForKids":False,"madeForKids":False}}); print("STATUS_UPDATE",st,"" if st==200 else str(r)[:250])
+          if st==200: print("STATUS_AFTER",r.get("status",{}).get("madeForKids"),r.get("status",{}).get("selfDeclaredMadeForKids"))
+          st,r=call("videos?id=AAAAAAAAAAA",t,"DELETE"); print("DELETE_PROBE",st,str(r)[:150])
+          if D:
+              st,r=call("videos?part=status&id="+D,t)
+              if st==200 and r.get("items"):
+                  c=r["items"][0]["status"]; print("DRAFT",c.get("privacyStatus"),"sched","set" if c.get("publishAt") else "none")
+                  if c.get("privacyStatus")=="private" and not c.get("publishAt"):
+                      st,r=call("videos?part=status",t,"PUT",{"id":D,"status":{"privacyStatus":"unlisted"}}); print("UNLISTED_TRY",st,"" if st==200 else str(r)[:250])
+                      st,r=call("videos?part=status",t,"PUT",{"id":D,"status":{"privacyStatus":"private"}}); print("BACK_TO_PRIVATE",st,"" if st==200 else str(r)[:250])
+          
+          PYPROBE
