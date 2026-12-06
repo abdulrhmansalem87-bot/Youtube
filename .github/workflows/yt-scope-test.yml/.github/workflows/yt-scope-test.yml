@@ -1,0 +1,39 @@
+name: YouTube token scope test (ByteWatch)
+
+# Read-only except for no-op writes on one video: proves whether the ByteWatch
+# token can edit titles, set the audience field, delete and unlist.
+# Prints only ids, HTTP codes and error text - never a title of a private video.
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_id:
+        description: "A public video id to test snippet/status updates on"
+        required: true
+        type: string
+      draft_id:
+        description: "A private draft id to test unlisted/back-to-private (optional)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TEST_ID: ${{ inputs.test_id }}
+      DRAFT_ID: ${{ inputs.draft_id }}
+      YT_CLIENT_ID: ${{ secrets.BYTEWATCH_YOUTUBE_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.BYTEWATCH_YOUTUBE_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.BYTEWATCH_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe
+        run: python uploader/yt_scope_test.py
