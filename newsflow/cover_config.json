@@ -1,0 +1,116 @@
+{
+  "brand": "WealthRadar",
+  "colors": {
+    "bg": [
+      7,
+      16,
+      31
+    ],
+    "gold": [
+      212,
+      175,
+      98
+    ],
+    "white": [
+      255,
+      255,
+      255
+    ],
+    "muted": [
+      190,
+      201,
+      214
+    ],
+    "ink": [
+      4,
+      12,
+      22
+    ]
+  },
+  "fonts": {
+    "arabic": "/usr/share/fonts/truetype/noto/NotoSansArabic-Black.ttf",
+    "latin": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+  },
+  "rules": {
+    "one_big_word": true,
+    "number_is_hero": true,
+    "one_element": "arrow",
+    "no_faces": true,
+    "latin_allowed_only_in_brand_bug": true,
+    "min_edge_margin_px": 20,
+    "density_target_percent": 28
+  },
+  "layouts": {
+    "16x9": {
+      "size": [
+        1280,
+        720
+      ],
+      "margin_x": 0.05,
+      "bug": {
+        "margin_x": 0.03,
+        "top": 0.045,
+        "font": 30
+      },
+      "number": {
+        "y": 0.3,
+        "max_font": 0.34,
+        "max_width": 0.9
+      },
+      "word": {
+        "y": 0.575,
+        "max_font": 0.23,
+        "max_width": 0.78
+      },
+      "line": {
+        "y": 0.795,
+        "max_font": 0.05,
+        "max_width": 0.6
+      },
+      "arrow": {
+        "y": 0.895,
+        "x0": 0.05,
+        "tip_x": 0.9,
+        "stroke": 0.075,
+        "head_half": 0.07,
+        "head_len": 0.13
+      }
+    },
+    "9x16": {
+      "size": [
+        1080,
+        1920
+      ],
+      "margin_x": 0.04,
+      "bug": {
+        "margin_x": 0.05,
+        "top": 0.055,
+        "font": 40
+      },
+      "number": {
+        "y": 0.3,
+        "max_font": 0.17,
+        "max_width": 0.94
+      },
+      "word": {
+        "y": 0.44,
+        "max_font": 0.12,
+        "max_width": 0.9,
+        "max_lines": 2
+      },
+      "line": {
+        "y": 0.565,
+        "max_font": 0.034,
+        "max_width": 0.8
+      },
+      "arrow": {
+        "y": 0.685,
+        "x0": 0.05,
+        "tip_x": 0.95,
+        "stroke": 0.045,
+        "head_half": 0.042,
+        "head_len": 0.09
+      }
+    }
+  }
+}
