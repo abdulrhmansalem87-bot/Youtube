@@ -1,0 +1,45 @@
+name: Token inventory (read only)
+
+# Prints which channel each stored token belongs to: secret prefix, channel id,
+# title, handle and subscriber count. Public information only; no token is printed.
+# Read only: it never changes anything on YouTube.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CASHCOMPASS_YOUTUBE_CLIENT_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CASHCOMPASS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CASHCOMPASS_YOUTUBE_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRAFTBITE_YOUTUBE_CLIENT_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRAFTBITE_YOUTUBE_CLIENT_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRAFTBITE_YOUTUBE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      FOCUSLAB_YOUTUBE_CLIENT_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      FOCUSLAB_YOUTUBE_CLIENT_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      FOCUSLAB_YOUTUBE_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      SPECSCOPE_YOUTUBE_CLIENT_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      SPECSCOPE_YOUTUBE_CLIENT_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      SPECSCOPE_YOUTUBE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      WHYWORKS_YOUTUBE_CLIENT_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_YOUTUBE_CLIENT_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_YOUTUBE_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Inventory
+        run: python uploader/token_inventory.py
