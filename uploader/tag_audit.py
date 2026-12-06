@@ -58,8 +58,10 @@ def creds(channel):
         return (os.environ.get("OAUTH_CLIENT_ID", ""), os.environ.get("OAUTH_CLIENT_SECRET", ""),
                 refresh_from_file("nojoom") or os.environ.get("YOUTUBE_REFRESH", ""))
     p = PREFIXES[channel]
+    # The repo's own consent flow writes config/tokens/<channel>.enc; when it exists it is the
+    # newest grant, so it wins over the older <PREFIX>_YOUTUBE_REFRESH secret.
     return (os.environ.get(p + "_CLIENT_ID", ""), os.environ.get(p + "_CLIENT_SECRET", ""),
-            os.environ.get(p + "_REFRESH", ""))
+            refresh_from_file(channel) or os.environ.get(p + "_REFRESH", ""))
 
 
 def access_token(channel):
