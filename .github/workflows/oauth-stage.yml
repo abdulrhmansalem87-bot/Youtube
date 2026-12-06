@@ -1,0 +1,41 @@
+name: OAuth stage (verify before use)
+
+# Exchanges one consent code into a staged token and verifies channel, scopes and Analytics.
+# It never replaces the working token and never prints a token or code.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "nojoom | bytewatch"
+        required: true
+        default: "nojoom"
+
+permissions:
+  contents: write
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      OAUTH_CODE: ${{ secrets.OAUTH_CODE }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Stage
+        run: python uploader/oauth_stage.py
+      - name: Save staged token
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/tokens/*.staged.enc
+          git diff --cached --quiet && echo "nothing staged" && exit 0
+          git commit -m "Stage verified token for ${{ inputs.channel }}"
+          git push
