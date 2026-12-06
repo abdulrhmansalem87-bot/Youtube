@@ -48,15 +48,13 @@ for vid, text in new.items():
     if snip["channelId"] != expected:
         sys.exit("channel mismatch on %s: %s" % (vid, snip["channelId"]))
     want_title = titles.get(vid, snip["title"])
-    print("BEFORE", vid, "privacy", item["status"]["privacyStatus"], "title", snip["title"])
-    print("BEFORE-FIRST", vid, snip.get("description", "").split("\n")[0])
+    # Public logs: no title, no publish time and no description text for a video that is not public.
+    print("BEFORE", vid, "privacy", item["status"]["privacyStatus"])
     body = {"id": vid, "snippet": {"title": want_title, "categoryId": snip.get("categoryId", "27"), "description": text}}
     api("videos?part=snippet", tok, "PUT", body)
     back = api("videos?part=snippet,status&id=" + vid, tok)["items"][0]
     first, src = block(back["snippet"].get("description", ""))
-    print("AFTER", vid, "privacy", back["status"]["privacyStatus"], "publishAt", back["status"].get("publishAt"),
-          "len", len(back["snippet"]["description"]))
-    print("AFTER-TITLE", vid, back["snippet"]["title"])
-    print("AFTER-FIRST", vid, first)
-    for line in src:
-        print("AFTER-SRC", vid, line)
+    print("AFTER", vid, "privacy", back["status"]["privacyStatus"],
+          "scheduled_time", "set" if back["status"].get("publishAt") else "none",
+          "desc_len", len(back["snippet"]["description"]))
+
