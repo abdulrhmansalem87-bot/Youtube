@@ -41,8 +41,10 @@ for vid in ids:
     if st["privacyStatus"] != "private":
         print("SKIP", vid, "not private - refusing to touch it")
         continue
-    body = {"id": vid, "snippet": {"title": snip["title"], "categoryId": snip.get("categoryId", "27"),
-                                   "description": snip.get("description", "")},
+    # Send back every snippet field the video already has: a videos.update clears any
+    # snippet field left out of the body, which is how a status-only edit wipes tags.
+    keep = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+    body = {"id": vid, "snippet": {k: snip[k] for k in keep if k in snip},
             "status": {"privacyStatus": "private"}}
     api("videos?part=snippet,status", tok, "PUT", body)
     back = api("videos?part=status&id=" + vid, tok)["items"][0]["status"]
