@@ -1,7 +1,10 @@
 """Read-only per-video stats for one channel.
 
-Prints one JSON line per upload: id, title, privacy, publishAt, status label,
-views, likes, comments, duration, publishedAt. Never writes to YouTube.
+Prints one JSON line per PUBLIC upload only: id, title, privacy, publishAt,
+status label, views, likes, comments, duration, publishedAt.
+Anything not public yet (private / scheduled / unlisted) is reported as counts
+only - no ids, titles or publish times - because the repo and its Actions logs
+are public. Never writes to YouTube.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 
@@ -51,6 +54,7 @@ while True:
         break
 vids = [(i["snippet"]["resourceId"]["videoId"], i["snippet"].get("publishedAt")) for i in items]
 print("CHANNEL %s %s TOTAL %d" % (expected, channel, len(vids)))
+counts = {}
 for n in range(0, len(vids), 50):
     chunk = [v for v, _ in vids[n:n + 50]]
     res = get(API + "/videos?part=snippet,status,statistics,contentDetails&id=" + ",".join(chunk), tok)
@@ -66,9 +70,13 @@ for n in range(0, len(vids), 50):
             label = "unlisted"
         else:
             label = "private"
+        if label != "public":
+            counts[label] = counts.get(label, 0) + 1
+            continue
         print("VIDEO " + json.dumps({
             "id": v["id"], "title": snip.get("title"), "privacy": privacy,
             "publishAt": publish_at, "status": label,
             "views": stats.get("viewCount", "0"), "likes": stats.get("likeCount", "0"),
             "comments": stats.get("commentCount", "0"), "duration": cd.get("duration"),
             "publishedAt": snip.get("publishedAt")}, ensure_ascii=False))
+print("NOT_PUBLIC " + json.dumps(counts, sort_keys=True))
