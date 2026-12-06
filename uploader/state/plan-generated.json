@@ -2,84 +2,84 @@
   "assignments": [
     {
       "id": "kUL_DVYDfA4",
-      "new": "2026-12-06T09:30:00Z",
+      "new": "2026-12-06T08:30:00Z",
       "old": "2026-12-06T11:00:00Z",
       "prefix": "CRAFTBITE",
       "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع"
     },
     {
       "id": "AK6i3PWBuvM",
-      "new": "2026-12-06T12:30:00Z",
+      "new": "2026-12-06T11:30:00Z",
       "old": "none",
       "prefix": "CRAFTBITE",
       "title": "الأكل الباقي"
     },
     {
       "id": "t5zynrqON3I",
-      "new": "2026-12-06T10:40:00Z",
+      "new": "2026-12-06T08:40:00Z",
       "old": "2026-12-06T12:00:00Z",
       "prefix": "SPECSCOPE",
       "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل"
     },
     {
       "id": "euI4QBnIAl0",
-      "new": "2026-12-06T08:40:00Z",
+      "new": "2026-12-06T11:20:00Z",
       "old": "2026-12-07T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪"
     },
     {
       "id": "E2OL6aGr3J8",
-      "new": "2026-12-06T11:40:00Z",
+      "new": "2026-12-06T14:20:00Z",
       "old": "2026-12-08T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟"
     },
     {
       "id": "EpHhXiM9GU4",
-      "new": "2026-12-06T14:40:00Z",
+      "new": "2026-12-06T16:50:00Z",
       "old": "2026-12-09T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "عندك صندوق طوارئ؟"
     },
     {
       "id": "WSpgy7fSwps",
-      "new": "2026-12-06T17:10:00Z",
+      "new": "2026-12-06T19:20:00Z",
       "old": "2026-12-10T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك"
     },
     {
       "id": "bG1SzeHkWL0",
-      "new": "2026-12-06T19:40:00Z",
+      "new": "2026-12-06T21:34:00Z",
       "old": "2026-12-11T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "تلات خطوات قبل أي استثمار وأشهر غلطة"
     },
     {
       "id": "Wd0EexHWc0I",
-      "new": "2026-12-06T21:34:00Z",
+      "new": "2026-12-07T05:20:00Z",
       "old": "2026-12-12T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "غلطتين بيخسّروك فلوسك"
     },
     {
       "id": "qH9zpZC2xk0",
-      "new": "2026-12-07T05:40:00Z",
+      "new": "2026-12-07T08:20:00Z",
       "old": "2026-12-13T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "الترتيب الصح: طوارئ، تعلم، استثمار"
     },
     {
       "id": "0_INnx0X_e8",
-      "new": "2026-12-07T08:40:00Z",
+      "new": "2026-12-07T11:20:00Z",
       "old": "2026-12-14T17:00:00Z",
       "prefix": "CASHCOMPASS",
       "title": "يعني إيه تضخم؟"
     },
     {
       "id": "km0E7jCAEqE",
-      "new": "2026-12-07T11:40:00Z",
+      "new": "2026-12-07T14:20:00Z",
       "old": "none",
       "prefix": "CASHCOMPASS",
       "title": "الرقم اللي بيفرحك مش هو اللي في جيبك"
@@ -274,7 +274,7 @@
       "title": "رسالتك لا يستطيع أحد قراءتها"
     }
   ],
-  "generated": "2026-12-06T08:04:44Z",
+  "generated": "2026-12-06T08:06:30Z",
   "mode": "plan",
   "plan": {
     "BW": [
@@ -334,49 +334,49 @@
     "CASHCOMPASS": [
       {
         "id": "euI4QBnIAl0",
-        "publish_at": "2026-12-06T08:40:00Z"
+        "publish_at": "2026-12-06T11:20:00Z"
       },
       {
         "id": "E2OL6aGr3J8",
-        "publish_at": "2026-12-06T11:40:00Z"
+        "publish_at": "2026-12-06T14:20:00Z"
       },
       {
         "id": "EpHhXiM9GU4",
-        "publish_at": "2026-12-06T14:40:00Z"
+        "publish_at": "2026-12-06T16:50:00Z"
       },
       {
         "id": "WSpgy7fSwps",
-        "publish_at": "2026-12-06T17:10:00Z"
+        "publish_at": "2026-12-06T19:20:00Z"
       },
       {
         "id": "bG1SzeHkWL0",
-        "publish_at": "2026-12-06T19:40:00Z"
-      },
-      {
-        "id": "Wd0EexHWc0I",
         "publish_at": "2026-12-06T21:34:00Z"
       },
       {
+        "id": "Wd0EexHWc0I",
+        "publish_at": "2026-12-07T05:20:00Z"
+      },
+      {
         "id": "qH9zpZC2xk0",
-        "publish_at": "2026-12-07T05:40:00Z"
+        "publish_at": "2026-12-07T08:20:00Z"
       },
       {
         "id": "0_INnx0X_e8",
-        "publish_at": "2026-12-07T08:40:00Z"
+        "publish_at": "2026-12-07T11:20:00Z"
       },
       {
         "id": "km0E7jCAEqE",
-        "publish_at": "2026-12-07T11:40:00Z"
+        "publish_at": "2026-12-07T14:20:00Z"
       }
     ],
     "CRAFTBITE": [
       {
         "id": "kUL_DVYDfA4",
-        "publish_at": "2026-12-06T09:30:00Z"
+        "publish_at": "2026-12-06T08:30:00Z"
       },
       {
         "id": "AK6i3PWBuvM",
-        "publish_at": "2026-12-06T12:30:00Z"
+        "publish_at": "2026-12-06T11:30:00Z"
       }
     ],
     "NOJOOM": [
@@ -440,7 +440,7 @@
     "SPECSCOPE": [
       {
         "id": "t5zynrqON3I",
-        "publish_at": "2026-12-06T10:40:00Z"
+        "publish_at": "2026-12-06T08:40:00Z"
       }
     ]
   }
