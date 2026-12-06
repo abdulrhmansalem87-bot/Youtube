@@ -61,7 +61,6 @@ jobs:
       EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
       YT_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
     steps:
       - name: Only the ByteWatch channel
         run: |
@@ -78,6 +77,22 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Resolve the ByteWatch token from token_store
+        env:
+          TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+          BW_SECRET_FALLBACK: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python - >> "$GITHUB_ENV" <<'PY'
+          import os
+          tok = ""
+          try:
+              from uploader.token_store import load
+              tok = load("bytewatch") or ""
+          except Exception:
+              pass
+          print("YT_REFRESH_TOKEN=" + (tok or os.environ.get("BW_SECRET_FALLBACK") or ""))
+          PY
 
       - name: Assemble the video from base64 parts
         run: |
