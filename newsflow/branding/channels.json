@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "purpose": "Single source of truth for per-channel colours. Documentation only: the renderer does not read this file yet; lane-visuals applies the same values on its side.",
+  "how_to_use": [
+    "Take the value literally. Every colour is a 6-digit hex string.",
+    "ink_on_accent is the text colour to use ON TOP of primary_accent or secondary_accent fills, not a background.",
+    "background_secondary is the second tone of a two-tone background (pattern stripe, gradient bottom, ring colour). Use null when the channel has a flat background.",
+    "muted_text is null where the sampled frame showed no muted label; do not invent a value for those channels."
+  ],
+  "method": {
+    "frames": "One published frame per channel, 1280x720, JPEG, supplied 2026-12-06.",
+    "sampling": "Colours read from the central 9:16 strip of each frame: k-means (k=8) over the strip for the dominant palette, then patch sampling (mode of an 11x11 window) on named elements (channel badge, number circles, buttons, headline, caption box, progress bar).",
+    "precision": "JPEG source, so each channel value is within about +/-2 per RGB component of the rendered colour. Values are reported as sampled, not rounded.",
+    "repo_channels": "نجوم and ByteWatch values come from the repository, not from a frame."
+  },
+  "channels": {
+    "nojoom": {
+      "display_name_ar": "نجوم",
+      "display_name_en": "Nojoom",
+      "youtube_handle": "@nojoomstudio",
+      "note": "Same YouTube channel as WealthRadar (UCVblnk8Gg2eWhB5-6KN-RZw).",
+      "source": "repo",
+      "source_files": [
+        "newsflow/cover/cover_config.json",
+        "newsflow/profile.py"
+      ],
+      "colors": {
+        "background": "#07101F",
+        "background_secondary": null,
+        "surface": "#040C16",
+        "primary_accent": "#D4AF62",
+        "secondary_accent": "#2DDAC3",
+        "ink_on_accent": "#040C16",
+        "text": "#FFFFFF",
+        "muted_text": "#BEC9D6"
+      },
+      "extras": {
+        "card_accent_alternate": [
+          "#2DDAC3",
+          "#F5B753"
+        ],
+        "accent_alternate_enabled": true
+      },
+      "provenance": {
+        "background": "cover_config.json colors.bg (7,16,31)",
+        "surface": "cover_config.json colors.ink (4,12,22)",
+        "primary_accent": "cover_config.json colors.gold (212,175,98)",
+        "text": "cover_config.json colors.white",
+        "muted_text": "cover_config.json colors.muted (190,201,214)",
+        "secondary_accent": "rendering.py accent index 0 (45,218,195)",
+        "extras.card_accent_alternate[1]": "rendering.py accent index 1 (245,183,83)"
+      }
+    },
+    "bytewatch": {
+      "display_name_ar": "بايت واتش",
+      "display_name_en": "ByteWatch",
+      "youtube_handle": "@bytewatchar",
+      "source": "repo",
+      "source_files": [
+        "newsflow/profile.py",
+        "newsflow/broll.py",
+        "newsflow/rendering.py"
+      ],
+      "colors": {
+        "background": "#080E28",
+        "background_secondary": null,
+        "surface": "#040C16",
+        "primary_accent": "#00E0FF",
+        "secondary_accent": null,
+        "ink_on_accent": "#040C16",
+        "text": "#FFFFFF",
+        "muted_text": "#BEC9D6"
+      },
+      "extras": {
+        "accent_alternate_enabled": false
+      },
+      "provenance": {
+        "background": "profile.py _BYTEWATCH bg (8,14,40)",
+        "primary_accent": "broll.py GOLD override for tech channels (0,224,255); rendering.py accent when accent_alternate is False",
+        "surface": "inherited from _WEALTHRADAR via **_WEALTHRADAR (ink 4,12,22)",
+        "text": "inherited white",
+        "muted_text": "inherited muted (190,201,214)"
+      }
+    },
+    "craftbite": {
+      "display_name_ar": "كرافت بايت",
+      "display_name_en": "CraftBite",
+      "youtube_handle": "@craftbitear",
+      "source": "frame",
+      "sampled_from": {
+        "video_id": "AK6i3PWBuvM",
+        "frame": "craftbite-AK6i3PWBuvM-205a19dc.jpg"
+      },
+      "colors": {
+        "background": "#4D1E0B",
+        "background_secondary": "#853F25",
+        "surface": "#1C0B03",
+        "primary_accent": "#FB933A",
+        "secondary_accent": "#FBE689",
+        "ink_on_accent": "#3C1B0A",
+        "text": "#FFFDF4",
+        "muted_text": null
+      },
+      "extras": {
+        "background_pattern": "diagonal stripes: base #4D1E0B, stripe #853F25"
+      },
+      "provenance": {
+        "background": "k-means cluster 2 of the strip (10.7%); the flat area at y=129 reads #70280F to #763016",
+        "background_secondary": "k-means cluster 1 (44.8%), the stripe tone",
+        "surface": "caption box under the headline, mode #1C0B03",
+        "primary_accent": "channel badge plate and both number circles, mode #FB933A",
+        "secondary_accent": "number glyphs inside the circles, mode #FBE689",
+        "ink_on_accent": "dark tone inside the badge and the caption text, k-means dark cluster #3C1B0A",
+        "text": "headline white, mode #FFFDF4"
+      }
+    },
+    "specscope": {
+      "display_name_ar": "سبيك سكوب",
+      "display_name_en": "SpecScope",
+      "youtube_handle": "@specscopear",
+      "source": "frame",
+      "sampled_from": {
+        "video_id": "t5zynrqON3I",
+        "frame": "specscope-t5zynrqON3I-25856bd2.jpg"
+      },
+      "colors": {
+        "background": "#0A0E19",
+        "background_secondary": null,
+        "surface": "#17202F",
+        "primary_accent": "#3AA8FD",
+        "secondary_accent": "#FFC33E",
+        "ink_on_accent": "#FFFFFF",
+        "text": "#FFFFFF",
+        "muted_text": null
+      },
+      "extras": {
+        "alert": "#FE5656",
+        "alert_use": "semantic only: the over-temperature reading and warning label"
+      },
+      "provenance": {
+        "background": "k-means cluster 1 (89%) and mode over the strip",
+        "surface": "the small pill at the bottom of the frame, mode #17202F",
+        "primary_accent": "channel badge plate and the bottom progress bar, mode #3AA8FD",
+        "secondary_accent": "battery fill, mode #FFC33E",
+        "ink_on_accent": "badge label is white on the blue plate",
+        "text": "headline white"
+      }
+    },
+    "focuslab": {
+      "display_name_ar": "فوكس لاب",
+      "display_name_en": "FocusLab",
+      "youtube_handle": "@focuslabar",
+      "source": "frame",
+      "sampled_from": {
+        "video_id": "fTWli2nGMk0",
+        "frame": "focuslab-fTWli2nGMk0-1476b09b.jpg"
+      },
+      "colors": {
+        "background": "#0D2A2E",
+        "background_secondary": "#154C47",
+        "surface": "#071A18",
+        "primary_accent": "#5FEAD5",
+        "secondary_accent": "#FEE678",
+        "ink_on_accent": "#002223",
+        "text": "#FBFFFF",
+        "muted_text": null
+      },
+      "extras": {
+        "background_gradient": "top #0D2A2E to bottom #154C47",
+        "progress_bar": "#72E7D4"
+      },
+      "provenance": {
+        "background": "top of the frame, mode #0D2A2E",
+        "background_secondary": "bottom of the frame, mode #154C47",
+        "surface": "caption box under the illustration, mode #071A18",
+        "primary_accent": "channel badge plate, mode #5FEAD5; the progress bar reads #72E7D4",
+        "secondary_accent": "the 20-second ring, yellow family mode #FEE678",
+        "ink_on_accent": "badge label, darkest tone inside the badge plate",
+        "text": "headline white"
+      }
+    },
+    "whyworks": {
+      "display_name_ar": "واي ووركس",
+      "display_name_en": "WhyWorks",
+      "youtube_handle": "@whyworksar",
+      "source": "frame",
+      "sampled_from": {
+        "video_id": "JsCvgVj2_ko",
+        "frame": "whyworks-JsCvgVj2_ko-76e9854d.jpg"
+      },
+      "colors": {
+        "background": "#091B49",
+        "background_secondary": "#1B3379",
+        "surface": "#3A5099",
+        "primary_accent": "#FACC16",
+        "secondary_accent": "#38BDF6",
+        "ink_on_accent": "#1D387F",
+        "text": "#F8FFFF",
+        "muted_text": null
+      },
+      "extras": {
+  "version": 1,
+  "updated": "2026-12-06",
+  "purpose": "Per-channel branding palette for all seven Arabic channels. Single source of truth for cover, thumbnail, chart and caption colours.",
+  "method": {
+    "sampling": "k-means (k=8) over the central 9:16 strip of the named frame, then 11x11 mode patches on named UI elements (badge, number circles, buttons, headline, caption box, progress bar).",
+    "sources": "نجوم and ByteWatch come from the repo (newsflow/cover/cover_config.json, newsflow/profile.py, newsflow/rendering.py, newsflow/broll.py). The other five were sampled from the frame named in source_video.",
+    "rule": "Every value is a literal hex string. null means the element was not visible in the sampled frame; leave it null instead of inventing a value."
+  },
+  "channels": [
+    {
+      "slug": "najoom",
+      "name_ar": "نجوم",
+      "source_video": "repo",
+      "palette": {
+        "background": "#07101F",
+        "surface": "#040C16",
+        "primary": "#D4AF62",
+        "secondary": "#2DDAC3",
+        "ink": "#040C16",
+        "text": "#FFFFFF",
+        "muted_text": "#BEC9D6"
+      },
+      "extras": {
+        "accent_alternates": ["#2DDAC3", "#F5B753"]
+      },
+      "provenance": {
+        "primary": "gold in newsflow/cover/cover_config.json (colors.gold)",
+        "secondary": "teal accent from newsflow/rendering.py accent alternation",
+        "background": "cover_config.json colors.bg",
+        "ink": "cover_config.json colors.ink, used for type on gold panels"
+      }
+    },
+    {
+      "slug": "bytewatch",
+      "name_ar": "ByteWatch",
+      "source_video": "repo",
+      "palette": {
+        "background": "#080E28",
+        "surface": "#040C16",
+        "primary": "#00E0FF",
+        "secondary": "#2DDAC3",
+        "ink": "#040C16",
+        "text": "#FFFFFF",
+        "muted_text": "#BEC9D6"
+      },
+      "extras": {
+        "accent_alternates": ["#00E0FF"]
+      },
+      "provenance": {
+        "primary": "cyan in newsflow/profile.py _BYTEWATCH",
+        "secondary": "cyan in newsflow/broll.py ByteWatch accent",
+        "background": "profile.py _BYTEWATCH background",
+        "surface": "inherited from نجوم surface; not defined separately in the repo"
+      }
+    },
+    {
+      "slug": "craftbite",
+      "name_ar": "كرافت بايت",
+      "source_video": "AK6i3PWBuvM",
+      "palette": {
+        "background": "#4D1E0B",
+        "background_secondary": "#853F25",
+        "surface": "#1C0B03",
+        "primary": "#FB933A",
+        "secondary": "#FBE689",
+        "ink": "#3C1B0A",
+        "text": "#FFFDF4",
+        "muted_text": null
+      },
+      "extras": {
+        "background_pattern": "warm brown gradient, base #4D1E0B to #853F25, with a lighter diagonal streak"
+      },
+      "provenance": {
+        "background": "mode patch of the frame background, bottom left",
+        "primary": "orange number circles and CTA button",
+        "secondary": "pale yellow headline box fill",
+        "ink": "dark type inside the yellow headline box",
+        "text": "white caption text"
+      }
+    },
+    {
+      "slug": "specscope",
+      "name_ar": "سبيك سكوب",
+      "source_video": "t5zynrqON3I",
+      "palette": {
+        "background": "#0A0E19",
+        "surface": "#17202F",
+        "primary": "#3AA8FD",
+        "secondary": "#FFC33E",
+        "ink": "#FFFFFF",
+        "text": "#FFFFFF",
+        "muted_text": null
+      },
+      "extras": {
+        "alert": "#FE5656",
+        "background_pattern": "near-black navy with a faint blue glow behind the subject"
+      },
+      "provenance": {
+        "background": "mode patch of the frame background",
+        "surface": "card and caption box fill",
+        "primary": "blue highlight and progress bar",
+        "secondary": "amber number circle and badge",
+        "alert": "red minus/negative marker"
+      }
+    },
+    {
+      "slug": "focuslab",
+      "name_ar": "فوكس لاب",
+      "source_video": "fTWli2nGMk0",
+      "palette": {
+        "background": "#0D2A2E",
+        "background_secondary": "#154C47",
+        "surface": "#071A18",
+        "primary": "#5FEAD5",
+        "secondary": "#FEE678",
+        "ink": "#002223",
+        "text": "#FBFFFF",
+        "muted_text": null
+      },
+      "extras": {
+        "bar": "#72E7D4",
+        "background_pattern": "deep teal with a soft vertical gradient, base #0D2A2E to #154C47"
+      },
+      "provenance": {
+        "background": "mode patch of the frame background, top",
+        "primary": "mint accent on buttons and the arrow marker",
+        "secondary": "pale yellow highlight box",
+        "ink": "dark type inside the highlight box",
+        "bar": "progress bar fill"
+      }
+    },
+    {
+      "slug": "whyworks",
+      "name_ar": "واي ووركس",
+      "source_video": "JsCvgVj2_ko",
+      "palette": {
+        "background": "#091B49",
+        "background_secondary": "#1B3379",
+        "surface": "#3A5099",
+        "primary": "#FACC16",
+        "secondary": "#38BDF6",
+        "ink": "#1D387F",
+        "text": "#F8FFFF",
+        "muted_text": null
+      },
+      "extras": {
+        "background_pattern": "concentric rings, base #091B49 to #0A1C4C with ring tone #1B3379"
+      },
+      "provenance": {
+        "background": "bottom of the frame, mode #091B49",
+        "surface": "caption box fill",
+        "primary": "yellow headline box and CTA",
+        "secondary": "sky blue ring accent",
+        "ink": "dark blue type inside the yellow headline box"
+      }
+    },
+    {
+      "slug": "cashcompass",
+      "name_ar": "كاش كومباس",
+      "source_video": "euI4QBnIAl0",
+      "palette": {
+        "background": "#276F5B",
+        "background_secondary": "#95D7F1",
+        "surface": "#E5D7AA",
+        "primary": "#FFC526",
+        "secondary": "#EB3B3B",
+        "ink": "#121C25",
+        "text": "#FFFFFF",
+        "muted_text": null
+      },
+      "extras": {
+        "tag": "#1E5ADC",
+        "background_pattern": "green lower band #276F5B with a sky blue upper band #95D7F1"
+      },
+      "provenance": {
+        "background": "green band at the bottom of the frame",
+        "background_secondary": "sky blue band at the top",
+        "surface": "cream panel behind the subject",
+        "primary": "yellow number circles and CTA",
+        "secondary": "red down arrow and negative marker",
+        "tag": "blue label chip",
+        "ink": "dark type inside the yellow headline box"
+      }
+    }
+  ]
+}
