@@ -132,19 +132,20 @@ def all_videos(token):
     out = []
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
-        st, v = call("videos?part=snippet&id=" + ",".join(chunk), token)
+        st, v = call("videos?part=snippet,status&id=" + ",".join(chunk), token)
         if st != 200:
             return None, "videos HTTP %s" % st
         for it in v.get("items", []):
             sn = it["snippet"]
             out.append({"id": it["id"], "tags": len(sn.get("tags") or []),
-                        "title": sn.get("title", ""), "published": sn.get("publishedAt", "")[:10]})
+                        "title": sn.get("title", ""), "published": sn.get("publishedAt", "")[:10],
+                        "privacy": (it.get("status") or {}).get("privacyStatus", "?")})
     out.sort(key=lambda r: r["published"], reverse=True)
     return out, ""
 
 
 def audit():
-    print("%-12s %-13s %-5s %-11s %s" % ("channel", "video", "tags", "published", "title"))
+    print("%-12s %-13s %-5s %-11s %-8s %s" % ("channel", "video", "tags", "published", "privacy", "title"))
     for name in ["nojoom"] + list(PREFIXES):
         token, err = access_token(name)
         if not token:
@@ -155,7 +156,14 @@ def audit():
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", err))
             continue
         for r in rows:
-            print("%-12s %-13s %-5d %-11s %s" % (name, r["id"], r["tags"], r["published"], r["title"][:70]))
+            print("%-12s %-13s %-5d %-11s %-8s %s" % (name, r["id"], r["tags"], r["published"], r["privacy"], r["title"][:60]))
+        zero = [r for r in rows if r["tags"] == 0]
+        print("SUMMARY %s total=%d zero=%d public=%d unlisted=%d private=%d" % (
+            name, len(rows), len(zero),
+            sum(1 for r in rows if r["privacy"] == "public"),
+            sum(1 for r in rows if r["privacy"] == "unlisted"),
+            sum(1 for r in rows if r["privacy"] == "private")))
+        print("ZEROS %s: %s" % (name, ", ".join("%s(%s)" % (r["id"], r["privacy"]) for r in zero) or "none"))
 
 
 def read_one(channel, vid):
