@@ -88,20 +88,44 @@ def load(channel):
     raise TokenStoreError("no token for %s (no %s.enc and no %s_REFRESH)" % (name, name, CHANNELS[name]))
 
 
+def _refresh_and_source(channel):
+    """(refresh_token, "file" | "secret"), or (None, reason)."""
+    token = _from_file(channel)
+    if token:
+        return token, "file"
+    token = _from_secret(channel)
+    if token:
+        return token, "secret"
+    return None, "no token"
+
+
 def access_token(channel):
     """Refresh and return (access_token, None), or (None, reason)."""
     name = (channel or "").strip().lower()
     prefix = CHANNELS.get(name)
     if not prefix:
         return None, "unknown channel"
-    client_id = (os.environ.get(prefix + "_CLIENT_ID") or "").strip()
-    client_secret = (os.environ.get(prefix + "_CLIENT_SECRET") or "").strip()
-    if not client_id or not client_secret:
-        return None, "no client id/secret for " + prefix
     try:
-        refresh = load(name)
+        refresh, source = _refresh_and_source(name)
     except TokenStoreError as e:
         return None, str(e)
+    except Exception as e:  # noqa: BLE001 - a broken enc file must not crash the caller
+        return None, str(e)[:150]
+    if not refresh:
+        return None, "no token for %s (no %s.enc and no %s_REFRESH)" % (name, name, prefix)
+    if source == "file":
+        # config/tokens/<channel>.enc is written by uploader/oauth_exchange.py, which
+        # mints the refresh token with the Web client (OAUTH_CLIENT_ID / _SECRET).
+        # A refresh token only works with the client that created it.
+        client_id = (os.environ.get("OAUTH_CLIENT_ID") or "").strip()
+        client_secret = (os.environ.get("OAUTH_CLIENT_SECRET") or "").strip()
+        if not client_id or not client_secret:
+            return None, "the enc token needs OAUTH_CLIENT_ID / OAUTH_CLIENT_SECRET"
+    else:
+        client_id = (os.environ.get(prefix + "_CLIENT_ID") or "").strip()
+        client_secret = (os.environ.get(prefix + "_CLIENT_SECRET") or "").strip()
+        if not client_id or not client_secret:
+            return None, "no client id/secret for " + prefix
     form = urllib.parse.urlencode(
         {"client_id": client_id, "client_secret": client_secret,
          "refresh_token": refresh, "grant_type": "refresh_token"}
