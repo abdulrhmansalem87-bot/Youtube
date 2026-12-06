@@ -19,6 +19,11 @@
       "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
       "channelTitle": "CashCompass",
       "prefix": "CASHCOMPASS"
+    },
+    {
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "prefix": "CRAFTBITE"
     }
   ],
   "dry_run": false,
@@ -29,14 +34,24 @@
         "desc_len": 295,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T08:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شحن_سريع",
+          "شواحن"
+        ],
         "title_len": 60
       },
       "before": {
         "desc_len": 295,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T08:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شحن_سريع",
+          "شواحن"
+        ],
         "title_len": 60
       },
       "id": "F5qhuGleI70",
@@ -68,14 +83,24 @@
         "desc_len": 283,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T05:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شحن_سريع",
+          "شواحن"
+        ],
         "title_len": 66
       },
       "before": {
         "desc_len": 283,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T05:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شحن_سريع",
+          "شواحن"
+        ],
         "title_len": 66
       },
       "id": "taRaeMB761A",
@@ -107,14 +132,24 @@
         "desc_len": 291,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T19:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "كابلات",
+          "يو_إس_بي"
+        ],
         "title_len": 65
       },
       "before": {
         "desc_len": 291,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T19:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "كابلات",
+          "يو_إس_بي"
+        ],
         "title_len": 65
       },
       "id": "Gyfl0f0DrlE",
@@ -146,14 +181,24 @@
         "desc_len": 300,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:10:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شبكات",
+          "واي_فاي"
+        ],
         "title_len": 60
       },
       "before": {
         "desc_len": 300,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:10:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شبكات",
+          "واي_فاي"
+        ],
         "title_len": 60
       },
       "id": "4eGgfHdok-8",
@@ -185,14 +230,24 @@
         "desc_len": 342,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T14:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شبكات",
+          "واي_فاي"
+        ],
         "title_len": 71
       },
       "before": {
         "desc_len": 342,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T14:40:00Z",
-        "tags": [],
+        "tags": [
+          "SpecScope",
+          "تقنية",
+          "شبكات",
+          "واي_فاي"
+        ],
         "title_len": 71
       },
       "id": "t1-KpwuBCp0",
@@ -224,14 +279,24 @@
         "desc_len": 356,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T21:40:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "إجهاد_العين",
+          "الرمش",
+          "الشاشات"
+        ],
         "title_len": 62
       },
       "before": {
         "desc_len": 356,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T21:40:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "إجهاد_العين",
+          "الرمش",
+          "الشاشات"
+        ],
         "title_len": 62
       },
       "id": "GPuXnfvjHMQ",
@@ -263,14 +328,24 @@
         "desc_len": 357,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T19:50:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "إجهاد_العين",
+          "الشاشات",
+          "الصحة"
+        ],
         "title_len": 69
       },
       "before": {
         "desc_len": 357,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T19:50:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "إجهاد_العين",
+          "الشاشات",
+          "الصحة"
+        ],
         "title_len": 69
       },
       "id": "7al8t6ujN2Y",
@@ -302,14 +377,24 @@
         "desc_len": 375,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:20:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "الرياضة",
+          "الصحة",
+          "النشاط_البدني"
+        ],
         "title_len": 63
       },
       "before": {
         "desc_len": 375,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:20:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "الرياضة",
+          "الصحة",
+          "النشاط_البدني"
+        ],
         "title_len": 63
       },
       "id": "Tc1rqdftivQ",
@@ -341,14 +426,24 @@
         "desc_len": 324,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T14:50:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "الصحة",
+          "المشي",
+          "النشاط_البدني"
+        ],
         "title_len": 64
       },
       "before": {
         "desc_len": 324,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T14:50:00Z",
-        "tags": [],
+        "tags": [
+          "FocusLab",
+          "الصحة",
+          "المشي",
+          "النشاط_البدني"
+        ],
         "title_len": 64
       },
       "id": "jszhYM2JTu4",
@@ -380,14 +475,24 @@
         "desc_len": 303,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T15:00:00Z",
-        "tags": [],
+        "tags": [
+          "WhyWorks",
+          "الزهرة",
+          "الفضاء",
+          "ناسا"
+        ],
         "title_len": 60
       },
       "before": {
         "desc_len": 303,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T15:00:00Z",
-        "tags": [],
+        "tags": [
+          "WhyWorks",
+          "الزهرة",
+          "الفضاء",
+          "ناسا"
+        ],
         "title_len": 60
       },
       "id": "86BQ_Rmqtv0",
@@ -419,14 +524,24 @@
         "desc_len": 367,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:30:00Z",
-        "tags": [],
+        "tags": [
+          "WhyWorks",
+          "الغلاف_الجوي",
+          "الفضاء",
+          "علوم"
+        ],
         "title_len": 63
       },
       "before": {
         "desc_len": 367,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:30:00Z",
-        "tags": [],
+        "tags": [
+          "WhyWorks",
+          "الغلاف_الجوي",
+          "الفضاء",
+          "علوم"
+        ],
         "title_len": 63
       },
       "id": "FSg7taLEdv0",
@@ -458,14 +573,24 @@
         "desc_len": 375,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T20:00:00Z",
-        "tags": [],
+        "tags": [
+          "WhyWorks",
+          "الأوزون",
+          "الغلاف_الجوي",
+          "علوم"
+        ],
         "title_len": 66
       },
       "before": {
         "desc_len": 375,
         "privacyStatus": "private",
         "publishAt": "2026-12-06T20:00:00Z",
-        "tags": [],
+        "tags": [
+          "WhyWorks",
+          "الأوزون",
+          "الغلاف_الجوي",
+          "علوم"
+        ],
         "title_len": 66
       },
       "id": "IQWaxPoZ7ws",
@@ -497,14 +622,24 @@
         "desc_len": 350,
         "privacyStatus": "private",
         "publishAt": "2026-12-08T05:20:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "الأسعار",
+          "التضخم",
+          "مصر"
+        ],
         "title_len": 61
       },
       "before": {
         "desc_len": 350,
         "privacyStatus": "private",
         "publishAt": "2026-12-08T05:20:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "الأسعار",
+          "التضخم",
+          "مصر"
+        ],
         "title_len": 61
       },
       "id": "LkjhHv74QfI",
@@ -536,14 +671,24 @@
         "desc_len": 332,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T21:34:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "الاقتصاد",
+          "التضخم",
+          "مصر"
+        ],
         "title_len": 68
       },
       "before": {
         "desc_len": 332,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T21:34:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "الاقتصاد",
+          "التضخم",
+          "مصر"
+        ],
         "title_len": 68
       },
       "id": "emmRWIvV77Q",
@@ -575,14 +720,24 @@
         "desc_len": 373,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T19:20:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "التقييم_الائتماني",
+          "قروض",
+          "مصاري"
+        ],
         "title_len": 67
       },
       "before": {
         "desc_len": 373,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T19:20:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "التقييم_الائتماني",
+          "قروض",
+          "مصاري"
+        ],
         "title_len": 67
       },
       "id": "MJSjsDrZXY0",
@@ -614,14 +769,24 @@
         "desc_len": 386,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T16:50:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "التقييم_الائتماني",
+          "مصاري",
+          "مصر"
+        ],
         "title_len": 64
       },
       "before": {
         "desc_len": 386,
         "privacyStatus": "private",
         "publishAt": "2026-12-07T16:50:00Z",
-        "tags": [],
+        "tags": [
+          "CashCompass",
+          "التقييم_الائتماني",
+          "مصاري",
+          "مصر"
+        ],
         "title_len": 64
       },
       "id": "wr5mLNGqDF0",
@@ -704,9 +869,7 @@
         "tags": [
           "ادخار",
           "استثمار",
-          "اقتصاد",
-          "تضخم",
-          "تعليم مالي"
+          "تعليم_مالي"
         ],
         "title_len": 14
       },
@@ -717,9 +880,7 @@
         "tags": [
           "ادخار",
           "استثمار",
-          "اقتصاد",
-          "تضخم",
-          "تعليم مالي"
+          "تعليم_مالي"
         ],
         "title_len": 14
       },
@@ -743,6 +904,123 @@
         "تعليم_مالي",
         "استثمار",
         "ادخار"
+      ]
+    },
+    {
+      "after": {
+        "desc_len": 455,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T19:30:00Z",
+        "tags": [],
+        "title_len": 65
+      },
+      "before": {
+        "desc_len": 455,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T19:30:00Z",
+        "tags": [],
+        "title_len": 65
+      },
+      "id": "kOc1_yJUldg",
+      "prefix": "CRAFTBITE",
+      "problems": [
+        "tags do not match what was sent"
+      ],
+      "snippet_sent": {
+        "categoryId": "26",
+        "desc_len": 455,
+        "tags": [
+          "سلامة_الغذاء",
+          "المنطقة_الخطرة",
+          "المطبخ",
+          "CraftBite"
+        ],
+        "title_len": 65
+      },
+      "tags_chars": 44,
+      "tags_wanted": [
+        "سلامة_الغذاء",
+        "المنطقة_الخطرة",
+        "المطبخ",
+        "CraftBite"
+      ]
+    },
+    {
+      "after": {
+        "desc_len": 408,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:00:00Z",
+        "tags": [],
+        "title_len": 64
+      },
+      "before": {
+        "desc_len": 408,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:00:00Z",
+        "tags": [],
+        "title_len": 64
+      },
+      "id": "JJaKuqMAWPg",
+      "prefix": "CRAFTBITE",
+      "problems": [
+        "tags do not match what was sent"
+      ],
+      "snippet_sent": {
+        "categoryId": "26",
+        "desc_len": 408,
+        "tags": [
+          "سلامة_الغذاء",
+          "حرارة_الطبخ",
+          "المطبخ",
+          "CraftBite"
+        ],
+        "title_len": 64
+      },
+      "tags_chars": 41,
+      "tags_wanted": [
+        "سلامة_الغذاء",
+        "حرارة_الطبخ",
+        "المطبخ",
+        "CraftBite"
+      ]
+    },
+    {
+      "after": {
+        "desc_len": 389,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T14:30:00Z",
+        "tags": [],
+        "title_len": 62
+      },
+      "before": {
+        "desc_len": 389,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T14:30:00Z",
+        "tags": [],
+        "title_len": 62
+      },
+      "id": "7pH9XCF_8PM",
+      "prefix": "CRAFTBITE",
+      "problems": [
+        "tags do not match what was sent"
+      ],
+      "snippet_sent": {
+        "categoryId": "26",
+        "desc_len": 389,
+        "tags": [
+          "سلامة_الغذاء",
+          "حرارة_الطبخ",
+          "المطبخ",
+          "CraftBite"
+        ],
+        "title_len": 62
+      },
+      "tags_chars": 41,
+      "tags_wanted": [
+        "سلامة_الغذاء",
+        "حرارة_الطبخ",
+        "المطبخ",
+        "CraftBite"
       ]
     }
   ]
