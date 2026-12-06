@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كود الموافقة</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.7;color:#111}
+#code{font-size:26px;word-break:break-all;background:#f3f4f6;border:1px solid #d1d5db;border-radius:12px;padding:18px;margin:18px 0;text-align:center;direction:ltr}
+.note{font-size:18px;font-weight:600}</style>
+</head>
+<body>
+<h1>كود الموافقة</h1>
+<p class="note">ابعت الكود ده للمساعد</p>
+<div id="code">…</div>
+<p>لو ظهر «مفيش كود في الرابط» يبقى الصفحة اتفتحت من غير موافقة — ارجع افتح لينك الموافقة تاني.</p>
+<script>
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  var code = p.get('code') || p.get('access_token') || '';
+  var err = p.get('error') || '';
+  var el = document.getElementById('code');
+  if (code) { el.textContent = code; }
+  else if (err) { el.textContent = 'خطأ: ' + err; }
+  else { el.textContent = 'مفيش كود في الرابط'; }
+})();
+</script>
+</body>
+</html>
