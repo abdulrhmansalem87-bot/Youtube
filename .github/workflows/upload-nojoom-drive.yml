@@ -31,6 +31,11 @@ on:
         required: false
         default: "25"
         type: string
+      thumbnail_path:
+        description: "repo path to the cover image (jpg/png, 1280x720, max 2 MB); blank = leave YouTube's frame"
+        required: false
+        default: ""
+        type: string
       fetch_only:
         description: "true = fetch the Drive file and stop before any upload"
         required: false
@@ -55,6 +60,7 @@ jobs:
       CATEGORY_ID: ${{ inputs.category_id }}
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       FETCH_ONLY: ${{ inputs.fetch_only }}
+      THUMBNAIL_PATH: ${{ inputs.thumbnail_path }}
       DESCRIPTION_B64: ${{ inputs.description_b64 }}
       YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -86,3 +92,7 @@ jobs:
 
       - name: Upload as private
         run: python uploader/upload_private.py
+
+      - name: Set custom thumbnail
+        if: ${{ inputs.thumbnail_path != '' }}
+        run: python uploader/set_thumbnail.py
