@@ -4,6 +4,8 @@ Read-only by default: for each channel it prints the newest video's id, tag coun
 With --set-channel/--set-video/--set-tags it reads that video's full snippet, sets its tags and
 writes back every field the video already has (title, description, tags, categoryId and both
 language fields), then re-reads to prove the title and description did not change.
+It also prints the granted OAuth scope per channel: only youtube.force-ssl can write, so an
+upload-only token shows WRITE <channel>: NO youtube.force-ssl and its updates come back 403.
 
 nojoom's token comes from config/tokens/nojoom.enc (the repo's own consent flow, OAUTH client);
 the other channels use their <PREFIX>_YOUTUBE_* secrets.
@@ -29,6 +31,7 @@ PREFIXES = {
     "whyworks": "WHYWORKS_YOUTUBE",
 }
 TOKENS_DIR = Path(__file__).resolve().parent.parent / "config" / "tokens"
+SCOPES = {}
 
 
 def refresh_from_file(channel):
@@ -68,11 +71,17 @@ def access_token(channel):
     req = urllib.request.Request("https://oauth2.googleapis.com/token", data=form, method="POST")
     try:
         with urllib.request.urlopen(req) as r:
-            return json.loads(r.read())["access_token"], None
+            body = json.loads(r.read())
     except urllib.error.HTTPError as e:
         return None, "token HTTP %s %s" % (e.code, e.read().decode()[:120])
     except Exception as e:  # noqa: BLE001
         return None, str(e)[:120]
+    SCOPES[channel] = body.get("scope", "")
+    return body["access_token"], None
+
+
+def can_write(channel):
+    return "youtube.force-ssl" in (SCOPES.get(channel) or "")
 
 
 def call(path, token, method="GET", body=None):
@@ -153,6 +162,8 @@ def audit():
         if not token:
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", "NO TOKEN: " + str(err)))
             continue
+        print("SCOPE %s: %s" % (name, SCOPES.get(name, "?")))
+        print("WRITE %s: %s" % (name, "yes" if can_write(name) else "NO youtube.force-ssl"))
         rows, err = all_videos(token)
         if rows is None:
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", err))
@@ -204,6 +215,7 @@ def set_tags(channel, vid, token=None):
     wanted = [t.strip() for t in json.loads(path.read_text(encoding="utf-8")) if t.strip()]
     if not wanted:
         raise SystemExit("tag file %s is empty - refusing to write" % path)
+    print("scope:", SCOPES.get(channel, "?"))
     before = read_snippet(token, vid)
     body = {k: before[k] for k in FIELDS if k in before}
     print("tags file:", path.name)
