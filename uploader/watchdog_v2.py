@@ -8,6 +8,10 @@ Exit 1 (so GitHub emails its failure notice) when:
   - a planned video cannot be found on the channel the token belongs to,
   - a planned video went public before its planned time, or
   - a video on the channel went public in the last 7 days and is not in the plan.
+
+The repo and its Actions logs are public, so messages never print a video title
+or a publish time: a problem line names the channel, the video id and the state
+only. Plan details stay in config/publish_plan.json.
 Environment per channel: NOJOOM_* = YT_CLIENT_ID/SECRET/REFRESH_TOKEN, BW_* the same for ByteWatch.
 """
 import json
@@ -76,11 +80,9 @@ def unplanned_public(token, expected_id, planned_ids, now, problems, notes):
             st, snip = v["status"], v["snippet"]
             if st.get("privacyStatus") != "public":
                 continue
-            published = snip.get("publishedAt", "?")
-            label = "%s %s (%s): public since %s but not in the plan" % (
-                expected_id, v["id"], snip.get("title", ""), published)
+            label = "%s %s: public but not in the plan" % (expected_id, v["id"])
             try:
-                fresh_publish = parse(published[:19] + "Z") >= now - timedelta(hours=UNPLANNED_WINDOW_HOURS)
+                fresh_publish = parse(snip.get("publishedAt", "")[:19] + "Z") >= now - timedelta(hours=UNPLANNED_WINDOW_HOURS)
             except ValueError:
                 fresh_publish = False
             if fresh_publish:
@@ -106,7 +108,7 @@ def main():
         mine = get(API + "/channels?part=id&mine=true", token)
         ids = [c["id"] for c in mine.get("items", [])]
         if expected_id not in ids:
-            problems.append("%s: token belongs to %s, expected %s" % (channel, ids, expected_id))
+            problems.append("%s: token belongs to another channel, expected %s" % (channel, expected_id))
             continue
         vids = {}
         keys = [i["id"] for i in items]
@@ -116,7 +118,7 @@ def main():
                 vids[v["id"]] = v
         for item in items:
             v = vids.get(item["id"])
-            label = "%s %s (%s)" % (channel, item["id"], item.get("title", ""))
+            label = "%s %s" % (channel, item["id"])
             if not v:
                 problems.append(label + ": not found on the channel")
                 continue
@@ -128,13 +130,13 @@ def main():
             privacy = st.get("privacyStatus")
             if when + timedelta(minutes=10) <= now:
                 if privacy != "public":
-                    problems.append("%s: planned %s, but it is %s (missed publish)" % (label, item["publish_at"], privacy))
+                    problems.append("%s: planned publish time has passed, but it is %s (missed publish)" % (label, privacy))
                 else:
                     went = v["snippet"].get("publishedAt")
                     if went:
                         try:
                             if parse(went[:19] + "Z") < when - timedelta(minutes=1):
-                                problems.append("%s: published %s, plan says %s (published early)" % (label, went, item["publish_at"]))
+                                problems.append(label + ": went public before its planned time")
                                 continue
                         except ValueError:
                             pass
@@ -142,11 +144,11 @@ def main():
             else:
                 got = st.get("publishAt")
                 if privacy != "private" or not got:
-                    problems.append("%s: planned %s, but it is %s with no schedule" % (label, item["publish_at"], privacy))
+                    problems.append("%s: planned for later, but it is %s with no schedule" % (label, privacy))
                 elif parse(got[:19] + "Z") != when:
-                    problems.append("%s: scheduled %s, plan says %s" % (label, got, item["publish_at"]))
+                    problems.append(label + ": schedule time does not match the plan")
                 else:
-                    notes.append(label + ": scheduled " + got)
+                    notes.append(label + ": scheduled as planned")
         unplanned_public(token, expected_id, planned_ids, now, problems, notes)
     upcoming = [i for i in plan["videos"] if now < parse(i["publish_at"]) <= now + timedelta(hours=30)]
     if not upcoming:
