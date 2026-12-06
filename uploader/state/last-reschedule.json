@@ -1,511 +1,300 @@
 {
   "channels": [
     {
-      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
-      "channelTitle": "ByteWatch",
-      "prefix": "BW"
-    },
-    {
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "prefix": "CASHCOMPASS"
-    },
-    {
       "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
       "channelTitle": "كرافت بايت",
       "prefix": "CRAFTBITE"
     },
     {
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "prefix": "NOJOOM"
-    },
-    {
       "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
       "channelTitle": "SpecScope",
       "prefix": "SPECSCOPE"
+    },
+    {
+      "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
+      "channelTitle": "FocusLab",
+      "prefix": "FOCUSLAB"
+    },
+    {
+      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
+      "channelTitle": "WhyWorks",
+      "prefix": "WHYWORKS"
+    },
+    {
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "prefix": "CASHCOMPASS"
     }
   ],
   "dry_run": false,
   "mode": "apply",
-  "plan": "uploader/state/plan-generated.json",
+  "plan": "uploader/reschedule_focuslab_d8.json",
   "videos": [
     {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-08T17:10:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "4F_HrBxsl5Q",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-06T11:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "PcuFNMC2ZIc",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-06T14:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "RfMAEVQOOcY",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-06T16:40:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "i10VdCOxWWQ",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-06T19:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "-jRlnZMQkiE",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-06T21:32:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "q7_IOHS8lns",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T05:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "yQOAF6ik1is",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T08:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "5ZXI8qWecTQ",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T11:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "Jo9m0sBEwgA",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T14:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "-JIYm-Lco0I",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T16:40:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "jHouGmkg3o0",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T19:10:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "UWSoX0OHCXc",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-07T21:32:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "YjcZVg9HTiY",
-      "prefix": "BW",
-      "publish_at_wanted": "2026-12-08T05:10:00Z"
-    },
-    {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-07T17:00:00Z"
+        "publishAt": "2026-12-06T14:30:00Z"
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-07T17:00:00Z",
+        "publishAt": "2026-12-06T14:30:00Z",
         "uploadStatus": "processed"
       },
-      "error": "read-back does not match",
-      "id": "euI4QBnIAl0",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-06T11:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-08T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-08T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "E2OL6aGr3J8",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-06T14:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-09T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-09T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "EpHhXiM9GU4",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-06T16:50:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-10T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-10T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "WSpgy7fSwps",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-06T19:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-11T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-11T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "bG1SzeHkWL0",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-06T21:34:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-12T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-12T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "Wd0EexHWc0I",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T05:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-13T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-13T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "qH9zpZC2xk0",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T08:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-14T17:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-14T17:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "0_INnx0X_e8",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T11:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": null
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "km0E7jCAEqE",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T14:20:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T11:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T11:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "kUL_DVYDfA4",
+      "id": "7pH9XCF_8PM",
       "prefix": "CRAFTBITE",
-      "publish_at_wanted": "2026-12-06T08:30:00Z"
+      "publish_at_wanted": "2026-12-06T14:30:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": null
+        "publishAt": "2026-12-06T17:00:00Z"
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": null,
+        "publishAt": "2026-12-06T17:00:00Z",
         "uploadStatus": "processed"
       },
-      "error": "read-back does not match",
-      "id": "AK6i3PWBuvM",
+      "id": "JJaKuqMAWPg",
       "prefix": "CRAFTBITE",
-      "publish_at_wanted": "2026-12-06T11:30:00Z"
+      "publish_at_wanted": "2026-12-06T17:00:00Z"
     },
     {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T19:30:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T19:30:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "kOc1_yJUldg",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-06T19:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T14:40:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T14:40:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "t1-KpwuBCp0",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-06T14:40:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:10:00Z"
+      },
       "before": {
         "privacyStatus": "private",
         "publishAt": "2026-12-06T17:10:00Z",
         "uploadStatus": "processed"
       },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "lmPdsVGoIak",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-06T11:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T17:10:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "xalj-Cdm6Xs",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-06T14:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-08T17:10:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "SBNSqmdOOYk",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-06T16:30:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-11T17:10:00Z",
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "USFD1PnjYWU",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-06T19:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "fLAiBiCvhkE",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-06T21:30:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "aXjxqSfER64",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T05:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "pYLEHKXJZCM",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T08:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "WIFJc85DkKs",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T11:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "GSb3OepUqPE",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T14:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "axFb7nNNcfE",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T16:30:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "Q0vMtUfVaYA",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T19:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "VsmZInM-AX4",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-07T21:30:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "rrnw0R3VLLk",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-08T05:00:00Z"
-    },
-    {
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
-      "id": "Sr8xBeA819o",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-08T08:00:00Z"
+      "id": "4eGgfHdok-8",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-06T17:10:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T12:00:00Z"
+        "publishAt": "2026-12-06T19:40:00Z"
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T12:00:00Z",
+        "publishAt": "2026-12-06T19:40:00Z",
         "uploadStatus": "processed"
       },
-      "error": "read-back does not match",
-      "id": "t5zynrqON3I",
+      "id": "Gyfl0f0DrlE",
       "prefix": "SPECSCOPE",
-      "publish_at_wanted": "2026-12-06T08:40:00Z"
+      "publish_at_wanted": "2026-12-06T19:40:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T05:40:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T05:40:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "taRaeMB761A",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-07T05:40:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T08:40:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T08:40:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "F5qhuGleI70",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-07T08:40:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T14:50:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T14:50:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "jszhYM2JTu4",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-06T14:50:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:20:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:20:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "Tc1rqdftivQ",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-06T17:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T19:50:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T19:50:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "7al8t6ujN2Y",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-06T19:50:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T21:40:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T21:40:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "GPuXnfvjHMQ",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-06T21:40:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T15:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T15:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "86BQ_Rmqtv0",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-06T15:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:30:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:30:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "FSg7taLEdv0",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-06T17:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T20:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T20:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "IQWaxPoZ7ws",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-06T20:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T16:50:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T16:50:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "wr5mLNGqDF0",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T16:50:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T19:20:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T19:20:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "MJSjsDrZXY0",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T19:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T21:34:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T21:34:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "emmRWIvV77Q",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T21:34:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T05:20:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T05:20:00Z",
+        "uploadStatus": "processed"
+      },
+      "id": "LkjhHv74QfI",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-08T05:20:00Z"
     }
   ]
 }
