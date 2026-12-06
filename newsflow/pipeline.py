@@ -745,8 +745,7 @@ def build_short_youtube_metadata(story, script):
         # Evergreen explainer: search phrase first, official source(s), one-line evergreen disclaimer, 3 topic tags
         _tags = [str(t).lstrip("#") for t in plan["hashtags"]][:2]  # the metadata validator requires exactly four hashtags: #shorts, brand, 2 topic tags
         _data_note = str(plan["evergreen"].get("data_note") or "").strip()
-        _note_block = f"حالة المصدر وتاريخه: {_data_note}\n
-" if _data_note else ""
+        _note_block = f"حالة المصدر وتاريخه: {_data_note}\n\n" if _data_note else ""
         _desc = (
             f"{title}\n\n{summary}\n\nالمصدر الرسمي:\n1. {_publisher_label(story)}: {original_link(story)}{extra_source_lines(story)}\n\n"
             f"{_note_block}{EVERGREEN_DISCLAIMER_AR}\nلقطات الفيديو: Pexels (Pexels License)\n\n#shorts {P['hashtag']} " + " ".join(f"#{t}" for t in _tags)
