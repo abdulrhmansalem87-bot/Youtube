@@ -82,6 +82,67 @@ def row(v):
     }
 
 
+
+SLOT_MINUTES = [(7, 0), (10, 0), (13, 0), (16, 0), (18, 30), (21, 0), (23, 30)]
+ORDER = ["NOJOOM", "BW", "CASHCOMPASS", "CRAFTBITE", "SPECSCOPE", "FOCUSLAB", "WHYWORKS"]
+STAGGER = {"NOJOOM": 0, "BW": 10, "CASHCOMPASS": 20, "CRAFTBITE": 30, "SPECSCOPE": 40, "FOCUSLAB": 50, "WHYWORKS": 60}
+LATE_STEP = 2          # the 23:30 slot uses a 2 minute stagger per channel
+CAIRO_OFFSET = 2       # Egypt is UTC+2 in December
+DAYS = 8
+
+
+def slot_times(prefix, now_utc):
+    """Future slot times (UTC) for one channel, nearest first, never past 23:59 Cairo."""
+    ci = ORDER.index(prefix)
+    today = (now_utc + datetime.timedelta(hours=CAIRO_OFFSET)).date()
+    out = []
+    for d in range(DAYS):
+        day = today + datetime.timedelta(days=d)
+        for (h, m) in SLOT_MINUTES:
+            extra = ci * (LATE_STEP if (h, m) == (23, 30) else STAGGER[prefix])
+            local = datetime.datetime.combine(day, datetime.time(h, m)) + datetime.timedelta(minutes=extra)
+            if local.hour > 23 or (local.hour == 23 and local.minute > 59):
+                continue
+            utc = local - datetime.timedelta(hours=CAIRO_OFFSET)
+            utc = utc.replace(tzinfo=datetime.timezone.utc)
+            if utc < now_utc + datetime.timedelta(minutes=20):
+                continue
+            out.append(utc)
+    return out
+
+
+def do_plan():
+    data = do_list()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    plan = {}
+    info = []
+    for ch in data["channels"]:
+        prefix = ch["prefix"]
+        if prefix not in ORDER:
+            continue
+        vids = [v for v in data["videos"] if v.get("prefix") == prefix]
+        todo = [v for v in vids if v.get("privacyStatus") != "public" and v.get("uploadStatus") == "processed"]
+        if not todo:
+            continue
+        scheduled = sorted([v for v in todo if v.get("publishAt")], key=lambda v: v["publishAt"])
+        unscheduled = sorted([v for v in todo if not v.get("publishAt")], key=lambda v: v.get("publishedAt") or "")
+        ordered = scheduled + unscheduled
+        slots = slot_times(prefix, now)
+        entries = []
+        for i, v in enumerate(ordered):
+            if i >= len(slots):
+                info.append({"prefix": prefix, "id": v["id"], "skipped": "no free slot inside %d days" % DAYS})
+                continue
+            when = slots[i].strftime("%Y-%m-%dT%H:%M:%SZ")
+            entries.append({"id": v["id"], "publish_at": when})
+            info.append({"prefix": prefix, "id": v["id"], "old": v.get("publishAt") or "none", "new": when,
+                         "title": (v.get("title") or "")[:50]})
+        if entries:
+            plan[prefix] = entries
+    return {"mode": "plan", "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "plan": plan, "assignments": info}
+
+
 def do_list():
     count = int(os.environ.get("COUNT", "20"))
     out = {"mode": "list", "channels": [], "videos": []}
@@ -194,10 +255,17 @@ def do_apply():
 
 def main():
     mode = os.environ.get("MODE", "list").strip().lower()
-    result = do_list() if mode == "list" else do_apply() if mode == "apply" else sys.exit("bad MODE")
+    if mode == "list":
+        result = do_list()
+    elif mode == "plan":
+        result = do_plan()
+    elif mode == "apply":
+        result = do_apply()
+    else:
+        sys.exit("bad MODE")
     text = json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True)
     os.makedirs("uploader/state", exist_ok=True)
-    name = "last.json" if mode == "list" else "last-reschedule.json"
+    name = {"list": "last.json", "plan": "plan-generated.json", "apply": "last-reschedule.json"}[mode]
     with open("uploader/state/" + name, "w") as f:
         f.write(text + "\n")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -205,7 +273,7 @@ def main():
         with open(summary, "a") as f:
             f.write("```json\n" + text + "\n```\n")
     print(text)
-    bad = [v for v in result["videos"] if v.get("error")]
+    bad = [v for v in result.get("videos", []) if v.get("error")]
     if mode == "apply" and bad:
         sys.exit("%d video(s) did not match what was intended" % len(bad))
 
