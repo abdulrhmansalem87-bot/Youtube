@@ -172,10 +172,11 @@ def read_one(channel, vid):
     print("description first 400:", (sn.get("description") or "")[:400])
 
 
-def set_tags(channel, vid, _unused=None):
-    token, err = access_token(channel)
-    if not token:
-        raise SystemExit("no token for %s: %s" % (channel, err))
+def set_tags(channel, vid, token=None):
+    if token is None:
+        token, err = access_token(channel)
+        if not token:
+            raise SystemExit("no token for %s: %s" % (channel, err))
     path = Path(__file__).resolve().parent.parent / "config" / "tags" / (vid + ".json")
     if not path.exists():
         raise SystemExit("missing tag file %s - refusing to write: an empty tag list would clear this video's tags" % path)
@@ -197,6 +198,32 @@ def set_tags(channel, vid, _unused=None):
           "| categoryId:", after.get("categoryId"))
 
 
+def restore_channel(channel):
+    token, err = access_token(channel)
+    if not token:
+        raise SystemExit("no token for %s: %s" % (channel, err))
+    rows, err = all_videos(token)
+    if rows is None:
+        raise SystemExit("cannot list %s: %s" % (channel, err))
+    done = 0
+    failed = []
+    for r in rows:
+        path = Path(__file__).resolve().parent.parent / "config" / "tags" / (r["id"] + ".json")
+        if not path.exists():
+            print("skip %s - no tag file" % r["id"])
+            continue
+        try:
+            set_tags(channel, r["id"], token)
+            done += 1
+        except SystemExit as exc:
+            print("FAILED %s: %s" % (r["id"], exc))
+            failed.append(r["id"])
+        except Exception as exc:  # noqa: BLE001
+            print("FAILED %s: %s" % (r["id"], exc))
+            failed.append(r["id"])
+    print("restored %d, failed %d %s" % (done, len(failed), failed))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set-channel")
@@ -205,7 +232,9 @@ def main():
     ap.add_argument("--read-channel")
     ap.add_argument("--read-video")
     a = ap.parse_args()
-    if a.set_channel and a.set_video:
+    if a.set_channel and a.set_video and a.set_video.upper() == "ALL":
+        restore_channel(a.set_channel)
+    elif a.set_channel and a.set_video:
         set_tags(a.set_channel, a.set_video)
     elif a.read_channel and a.read_video:
         read_one(a.read_channel, a.read_video)
