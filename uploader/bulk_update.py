@@ -26,6 +26,25 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+try:  # run as `python uploader/bulk_update.py`: uploader/ is on sys.path
+    from token_store import access_token as store_access_token
+except ImportError:  # run as a module from the repo root
+    try:
+        from uploader.token_store import access_token as store_access_token
+    except ImportError:  # token_store not in the tree yet: use the secret directly
+        store_access_token = None
+
+# secret prefix -> the channel name uploader/token_store.py uses
+STORE_CHANNELS = {
+    "YOUTUBE": "nojoom",
+    "BW_YOUTUBE": "bytewatch",
+    "CASHCOMPASS_YOUTUBE": "cashcompass",
+    "CRAFTBITE_YOUTUBE": "craftbite",
+    "FOCUSLAB_YOUTUBE": "focuslab",
+    "SPECSCOPE_YOUTUBE": "specscope",
+    "WHYWORKS_YOUTUBE": "whyworks",
+}
+
 def api(path, token, method="GET", body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(
@@ -90,7 +109,20 @@ changes = json.load(open(changes_file, encoding="utf-8"))
 if not isinstance(changes, list) or not changes:
     sys.exit("CHANGES_FILE must be a non-empty JSON list")
 
-token = access_token(prefix)
+token = None
+if store_access_token is not None:
+    store_channel = STORE_CHANNELS.get(prefix)
+    if store_channel:
+        try:
+            token, store_error = store_access_token(store_channel)
+        except Exception as exc:  # noqa: BLE001 - a broken store must not stop the run
+            token, store_error = None, str(exc)[:150]
+        if token:
+            print("token: token_store %s (config/tokens/%s.enc first, then the secret)" % (store_channel, store_channel))
+        else:
+            print("token: token_store had nothing for %s (%s); using the secret %s" % (store_channel, store_error, prefix))
+if not token:
+    token = access_token(prefix)
 chans = api("channels?part=snippet&mine=true", token)
 if not chans.get("items"):
     sys.exit("channels mine=true returned no items for %s" % prefix)
