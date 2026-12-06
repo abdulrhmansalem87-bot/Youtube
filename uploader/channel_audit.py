@@ -1,8 +1,10 @@
 """Read-only audit of one channel's uploads.
 
-Prints one line per video with: id, title, privacy, publishAt, a plain status
-label (public / scheduled / private / unlisted), description length, duration,
-views and upload time. Nothing is written back to YouTube.
+Prints one line per PUBLIC video with: id, title, privacy, publishAt, status
+label, description length, duration, views and upload time. Videos that are not
+public yet (private / scheduled / unlisted) are reported as counts only - no id,
+title, publish time or description - because this repository and its Actions
+logs are public. Nothing is written back to YouTube.
 
 Inputs (env):
   CHANNEL              channel key used to pick the credential set (default: bytewatch)
@@ -62,21 +64,25 @@ while True:
     if not page:
         break
 print("TOTAL", len(ids))
-
+counts = {}
 for start in range(0, len(ids), 50):
     chunk = ids[start:start + 50]
     res = get("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,statistics,contentDetails&id=" + ",".join(chunk), tok)
     for v in res.get("items", []):
         snip, st = v["snippet"], v["status"]
+        label = status_label(st.get("privacyStatus"), st.get("publishAt"))
+        if label != "public":
+            counts[label] = counts.get(label, 0) + 1
+            continue
         print("VIDEO", json.dumps({
             "id": v["id"],
             "title": snip.get("title"),
             "privacy": st.get("privacyStatus"),
             "publishAt": st.get("publishAt"),
-            "status": status_label(st.get("privacyStatus"), st.get("publishAt")),
+            "status": label,
             "descriptionLen": len(snip.get("description") or ""),
-            "descriptionFirstLine": (snip.get("description") or "").split("\n")[0],
             "duration": v.get("contentDetails", {}).get("duration"),
             "views": v.get("statistics", {}).get("viewCount"),
             "uploadedAt": snip.get("publishedAt"),
         }, ensure_ascii=False))
+print("NOT_PUBLIC", json.dumps(counts, sort_keys=True))
