@@ -744,9 +744,12 @@ def build_short_youtube_metadata(story, script):
     if isinstance(plan.get("evergreen"), dict) and plan.get("hashtags") and os.getenv("NEWSFLOW_EG_DESC", "1").strip() != "0":
         # Evergreen explainer: search phrase first, official source(s), one-line evergreen disclaimer, 3 topic tags
         _tags = [str(t).lstrip("#") for t in plan["hashtags"]][:2]  # the metadata validator requires exactly four hashtags: #shorts, brand, 2 topic tags
+        _data_note = str(plan["evergreen"].get("data_note") or "").strip()
+        _note_block = f"حالة المصدر وتاريخه: {_data_note}\n
+" if _data_note else ""
         _desc = (
             f"{title}\n\n{summary}\n\nالمصدر الرسمي:\n1. {_publisher_label(story)}: {original_link(story)}{extra_source_lines(story)}\n\n"
-            f"{EVERGREEN_DISCLAIMER_AR}\nلقطات الفيديو: Pexels (Pexels License)\n\n#shorts {P['hashtag']} " + " ".join(f"#{t}" for t in _tags)
+            f"{_note_block}{EVERGREEN_DISCLAIMER_AR}\nلقطات الفيديو: Pexels (Pexels License)\n\n#shorts {P['hashtag']} " + " ".join(f"#{t}" for t in _tags)
         )
         return title[:100], _desc[:5000], [b for b in P["base_tags_short"] if b != "أخبار اقتصادية"] + [t.replace("_", " ") for t in plan["hashtags"]]
     tag_a, tag_b = (topic_hashtags([story], 2) + list(DEFAULT_TOPIC_TAGS))[:2]
