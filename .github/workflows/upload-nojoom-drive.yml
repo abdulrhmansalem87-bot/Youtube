@@ -1,0 +1,88 @@
+name: Upload a نجوم video from Drive (private only)
+
+# The نجوم channel (UCVblnk8Gg2eWhB5-6KN-RZw) upload path that takes the file from Google Drive,
+# not from this repository: the repo is public, and a finished video must not be downloadable
+# before it publishes. Same shape as upload-private.yml, one channel.
+# It uploads PRIVATE only. Publishing is the separate, reviewed schedule-nojoom.yml step
+# (frame match PASS, then a publish time). Nothing here sets a publish time or public privacy.
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: "Google Drive file id of the finished video"
+        required: true
+        type: string
+      title:
+        description: "Arabic title, exactly as QA passed it"
+        required: true
+        type: string
+      description_b64:
+        description: "Description as base64 of the exact text (keeps line breaks; form inputs collapse them)"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id this upload must land on"
+        required: true
+        default: "UCVblnk8Gg2eWhB5-6KN-RZw"
+        type: string
+      category_id:
+        description: "YouTube category id (25 = News & Politics, 27 = Education, 22 = People & Blogs)"
+        required: false
+        default: "25"
+        type: string
+      fetch_only:
+        description: "true = fetch the Drive file and stop before any upload"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: upload-nojoom
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      TITLE: ${{ inputs.title }}
+      CATEGORY_ID: ${{ inputs.category_id }}
+      DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+      FETCH_ONLY: ${{ inputs.fetch_only }}
+      DESCRIPTION_B64: ${{ inputs.description_b64 }}
+      YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Decode the description exactly
+        run: |
+          set -euo pipefail
+          printf '%s' "$DESCRIPTION_B64" | base64 -d > "$RUNNER_TEMP/desc.txt"
+          { printf 'DESCRIPTION<<__DESC_EOF__\n'; cat "$RUNNER_TEMP/desc.txt"; printf '\n__DESC_EOF__\n'; } >> "$GITHUB_ENV"
+          echo "description bytes: $(wc -c < "$RUNNER_TEMP/desc.txt") lines: $(wc -l < "$RUNNER_TEMP/desc.txt")"
+
+      - name: Authenticate to Google Cloud (WIF, repo and main only)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/245764526787/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: drive-video-reader@youtube-uploader-bot-505619.iam.gserviceaccount.com
+
+      - name: Install Drive client
+        run: pip install --quiet google-auth google-api-python-client
+
+      - name: Upload as private
+        run: python uploader/upload_private.py
