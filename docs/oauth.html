@@ -4,24 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كود الموافقة</title>
-<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.7;color:#111}
-#code{font-size:26px;word-break:break-all;background:#f3f4f6;border:1px solid #d1d5db;border-radius:12px;padding:18px;margin:18px 0;text-align:center;direction:ltr}
-.note{font-size:18px;font-weight:600}</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;color:#111;background:#fff;padding:16px;max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:8px 0 6px}
+p{margin:6px 0}
+#code{font-size:clamp(15px,5vw,26px);overflow-wrap:anywhere;word-break:break-all;background:#f3f4f6;border:1px solid #d1d5db;border-radius:12px;padding:14px;margin:12px 0;text-align:center;direction:ltr;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-height:58px}
+.send{display:block;width:100%;text-align:center;background:#25D366;color:#fff;font-size:19px;font-weight:700;padding:16px;border-radius:12px;text-decoration:none;margin:12px 0 10px;border:0}
+.send.off{background:#9ca3af;pointer-events:none}
+.small{font-size:14px;color:#555}
+</style>
 </head>
 <body>
 <h1>كود الموافقة</h1>
-<p class="note">ابعت الكود ده للمساعد</p>
+<p style="font-size:17px;font-weight:600">دوس الزرار الأخضر وهو يبعت الكود لوحده</p>
 <div id="code">…</div>
-<p>لو ظهر «مفيش كود في الرابط» يبقى الصفحة اتفتحت من غير موافقة — ارجع افتح لينك الموافقة تاني.</p>
+<a id="send" class="send off" href="#">ابعت الكود على واتساب</a>
+<p class="small" id="hint">لو الزرار مشتغلش، انسخ الكود اللي فوق وابعته في نفس المحادثة.</p>
 <script>
-(function(){
+(function () {
+  var WA = "16508702892";
   var p = new URLSearchParams(window.location.search);
-  var code = p.get('code') || p.get('access_token') || '';
-  var err = p.get('error') || '';
-  var el = document.getElementById('code');
-  if (code) { el.textContent = code; }
-  else if (err) { el.textContent = 'خطأ: ' + err; }
-  else { el.textContent = 'مفيش كود في الرابط'; }
+  var code = p.get("code") || "";
+  var err = p.get("error") || "";
+  var codeEl = document.getElementById("code");
+  var send = document.getElementById("send");
+  var hint = document.getElementById("hint");
+  if (code) {
+    codeEl.textContent = code;
+    send.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(code);
+    send.className = "send";
+    hint.textContent = "لو واتساب مش مفتوح عندك، انسخ الكود اللي فوق وابعته في نفس المحادثة.";
+  } else if (err) {
+    codeEl.textContent = "خطأ: " + err;
+    hint.textContent = "الموافقة ما تمتش. ارجع افتح لينك الموافقة تاني.";
+  } else {
+    codeEl.textContent = "مفيش كود في الرابط";
+    hint.textContent = "الصفحة اتفتحت من غير موافقة، ارجع افتح لينك الموافقة تاني.";
+  }
 })();
 </script>
 </body>
