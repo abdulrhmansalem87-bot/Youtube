@@ -16,6 +16,10 @@ on:
         description: "nojoom | bytewatch"
         required: true
         default: "nojoom"
+      code:
+        description: "authorization code (single use, expires in minutes)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +31,7 @@ jobs:
     env:
       MODE: ${{ inputs.mode }}
       CHANNEL: ${{ inputs.channel }}
-      OAUTH_CODE: ${{ secrets.OAUTH_CODE }}
+      OAUTH_CODE: ${{ inputs.code != '' && inputs.code || secrets.OAUTH_CODE }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
       TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
@@ -37,7 +41,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run
-        run: python uploader/oauth_stage.py
+        run: |
+          echo "::add-mask::$OAUTH_CODE"
+          python uploader/oauth_stage.py
       - name: Save token state
         run: |
           git config user.name "github-actions[bot]"
