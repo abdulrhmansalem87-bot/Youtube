@@ -4,8 +4,8 @@ Read-only by default: for each channel it prints the newest video's id, tag coun
 With --set-channel/--set-video/--set-tags it reads that video's full snippet, sets its tags and
 writes back every field the video already has (title, description, tags, categoryId and both
 language fields), then re-reads to prove the title and description did not change.
-It also prints the granted OAuth scope per channel: only youtube.force-ssl can write, so an
-upload-only token shows WRITE <channel>: NO youtube.force-ssl and its updates come back 403.
+It also prints the granted OAuth scope per channel: videos.update accepts youtube, youtube.force-ssl, or youtubepartner. Scope diagnostics
+report eligibility, not a successful write; the actual HTTP response remains authoritative.
 
 nojoom's token comes from config/tokens/nojoom.enc (the repo's own consent flow, OAUTH client);
 the other channels use their <PREFIX>_YOUTUBE_* secrets.
@@ -81,7 +81,10 @@ def access_token(channel):
 
 
 def can_write(channel):
-    return "youtube.force-ssl" in (SCOPES.get(channel) or "")
+    granted = set((SCOPES.get(channel) or "").split())
+    accepted = {"https://www.googleapis.com/auth/" + name
+                for name in ("youtube", "youtube.force-ssl", "youtubepartner")}
+    return bool(granted & accepted)
 
 
 def call(path, token, method="GET", body=None):
@@ -163,7 +166,7 @@ def audit():
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", "NO TOKEN: " + str(err)))
             continue
         print("SCOPE %s: %s" % (name, SCOPES.get(name, "?")))
-        print("WRITE %s: %s" % (name, "yes" if can_write(name) else "NO youtube.force-ssl"))
+        print("WRITE %s: %s" % (name, "eligible (scope only)" if can_write(name) else "missing videos.update scope"))
         rows, err = all_videos(token)
         if rows is None:
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", err))
@@ -224,6 +227,8 @@ def set_tags(channel, vid, token=None):
     st, res = call("videos?part=snippet", token, "PUT", {"id": vid, "snippet": body})
     print("raw response:", json.dumps(res, ensure_ascii=False)[:800])
     print("update HTTP", st)
+    if st != 200:
+        raise SystemExit("tag update failed for %s: HTTP %s" % (vid, st))
     after = read_snippet(token, vid)
     print("tags:", len(before.get("tags") or []), "->", len(after.get("tags") or []), after.get("tags"))
     print("title unchanged:", before.get("title") == after.get("title"),
@@ -257,6 +262,69 @@ def restore_channel(channel):
     print("restored %d, failed %d %s" % (done, len(failed), failed))
 
 
+
+def analytics_probe(channel):
+    """Bounded read-only capability test. Never print credentials or raw errors."""
+    token, err = access_token(channel)
+    if not token:
+        print("TOKEN_FAILED", channel)
+        raise SystemExit(1)
+    print("PROBE_CHANNEL", channel)
+    print("GRANTED_SCOPES", SCOPES.get(channel, "unknown"))
+
+    def get_report(label, base, params):
+        url = base + "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as response:
+                status, result = response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            try:
+                result = json.loads(exc.read())
+            except (ValueError, UnicodeError):
+                result = {}
+        except Exception:
+            print(label, "TRANSPORT_FAILED")
+            return 0, {}
+        print(label, "HTTP", status)
+        if status != 200:
+            error = result.get("error", {})
+            reasons = [item.get("reason", "") for item in error.get("errors", [])]
+            reasons += [item.get("reason", "") for item in error.get("details", [])]
+            print(label, "ERROR", json.dumps({"status": error.get("status", ""),
+                  "reasons": reasons}, ensure_ascii=False))
+        return status, result
+
+    common = {"ids": "channel==MINE", "startDate": "2026-11-29", "endDate": "2026-12-05"}
+    print("DATE_RANGE", common["startDate"], common["endDate"])
+    status, result = get_report("ANALYTICS", "https://youtubeanalytics.googleapis.com/v2/reports",
+        dict(common, metrics="views,estimatedMinutesWatched,averageViewDuration"))
+    if status == 200:
+        print("ANALYTICS_COLUMNS", json.dumps(result.get("columnHeaders", [])))
+        print("ANALYTICS_ROWS", json.dumps(result.get("rows", [])[:10]))
+        videos, error = all_videos(token)
+        public = [video for video in (videos or []) if video["privacy"] == "public"]
+        if public:
+            video = public[0]["id"]
+            print("RETENTION_VIDEO", video)
+            retention_status, retention = get_report("RETENTION", "https://youtubeanalytics.googleapis.com/v2/reports",
+                dict(common, dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio,relativeRetentionPerformance",
+                     filters="video==" + video))
+            if retention_status == 200:
+                print("RETENTION_COLUMNS", json.dumps(retention.get("columnHeaders", [])))
+                print("RETENTION_ROWS", json.dumps(retention.get("rows", [])[:10]))
+        else:
+            print("RETENTION_SKIPPED_NO_PUBLIC_VIDEO")
+    popular_status, popular = get_report("MOST_POPULAR_EG", "https://www.googleapis.com/youtube/v3/videos",
+        {"part": "snippet,statistics", "chart": "mostPopular", "regionCode": "EG", "maxResults": 5})
+    if popular_status == 200:
+        items = popular.get("items", [])
+        print("MOST_POPULAR_COUNT", len(items))
+        print("MOST_POPULAR_SAMPLE", json.dumps([{"id": item["id"], "title": item.get("snippet", {}).get("title", ""),
+              "statistics": item.get("statistics", {})} for item in items], ensure_ascii=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set-channel")
@@ -265,7 +333,9 @@ def main():
     ap.add_argument("--read-channel")
     ap.add_argument("--read-video")
     a = ap.parse_args()
-    if a.set_channel and a.set_video and (a.set_tags or "").strip().upper() == "READ":
+    if a.set_channel and (a.set_tags or "").strip().upper() == "ANALYTICS":
+        analytics_probe(a.set_channel)
+    elif a.set_channel and a.set_video and (a.set_tags or "").strip().upper() == "READ":
         read_one(a.set_channel, a.set_video)
     elif a.set_channel and a.set_video and a.set_video.upper() == "ALL":
         restore_channel(a.set_channel)
