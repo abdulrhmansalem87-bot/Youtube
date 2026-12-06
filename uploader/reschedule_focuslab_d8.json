@@ -1,11 +1,104 @@
 {
-  "FOCUSLAB": [
-    { "id": "jszhYM2JTu4", "publish_at": "2026-12-06T11:50:00Z" }
-  ],
-  "WHYWORKS": [
-    { "id": "43UU-poux5g", "publish_at": "2026-12-06T12:00:00Z" },
-    { "id": "Kd6YdRqyGBw", "publish_at": "2026-12-06T15:00:00Z" },
-    { "id": "l8tyE6mJR2g", "publish_at": "2026-12-06T17:30:00Z" },
-    { "id": "B-40EQRfdh4", "publish_at": "2026-12-06T20:00:00Z" }
-  ]
+ "CRAFTBITE": [
+  {
+   "id": "7pH9XCF_8PM",
+   "publish_at": "2026-12-06T14:30:00Z"
+  },
+  {
+   "id": "kztYEma0ozQ",
+   "publish_at": "2026-12-06T17:00:00Z"
+  },
+  {
+   "id": "JJaKuqMAWPg",
+   "publish_at": "2026-12-06T19:30:00Z"
+  },
+  {
+   "id": "kOc1_yJUldg",
+   "publish_at": "2026-12-06T21:36:00Z"
+  }
+ ],
+ "SPECSCOPE": [
+  {
+   "id": "t1-KpwuBCp0",
+   "publish_at": "2026-12-06T14:40:00Z"
+  },
+  {
+   "id": "4eGgfHdok-8",
+   "publish_at": "2026-12-06T17:10:00Z"
+  },
+  {
+   "id": "Gyfl0f0DrlE",
+   "publish_at": "2026-12-06T19:40:00Z"
+  },
+  {
+   "id": "h5xQVqIsg6E",
+   "publish_at": "2026-12-06T21:38:00Z"
+  },
+  {
+   "id": "taRaeMB761A",
+   "publish_at": "2026-12-07T05:40:00Z"
+  },
+  {
+   "id": "F5qhuGleI70",
+   "publish_at": "2026-12-07T08:40:00Z"
+  }
+ ],
+ "FOCUSLAB": [
+  {
+   "id": "jszhYM2JTu4",
+   "publish_at": "2026-12-06T14:50:00Z"
+  },
+  {
+   "id": "Tc1rqdftivQ",
+   "publish_at": "2026-12-06T17:20:00Z"
+  },
+  {
+   "id": "7al8t6ujN2Y",
+   "publish_at": "2026-12-06T19:50:00Z"
+  },
+  {
+   "id": "GPuXnfvjHMQ",
+   "publish_at": "2026-12-06T21:40:00Z"
+  },
+  {
+   "id": "V3drwIsJc9U",
+   "publish_at": "2026-12-07T21:40:00Z"
+  }
+ ],
+ "WHYWORKS": [
+  {
+   "id": "dk8LD2-g3AI",
+   "publish_at": "2026-12-06T15:00:00Z"
+  },
+  {
+   "id": "86BQ_Rmqtv0",
+   "publish_at": "2026-12-06T17:30:00Z"
+  },
+  {
+   "id": "FSg7taLEdv0",
+   "publish_at": "2026-12-06T20:00:00Z"
+  },
+  {
+   "id": "IQWaxPoZ7ws",
+   "publish_at": "2026-12-06T21:42:00Z"
+  }
+ ],
+ "CASHCOMPASS": [
+  {
+   "id": "wr5mLNGqDF0",
+   "publish_at": "2026-12-07T16:50:00Z"
+  },
+  {
+   "id": "MJSjsDrZXY0",
+   "publish_at": "2026-12-07T19:20:00Z"
+  },
+  {
+   "id": "emmRWIvV77Q",
+   "publish_at": "2026-12-07T21:34:00Z"
+  },
+  {
+   "id": "LkjhHv74QfI",
+   "publish_at": "2026-12-08T05:20:00Z"
+  }
+ ]
 }
