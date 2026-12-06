@@ -24,6 +24,11 @@ on:
         required: false
         default: ""
         type: string
+      probe_creds:
+        description: "Credential set for the probe: BW or CASHCOMPASS (default BW)"
+        required: false
+        default: "BW"
+        type: string
 
 permissions:
   contents: read
@@ -46,6 +51,7 @@ jobs:
       CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
       TEST_ID: ${{ inputs.probe_id }}
       DRAFT_ID: ${{ inputs.draft_id }}
+      PROBE_CREDS: ${{ inputs.probe_creds }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,8 +65,9 @@ jobs:
           python3 - <<'PYPROBE'
           import json,os,urllib.request,urllib.error,urllib.parse
           API="https://www.googleapis.com/youtube/v3"
+          P=os.environ.get("PROBE_CREDS") or "BW"
           def tok():
-              f=urllib.parse.urlencode({"client_id":os.environ["BW_ID"],"client_secret":os.environ["BW_SECRET"],"refresh_token":os.environ["BW_REFRESH"],"grant_type":"refresh_token"}).encode()
+              f=urllib.parse.urlencode({"client_id":os.environ[P+"_ID"],"client_secret":os.environ[P+"_SECRET"],"refresh_token":os.environ[P+"_REFRESH"],"grant_type":"refresh_token"}).encode()
               return json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token",data=f)))["access_token"]
           def call(p,t,m="GET",b=None):
               d=json.dumps(b).encode() if b is not None else None
@@ -72,7 +79,7 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code,e.read().decode()[:300]
           T=os.environ["TEST_ID"]; D=os.environ.get("DRAFT_ID","")
-          t=tok(); print("TOKEN ok")
+          t=tok(); print("TOKEN ok creds",P)
           st,r=call("videos?part=snippet,status&id="+T,t); print("READ",st)
           it=r["items"][0]; sn=it["snippet"]; sg=it["status"]
           print("TITLE",sn["title"]); print("PRIVACY",sg["privacyStatus"],"MFK",sg.get("madeForKids"),"SDMFK",sg.get("selfDeclaredMadeForKids"))
@@ -89,3 +96,4 @@ jobs:
                       st,r=call("videos?part=status",t,"PUT",{"id":D,"status":{"privacyStatus":"private"}}); print("BACK_TO_PRIVATE",st,"" if st==200 else str(r)[:250])
           
           PYPROBE
+
