@@ -44,10 +44,6 @@ def api(path, token, method="GET", body=None):
         sys.exit("HTTP %s on %s: %s" % (e.code, path, text))
 
 
-def h(text):
-    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:8]
-
-
 def access_token(prefix):
     form = urllib.parse.urlencode(
         {
@@ -63,7 +59,8 @@ def access_token(prefix):
 
 def describe(vid, item):
     st, sn = item["status"], item["snippet"]
-    return "%s privacy=%s scheduled_time=%s made_for_kids=%s title_len=%d title_sha=%s desc_len=%d desc_sha=%s" % (
+    tags = sn.get("tags") or []
+    return "%s privacy=%s scheduled_time=%s made_for_kids=%s title_len=%d title_sha=%s desc_len=%d desc_sha=%s tags=%d tags_sha=%s" % (
         vid,
         st.get("privacyStatus"),
         "set" if st.get("publishAt") else "none",
@@ -72,6 +69,8 @@ def describe(vid, item):
         h(sn.get("title")),
         len(sn.get("description", "")),
         h(sn.get("description")),
+        len(tags),
+        h(",".join(tags)),
     )
 
 
@@ -88,9 +87,9 @@ if not isinstance(changes, list) or not changes:
     sys.exit("CHANGES_FILE must be a non-empty JSON list")
 
 token = access_token(prefix)
-chans = api("channels?part=snippet&mine=true", token)
-if not chans.get("items"):
-    sys.exit("channels mine=true returned no items for %s" % prefix)
+st, chans = api("channels?part=snippet&mine=true", token)
+if st != 200 or not chans.get("items"):
+    sys.exit("channels mine=true failed: HTTP %s" % st)
 mine = chans["items"][0]
 expected_id = mine["id"]
 print("token_prefix=%s channel=%s (%s) videos=%d dry_run=%s file=%s" % (
@@ -116,12 +115,25 @@ for entry in changes:
     print("BEFORE", describe(vid, item))
 
     snip, status = {}, {}
-    if "title" in entry:
-        snip["title"] = entry["title"]
-    if "description" in entry:
-        snip["description"] = entry["description"]
-    if snip:
-        snip["categoryId"] = item["snippet"].get("categoryId", "27")
+    if "title" in entry or "description" in entry:
+        # videos.update replaces the whole snippet part, so a title-only change would
+        # wipe the description and the tags. Send the current snippet back and change
+        # only what this entry asks for.
+        cur = item["snippet"]
+        snip = {
+            "title": cur.get("title", ""),
+            "description": cur.get("description", ""),
+            "categoryId": cur.get("categoryId", "27"),
+        }
+        if cur.get("tags"):
+            snip["tags"] = cur["tags"]
+        for key in ("defaultLanguage", "defaultAudioLanguage"):
+            if cur.get(key):
+                snip[key] = cur[key]
+        if "title" in entry:
+            snip["title"] = entry["title"]
+        if "description" in entry:
+            snip["description"] = entry["description"]
     if "privacy" in entry:
         want = entry["privacy"]
         if want not in ("private", "unlisted", "public"):
@@ -152,6 +164,12 @@ for entry in changes:
         continue
 
     plan = []
+    if snip:
+        keep = item["snippet"]
+        keep_tags = keep.get("tags") or []
+        plan.append("keep desc_len=%d desc_sha=%s tags=%d tags_sha=%s" % (
+            len(keep.get("description", "")), h(keep.get("description")),
+            len(keep_tags), h(",".join(keep_tags))))
     if "title" in entry:
         plan.append("title_len=%d title_sha=%s" % (len(entry["title"]), h(entry["title"])))
     if "description" in entry:
@@ -176,6 +194,12 @@ for entry in changes:
         problems.append("title did not stick")
     if "description" in entry and after["snippet"].get("description") != entry["description"]:
         problems.append("description did not stick")
+    if snip and "description" not in entry:
+        if after["snippet"].get("description") != item["snippet"].get("description"):
+            problems.append("description CHANGED by a title-only update")
+    if snip:
+        if (after["snippet"].get("tags") or []) != (item["snippet"].get("tags") or []):
+            problems.append("tags CHANGED by a snippet update")
     if "privacy" in status and after["status"].get("privacyStatus") != status["privacyStatus"]:
         problems.append("privacy did not stick")
     if "madeForKids" in status and after["status"].get("madeForKids") != status["madeForKids"]:
