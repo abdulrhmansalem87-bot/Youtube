@@ -17,6 +17,9 @@ jobs:
       BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
       BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
       BW_YOUTUBE_REFRESH_TOKEN: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_BYTEWATCH_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BYTEWATCH_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BYTEWATCH_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,3 +27,4 @@ jobs:
           python-version: "3.11"
       - name: Audit
         run: python uploader/channel_audit.py
+
