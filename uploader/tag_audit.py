@@ -253,7 +253,9 @@ def main():
     ap.add_argument("--read-channel")
     ap.add_argument("--read-video")
     a = ap.parse_args()
-    if a.set_channel and a.set_video and a.set_video.upper() == "ALL":
+    if a.set_channel and a.set_video and (a.set_tags or "").strip().upper() == "READ":
+        read_one(a.set_channel, a.set_video)
+    elif a.set_channel and a.set_video and a.set_video.upper() == "ALL":
         restore_channel(a.set_channel)
     elif a.set_channel and a.set_video:
         set_tags(a.set_channel, a.set_video)
