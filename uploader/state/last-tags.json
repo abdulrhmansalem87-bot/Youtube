@@ -11,10 +11,17 @@
       "prefix": "SPECSCOPE"
     }
   ],
-  "dry_run": true,
+  "dry_run": false,
   "plan": "uploader/tags_plan.json",
   "videos": [
     {
+      "after": {
+        "desc_len": 362,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T11:00:00Z",
+        "tags": [],
+        "title_len": 71
+      },
       "before": {
         "desc_len": 362,
         "privacyStatus": "private",
@@ -23,8 +30,10 @@
         "title_len": 71
       },
       "id": "kUL_DVYDfA4",
-      "note": "dry run, nothing sent",
       "prefix": "CRAFTBITE",
+      "problems": [
+        "tags do not match what was sent"
+      ],
       "snippet_sent": {
         "categoryId": "26",
         "desc_len": 362,
@@ -53,6 +62,13 @@
       ]
     },
     {
+      "after": {
+        "desc_len": 270,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T12:00:00Z",
+        "tags": [],
+        "title_len": 68
+      },
       "before": {
         "desc_len": 270,
         "privacyStatus": "private",
@@ -61,8 +77,10 @@
         "title_len": 68
       },
       "id": "t5zynrqON3I",
-      "note": "dry run, nothing sent",
       "prefix": "SPECSCOPE",
+      "problems": [
+        "tags do not match what was sent"
+      ],
       "snippet_sent": {
         "categoryId": "28",
         "desc_len": 270,
