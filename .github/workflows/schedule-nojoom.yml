@@ -1,0 +1,65 @@
+name: Schedule a نجوم video (after frame match)
+
+# Sets the publish time of one already-uploaded PRIVATE video on نجوم (UCVblnk8Gg2eWhB5-6KN-RZw).
+# It never sets privacy to public itself: YouTube flips it at the time given.
+# Refuses unless frame_match is PASS, the token belongs to نجوم, and the video is private there.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube video id of the Private upload"
+        required: true
+        type: string
+      publish_at:
+        description: "UTC time, format 2026-12-06T17:00:00Z (at least 15 minutes ahead)"
+        required: true
+        type: string
+      frame_match:
+        description: "Type PASS only after the frame match passed"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id the video must belong to"
+        required: true
+        default: "UCVblnk8Gg2eWhB5-6KN-RZw"
+        type: string
+      dry_run:
+        description: "true = check everything and send nothing"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: schedule-nojoom
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      PUBLISH_AT: ${{ inputs.publish_at }}
+      FRAME_MATCH: ${{ inputs.frame_match }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check the credentials are there
+        run: |
+          set -euo pipefail
+          for v in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
+            if [ -z "${!v}" ]; then echo "::error::missing $v"; exit 1; fi
+          done
+
+      - name: Set the publish time
+        run: python3 uploader/schedule_video.py
