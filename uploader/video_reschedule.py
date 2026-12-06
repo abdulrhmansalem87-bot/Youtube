@@ -87,6 +87,7 @@ SLOT_MINUTES = [(7, 0), (10, 0), (13, 0), (16, 0), (18, 30), (21, 0), (23, 30)]
 ORDER = ["NOJOOM", "BW", "CASHCOMPASS", "CRAFTBITE", "SPECSCOPE", "FOCUSLAB", "WHYWORKS"]
 STAGGER = {"NOJOOM": 0, "BW": 10, "CASHCOMPASS": 20, "CRAFTBITE": 30, "SPECSCOPE": 40, "FOCUSLAB": 50, "WHYWORKS": 60}
 LATE_STEP = 2          # the 23:30 slot uses a 2 minute stagger per channel
+STEP = 10              # every other slot shifts 10 minutes per channel
 CAIRO_OFFSET = 2       # Egypt is UTC+2 in December
 DAYS = 8
 
@@ -99,7 +100,7 @@ def slot_times(prefix, now_utc):
     for d in range(DAYS):
         day = today + datetime.timedelta(days=d)
         for (h, m) in SLOT_MINUTES:
-            extra = ci * (LATE_STEP if (h, m) == (23, 30) else STAGGER[prefix])
+            extra = ci * (LATE_STEP if (h, m) == (23, 30) else STEP)
             local = datetime.datetime.combine(day, datetime.time(h, m)) + datetime.timedelta(minutes=extra)
             if local.hour > 23 or (local.hour == 23 and local.minute > 59):
                 continue
