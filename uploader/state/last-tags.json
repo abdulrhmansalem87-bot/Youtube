@@ -1,0 +1,94 @@
+{
+  "channels": [
+    {
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "prefix": "CRAFTBITE"
+    },
+    {
+      "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+      "channelTitle": "SpecScope",
+      "prefix": "SPECSCOPE"
+    }
+  ],
+  "dry_run": true,
+  "plan": "uploader/tags_plan.json",
+  "videos": [
+    {
+      "before": {
+        "desc_len": 362,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T11:00:00Z",
+        "tags": [],
+        "title_len": 71
+      },
+      "id": "kUL_DVYDfA4",
+      "note": "dry run, nothing sent",
+      "prefix": "CRAFTBITE",
+      "snippet_sent": {
+        "categoryId": "26",
+        "desc_len": 362,
+        "tags": [
+          "مطبخ",
+          "حفظ الأكل",
+          "نصائح المطبخ",
+          "التلاجة",
+          "حفظ الطعام",
+          "الأكل بيبوظ",
+          "كرافت بايت",
+          "CraftBite"
+        ],
+        "title_len": 71
+      },
+      "tags_chars": 79,
+      "tags_wanted": [
+        "مطبخ",
+        "حفظ الأكل",
+        "نصائح المطبخ",
+        "التلاجة",
+        "حفظ الطعام",
+        "الأكل بيبوظ",
+        "كرافت بايت",
+        "CraftBite"
+      ]
+    },
+    {
+      "before": {
+        "desc_len": 270,
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T12:00:00Z",
+        "tags": [],
+        "title_len": 68
+      },
+      "id": "t5zynrqON3I",
+      "note": "dry run, nothing sent",
+      "prefix": "SPECSCOPE",
+      "snippet_sent": {
+        "categoryId": "28",
+        "desc_len": 270,
+        "tags": [
+          "شحن الموبايل",
+          "البطارية",
+          "نصائح تقنية",
+          "حرارة الموبايل",
+          "سخونة الموبايل",
+          "شاحن الموبايل",
+          "بطارية الموبايل",
+          "SpecScope"
+        ],
+        "title_len": 68
+      },
+      "tags_chars": 103,
+      "tags_wanted": [
+        "شحن الموبايل",
+        "البطارية",
+        "نصائح تقنية",
+        "حرارة الموبايل",
+        "سخونة الموبايل",
+        "شاحن الموبايل",
+        "بطارية الموبايل",
+        "SpecScope"
+      ]
+    }
+  ]
+}
