@@ -1,0 +1,24 @@
+{
+  "channels": [
+    {
+      "prefix": "assignments",
+      "skipped": "no credentials"
+    },
+    {
+      "prefix": "generated",
+      "skipped": "no credentials"
+    },
+    {
+      "prefix": "mode",
+      "skipped": "no credentials"
+    },
+    {
+      "prefix": "plan",
+      "skipped": "no credentials"
+    }
+  ],
+  "dry_run": false,
+  "mode": "apply",
+  "plan": "uploader/state/plan-generated.json",
+  "videos": []
+}
