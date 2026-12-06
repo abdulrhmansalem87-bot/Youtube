@@ -5,16 +5,12 @@
    "publish_at": "2026-12-06T14:30:00Z"
   },
   {
-   "id": "kztYEma0ozQ",
+   "id": "JJaKuqMAWPg",
    "publish_at": "2026-12-06T17:00:00Z"
   },
   {
-   "id": "JJaKuqMAWPg",
-   "publish_at": "2026-12-06T19:30:00Z"
-  },
-  {
    "id": "kOc1_yJUldg",
-   "publish_at": "2026-12-06T21:36:00Z"
+   "publish_at": "2026-12-06T19:30:00Z"
   }
  ],
  "SPECSCOPE": [
@@ -29,10 +25,6 @@
   {
    "id": "Gyfl0f0DrlE",
    "publish_at": "2026-12-06T19:40:00Z"
-  },
-  {
-   "id": "h5xQVqIsg6E",
-   "publish_at": "2026-12-06T21:38:00Z"
   },
   {
    "id": "taRaeMB761A",
@@ -67,20 +59,16 @@
  ],
  "WHYWORKS": [
   {
-   "id": "dk8LD2-g3AI",
+   "id": "86BQ_Rmqtv0",
    "publish_at": "2026-12-06T15:00:00Z"
   },
   {
-   "id": "86BQ_Rmqtv0",
+   "id": "FSg7taLEdv0",
    "publish_at": "2026-12-06T17:30:00Z"
   },
   {
-   "id": "FSg7taLEdv0",
-   "publish_at": "2026-12-06T20:00:00Z"
-  },
-  {
    "id": "IQWaxPoZ7ws",
-   "publish_at": "2026-12-06T21:42:00Z"
+   "publish_at": "2026-12-06T20:00:00Z"
   }
  ],
  "CASHCOMPASS": [
