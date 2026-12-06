@@ -4,8 +4,8 @@ Read-only by default: for each channel it prints the newest video's id, tag coun
 With --set-channel/--set-video/--set-tags it reads that video's full snippet, sets its tags and
 writes back every field the video already has (title, description, tags, categoryId and both
 language fields), then re-reads to prove the title and description did not change.
-It also prints the granted OAuth scope per channel: only youtube.force-ssl can write, so an
-upload-only token shows WRITE <channel>: NO youtube.force-ssl and its updates come back 403.
+It also prints the granted OAuth scope per channel: videos.update accepts youtube, youtube.force-ssl, or youtubepartner. Scope diagnostics
+report eligibility, not a successful write; the actual HTTP response remains authoritative.
 
 nojoom's token comes from config/tokens/nojoom.enc (the repo's own consent flow, OAUTH client);
 the other channels use their <PREFIX>_YOUTUBE_* secrets.
@@ -81,7 +81,10 @@ def access_token(channel):
 
 
 def can_write(channel):
-    return "youtube.force-ssl" in (SCOPES.get(channel) or "")
+    granted = set((SCOPES.get(channel) or "").split())
+    accepted = {"https://www.googleapis.com/auth/" + name
+                for name in ("youtube", "youtube.force-ssl", "youtubepartner")}
+    return bool(granted & accepted)
 
 
 def call(path, token, method="GET", body=None):
@@ -163,7 +166,7 @@ def audit():
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", "NO TOKEN: " + str(err)))
             continue
         print("SCOPE %s: %s" % (name, SCOPES.get(name, "?")))
-        print("WRITE %s: %s" % (name, "yes" if can_write(name) else "NO youtube.force-ssl"))
+        print("WRITE %s: %s" % (name, "eligible (scope only)" if can_write(name) else "missing videos.update scope"))
         rows, err = all_videos(token)
         if rows is None:
             print("%-12s %-13s %-5s %-11s %s" % (name, "-", "-", "-", err))
@@ -224,6 +227,8 @@ def set_tags(channel, vid, token=None):
     st, res = call("videos?part=snippet", token, "PUT", {"id": vid, "snippet": body})
     print("raw response:", json.dumps(res, ensure_ascii=False)[:800])
     print("update HTTP", st)
+    if st != 200:
+        raise SystemExit("tag update failed for %s: HTTP %s" % (vid, st))
     after = read_snippet(token, vid)
     print("tags:", len(before.get("tags") or []), "->", len(after.get("tags") or []), after.get("tags"))
     print("title unchanged:", before.get("title") == after.get("title"),
