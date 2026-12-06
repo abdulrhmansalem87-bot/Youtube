@@ -85,8 +85,13 @@ jobs:
               tok = load("bytewatch") or ""
           except Exception as exc:
               pass
+          alt = os.environ.get("BW_YOUTUBE_REFRESH") or ""
+          # Never let a refresh token land in the run log: mask both before printing.
+          for v in (tok, alt):
+              if v:
+                  print("::add-mask::" + v)
           print("CRED_BW_REFRESH=" + tok)
-          print("CRED_BW_REFRESH_ALT=" + (os.environ.get("BW_YOUTUBE_REFRESH") or ""))
+          print("CRED_BW_REFRESH_ALT=" + alt)
           PY
       - name: Reschedule
         env:
