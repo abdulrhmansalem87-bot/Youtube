@@ -36,13 +36,15 @@ for vid in ids:
     snip, st = item["snippet"], item["status"]
     if snip["channelId"] != expected:
         sys.exit("channel mismatch on %s: %s" % (vid, snip["channelId"]))
-    print("BEFORE", vid, "privacy", st["privacyStatus"], "publishAt", st.get("publishAt"), "title", snip["title"])
+    # Public logs: never print a title or a publish time for a video that is not public.
+    print("BEFORE", vid, "privacy", st["privacyStatus"], "scheduled_time", "set" if st.get("publishAt") else "none")
     if st["privacyStatus"] != "private":
-        print("SKIP", vid, "not private (" + st["privacyStatus"] + ") - refusing to touch it")
+        print("SKIP", vid, "not private - refusing to touch it")
         continue
     body = {"id": vid, "snippet": {"title": snip["title"], "categoryId": snip.get("categoryId", "27"),
                                    "description": snip.get("description", "")},
             "status": {"privacyStatus": "private"}}
     api("videos?part=snippet,status", tok, "PUT", body)
     back = api("videos?part=status&id=" + vid, tok)["items"][0]["status"]
-    print("AFTER", vid, "privacy", back["privacyStatus"], "publishAt", back.get("publishAt"))
+    print("AFTER", vid, "privacy", back["privacyStatus"], "scheduled_time", "set" if back.get("publishAt") else "none")
+
