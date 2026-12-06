@@ -1,24 +1,511 @@
 {
   "channels": [
     {
-      "prefix": "assignments",
-      "skipped": "no credentials"
+      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+      "channelTitle": "ByteWatch",
+      "prefix": "BW"
     },
     {
-      "prefix": "generated",
-      "skipped": "no credentials"
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "prefix": "CASHCOMPASS"
     },
     {
-      "prefix": "mode",
-      "skipped": "no credentials"
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "prefix": "CRAFTBITE"
     },
     {
-      "prefix": "plan",
-      "skipped": "no credentials"
+      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
+      "channelTitle": "نجوم",
+      "prefix": "NOJOOM"
+    },
+    {
+      "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+      "channelTitle": "SpecScope",
+      "prefix": "SPECSCOPE"
     }
   ],
   "dry_run": false,
   "mode": "apply",
   "plan": "uploader/state/plan-generated.json",
-  "videos": []
+  "videos": [
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T17:10:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "4F_HrBxsl5Q",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-06T11:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "PcuFNMC2ZIc",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-06T14:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "RfMAEVQOOcY",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-06T16:40:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "i10VdCOxWWQ",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-06T19:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "-jRlnZMQkiE",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-06T21:32:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "q7_IOHS8lns",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T05:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "yQOAF6ik1is",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T08:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "5ZXI8qWecTQ",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T11:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "Jo9m0sBEwgA",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T14:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "-JIYm-Lco0I",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T16:40:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "jHouGmkg3o0",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T19:10:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "UWSoX0OHCXc",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-07T21:32:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "YjcZVg9HTiY",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-08T05:10:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "euI4QBnIAl0",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-06T11:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "E2OL6aGr3J8",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-06T14:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-09T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-09T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "EpHhXiM9GU4",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-06T16:50:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-10T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-10T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "WSpgy7fSwps",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-06T19:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-11T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-11T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "bG1SzeHkWL0",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-06T21:34:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-12T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-12T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "Wd0EexHWc0I",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T05:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-13T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-13T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "qH9zpZC2xk0",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T08:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-14T17:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-14T17:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "0_INnx0X_e8",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T11:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "km0E7jCAEqE",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-07T14:20:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T11:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T11:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "kUL_DVYDfA4",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-06T08:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "AK6i3PWBuvM",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-06T11:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T17:10:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "lmPdsVGoIak",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-06T11:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-07T17:10:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "xalj-Cdm6Xs",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-06T14:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T17:10:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "SBNSqmdOOYk",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-06T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-11T17:10:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "USFD1PnjYWU",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-06T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "fLAiBiCvhkE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-06T21:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "aXjxqSfER64",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T05:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "pYLEHKXJZCM",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "WIFJc85DkKs",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T11:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "GSb3OepUqPE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T14:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "axFb7nNNcfE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "Q0vMtUfVaYA",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "VsmZInM-AX4",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T21:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "rrnw0R3VLLk",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-08T05:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 403 from /videos: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Request had insufficient authentication scopes.\",\n    \"errors\": [\n      {\n        \"message\": \"Insufficient Permission\",\n        \"domain\": \"global\",\n        \"reason\": \"insufficientPermissions\"\n      }\n    ],\n    \"status\": \"PERMISSION_DENIED\",\n    \"detai",
+      "id": "Sr8xBeA819o",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-08T08:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T12:00:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-06T12:00:00Z",
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "t5zynrqON3I",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-06T08:40:00Z"
+    }
+  ]
 }
