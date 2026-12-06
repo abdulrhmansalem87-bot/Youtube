@@ -51,7 +51,7 @@
       "definition": "hd",
       "descriptionLength": 350,
       "duration": "PT32S",
-      "embeddable": true,
+      "embeddable": false,
       "fileSize": "3611570",
       "hashtagsInDescription": [
         "#التضخم",
@@ -66,7 +66,7 @@
       "maxresThumb": "https://i9.ytimg.com/vi/LkjhHv74QfI/maxresdefault.jpg?sqp=CLzg1dgG&rs=AOn4CLDzlRvgV135PjTARz13Vs4wVLLLGQ",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
-      "publishAt": "2026-12-08T05:20:00Z",
+      "publishAt": null,
       "publishedAt": "2026-12-06T11:47:14Z",
       "tags": [
         "CashCompass",
@@ -87,7 +87,7 @@
       "definition": "hd",
       "descriptionLength": 332,
       "duration": "PT33S",
-      "embeddable": true,
+      "embeddable": false,
       "fileSize": "3978127",
       "hashtagsInDescription": [
         "#التضخم",
@@ -102,7 +102,7 @@
       "maxresThumb": "https://i9.ytimg.com/vi/emmRWIvV77Q/maxresdefault.jpg?sqp=CLzg1dgG&rs=AOn4CLDSgaJ_trlv017P13ZnU7bCEh2LCQ",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
-      "publishAt": "2026-12-07T21:34:00Z",
+      "publishAt": null,
       "publishedAt": "2026-12-06T11:46:56Z",
       "tags": [
         "CashCompass",
@@ -217,7 +217,7 @@
       ],
       "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪",
       "uploadStatus": "processed",
-      "views": "18"
+      "views": "5"
     },
     {
       "categoryId": "27",
@@ -450,7 +450,7 @@
       ],
       "title": "فلوسك في الدرج آمنة؟ ١٠٠ جنيه بقوا ٨٩",
       "uploadStatus": "processed",
-      "views": "45"
+      "views": "44"
     },
     {
       "categoryId": "27",
