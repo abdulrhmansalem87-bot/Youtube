@@ -169,6 +169,10 @@ def audit():
             counts[r["published"]] = counts.get(r["published"], 0) + 1
         top = sorted(counts.items(), reverse=True)[:5]
         print("BYDATE %s: %s" % (name, " ".join("%s=%d" % (d, c) for d, c in top)))
+        recent = set(d for d, _ in top[:2])
+        for r in rows:
+            if r["published"] in recent:
+                print("DAYLINE %s %s %s %s %s" % (name, r["id"], r.get("published_full") or r["published"], r["privacy"], r["title"][:70]))
 
 
 def read_one(channel, vid):
