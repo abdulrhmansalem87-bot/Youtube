@@ -4,14 +4,18 @@ name: Bulk update (one channel)
 # The batch lives in a JSON file in the repo (see uploader/changes_example.json).
 # Dry run by default: it prints BEFORE and PLAN lines and writes nothing until
 # dry_run is set to 0.
+# token_prefix picks the channel: YOUTUBE = نجوم, BW_YOUTUBE = ByteWatch,
+# CASHCOMPASS_YOUTUBE, CRAFTBITE_YOUTUBE, FOCUSLAB_YOUTUBE, SPECSCOPE_YOUTUBE,
+# WHYWORKS_YOUTUBE. The script prints which channel the token belongs to before
+# it touches anything.
 
 on:
   workflow_dispatch:
     inputs:
-      channel:
-        description: "nagoum | bytewatch | cashcompass"
+      token_prefix:
+        description: "YOUTUBE | BW_YOUTUBE | CASHCOMPASS_YOUTUBE | CRAFTBITE_YOUTUBE | FOCUSLAB_YOUTUBE | SPECSCOPE_YOUTUBE | WHYWORKS_YOUTUBE"
         required: true
-        default: "bytewatch"
+        default: "BW_YOUTUBE"
       changes_file:
         description: "path to the JSON list of changes"
         required: true
@@ -29,18 +33,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      CHANNEL: ${{ inputs.channel }}
+      TOKEN_PREFIX: ${{ inputs.token_prefix }}
       CHANGES_FILE: ${{ inputs.changes_file }}
       DRY_RUN: ${{ inputs.dry_run }}
-      CRED_NAGOUM_ID: ${{ secrets.CRED_NAGOUM_ID }}
-      CRED_NAGOUM_SECRET: ${{ secrets.CRED_NAGOUM_SECRET }}
-      CRED_NAGOUM_REFRESH: ${{ secrets.CRED_NAGOUM_REFRESH }}
-      CRED_BYTEWATCH_ID: ${{ secrets.CRED_BYTEWATCH_ID }}
-      CRED_BYTEWATCH_SECRET: ${{ secrets.CRED_BYTEWATCH_SECRET }}
-      CRED_BYTEWATCH_REFRESH: ${{ secrets.CRED_BYTEWATCH_REFRESH }}
-      CRED_CASHCOMPASS_ID: ${{ secrets.CRED_CASHCOMPASS_ID }}
-      CRED_CASHCOMPASS_SECRET: ${{ secrets.CRED_CASHCOMPASS_SECRET }}
-      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CRED_CASHCOMPASS_REFRESH }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CASHCOMPASS_YOUTUBE_CLIENT_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CASHCOMPASS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CASHCOMPASS_YOUTUBE_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRAFTBITE_YOUTUBE_CLIENT_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRAFTBITE_YOUTUBE_CLIENT_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRAFTBITE_YOUTUBE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      FOCUSLAB_YOUTUBE_CLIENT_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      FOCUSLAB_YOUTUBE_CLIENT_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      FOCUSLAB_YOUTUBE_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      SPECSCOPE_YOUTUBE_CLIENT_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      SPECSCOPE_YOUTUBE_CLIENT_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      SPECSCOPE_YOUTUBE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      WHYWORKS_YOUTUBE_CLIENT_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_YOUTUBE_CLIENT_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_YOUTUBE_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
