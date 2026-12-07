@@ -1,15 +1,70 @@
 {
   "channels": [
     {
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "prefix": "CASHCOMPASS"
+      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
+      "channelTitle": "نجوم",
+      "prefix": "NOJOOM"
     }
   ],
   "dry_run": false,
   "mode": "apply",
-  "plan": "uploader/reschedule_cc1600.json",
+  "plan": "uploader/reschedule_nojoom.json",
   "videos": [
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "MhtKkWC0TwY",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T14:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "6w1CKLfTEF8",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-07T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "yS2V-eCuteo",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-08T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "FjUMAUsCNK8",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-08T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "8nZqoVk7HRI",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-08T19:00:00Z"
+    },
     {
       "after": {
         "privacyStatus": "private",
@@ -21,9 +76,376 @@
         "uploadStatus": "processed"
       },
       "error": "read-back does not match",
-      "id": "AtHjT6n9-EA",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-08T14:00:00Z"
+      "id": "JBACIU2ru8I",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-09T08:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "JE7bphMJk38",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-09T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "rDVzJtNtU_U",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-09T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "Qit_BxiVtFw",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-10T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "jdclemqic8g",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-10T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "Iw-71dvLIMw",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-10T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "TAuAuFLnFgg",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-11T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "aX-Hs5usr4c",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-11T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "jSP8s_ZzPPM",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-11T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "gnQog4_CQDw",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-12T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "aK63g94x_o8",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-12T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "4HtRB7EEwJE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-12T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "BOhAKYjM1P0",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-13T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "ffjhLgXZDj8",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-13T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "etmadIom0P8",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-13T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "PIqi_OMu7dQ",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-14T08:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "b-EOt4eaCQM",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-14T16:30:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "rTGmzW_pNZo",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-14T19:00:00Z"
+    },
+    {
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
+      "id": "ZVuED6ZbFwk",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-15T08:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "GSb3OepUqPE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-15T16:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "axFb7nNNcfE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-15T19:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "VsmZInM-AX4",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-16T08:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "rrnw0R3VLLk",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-16T16:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "Sr8xBeA819o",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-16T19:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "lmPdsVGoIak",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-17T08:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "SQ3BQ7GuufM",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-17T16:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "UYjquZ3XshE",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-17T19:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "0dgPVXA_hOg",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-18T08:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "ul2IHKmsUUA",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-18T16:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "SxbIzrnyHjY",
+      "prefix": "NOJOOM",
+      "publish_at_wanted": "2026-12-18T19:00:00Z"
     }
   ]
 }
