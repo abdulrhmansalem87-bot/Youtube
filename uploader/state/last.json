@@ -2,104 +2,18 @@
   "channels": [
     {
       "found": [
-        "etNvBZ1DqlY",
-        "R6S96LPdos4",
-        "iArB-0RDREQ"
+        "iArB-0RDREQ",
+        "lmPdsVGoIak"
       ],
       "prefix": "YOUTUBE",
       "requested": [
-        "etNvBZ1DqlY",
-        "R6S96LPdos4",
-        "iArB-0RDREQ"
+        "iArB-0RDREQ",
+        "lmPdsVGoIak"
       ]
     }
   ],
   "mode": "videos",
   "videos": [
-    {
-      "categoryId": "25",
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/etNvBZ1DqlY/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 946,
-      "duration": "PT2M23S",
-      "embeddable": true,
-      "fileSize": "55169684",
-      "hashtagsInDescription": [
-        "#WealthRadar",
-        "#الذهب",
-        "#مصر",
-        "#اقتصاد_مصر",
-        "#رادار_الثروة",
-        "#اقتصاد",
-        "#استثمار",
-        "#مال"
-      ],
-      "id": "etNvBZ1DqlY",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/etNvBZ1DqlY/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-11-29T18:49:07Z",
-      "tags": [
-        "أسعار الذهب اليوم",
-        "الاستثمار في الذهب",
-        "الاقتصاد المصري",
-        "الذهب",
-        "سعر الذهب",
-        "سعر جرام الذهب",
-        "عيار 21",
-        "مصر"
-      ],
-      "title": "سعر جرام الذهب عيار 21 في مصر 5800 جنيه",
-      "uploadStatus": "processed",
-      "views": "5"
-    },
-    {
-      "categoryId": "25",
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/R6S96LPdos4/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 1930,
-      "duration": "PT1M14S",
-      "embeddable": true,
-      "fileSize": "18543236",
-      "hashtagsInDescription": [
-        "#رادار_الثروة",
-        "#اقتصاد",
-        "#استثمار",
-        "#مال"
-      ],
-      "id": "R6S96LPdos4",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/R6S96LPdos4/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-11-29T21:31:22Z",
-      "tags": [
-        "WealthRadar",
-        "أخبار اقتصادية",
-        "أخبار المال",
-        "الأسواق",
-        "الاقتصاد",
-        "السندات",
-        "الفائدة",
-        "الوظائف"
-      ],
-      "title": "متداولو السندات ينتظرون بيانات التوظيف لمسار رفع الفائدة",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
     {
       "categoryId": "25",
       "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
@@ -122,7 +36,7 @@
       "likes": "0",
       "madeForKids": false,
       "maxresThumb": "https://i.ytimg.com/vi/iArB-0RDREQ/maxresdefault.jpg",
-      "privacyStatus": "unlisted",
+      "privacyStatus": "public",
       "processingStatus": "succeeded",
       "publishAt": null,
       "publishedAt": "2026-11-30T14:31:35Z",
@@ -136,6 +50,44 @@
       "title": "سهم توزيعات الأرباح المدعوم من وارن بافيت",
       "uploadStatus": "processed",
       "views": "5"
+    },
+    {
+      "categoryId": "22",
+      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
+      "channelTitle": "نجوم",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/lmPdsVGoIak/default.jpg?sqp=CNiI2dgG&rs=AOn4CLCp1YQ4jvruloF0tTj2L6-Ve3Hy7g",
+      "definition": "hd",
+      "descriptionLength": 224,
+      "duration": "PT15S",
+      "embeddable": false,
+      "fileSize": "3382298",
+      "hashtagsInDescription": [
+        "#Shorts",
+        "#بيت_هادئ",
+        "#أجواء",
+        "#ديكور"
+      ],
+      "id": "lmPdsVGoIak",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/lmPdsVGoIak/maxresdefault.jpg?sqp=CNiI2dgG&rs=AOn4CLAotAf8WkZXHdvlGYVnj2JHc6rsSA",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": null,
+      "publishedAt": "2026-12-04T22:17:00Z",
+      "tags": [
+        "استرخاء",
+        "بيكسابي",
+        "تصوير",
+        "خلفيات",
+        "طبيعة",
+        "لقطات هادئة"
+      ],
+      "title": "٣ لقطات هادئة من بيكسابي",
+      "uploadStatus": "processed",
+      "views": "2"
     }
   ]
 }
