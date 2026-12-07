@@ -1,0 +1,67 @@
+name: Verify one video (read only)
+
+# GET only. Writes id, title, privacy, publishAt, description length and the
+# full description of one video to uploader/state/verify.json, so a private
+# video's real state can be read without the Actions log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "YOUTUBE | BW | CRAFTBITE | SPECSCOPE | CASHCOMPASS | FOCUSLAB | WHYWORKS"
+        required: true
+        default: "CASHCOMPASS"
+        type: string
+      video_id:
+        description: "the 11-character video id"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KEY: ${{ inputs.channel }}
+      VID: ${{ inputs.video_id }}
+      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify
+        run: |
+          set -euo pipefail
+          echo "aW1wb3J0IGpzb24sIG9zLCB1cmxsaWIucGFyc2UsIHVybGxpYi5yZXF1ZXN0CktFWT0ob3MuZW52aXJvbi5nZXQoIktFWSIpIG9yICIiKS5zdHJpcCgpLnVwcGVyKCkKVklEPShvcy5lbnZpcm9uLmdldCgiVklEIikgb3IgIiIpLnN0cmlwKCkKQVBJPSJodHRwczovL3d3dy5nb29nbGVhcGlzLmNvbS95b3V0dWJlL3YzIgpnPWxhbWJkYSBrOihvcy5lbnZpcm9uLmdldCgiQ1JFRF8lc18lcyIlKEtFWSxrKSkgb3IgIiIpLnN0cmlwKCkKZm9ybT11cmxsaWIucGFyc2UudXJsZW5jb2RlKHsiY2xpZW50X2lkIjpnKCJJRCIpLCJjbGllbnRfc2VjcmV0IjpnKCJTRUNSRVQiKSwicmVmcmVzaF90b2tlbiI6ZygiUkVGUkVTSCIpLCJncmFudF90eXBlIjoicmVmcmVzaF90b2tlbiJ9KS5lbmNvZGUoKQp3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4odXJsbGliLnJlcXVlc3QuUmVxdWVzdCgiaHR0cHM6Ly9vYXV0aDIuZ29vZ2xlYXBpcy5jb20vdG9rZW4iLGRhdGE9Zm9ybSksdGltZW91dD02MCkgYXMgcjoKICAgIHRvaz1qc29uLmxvYWRzKHIucmVhZCgpKVsiYWNjZXNzX3Rva2VuIl0KcmVxPXVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoQVBJKyIvdmlkZW9zP3BhcnQ9c25pcHBldCxzdGF0dXMmaWQ9IitWSUQsaGVhZGVycz17IkF1dGhvcml6YXRpb24iOiJCZWFyZXIgIit0b2t9KQp3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLHRpbWVvdXQ9NjApIGFzIHI6CiAgICBkPWpzb24ubG9hZHMoci5yZWFkKCkpCnY9ZFsiaXRlbXMiXVswXQpkZXNjPXZbInNuaXBwZXQiXS5nZXQoImRlc2NyaXB0aW9uIikgb3IgIiIKb3V0PXsiaWQiOnZbImlkIl0sInRpdGxlIjp2WyJzbmlwcGV0Il1bInRpdGxlIl0sInByaXZhY3kiOnZbInN0YXR1cyJdWyJwcml2YWN5U3RhdHVzIl0sCiAgICAgInB1Ymxpc2hBdCI6dlsic3RhdHVzIl0uZ2V0KCJwdWJsaXNoQXQiKSwiZGVzY0xlbiI6bGVuKGRlc2MpLCJkZXNjSGVhZCI6ZGVzY1s6ODBdLCJkZXNjIjpkZXNjfQpvcy5tYWtlZGlycygidXBsb2FkZXIvc3RhdGUiLGV4aXN0X29rPVRydWUpCmpzb24uZHVtcChvdXQsb3BlbigidXBsb2FkZXIvc3RhdGUvdmVyaWZ5Lmpzb24iLCJ3IixlbmNvZGluZz0idXRmLTgiKSxlbnN1cmVfYXNjaWk9RmFsc2UsaW5kZW50PTEpCnByaW50KCJWRVJJRlkiLGpzb24uZHVtcHMoe2s6b3V0W2tdIGZvciBrIGluICgiaWQiLCJ0aXRsZSIsInByaXZhY3kiLCJwdWJsaXNoQXQiLCJkZXNjTGVuIil9LGVuc3VyZV9hc2NpaT1GYWxzZSkpCg==" | base64 -d > /tmp/verify_video.py
+          python /tmp/verify_video.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "verify-bot"
+          git config user.email "verify-bot@users.noreply.github.com"
+          git add uploader/state/verify.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Verify one video (read only)"; git push; fi
