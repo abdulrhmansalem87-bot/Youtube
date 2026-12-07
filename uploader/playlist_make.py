@@ -46,7 +46,8 @@ def token(prefix):
     if not (cid and sec and ref):
         # the <PREFIX>_YOUTUBE_* names the rest of the workflows in this repo use
         alt = lambda k: (os.environ.get("%s_YOUTUBE_%s" % (prefix, k)) or "").strip()
-        cid, sec, ref = alt("CLIENT_ID"), alt("CLIENT_SECRET"), alt("REFRESH_TOKEN")
+        cid, sec = alt("CLIENT_ID"), alt("CLIENT_SECRET")
+        ref = alt("REFRESH_TOKEN") or alt("REFRESH")
     if prefix == "YOUTUBE" and os.environ.get("OAUTH_CLIENT_ID"):
         # نجوم's stored token is bound to the OAUTH_* client, not the YOUTUBE_* one
         cid, sec = os.environ["OAUTH_CLIENT_ID"], os.environ.get("OAUTH_CLIENT_SECRET", "")
