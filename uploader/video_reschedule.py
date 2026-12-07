@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 
 API = "https://www.googleapis.com/youtube/v3"
-CHANNELS = ["CRAFTBITE", "SPECSCOPE", "CASHCOMPASS", "FOCUSLAB", "WHYWORKS", "NOJOOM", "BW"]
+CHANNELS = ["CRAFTBITE", "SPECSCOPE", "CASHCOMPASS", "FOCUSLAB", "WHYWORKS", "NOJOOM", "BW", "GARAGESENSE", "SCRIBBLEPALS"]
 PARTS = "snippet,status,contentDetails,statistics,processingDetails"
 
 
