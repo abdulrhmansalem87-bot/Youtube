@@ -1,0 +1,47 @@
+name: Fix WhyWorks titles (no inputs)
+
+# Applies uploader/titles_fix_ww.json: changes the title only, resending the
+# current description, tags and category so nothing else moves. Never touches
+# status, so privacy and scheduled times stay as they are. Commits
+# uploader/state/titles.json with the before/after and any problem.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: whyworks
+      EXPECTED_CHANNEL_ID: UCbv6yKBTDLA10tZucUWXXMA
+      TITLES_FILE: uploader/titles_fix_ww.json
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      WHYWORKS_YOUTUBE_CLIENT_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_YOUTUBE_CLIENT_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_YOUTUBE_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Set the titles
+        run: python uploader/titles_only.py
+      - name: Save the state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/state/titles.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no state change"
+          else
+            git commit -m "whyworks titles $(date -u +%FT%TZ)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
