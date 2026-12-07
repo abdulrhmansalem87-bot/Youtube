@@ -144,12 +144,46 @@ jobs:
           PY
         env:
           IDS: ${{ inputs.ids }}
+      - name: Write probe
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          API = "https://www.googleapis.com/youtube/v3"
+          out = {}
+          try:
+              from uploader.token_store import access_token
+              tok, err = access_token("nojoom")
+          except Exception as e:
+              tok, err = None, str(e)[:150]
+          if not tok:
+              out["error"] = "no token: %s" % err
+          else:
+              def put(vid, status):
+                  body = json.dumps({"id": vid, "status": status}).encode()
+                  req = urllib.request.Request(API + "/videos?part=status", data=body, method="PUT",
+                                               headers={"Authorization": "Bearer " + tok,
+                                                        "Content-Type": "application/json"})
+                  try:
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          return {"ok": True, "status": json.loads(r.read()).get("status")}
+                  except urllib.error.HTTPError as e:
+                      return {"ok": False, "http": e.code, "body": e.read().decode()[:500]}
+                  except Exception as e:
+                      return {"ok": False, "error": str(e)[:200]}
+              out["A_private_only"] = put("MhtKkWC0TwY", {"privacyStatus": "private"})
+              out["B_with_made_for_kids"] = put("yS2V-eCuteo", {"privacyStatus": "private",
+                                                               "publishAt": "2026-12-20T09:00:00Z",
+                                                               "selfDeclaredMadeForKids": False})
+          os.makedirs("uploader/state", exist_ok=True)
+          json.dump(out, open("uploader/state/diag_write.json","w"), indent=2, ensure_ascii=False)
+          print(json.dumps(out, indent=2, ensure_ascii=False))
+          PY
       - name: Commit result
         if: always()
         run: |
           git config user.name "diag-bot"
           git config user.email "diag-bot@users.noreply.github.com"
-          git add uploader/state/diag_creds.json uploader/state/diag_videos.json
+          git add uploader/state/diag_creds.json uploader/state/diag_videos.json uploader/state/diag_write.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "diag creds $(date -u +%FT%TZ)"
           git pull --rebase --autostash origin main
