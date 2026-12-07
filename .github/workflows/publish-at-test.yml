@@ -1,1 +1,57 @@
-name: placeholder
+name: publishAt test (one video, no publish)
+
+# Test only: sets publishAt on ONE video that must stay private, prints the raw
+# API response, then clears publishAt again so nothing goes public.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        required: true
+        type: string
+      publish_at:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VIDEO_ID: ${{ inputs.video_id }}
+      PUBLISH_AT: ${{ inputs.publish_at }}
+      YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Call videos.update
+        run: |
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          d = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"], "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+          tok = json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=d)))["access_token"]
+          def call(url, body=None, method="GET"):
+              req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method, headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      return r.status, r.read().decode()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()
+          vid = os.environ["VIDEO_ID"]
+          st, tx = call("https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=" + vid)
+          print("BEFORE http=%s" % st)
+          it = json.loads(tx)["items"][0]
+          print("channel=%s privacy=%s publishAt=%s" % (it["snippet"]["channelId"], it["status"].get("privacyStatus"), it["status"].get("publishAt")))
+          body = {"id": vid, "status": {"privacyStatus": "private", "publishAt": os.environ["PUBLISH_AT"]}}
+          st, tx = call("https://www.googleapis.com/youtube/v3/videos?part=status", body, "PUT")
+          print("SET http=%s body=%s" % (st, tx[:900]))
+          st, tx = call("https://www.googleapis.com/youtube/v3/videos?part=status&id=" + vid)
+          it = json.loads(tx)["items"][0]
+          print("AFTER privacy=%s publishAt=%s" % (it["status"].get("privacyStatus"), it["status"].get("publishAt")))
+          body = {"id": vid, "status": {"privacyStatus": "private"}}
+          st, tx = call("https://www.googleapis.com/youtube/v3/videos?part=status", body, "PUT")
+          print("CLEAR http=%s body=%s" % (st, tx[:400]))
+          st, tx = call("https://www.googleapis.com/youtube/v3/videos?part=status&id=" + vid)
+          it = json.loads(tx)["items"][0]
+          print("FINAL privacy=%s publishAt=%s" % (it["status"].get("privacyStatus"), it["status"].get("publishAt")))
+          PY
