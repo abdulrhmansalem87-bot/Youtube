@@ -18,7 +18,7 @@ jobs:
     env:
       CHANNEL: nojoom
       EXPECTED_CHANNEL_ID: UCVblnk8Gg2eWhB5-6KN-RZw
-      VIDEO_IDS: xalj-Cdm6Xs,SBSNqmdOOYk,USFD1PnjYWU
+      VIDEO_IDS: xalj-Cdm6Xs,SBNSqmdOOYk,USFD1PnjYWU
       CRED_NOJOOM_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CRED_NOJOOM_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
       TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
