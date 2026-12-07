@@ -32,41 +32,41 @@
   "prefix": "CRAFTBITE",
   "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
   "privacy_write": "200",
-  "private_7d_scheduled": 5,
+  "private_7d_scheduled": 4,
   "private_7d_unscheduled": 1,
   "total": 13,
-  "public": 7,
-  "private": 6,
+  "public": 8,
+  "private": 5,
   "unlisted": 0,
-  "scheduled": 5,
-  "private_last_7d": 6
+  "scheduled": 4,
+  "private_last_7d": 5
  },
  {
   "channel": "SpecScope",
   "prefix": "SPECSCOPE",
   "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
   "privacy_write": "200",
-  "private_7d_scheduled": 3,
+  "private_7d_scheduled": 2,
   "private_7d_unscheduled": 3,
   "total": 12,
-  "public": 6,
-  "private": 6,
+  "public": 7,
+  "private": 5,
   "unlisted": 0,
-  "scheduled": 3,
-  "private_last_7d": 6
+  "scheduled": 2,
+  "private_last_7d": 5
  },
  {
   "channel": "CashCompass",
   "prefix": "CASHCOMPASS",
   "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
   "privacy_write": "200",
-  "private_7d_scheduled": 3,
-  "private_7d_unscheduled": 6,
+  "private_7d_scheduled": 4,
+  "private_7d_unscheduled": 5,
   "total": 16,
   "public": 7,
   "private": 9,
   "unlisted": 0,
-  "scheduled": 3,
+  "scheduled": 4,
   "private_last_7d": 9
  },
  {
@@ -86,7 +86,16 @@
  {
   "channel": "GarageSense",
   "prefix": "GARAGESENSE",
-  "error": "no credentials"
+  "channelId": "UCF25Ed2ke-I5MjZxmAArPiA",
+  "privacy_write": "no candidate",
+  "private_7d_scheduled": 0,
+  "private_7d_unscheduled": 0,
+  "total": 1,
+  "public": 1,
+  "private": 0,
+  "unlisted": 0,
+  "scheduled": 0,
+  "private_last_7d": 0
  },
  {
   "channel": "WhyWorks",
@@ -105,6 +114,15 @@
  {
   "channel": "Scribble Pals",
   "prefix": "SCRIBBLEPALS",
-  "error": "no credentials"
+  "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
+  "privacy_write": "no candidate",
+  "private_7d_scheduled": 0,
+  "private_7d_unscheduled": 0,
+  "total": 1,
+  "public": 1,
+  "private": 0,
+  "unlisted": 0,
+  "scheduled": 0,
+  "private_last_7d": 0
  }
 ]
