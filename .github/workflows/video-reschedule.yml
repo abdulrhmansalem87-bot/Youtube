@@ -77,6 +77,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve stored tokens
+        # A channel whose token lives in config/tokens/<channel>.enc has no plain
+        # secret to read, so take the refresh token from uploader/token_store.py.
+        # The value is never printed: it goes straight into GITHUB_ENV.
+        run: |
+          set -euo pipefail
+          tok="$(python3 -c 'from uploader.token_store import load;print(load("nojoom") or "")' 2>/dev/null || true)"
+          if [ -n "$tok" ]; then echo "CRED_NOJOOM_REFRESH=$tok" >> "$GITHUB_ENV"; fi
+          tok2="$(python3 -c 'from uploader.token_store import load;print(load("bytewatch") or "")' 2>/dev/null || true)"
+          if [ -n "$tok2" ]; then echo "CRED_BW_REFRESH=$tok2" >> "$GITHUB_ENV"; fi
       - name: Reschedule
         env:
           MODE: ${{ inputs.mode }}
