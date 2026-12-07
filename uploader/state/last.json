@@ -1,42 +1,72 @@
 {
   "channels": [
     {
-      "channelId": "UCF25Ed2ke-I5MjZxmAArPiA",
-      "prefix": "GARAGESENSE",
-      "title": "GarageSense",
-      "uploadsPlaylist": "UUF25Ed2ke-I5MjZxmAArPiA"
+      "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
+      "prefix": "SCRIBBLEPALS",
+      "title": "Scribble Pals",
+      "uploadsPlaylist": "UUU5Zws0aPi-WxxVCQKLVYHw"
     }
   ],
   "mode": "channel",
   "videos": [
     {
-      "categoryId": "22",
-      "channelId": "UCF25Ed2ke-I5MjZxmAArPiA",
-      "channelTitle": "GarageSense",
+      "categoryId": "24",
+      "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
+      "channelTitle": "Scribble Pals",
       "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/PJs-8bu6Kj0/default.jpg",
+      "defaultThumb": "https://i9.ytimg.com/vi/yY2kKXp1uLw/default.jpg?sqp=CIio2tgG&rs=AOn4CLDcEgGxya8kR9MrMClFxWZ7_ZCJWA",
       "definition": "hd",
-      "descriptionLength": 156,
-      "duration": "PT35S",
-      "embeddable": true,
-      "fileSize": "1745683",
+      "descriptionLength": 177,
+      "duration": "PT41S",
+      "embeddable": false,
+      "fileSize": "1175711",
       "hashtagsInDescription": [
-        "#جاراج_سنس",
-        "#سيارات",
-        "#صيانة",
-        "#إطارات"
+        "#سكريبل_بالز",
+        "#ألغاز",
+        "#shorts",
+        "#تحدي_الذكاء"
       ],
-      "id": "PJs-8bu6Kj0",
+      "id": "yY2kKXp1uLw",
       "license": "youtube",
       "likes": "0",
       "madeForKids": true,
-      "maxresThumb": "https://i.ytimg.com/vi/PJs-8bu6Kj0/maxresdefault.jpg",
+      "maxresThumb": "https://i9.ytimg.com/vi/yY2kKXp1uLw/maxresdefault.jpg?sqp=CIio2tgG&rs=AOn4CLC-wUzYlaEmR09XA3EgC0gAqTrAuA",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": null,
+      "publishedAt": "2026-12-07T10:07:49Z",
+      "tags": [],
+      "title": "ارسم المربع بخط واحد من غير ما ترفع القلم",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "22",
+      "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
+      "channelTitle": "Scribble Pals",
+      "comments": "0",
+      "defaultThumb": "https://i.ytimg.com/vi/Z3ln8BGG_e4/default.jpg",
+      "definition": "hd",
+      "descriptionLength": 124,
+      "duration": "PT19S",
+      "embeddable": true,
+      "fileSize": "1088433",
+      "hashtagsInDescription": [
+        "#سكرِبل_بالز",
+        "#ألغاز",
+        "#رسم"
+      ],
+      "id": "Z3ln8BGG_e4",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": true,
+      "maxresThumb": "https://i.ytimg.com/vi/Z3ln8BGG_e4/maxresdefault.jpg",
       "privacyStatus": "public",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-03T10:39:42Z",
+      "publishedAt": "2026-12-03T10:43:29Z",
       "tags": [],
-      "title": "كم مرة تفحص ضغط الإطارات",
+      "title": "لغز المتاهة",
       "uploadStatus": "processed",
       "views": "1"
     }
