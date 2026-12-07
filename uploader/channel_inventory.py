@@ -33,6 +33,18 @@ def get(url, tok):
         raise RuntimeError("HTTP %s from %s: %s" % (e.code, url.split("?")[0], e.read().decode()[:200]))
 
 
+def put(url, tok, body):
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, method="PUT",
+                                 headers={"Authorization": "Bearer " + tok,
+                                          "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %s: %s" % (e.code, e.read().decode()[:200]))
+
+
 def inventory(prefix):
     tok = token(prefix)
     me = get(API + "/channels?part=contentDetails,snippet&mine=true", tok)["items"][0]
@@ -51,6 +63,9 @@ def inventory(prefix):
     counts = {"public": 0, "private": 0, "unlisted": 0}
     scheduled = 0
     private_7d = 0
+    private_7d_sched = 0
+    private_7d_unsched = 0
+    probe = None
     for start in range(0, len(ids), 50):
         chunk = ids[start:start + 50]
         res = get(API + "/videos?part=snippet,status&id=" + ",".join(chunk), tok)
@@ -62,7 +77,26 @@ def inventory(prefix):
                 scheduled += 1
             if p == "private" and (sn.get("publishedAt") or "") >= cutoff:
                 private_7d += 1
+                if st.get("publishAt"):
+                    private_7d_sched += 1
+                else:
+                    private_7d_unsched += 1
+                    if probe is None:
+                        probe = v
+    probe_result = "no candidate"
+    if probe is not None:
+        body = {"id": probe["id"],
+                "status": {"privacyStatus": "private",
+                           "selfDeclaredMadeForKids": probe["status"].get("selfDeclaredMadeForKids", False),
+                           "embeddable": probe["status"].get("embeddable", True)}}
+        try:
+            put(API + "/videos?part=status", tok, body)
+            probe_result = "200"
+        except RuntimeError as e:
+            probe_result = str(e)[:160]
     return {"channel": LABEL.get(prefix, prefix), "prefix": prefix, "channelId": me["id"],
+            "privacy_write": probe_result,
+            "private_7d_scheduled": private_7d_sched, "private_7d_unscheduled": private_7d_unsched,
             "total": len(ids), "public": counts.get("public", 0), "private": counts.get("private", 0),
             "unlisted": counts.get("unlisted", 0), "scheduled": scheduled,
             "private_last_7d": private_7d}
@@ -76,8 +110,9 @@ for prefix in PREFIXES:
     try:
         r = inventory(prefix)
         out.append(r)
-        print("::notice::INVENTORY %s total=%d public=%d private=%d unlisted=%d scheduled=%d private_7d=%d"
-              % (r["channel"], r["total"], r["public"], r["private"], r["unlisted"], r["scheduled"], r["private_last_7d"]))
+        print("::notice::INVENTORY %s total=%d public=%d private=%d sched=%d priv7d=%d (sched=%d unsched=%d) privacy_write=%s"
+              % (r["channel"], r["total"], r["public"], r["private"], r["scheduled"], r["private_last_7d"],
+                 r["private_7d_scheduled"], r["private_7d_unscheduled"], r["privacy_write"]))
     except Exception as e:
         out.append({"channel": LABEL.get(prefix, prefix), "prefix": prefix, "error": str(e)[:200]})
         print("::error::INVENTORY %s failed: %s" % (LABEL.get(prefix, prefix), str(e)[:200]))
