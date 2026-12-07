@@ -24,6 +24,22 @@ on:
         description: "1 = print the plan only, 0 = write"
         required: true
         default: "1"
+      script:
+        description: "uploader/ script to run: bulk_update.py (default) | playlist_make.py"
+        required: false
+        default: "bulk_update.py"
+      mode:
+        description: "playlist_make.py only: list | status | create | fill"
+        required: false
+        default: "list"
+      playlist_title:
+        description: "playlist_make.py only: exact playlist title"
+        required: false
+        default: ""
+      max_add:
+        description: "playlist_make.py only: how many videos one fill run may add"
+        required: false
+        default: "50"
 
 permissions:
   contents: read
@@ -39,6 +55,10 @@ jobs:
       TOKEN_PREFIX: ${{ inputs.token_prefix }}
       CHANGES_FILE: ${{ inputs.changes_file }}
       DRY_RUN: ${{ inputs.dry_run }}
+      CHANNEL_PREFIX: ${{ inputs.token_prefix }}
+      MODE: ${{ inputs.mode }}
+      PLAYLIST_TITLE: ${{ inputs.playlist_title }}
+      MAX_ADD: ${{ inputs.max_add }}
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -86,4 +106,4 @@ jobs:
           print("BW_YOUTUBE_REFRESH=" + (tok or os.environ.get("BW_SECRET_FALLBACK") or ""))
           PY
       - name: Bulk update
-        run: python uploader/bulk_update.py
+        run: python "uploader/${{ inputs.script }}"
