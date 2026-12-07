@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:28:20Z",
+ "generated_at": "2026-12-07T14:32:20Z",
  "rows": [
   {
    "prefix": "YOUTUBE",
@@ -8,7 +8,7 @@
     {
      "id": "PLLHpSfQbTUL0",
      "title": "وصل حديثا",
-     "count": 0
+     "count": 20
     },
     {
      "id": "PLD-8F-z7OCSY",
@@ -54,94 +54,6 @@
      "id": "PLqf1KCUNtm23rcP8a6QUERabqBxwjB_xt",
      "title": "sax",
      "count": 4
-    }
-   ]
-  },
-  {
-   "prefix": "BW",
-   "label": "ByteWatch",
-   "playlists": [
-    {
-     "id": "PLMmWardI6U3k",
-     "title": "يفكر إزاي؟",
-     "count": 7
-    }
-   ]
-  },
-  {
-   "prefix": "CRAFTBITE",
-   "label": "CraftBite",
-   "playlists": [
-    {
-     "id": "PLWbhZsa3jlGs",
-     "title": "مطبخ آمن",
-     "count": 17
-    }
-   ]
-  },
-  {
-   "prefix": "SPECSCOPE",
-   "label": "SpecScope",
-   "playlists": [
-    {
-     "id": "PLGkGRvyY40C0",
-     "title": "مقابل",
-     "count": 15
-    }
-   ]
-  },
-  {
-   "prefix": "CASHCOMPASS",
-   "label": "CashCompass",
-   "playlists": [
-    {
-     "id": "PLF3d1gjsPoZs",
-     "title": "أساسيات الفلوس",
-     "count": 16
-    }
-   ]
-  },
-  {
-   "prefix": "FOCUSLAB",
-   "label": "FocusLab",
-   "playlists": [
-    {
-     "id": "PLE-gPExnpONY",
-     "title": "تحدي تركيز",
-     "count": 15
-    }
-   ]
-  },
-  {
-   "prefix": "WHYWORKS",
-   "label": "WhyWorks",
-   "playlists": [
-    {
-     "id": "PLWtke8L_O4h0",
-     "title": "لماذا يحدث ذلك؟",
-     "count": 13
-    }
-   ]
-  },
-  {
-   "prefix": "GARAGESENSE",
-   "label": "GarageSense",
-   "playlists": [
-    {
-     "id": "PLBRKoU8lprfk",
-     "title": "عَرَض وحل",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "prefix": "SCRIBBLEPALS",
-   "label": "Scribble Pals",
-   "playlists": [
-    {
-     "id": "PLDkfoz9cBmT0",
-     "title": "ليمو وغيمة",
-     "count": 3
     }
    ]
   }
