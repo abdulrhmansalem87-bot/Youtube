@@ -29,6 +29,7 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -149,6 +150,23 @@ def run(cmd, env, label):
 
 
 def access_token(channel):
+    tokens_file = (os.environ.get("TOKENS_FILE") or "").strip()
+    if tokens_file:
+        entry = token_from_file(channel, tokens_file)
+        form = urllib.parse.urlencode({
+            "client_id": str(entry.get("client_id") or "").strip(),
+            "client_secret": str(entry.get("client_secret") or "").strip(),
+            "refresh_token": str(entry.get("refresh_token") or "").strip(),
+            "grant_type": "refresh_token",
+        }).encode()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(
+                    "https://oauth2.googleapis.com/token", data=form), timeout=60) as r:
+                return json.loads(r.read())["access_token"]
+        except urllib.error.HTTPError as e:
+            die("token refresh failed: HTTP %s %s" % (e.code, e.read().decode()[:200]))
+        except Exception as e:  # noqa: BLE001
+            die("token refresh failed: %s" % e)
     from token_store import access_token as store  # noqa: WPS433
     token, err = store(channel)
     if not token:
