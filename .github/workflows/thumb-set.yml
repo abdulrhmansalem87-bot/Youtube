@@ -1,0 +1,79 @@
+name: Set a thumbnail on an existing video (from Drive)
+# Sets a custom thumbnail on ONE existing video; the cover image comes from Google Drive
+# as drive-video-reader@youtube-uploader-bot-505619. Never touches title, description,
+# privacy or publishAt. Refuses a video that is not on the expected channel.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "focuslab | craftbite | specscope (add a channel: 3 env lines + one case branch)"
+        required: true
+        type: string
+      video_id:
+        description: "YouTube video id to set the thumbnail on"
+        required: true
+        type: string
+      image_drive_id:
+        description: "Google Drive file id of the cover image (jpg/png, 1280x720, max 2 MB)"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id the video must belong to"
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: thumb-set-${{ inputs.video_id }}
+  cancel-in-progress: false
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      IMAGE_DRIVE_ID: ${{ inputs.image_drive_id }}
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Load channel credentials
+        run: |
+          set -euo pipefail
+          case "$CHANNEL" in
+            focuslab)     cid="$CRED_FOCUSLAB_ID";     csec="$CRED_FOCUSLAB_SECRET";     cref="$CRED_FOCUSLAB_REFRESH" ;;
+            specscope)    cid="$CRED_SPECSCOPE_ID";    csec="$CRED_SPECSCOPE_SECRET";    cref="$CRED_SPECSCOPE_REFRESH" ;;
+            craftbite)    cid="$CRED_CRAFTBITE_ID";    csec="$CRED_CRAFTBITE_SECRET";    cref="$CRED_CRAFTBITE_REFRESH" ;;
+            *) echo "::error::unknown channel '$CHANNEL'"; exit 1 ;;
+          esac
+          if [ -z "$cid" ] || [ -z "$csec" ] || [ -z "$cref" ]; then
+            echo "::error::no credentials for '$CHANNEL'"; exit 1
+          fi
+          {
+            echo "YT_CLIENT_ID=$cid"
+            echo "YT_CLIENT_SECRET=$csec"
+            echo "YT_REFRESH_TOKEN=$cref"
+          } >> "$GITHUB_ENV"
+          echo "credentials loaded for $CHANNEL"
+      - name: Authenticate to Google Cloud (WIF, repo and main only)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/245764526787/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: drive-video-reader@youtube-uploader-bot-505619.iam.gserviceaccount.com
+      - name: Install clients
+        run: pip install --quiet google-auth google-api-python-client
+      - name: Set thumbnail
+        run: python uploader/set_thumbnail_drive.py
