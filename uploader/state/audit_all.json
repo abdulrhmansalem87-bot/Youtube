@@ -1,98 +1,1119 @@
 {
- "generated_at": "2026-12-07T12:02:15Z",
+ "generated_at": "2026-12-07T12:05:11Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
    "channel": "نجوم",
    "videos": [],
-   "error": "no credentials for prefix YOUTUBE"
+   "error": "HTTP Error 401: Unauthorized"
   },
   {
    "prefix": "BW",
    "channel": "ByteWatch",
    "videos": [],
-   "error": "no credentials for prefix BW"
+   "error": "HTTP Error 400: Bad Request"
   },
   {
    "prefix": "CASHCOMPASS",
    "channel": "CashCompass",
-   "videos": [],
-   "error": "no credentials for prefix CASHCOMPASS"
+   "videos": [
+    {
+     "id": "AtHjT6n9-EA",
+     "title": "ليه طبق الكشري بقى مؤشر على الأسعار؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T14:00:00Z",
+     "publishedAt": "2026-12-07T11:28:50Z",
+     "desc_len": 447,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "0_INnx0X_e8",
+     "title": "يعني إيه تضخم؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T11:20:04Z",
+     "desc_len": 139,
+     "tags": 3,
+     "views": null,
+     "flags": [
+      "desc_short"
+     ]
+    },
+    {
+     "id": "frYi5jNUKEw",
+     "title": "الدولار بكام؟ أرقام البنك المركزي المصري ٦ ديسمبر",
+     "privacy": "private",
+     "publishAt": "2026-12-08T08:20:00Z",
+     "publishedAt": "2026-12-07T08:48:45Z",
+     "desc_len": 415,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "Wd0EexHWc0I",
+     "title": "غلطتين بيخسّروك فلوسك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T05:20:02Z",
+     "desc_len": 440,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "bG1SzeHkWL0",
+     "title": "تلات خطوات قبل أي استثمار وأشهر غلطة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T21:34:20Z",
+     "desc_len": 332,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "WSpgy7fSwps",
+     "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T19:20:17Z",
+     "desc_len": 327,
+     "tags": 8,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "EpHhXiM9GU4",
+     "title": "عندك صندوق طوارئ؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T16:50:13Z",
+     "desc_len": 341,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "E2OL6aGr3J8",
+     "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T14:20:12Z",
+     "desc_len": 647,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "LkjhHv74QfI",
+     "title": "التضخم السنوي ١٢.٧ في المية في أكتوبر ٢٠٢٦: الرقم الرسمي كامل",
+     "privacy": "private",
+     "publishAt": "2026-12-08T17:00:00Z",
+     "publishedAt": "2026-12-06T11:47:14Z",
+     "desc_len": 350,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "emmRWIvV77Q",
+     "title": "التضخم في مصر: أرقام البنك المركزي لأكتوبر ٢٠٢٦ وأرقامك انت في السوق",
+     "privacy": "private",
+     "publishAt": "2026-12-09T07:00:00Z",
+     "publishedAt": "2026-12-06T11:46:56Z",
+     "desc_len": 332,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "MJSjsDrZXY0",
+     "title": "رقم واحد بيقيس كل حاجة في الائتمان: من ٣٠٠ إلى ٨٥٠ ومفيش درجة واحدة",
+     "privacy": "private",
+     "publishAt": "2026-12-08T10:00:00Z",
+     "publishedAt": "2026-12-06T11:42:56Z",
+     "desc_len": 347,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "wr5mLNGqDF0",
+     "title": "٧ عوامل بتحدد درجتك الائتمانية: اعرفهم واحد واحد قبل ما تطلب قرض",
+     "privacy": "private",
+     "publishAt": "2026-12-07T16:50:00Z",
+     "publishedAt": "2026-12-06T11:42:35Z",
+     "desc_len": 352,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "euI4QBnIAl0",
+     "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T11:20:31Z",
+     "desc_len": 544,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "qH9zpZC2xk0",
+     "title": "الترتيب الصح: طوارئ، تعلم، استثمار",
+     "privacy": "private",
+     "publishAt": "2026-12-08T07:00:00Z",
+     "publishedAt": "2026-12-05T18:54:23Z",
+     "desc_len": 488,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "km0E7jCAEqE",
+     "title": "الرقم اللي بيفرحك مش هو اللي في جيبك",
+     "privacy": "private",
+     "publishAt": "2026-12-07T14:20:00Z",
+     "publishedAt": "2026-12-05T18:53:00Z",
+     "desc_len": 332,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "7nfGI7c4zUM",
+     "title": "فلوسك في الدرج آمنة؟ ١٠٠ جنيه بقوا ٨٩",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T17:55:02Z",
+     "desc_len": 223,
+     "tags": 6,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "5j8BlNMMxpc",
+     "title": "كيف تعمل الفائدة المركبة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:38:26Z",
+     "desc_len": 234,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question"
+     ]
+    }
+   ],
+   "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+   "channelTitle": "CashCompass",
+   "playlists": 1,
+   "total": 17
   },
   {
    "prefix": "CRAFTBITE",
    "channel": "CraftBite",
-   "videos": [],
-   "error": "no credentials for prefix CRAFTBITE"
+   "videos": [
+    {
+     "id": "_zD_Ap11tOU",
+     "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T11:30:00Z",
+     "desc_len": 593,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "gMVnGJ6AQZo",
+     "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T09:30:17Z",
+     "desc_len": 591,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "EXJ30Vk1Smk",
+     "title": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي",
+     "privacy": "private",
+     "publishAt": "2026-12-07T17:00:00Z",
+     "publishedAt": "2026-12-06T22:30:17Z",
+     "desc_len": 568,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "YpRtfhglraE",
+     "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
+     "privacy": "private",
+     "publishAt": "2026-12-07T14:30:00Z",
+     "publishedAt": "2026-12-06T22:28:01Z",
+     "desc_len": 546,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "YLR1-lT_3Gg",
+     "title": "٤٠ درجة فهرنهايت: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
+     "privacy": "private",
+     "publishAt": "2026-12-07T13:00:00Z",
+     "publishedAt": "2026-12-06T22:26:32Z",
+     "desc_len": 561,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "kOc1_yJUldg",
+     "title": "من ٤ إلى ٦٠ درجة مئوية: المنطقة اللي بتخلي الأكل خطر في ساعتين",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T19:30:19Z",
+     "desc_len": 484,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "JJaKuqMAWPg",
+     "title": "البكتيريا مش بتتششم ولا بتتداق: الأرقام الرسمية اللي بتحمي مطبخك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T17:00:08Z",
+     "desc_len": 408,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "7pH9XCF_8PM",
+     "title": "إيه الرقم اللي بيخلي الأكل آمن؟ ٦٣ و٧١ و٧٤ درجة مئوية",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T14:30:25Z",
+     "desc_len": 449,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "kztYEma0ozQ",
+     "title": "تلاجتك على كام؟ ٤ مئوية و٤ أيام و٢٠ دقيقة هي الفرق بين أكل سليم وأكل بايت",
+     "privacy": "private",
+     "publishAt": "2026-12-08T07:00:00Z",
+     "publishedAt": "2026-12-06T12:36:15Z",
+     "desc_len": 665,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "AK6i3PWBuvM",
+     "title": "ليه الأكل الباقي بيبوظ أسرع في التلاجة؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T11:30:13Z",
+     "desc_len": 198,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "desc_short"
+     ]
+    },
+    {
+     "id": "kUL_DVYDfA4",
+     "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T08:30:23Z",
+     "desc_len": 362,
+     "tags": 8,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "NbgTI0GcU9w",
+     "title": "اغسل إيديك قبل الأكل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T18:00:20Z",
+     "desc_len": 130,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    },
+    {
+     "id": "PJhcNgbWFlI",
+     "title": "أربع خطوات تمنع التسمم الغذائي في مطبخك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T12:57:54Z",
+     "desc_len": 181,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    }
+   ],
+   "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+   "channelTitle": "كرافت بايت",
+   "playlists": 1,
+   "total": 13
   },
   {
    "prefix": "SPECSCOPE",
    "channel": "SpecScope",
-   "videos": [],
-   "error": "no credentials for prefix SPECSCOPE"
+   "videos": [
+    {
+     "id": "Y4yHorxxVUM",
+     "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T11:40:14Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "hTUptywH0Vg",
+     "title": "٣٥ درجة مئوية: الرقم اللي يقتل بطارية موبايلك على المدى الطويل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T09:40:27Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "CKtcchghRK8",
+     "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
+     "privacy": "private",
+     "publishAt": "2026-12-07T13:10:00Z",
+     "publishedAt": "2026-12-06T23:35:46Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "Gyfl0f0DrlE",
+     "title": "٨٠ جيجابت على كابل Type-C: الرقم اللي USB4 بيوصله والكابل المعتمد",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T19:40:06Z",
+     "desc_len": 291,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "4eGgfHdok-8",
+     "title": "السرعة زادت ٣٧ في المية والإنتاجية ٤ أضعاف: ده الفرق الحقيقي",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T17:10:33Z",
+     "desc_len": 300,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "t1-KpwuBCp0",
+     "title": "الواي فاي الجديد أسرع ولا أوفر؟ الرقم اللي بيوضح الفرق الحقيقي في شبكتك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T14:40:37Z",
+     "desc_len": 342,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "F5qhuGleI70",
+     "title": "فولت متغير بين ١٥ و٢٤٠: إزاي شاحنك بيطلب القدرة اللي يحتاجها",
+     "privacy": "private",
+     "publishAt": "2026-12-08T07:00:00Z",
+     "publishedAt": "2026-12-06T11:58:28Z",
+     "desc_len": 295,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "taRaeMB761A",
+     "title": "٢٤٠ واط بفولتات ٢٨ و٣٦ و٤٨: اعرف قدرة شاحنك قبل ما تشتري كابل جديد",
+     "privacy": "private",
+     "publishAt": "2026-12-08T13:30:00Z",
+     "publishedAt": "2026-12-06T11:58:02Z",
+     "desc_len": 283,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "h5xQVqIsg6E",
+     "title": "جهاز قديم بيهبط بالسرعة: إزاي USB4 بيوصل لأفضل قدرة مشتركة",
+     "privacy": "private",
+     "publishAt": "2026-12-08T16:00:00Z",
+     "publishedAt": "2026-12-06T11:29:51Z",
+     "desc_len": 312,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "t5zynrqON3I",
+     "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T08:40:09Z",
+     "desc_len": 270,
+     "tags": 8,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "pY0Cae1XsxU",
+     "title": "زمن الاستجابة في الشاشة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T10:00:03Z",
+     "desc_len": 116,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    },
+    {
+     "id": "pgB7n-5lNJM",
+     "title": "الفرق بين شاشة إل سي دي وأو إل إي دي",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:33:07Z",
+     "desc_len": 216,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question"
+     ]
+    }
+   ],
+   "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+   "channelTitle": "SpecScope",
+   "playlists": 1,
+   "total": 12
   },
   {
    "prefix": "FOCUSLAB",
    "channel": "FocusLab",
-   "videos": [],
-   "error": "no credentials for prefix FOCUSLAB"
+   "videos": [
+    {
+     "id": "SZpMxDserAs",
+     "title": "إيه الرقم اللي بيتراكم في جسمك؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T08:50:29Z",
+     "desc_len": 357,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "GPuXnfvjHMQ",
+     "title": "١٥ رمشة في الدقيقة بتنزل إلى ٥: حكاية عينك قدام الشاشة الطويلة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T21:40:36Z",
+     "desc_len": 362,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "7al8t6ujN2Y",
+     "title": "ابعد عن الشاشة طول دراعك: ٦٣ سنتيمتر والرمش بينزل من ١٥ إلى ٥ في الدقيقة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T19:50:20Z",
+     "desc_len": 363,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "Tc1rqdftivQ",
+     "title": "الرياضة قد إيه في الأسبوع؟ الأرقام الرسمية لكل عمر ومش رقم واحد",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T17:20:05Z",
+     "desc_len": 375,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "jszhYM2JTu4",
+     "title": "١٥٠ دقيقة في الأسبوع مش هدف كبير: الأرقام الرسمية للحركة اليومية",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T14:50:22Z",
+     "desc_len": 324,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "V3drwIsJc9U",
+     "title": "٧ إلى ٨ ساعات للبالغين و٨ إلى ١٠ للمراهقين: جدول النوم الرسمي حسب العمر",
+     "privacy": "private",
+     "publishAt": "2026-12-08T06:30:00Z",
+     "publishedAt": "2026-12-06T11:58:49Z",
+     "desc_len": 323,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "ZP4S0QTs0Tw",
+     "title": "بتقفل عينك كام مرة قدام الشاشة؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T13:00:00Z",
+     "publishedAt": "2026-12-06T11:20:05Z",
+     "desc_len": 356,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "AgQewTL0tLs",
+     "title": "بتبعد عن الشاشة قد إيه؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T15:30:00Z",
+     "publishedAt": "2026-12-06T11:19:47Z",
+     "desc_len": 357,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "sJzB6eqbgX8",
+     "title": "كام ساعة نوم صح؟",
+     "privacy": "private",
+     "publishAt": "2026-12-09T06:30:00Z",
+     "publishedAt": "2026-12-06T11:18:56Z",
+     "desc_len": 315,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "SxwCGsakhA8",
+     "title": "الرياضة قد إيه في الأسبوع؟",
+     "privacy": "private",
+     "publishAt": "2026-12-07T13:20:00Z",
+     "publishedAt": "2026-12-06T11:18:05Z",
+     "desc_len": 375,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "n6ZS51ahCiE",
+     "title": "نومك وتركيزك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T18:00:41Z",
+     "desc_len": 108,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    },
+    {
+     "id": "fTWli2nGMk0",
+     "title": "قاعدة عشرين عشرين عشرين لعينيك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:35:16Z",
+     "desc_len": 225,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question"
+     ]
+    }
+   ],
+   "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
+   "channelTitle": "FocusLab",
+   "playlists": 1,
+   "total": 12
   },
   {
    "prefix": "WHYWORKS",
    "channel": "WhyWorks",
-   "videos": [],
-   "error": "no credentials for prefix WHYWORKS"
+   "videos": [
+    {
+     "id": "XOAsVGYm_Bk",
+     "title": "الشمس أكبر من الأرض بكام؟ الرقم أكبر من اللي متوقعه بكتير جدًا",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T09:00:33Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "IQWaxPoZ7ws",
+     "title": "طبقات الغلاف الجوي: ٦ إلى ١٩ كيلومتر و٥٠ كيلومتر والأوزون اللي بيحميك منها",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T20:00:00Z",
+     "desc_len": 383,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "FSg7taLEdv0",
+     "title": "٦ كيلومتر عند القطبين و٢٠٠٠ درجة فوق: طبقات الجو اللي فوق دماغك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T17:30:26Z",
+     "desc_len": 367,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "86BQ_Rmqtv0",
+     "title": "الزهرة أسخن كوكب في المجموعة الشمسية رغم إن عطارد أقرب للشمس",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T15:00:03Z",
+     "desc_len": 303,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "OakzT7ZuRtE",
+     "title": "زحل: حلقات بعرض ٢٨٢ ألف كيلومتر وسُمك ١٠ متر بس، و٢٧٤ قمر حواليه",
+     "privacy": "private",
+     "publishAt": "2026-12-08T07:30:00Z",
+     "publishedAt": "2026-12-06T13:20:14Z",
+     "desc_len": 375,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "dk8LD2-g3AI",
+     "title": "الزهرة أسخن من عطارد مع إنها أبعد عن الشمس؟ الأرقام بتفسر المفاجأة",
+     "privacy": "private",
+     "publishAt": "2026-12-08T13:30:00Z",
+     "publishedAt": "2026-12-06T11:57:20Z",
+     "desc_len": 301,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "B-40EQRfdh4",
+     "title": "تلات أرقام عن المشتري: ٩.٩ ساعة في اليوم و١٢ سنة في السنة و١١٥ قمر",
+     "privacy": "private",
+     "publishAt": "2026-12-08T16:00:00Z",
+     "publishedAt": "2026-12-06T11:25:17Z",
+     "desc_len": 280,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "l8tyE6mJR2g",
+     "title": "١٠٠٠ أرض جوه المشتري: أكبر كوكب في المجموعة وأقدمهم ويومه ٩.٩ ساعة",
+     "privacy": "private",
+     "publishAt": "2026-12-09T07:30:00Z",
+     "publishedAt": "2026-12-06T11:24:46Z",
+     "desc_len": 277,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "Kd6YdRqyGBw",
+     "title": "الزهرة أسخن كوكب في المجموعة الشمسية رغم إن عطارد أقرب للشمس",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T11:23:39Z",
+     "desc_len": 303,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "43UU-poux5g",
+     "title": "الزهرة أسخن من عطارد مع إنها أبعد عن الشمس؟ الأرقام بتفسر المفاجأة",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T11:23:17Z",
+     "desc_len": 301,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "JsCvgVj2_ko",
+     "title": "إزاي بيتكون قوس قزح؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T17:00:14Z",
+     "desc_len": 151,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "desc_short"
+     ]
+    },
+    {
+     "id": "sG5W7LyZ0IE",
+     "title": "لماذا السماء زرقاء",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:41:50Z",
+     "desc_len": 148,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    }
+   ],
+   "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
+   "channelTitle": "WhyWorks",
+   "playlists": 1,
+   "total": 12
   },
   {
    "prefix": "GARAGESENSE",
    "channel": "GarageSense",
-   "videos": [],
-   "error": "no credentials for prefix GARAGESENSE"
+   "videos": [
+    {
+     "id": "PJs-8bu6Kj0",
+     "title": "كم مرة تفحص ضغط الإطارات",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:39:42Z",
+     "desc_len": 156,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags",
+      "made_for_kids",
+      "comments_disabled"
+     ]
+    }
+   ],
+   "channelId": "UCF25Ed2ke-I5MjZxmAArPiA",
+   "channelTitle": "GarageSense",
+   "playlists": 1,
+   "total": 1
   },
   {
    "prefix": "SCRIBBLEPALS",
    "channel": "Scribble Pals",
-   "videos": [],
-   "error": "no credentials for prefix SCRIBBLEPALS"
+   "videos": [
+    {
+     "id": "yY2kKXp1uLw",
+     "title": "ارسم المربع بخط واحد من غير ما ترفع القلم",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T10:07:49Z",
+     "desc_len": 177,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags",
+      "made_for_kids",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "Z3ln8BGG_e4",
+     "title": "لغز المتاهة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:43:29Z",
+     "desc_len": 124,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags",
+      "made_for_kids",
+      "comments_disabled"
+     ]
+    }
+   ],
+   "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
+   "channelTitle": "Scribble Pals",
+   "playlists": 1,
+   "total": 2
   }
  ],
- "summary": {},
+ "summary": {
+  "not_in_playlist": 56,
+  "title_no_question": 45,
+  "no_tags": 31,
+  "private": 29,
+  "desc_short": 15,
+  "made_for_kids": 3,
+  "comments_disabled": 3,
+  "title_latin_digits": 2
+ },
  "errors": [
   {
    "channel": "نجوم",
-   "error": "no credentials for prefix YOUTUBE"
+   "error": "HTTP Error 401: Unauthorized"
   },
   {
    "channel": "ByteWatch",
-   "error": "no credentials for prefix BW"
-  },
-  {
-   "channel": "CashCompass",
-   "error": "no credentials for prefix CASHCOMPASS"
-  },
-  {
-   "channel": "CraftBite",
-   "error": "no credentials for prefix CRAFTBITE"
-  },
-  {
-   "channel": "SpecScope",
-   "error": "no credentials for prefix SPECSCOPE"
-  },
-  {
-   "channel": "FocusLab",
-   "error": "no credentials for prefix FOCUSLAB"
-  },
-  {
-   "channel": "WhyWorks",
-   "error": "no credentials for prefix WHYWORKS"
-  },
-  {
-   "channel": "GarageSense",
-   "error": "no credentials for prefix GARAGESENSE"
-  },
-  {
-   "channel": "Scribble Pals",
-   "error": "no credentials for prefix SCRIBBLEPALS"
+   "error": "HTTP Error 400: Bad Request"
   }
  ]
 }
