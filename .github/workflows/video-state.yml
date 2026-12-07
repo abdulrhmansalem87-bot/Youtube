@@ -27,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: video-state
+  group: state-commit
   cancel-in-progress: false
 
 jobs:
