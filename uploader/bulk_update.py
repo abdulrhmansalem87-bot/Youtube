@@ -188,11 +188,20 @@ for entry in changes:
             else:
                 print("PUBLIC-PRIVACY %s: public -> %s (explicitly allowed on this entry)" % (vid, want))
         status["privacyStatus"] = want
-        for key in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids"):
+    if "made_for_kids" in entry:
+        # the declaration and the audience flag always travel together, otherwise the
+        # API keeps the old audience and madeForKids does not stick
+        status["madeForKids"] = bool(entry["made_for_kids"])
+        status["selfDeclaredMadeForKids"] = bool(entry["made_for_kids"])
+    if status:
+        # a partial status update resets embeddable and publicStatsViewable to false, so
+        # every status write carries the current values of the fields this entry does not
+        # change (this used to run only for entries that carried "privacy")
+        for key in ("embeddable", "license", "publicStatsViewable"):
             if key in item["status"]:
                 status.setdefault(key, item["status"][key])
-    if "made_for_kids" in entry:
-        status["madeForKids"] = bool(entry["made_for_kids"])
+        if "selfDeclaredMadeForKids" not in status and "selfDeclaredMadeForKids" in item["status"]:
+            status["selfDeclaredMadeForKids"] = item["status"]["selfDeclaredMadeForKids"]
 
     if not snip and not status:
         print("SKIP %s: nothing to change" % vid)
