@@ -1,5 +1,10 @@
 [
   {
+    "channel": "cashcompass",
+    "id": "frYi5jNUKEw",
+    "publish_at": "2026-12-08T08:20:00Z"
+  },
+  {
     "channel": "nojoom",
     "id": "gpyWrfSep60",
     "publish_at": "2026-12-08T11:00:00Z"
@@ -8,11 +13,6 @@
     "channel": "nojoom",
     "id": "Dayx8W5QJYA",
     "publish_at": "2026-12-08T15:00:00Z"
-  },
-  {
-    "channel": "cashcompass",
-    "id": "frYi5jNUKEw",
-    "publish_at": "2026-12-08T08:20:00Z"
   },
   {
     "channel": "bytewatch",
