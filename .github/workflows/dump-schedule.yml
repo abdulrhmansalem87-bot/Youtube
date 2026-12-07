@@ -1,0 +1,54 @@
+name: Dump scheduled videos (read only)
+
+# GET only. Writes every video that carries a publishAt across the channels to
+# uploader/state/scheduled_all.json so it can be mirrored into the schedule table.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Dump
+        run: |
+          set -euo pipefail
+          echo "aW1wb3J0IGpzb24sIG9zLCB1cmxsaWIucGFyc2UsIHVybGxpYi5yZXF1ZXN0CkFQST0iaHR0cHM6Ly93d3cuZ29vZ2xlYXBpcy5jb20veW91dHViZS92MyIKS0VZUz1bIllPVVRVQkUiLCJCVyIsIkNSQUZUQklURSIsIlNQRUNTQ09QRSIsIkNBU0hDT01QQVNTIiwiRk9DVVNMQUIiLCJXSFlXT1JLUyJdCmRlZiBjcmVkKGssZik6IHJldHVybiAob3MuZW52aXJvbi5nZXQoIkNSRURfJXNfJXMiJShrLGYpKSBvciAiIikuc3RyaXAoKQpkZWYgdG9rKGspOgogICAgZm9ybT11cmxsaWIucGFyc2UudXJsZW5jb2RlKHsiY2xpZW50X2lkIjpjcmVkKGssIklEIiksImNsaWVudF9zZWNyZXQiOmNyZWQoaywiU0VDUkVUIiksInJlZnJlc2hfdG9rZW4iOmNyZWQoaywiUkVGUkVTSCIpLCJncmFudF90eXBlIjoicmVmcmVzaF90b2tlbiJ9KS5lbmNvZGUoKQogICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoImh0dHBzOi8vb2F1dGgyLmdvb2dsZWFwaXMuY29tL3Rva2VuIixkYXRhPWZvcm0pLHRpbWVvdXQ9NjApIGFzIHI6CiAgICAgICAgcmV0dXJuIGpzb24ubG9hZHMoci5yZWFkKCkpWyJhY2Nlc3NfdG9rZW4iXQpkZWYgZ2V0KHUsdCk6CiAgICByZXE9dXJsbGliLnJlcXVlc3QuUmVxdWVzdCh1LGhlYWRlcnM9eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyICIrdH0pCiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLHRpbWVvdXQ9NjApIGFzIHI6IHJldHVybiBqc29uLmxvYWRzKHIucmVhZCgpKQpvdXQ9W107IGVycnM9W10KZm9yIGsgaW4gS0VZUzoKICAgIHRyeToKICAgICAgICB0PXRvayhrKQogICAgICAgIGNoPWdldChBUEkrIi9jaGFubmVscz9wYXJ0PWNvbnRlbnREZXRhaWxzJm1pbmU9dHJ1ZSIsdClbIml0ZW1zIl1bMF0KICAgICAgICBwbD1jaFsiY29udGVudERldGFpbHMiXVsicmVsYXRlZFBsYXlsaXN0cyJdWyJ1cGxvYWRzIl0KICAgICAgICBpZHM9W107IHBhZ2U9Tm9uZQogICAgICAgIHdoaWxlIGxlbihpZHMpPDEwMDoKICAgICAgICAgICAgdT1BUEkrIi9wbGF5bGlzdEl0ZW1zP3BhcnQ9Y29udGVudERldGFpbHMmbWF4UmVzdWx0cz01MCZwbGF5bGlzdElkPSIrcGwrKCgiJnBhZ2VUb2tlbj0iK3BhZ2UpIGlmIHBhZ2UgZWxzZSAiIikKICAgICAgICAgICAgcj1nZXQodSx0KTsgaWRzKz1baVsiY29udGVudERldGFpbHMiXVsidmlkZW9JZCJdIGZvciBpIGluIHIuZ2V0KCJpdGVtcyIsW10pXQogICAgICAgICAgICBwYWdlPXIuZ2V0KCJuZXh0UGFnZVRva2VuIikKICAgICAgICAgICAgaWYgbm90IHBhZ2U6IGJyZWFrCiAgICAgICAgZm9yIHMgaW4gcmFuZ2UoMCxsZW4oaWRzKSw1MCk6CiAgICAgICAgICAgIHZpZHM9Z2V0KEFQSSsiL3ZpZGVvcz9wYXJ0PXNuaXBwZXQsc3RhdHVzJmlkPSIrIiwiLmpvaW4oaWRzW3M6cys1MF0pLHQpCiAgICAgICAgICAgIGZvciB2IGluIHZpZHMuZ2V0KCJpdGVtcyIsW10pOgogICAgICAgICAgICAgICAgcGE9dlsic3RhdHVzIl0uZ2V0KCJwdWJsaXNoQXQiKQogICAgICAgICAgICAgICAgaWYgcGE6CiAgICAgICAgICAgICAgICAgICAgb3V0LmFwcGVuZCh7ImNoYW5uZWwiOmssInZpZGVvX2lkIjp2WyJpZCJdLCJ0aXRsZSI6dlsic25pcHBldCJdWyJ0aXRsZSJdLCJwdWJsaXNoX2F0IjpwYSwicHJpdmFjeSI6dlsic3RhdHVzIl1bInByaXZhY3lTdGF0dXMiXX0pCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgZXJycy5hcHBlbmQoeyJjaGFubmVsIjprLCJlcnJvciI6c3RyKGUpWzoyMDBdfSkKb3V0LnNvcnQoa2V5PWxhbWJkYSB4OnhbInB1Ymxpc2hfYXQiXSkKb3MubWFrZWRpcnMoInVwbG9hZGVyL3N0YXRlIixleGlzdF9vaz1UcnVlKQpqc29uLmR1bXAoeyJzY2hlZHVsZWQiOm91dCwiZXJyb3JzIjplcnJzfSxvcGVuKCJ1cGxvYWRlci9zdGF0ZS9zY2hlZHVsZWRfYWxsLmpzb24iLCJ3IixlbmNvZGluZz0idXRmLTgiKSxlbnN1cmVfYXNjaWk9RmFsc2UsaW5kZW50PTEpCnByaW50KCJTQ0hFRFVMRUQiLGxlbihvdXQpLCJFUlJPUlMiLGpzb24uZHVtcHMoZXJycyxlbnN1cmVfYXNjaWk9RmFsc2UpKQpmb3IgciBpbiBvdXQ6IHByaW50KCJST1ciLGpzb24uZHVtcHMocixlbnN1cmVfYXNjaWk9RmFsc2UpKQo=" | base64 -d > /tmp/dump_sched.py
+          python /tmp/dump_sched.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "schedule-bot"
+          git config user.email "schedule-bot@users.noreply.github.com"
+          git add uploader/state/scheduled_all.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Dump scheduled videos (read only)"; git push; fi
