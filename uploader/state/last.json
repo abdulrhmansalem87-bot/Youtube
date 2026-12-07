@@ -2,11 +2,13 @@
   "channels": [
     {
       "found": [
-        "qH9zpZC2xk0"
+        "qH9zpZC2xk0",
+        "MJSjsDrZXY0"
       ],
       "prefix": "CASHCOMPASS",
       "requested": [
-        "qH9zpZC2xk0"
+        "qH9zpZC2xk0",
+        "MJSjsDrZXY0"
       ]
     }
   ],
@@ -42,6 +44,36 @@
         "فلوس"
       ],
       "title": "الترتيب الصح: طوارئ، تعلم، استثمار",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "27",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/MJSjsDrZXY0/default.jpg?sqp=CIDP2dgG&rs=AOn4CLAibDGh_2kZJzq1xkOKijdemEHQlQ",
+      "definition": "hd",
+      "descriptionLength": 347,
+      "duration": "PT30S",
+      "embeddable": true,
+      "fileSize": "3355333",
+      "hashtagsInDescription": [
+        "#ائتمان",
+        "#سكور",
+        "#كاش_كومباس"
+      ],
+      "id": "MJSjsDrZXY0",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/MJSjsDrZXY0/maxresdefault.jpg?sqp=CIDP2dgG&rs=AOn4CLBgjr7262I2VWZHqLZVjBJgxh187Q",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": "2026-12-07T19:20:00Z",
+      "publishedAt": "2026-12-06T11:42:56Z",
+      "tags": [],
+      "title": "رقم واحد بيقيس كل حاجة في الائتمان: من ٣٠٠ إلى ٨٥٠ ومفيش درجة واحدة",
       "uploadStatus": "processed",
       "views": "0"
     }
