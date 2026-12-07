@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:29:38Z",
+ "generated_at": "2026-12-07T14:43:12Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
@@ -49,7 +49,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -65,7 +64,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -82,7 +80,6 @@
       "title_no_question",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -116,7 +113,6 @@
       "title_no_question",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -130,8 +126,7 @@
      "tags": 8,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -147,7 +142,6 @@
       "title_latin_digits",
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -163,7 +157,6 @@
      "flags": [
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -179,7 +172,6 @@
      "flags": [
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -195,7 +187,6 @@
      "flags": [
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -212,7 +203,6 @@
       "title_latin_digits",
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -228,7 +218,6 @@
      "flags": [
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -244,7 +233,6 @@
      "flags": [
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -277,7 +265,6 @@
       "title_latin_digits",
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -294,7 +281,6 @@
       "title_latin_digits",
       "title_no_question",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -380,8 +366,7 @@
      "tags": 7,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -394,8 +379,7 @@
      "tags": 7,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -408,8 +392,7 @@
      "tags": 7,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -422,8 +405,7 @@
      "tags": 7,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -436,8 +418,7 @@
      "tags": 7,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -451,8 +432,7 @@
      "views": null,
      "flags": [
       "title_latin_digits",
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -835,8 +815,7 @@
      "views": null,
      "flags": [
       "title_latin_digits",
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -2260,11 +2239,10 @@
      "publishAt": null,
      "publishedAt": "2026-12-07T14:20:23Z",
      "desc_len": 332,
-     "tags": 0,
+     "tags": 5,
      "views": null,
      "flags": [
-      "title_no_question",
-      "no_tags"
+      "title_no_question"
      ]
     },
     {
@@ -2274,10 +2252,9 @@
      "publishAt": "2026-12-08T14:00:00Z",
      "publishedAt": "2026-12-07T11:28:50Z",
      "desc_len": 447,
-     "tags": 0,
+     "tags": 5,
      "views": null,
      "flags": [
-      "no_tags",
       "private"
      ]
     },
@@ -2301,10 +2278,9 @@
      "publishAt": "2026-12-08T08:20:00Z",
      "publishedAt": "2026-12-07T08:48:45Z",
      "desc_len": 415,
-     "tags": 0,
+     "tags": 5,
      "views": null,
      "flags": [
-      "no_tags",
       "private"
      ]
     },
@@ -2405,11 +2381,10 @@
      "publishAt": "2026-12-08T10:00:00Z",
      "publishedAt": "2026-12-06T11:42:56Z",
      "desc_len": 347,
-     "tags": 0,
+     "tags": 5,
      "views": null,
      "flags": [
       "title_no_question",
-      "no_tags",
       "private"
      ]
     },
@@ -2420,11 +2395,10 @@
      "publishAt": "2026-12-07T16:50:00Z",
      "publishedAt": "2026-12-06T11:42:35Z",
      "desc_len": 352,
-     "tags": 0,
+     "tags": 5,
      "views": null,
      "flags": [
       "title_no_question",
-      "no_tags",
       "private"
      ]
     },
@@ -2491,6 +2465,20 @@
    "prefix": "CRAFTBITE",
    "channel": "CraftBite",
    "videos": [
+    {
+     "id": "YpRtfhglraE",
+     "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T14:30:22Z",
+     "desc_len": 542,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags"
+     ]
+    },
     {
      "id": "YLR1-lT_3Gg",
      "title": "٤ درجات مئوية: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
@@ -2600,21 +2588,6 @@
      "publishAt": "2026-12-07T17:00:00Z",
      "publishedAt": "2026-12-06T22:30:17Z",
      "desc_len": 568,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "no_tags",
-      "private"
-     ]
-    },
-    {
-     "id": "YpRtfhglraE",
-     "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
-     "privacy": "private",
-     "publishAt": "2026-12-07T14:30:00Z",
-     "publishedAt": "2026-12-06T22:28:01Z",
-     "desc_len": 542,
      "tags": 0,
      "views": null,
      "flags": [
@@ -2961,14 +2934,15 @@
     {
      "id": "SxwCGsakhA8",
      "title": "الرياضة قد إيه في الأسبوع؟",
-     "privacy": "public",
-     "publishAt": null,
-     "publishedAt": "2026-12-07T13:20:10Z",
+     "privacy": "private",
+     "publishAt": "2026-12-07T13:20:00Z",
+     "publishedAt": "2026-12-06T11:18:05Z",
      "desc_len": 375,
      "tags": 0,
      "views": null,
      "flags": [
-      "no_tags"
+      "no_tags",
+      "private"
      ]
     },
     {
@@ -3541,10 +3515,10 @@
  "summary": {
   "title_no_question": 171,
   "private": 152,
-  "not_in_playlist": 135,
   "comments_disabled": 123,
-  "no_tags": 67,
+  "not_in_playlist": 114,
   "title_latin_digits": 67,
+  "no_tags": 62,
   "desc_short": 39,
   "desc_empty": 5,
   "made_for_kids": 4,
