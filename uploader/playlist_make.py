@@ -275,7 +275,24 @@ def main():
             tok = token(p)
         except Exception as exc:  # noqa: BLE001 - one dead token must not stop the others
             print("FAILED %s: token %s" % (p, str(exc)[:120]))
+            rows.append({"prefix": p, "label": LABEL.get(p, p), "error": "token: " + str(exc)[:150]})
+            if mode in ("status", "desc", "list", "fill_all"):
+                save_state(rows)
             continue
+        try:
+            rows += do_channel(mode, p, tok, title, dry, max_add)
+        except SystemExit as exc:  # a channel that dies must not lose the others
+            print("FAILED %s: %s" % (p, exc))
+            rows.append({"prefix": p, "label": LABEL.get(p, p), "error": str(exc)[:200]})
+        if mode in ("status", "desc", "list", "fill_all"):
+            save_state(rows)
+    if mode in ("status", "desc", "list", "fill_all"):
+        save_state(rows)
+
+
+def do_channel(mode, p, tok, title, dry, max_add):
+    rows = []
+    if True:
         if mode == "status":
             rows += collect_status(p, tok)
         elif mode == "desc":
@@ -289,9 +306,8 @@ def main():
         elif mode == "fill":
             do_fill(p, tok, title, dry, max_add)
         else:
-            sys.exit("MODE must be list, status, create or fill")
-    if mode in ("status", "desc", "list", "fill_all"):
-        save_state(rows)
+            sys.exit("MODE must be list, status, desc, create, fill or fill_all")
+    return rows
 
 
 main()
