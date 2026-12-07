@@ -187,6 +187,8 @@ def do_status(prefix, tok):
 def main():
     mode = (os.environ.get("MODE") or "list").strip().lower()
     prefix = (os.environ.get("CHANNEL_PREFIX") or "").strip().upper()
+    if prefix.endswith("_YOUTUBE"):
+        prefix = prefix[: -len("_YOUTUBE")]
     title = (os.environ.get("PLAYLIST_TITLE") or "").strip()
     dry = (os.environ.get("DRY_RUN", "1").strip() or "1") != "0"
     max_add = int((os.environ.get("MAX_ADD") or "50").strip() or "50")
