@@ -11,6 +11,11 @@
       "prefix": "SPECSCOPE"
     },
     {
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
+      "prefix": "CASHCOMPASS"
+    },
+    {
       "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
       "channelTitle": "FocusLab",
       "prefix": "FOCUSLAB"
@@ -19,282 +24,250 @@
       "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
       "channelTitle": "WhyWorks",
       "prefix": "WHYWORKS"
-    },
-    {
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "prefix": "CASHCOMPASS"
     }
   ],
   "dry_run": false,
   "mode": "apply",
-  "plan": "uploader/reschedule_focuslab_d8.json",
+  "plan": "uploader/reschedule_plan.json",
   "videos": [
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T14:30:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T14:30:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
-      "id": "7pH9XCF_8PM",
+      "error": "read-back does not match",
+      "id": "kztYEma0ozQ",
       "prefix": "CRAFTBITE",
-      "publish_at_wanted": "2026-12-06T14:30:00Z"
+      "publish_at_wanted": "2026-12-08T07:00:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:00:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:00:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
-      "id": "JJaKuqMAWPg",
-      "prefix": "CRAFTBITE",
-      "publish_at_wanted": "2026-12-06T17:00:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T19:30:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T19:30:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "kOc1_yJUldg",
-      "prefix": "CRAFTBITE",
-      "publish_at_wanted": "2026-12-06T19:30:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T14:40:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T14:40:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "t1-KpwuBCp0",
-      "prefix": "SPECSCOPE",
-      "publish_at_wanted": "2026-12-06T14:40:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:10:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:10:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "4eGgfHdok-8",
-      "prefix": "SPECSCOPE",
-      "publish_at_wanted": "2026-12-06T17:10:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T19:40:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T19:40:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "Gyfl0f0DrlE",
-      "prefix": "SPECSCOPE",
-      "publish_at_wanted": "2026-12-06T19:40:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T05:40:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T05:40:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "taRaeMB761A",
-      "prefix": "SPECSCOPE",
-      "publish_at_wanted": "2026-12-07T05:40:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T08:40:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T08:40:00Z",
-        "uploadStatus": "processed"
-      },
+      "error": "read-back does not match",
       "id": "F5qhuGleI70",
       "prefix": "SPECSCOPE",
-      "publish_at_wanted": "2026-12-07T08:40:00Z"
+      "publish_at_wanted": "2026-12-08T07:00:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T14:50:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T14:50:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
-      "id": "jszhYM2JTu4",
-      "prefix": "FOCUSLAB",
-      "publish_at_wanted": "2026-12-06T14:50:00Z"
+      "error": "read-back does not match",
+      "id": "taRaeMB761A",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-08T13:30:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:20:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:20:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
-      "id": "Tc1rqdftivQ",
-      "prefix": "FOCUSLAB",
-      "publish_at_wanted": "2026-12-06T17:20:00Z"
+      "error": "read-back does not match",
+      "id": "h5xQVqIsg6E",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-08T16:00:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T19:50:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-06T19:50:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
-      "id": "7al8t6ujN2Y",
-      "prefix": "FOCUSLAB",
-      "publish_at_wanted": "2026-12-06T19:50:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T21:40:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T21:40:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "GPuXnfvjHMQ",
-      "prefix": "FOCUSLAB",
-      "publish_at_wanted": "2026-12-06T21:40:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T15:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T15:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "86BQ_Rmqtv0",
-      "prefix": "WHYWORKS",
-      "publish_at_wanted": "2026-12-06T15:00:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:30:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T17:30:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "FSg7taLEdv0",
-      "prefix": "WHYWORKS",
-      "publish_at_wanted": "2026-12-06T17:30:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T20:00:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-06T20:00:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "IQWaxPoZ7ws",
-      "prefix": "WHYWORKS",
-      "publish_at_wanted": "2026-12-06T20:00:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T16:50:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-07T16:50:00Z",
-        "uploadStatus": "processed"
-      },
-      "id": "wr5mLNGqDF0",
+      "error": "read-back does not match",
+      "id": "qH9zpZC2xk0",
       "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T16:50:00Z"
+      "publish_at_wanted": "2026-12-08T07:00:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-07T19:20:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-07T19:20:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
+      "error": "read-back does not match",
       "id": "MJSjsDrZXY0",
       "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T19:20:00Z"
+      "publish_at_wanted": "2026-12-08T10:00:00Z"
     },
     {
       "after": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-07T21:34:00Z"
+        "publishAt": null
       },
       "before": {
         "privacyStatus": "private",
-        "publishAt": "2026-12-07T21:34:00Z",
+        "publishAt": null,
         "uploadStatus": "processed"
       },
-      "id": "emmRWIvV77Q",
-      "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-07T21:34:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-08T05:20:00Z"
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": "2026-12-08T05:20:00Z",
-        "uploadStatus": "processed"
-      },
+      "error": "read-back does not match",
       "id": "LkjhHv74QfI",
       "prefix": "CASHCOMPASS",
-      "publish_at_wanted": "2026-12-08T05:20:00Z"
+      "publish_at_wanted": "2026-12-08T17:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "emmRWIvV77Q",
+      "prefix": "CASHCOMPASS",
+      "publish_at_wanted": "2026-12-09T07:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "V3drwIsJc9U",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-08T06:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "ZP4S0QTs0Tw",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-08T13:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "AgQewTL0tLs",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-08T15:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "sJzB6eqbgX8",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-09T06:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": "2026-12-08T07:30:00Z"
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "id": "OakzT7ZuRtE",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-08T07:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "dk8LD2-g3AI",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-08T13:30:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "B-40EQRfdh4",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-08T16:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "l8tyE6mJR2g",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-09T07:30:00Z"
     }
   ]
 }
