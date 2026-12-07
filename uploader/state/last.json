@@ -2,20 +2,13 @@
   "channels": [
     {
       "found": [
-        "_zD_Ap11tOU"
+        "_zD_Ap11tOU",
+        "gMVnGJ6AQZo"
       ],
       "prefix": "CRAFTBITE",
       "requested": [
-        "_zD_Ap11tOU"
-      ]
-    },
-    {
-      "found": [
-        "Wd0EexHWc0I"
-      ],
-      "prefix": "CASHCOMPASS",
-      "requested": [
-        "Wd0EexHWc0I"
+        "_zD_Ap11tOU",
+        "gMVnGJ6AQZo"
       ]
     }
   ],
@@ -42,7 +35,7 @@
       "likes": "0",
       "madeForKids": false,
       "maxresThumb": "https://i.ytimg.com/vi/_zD_Ap11tOU/maxresdefault.jpg",
-      "privacyStatus": "unlisted",
+      "privacyStatus": "public",
       "processingStatus": "succeeded",
       "publishAt": null,
       "publishedAt": "2026-12-07T11:30:00Z",
@@ -52,37 +45,34 @@
       "views": "116"
     },
     {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
+      "categoryId": "26",
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
       "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/Wd0EexHWc0I/default.jpg",
+      "defaultThumb": "https://i.ytimg.com/vi/gMVnGJ6AQZo/default.jpg",
       "definition": "hd",
-      "descriptionLength": 440,
-      "duration": "PT1M27S",
+      "descriptionLength": 583,
+      "duration": "PT33S",
       "embeddable": true,
-      "fileSize": "14078789",
-      "hashtagsInDescription": [],
-      "id": "Wd0EexHWc0I",
+      "fileSize": "1923170",
+      "hashtagsInDescription": [
+        "#سلامة_الغذاء",
+        "#فك_التلج",
+        "#مطبخ_آمن"
+      ],
+      "id": "gMVnGJ6AQZo",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/Wd0EexHWc0I/maxresdefault.jpg",
+      "maxresThumb": "https://i.ytimg.com/vi/gMVnGJ6AQZo/maxresdefault.jpg",
       "privacyStatus": "unlisted",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-07T05:20:02Z",
-      "tags": [
-        "أخطاء مالية",
-        "إدارة الفلوس",
-        "الادخار",
-        "التضخم",
-        "كاش كومباس",
-        "ميزانية"
-      ],
-      "title": "غلطتين بيخسّروك فلوسك",
+      "publishedAt": "2026-12-07T09:30:17Z",
+      "tags": [],
+      "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
       "uploadStatus": "processed",
-      "views": "5"
+      "views": "1"
     }
   ]
 }
