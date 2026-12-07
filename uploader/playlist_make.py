@@ -118,6 +118,7 @@ def do_list(prefix, tok):
     print("%-14s %-22s playlists=%d" % (prefix, LABEL.get(prefix, prefix), len(pls)))
     for p in pls:
         print("    %-40s id=%s items=%s" % (p["title"][:40], p["id"], p["count"]))
+    return [{"prefix": prefix, "label": LABEL.get(prefix, prefix), "playlists": pls}]
 
 
 def do_create(prefix, tok, title, dry):
@@ -255,14 +256,14 @@ def main():
         elif mode == "desc":
             rows += collect_desc(p, tok)
         elif mode == "list":
-            do_list(p, tok)
+            rows += do_list(p, tok)
         elif mode == "create":
             do_create(p, tok, title, dry)
         elif mode == "fill":
             do_fill(p, tok, title, dry, max_add)
         else:
             sys.exit("MODE must be list, status, create or fill")
-    if mode in ("status", "desc"):
+    if mode in ("status", "desc", "list"):
         save_state(rows)
 
 
