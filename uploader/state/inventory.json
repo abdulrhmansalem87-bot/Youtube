@@ -1,0 +1,89 @@
+[
+ {
+  "channel": "نجوم",
+  "prefix": "YOUTUBE",
+  "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
+  "total": 116,
+  "public": 26,
+  "private": 90,
+  "unlisted": 0,
+  "scheduled": 3,
+  "private_last_7d": 62
+ },
+ {
+  "channel": "ByteWatch",
+  "prefix": "BW",
+  "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+  "total": 17,
+  "public": 2,
+  "private": 15,
+  "unlisted": 0,
+  "scheduled": 1,
+  "private_last_7d": 15
+ },
+ {
+  "channel": "CraftBite",
+  "prefix": "CRAFTBITE",
+  "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+  "total": 13,
+  "public": 7,
+  "private": 6,
+  "unlisted": 0,
+  "scheduled": 5,
+  "private_last_7d": 6
+ },
+ {
+  "channel": "SpecScope",
+  "prefix": "SPECSCOPE",
+  "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+  "total": 12,
+  "public": 6,
+  "private": 6,
+  "unlisted": 0,
+  "scheduled": 3,
+  "private_last_7d": 6
+ },
+ {
+  "channel": "CashCompass",
+  "prefix": "CASHCOMPASS",
+  "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+  "total": 15,
+  "public": 7,
+  "private": 8,
+  "unlisted": 0,
+  "scheduled": 3,
+  "private_last_7d": 8
+ },
+ {
+  "channel": "FocusLab",
+  "prefix": "FOCUSLAB",
+  "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
+  "total": 12,
+  "public": 6,
+  "private": 6,
+  "unlisted": 0,
+  "scheduled": 2,
+  "private_last_7d": 6
+ },
+ {
+  "channel": "GarageSense",
+  "prefix": "GARAGESENSE",
+  "error": "no credentials"
+ },
+ {
+  "channel": "WhyWorks",
+  "prefix": "WHYWORKS",
+  "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
+  "total": 12,
+  "public": 5,
+  "private": 7,
+  "unlisted": 0,
+  "scheduled": 1,
+  "private_last_7d": 7
+ },
+ {
+  "channel": "Scribble Pals",
+  "prefix": "SCRIBBLEPALS",
+  "error": "no credentials"
+ }
+]
