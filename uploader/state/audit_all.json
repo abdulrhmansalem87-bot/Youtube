@@ -1,0 +1,98 @@
+{
+ "generated_at": "2026-12-07T12:02:15Z",
+ "channels": [
+  {
+   "prefix": "YOUTUBE",
+   "channel": "نجوم",
+   "videos": [],
+   "error": "no credentials for prefix YOUTUBE"
+  },
+  {
+   "prefix": "BW",
+   "channel": "ByteWatch",
+   "videos": [],
+   "error": "no credentials for prefix BW"
+  },
+  {
+   "prefix": "CASHCOMPASS",
+   "channel": "CashCompass",
+   "videos": [],
+   "error": "no credentials for prefix CASHCOMPASS"
+  },
+  {
+   "prefix": "CRAFTBITE",
+   "channel": "CraftBite",
+   "videos": [],
+   "error": "no credentials for prefix CRAFTBITE"
+  },
+  {
+   "prefix": "SPECSCOPE",
+   "channel": "SpecScope",
+   "videos": [],
+   "error": "no credentials for prefix SPECSCOPE"
+  },
+  {
+   "prefix": "FOCUSLAB",
+   "channel": "FocusLab",
+   "videos": [],
+   "error": "no credentials for prefix FOCUSLAB"
+  },
+  {
+   "prefix": "WHYWORKS",
+   "channel": "WhyWorks",
+   "videos": [],
+   "error": "no credentials for prefix WHYWORKS"
+  },
+  {
+   "prefix": "GARAGESENSE",
+   "channel": "GarageSense",
+   "videos": [],
+   "error": "no credentials for prefix GARAGESENSE"
+  },
+  {
+   "prefix": "SCRIBBLEPALS",
+   "channel": "Scribble Pals",
+   "videos": [],
+   "error": "no credentials for prefix SCRIBBLEPALS"
+  }
+ ],
+ "summary": {},
+ "errors": [
+  {
+   "channel": "نجوم",
+   "error": "no credentials for prefix YOUTUBE"
+  },
+  {
+   "channel": "ByteWatch",
+   "error": "no credentials for prefix BW"
+  },
+  {
+   "channel": "CashCompass",
+   "error": "no credentials for prefix CASHCOMPASS"
+  },
+  {
+   "channel": "CraftBite",
+   "error": "no credentials for prefix CRAFTBITE"
+  },
+  {
+   "channel": "SpecScope",
+   "error": "no credentials for prefix SPECSCOPE"
+  },
+  {
+   "channel": "FocusLab",
+   "error": "no credentials for prefix FOCUSLAB"
+  },
+  {
+   "channel": "WhyWorks",
+   "error": "no credentials for prefix WHYWORKS"
+  },
+  {
+   "channel": "GarageSense",
+   "error": "no credentials for prefix GARAGESENSE"
+  },
+  {
+   "channel": "Scribble Pals",
+   "error": "no credentials for prefix SCRIBBLEPALS"
+  }
+ ]
+}
