@@ -1,0 +1,38 @@
+name: Backup the publishing table (no inputs)
+
+# Daily dated copy of uploader/schedule_table.json (every channel, state and
+# publish_at) plus a run-it-any-time manual trigger. A backup is only ever
+# added; this workflow never edits or deletes an older one.
+# Restore, if it is ever needed: python uploader/schedule_backup.py restore <date>
+
+on:
+  schedule:
+    - cron: "50 21 * * *"   # 23:50 Cairo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Write the dated copy
+        run: python uploader/schedule_backup.py backup
+      - name: Save it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/backups
+          if git diff --cached --quiet; then
+            echo "nothing to save"
+          else
+            git commit -m "schedule backup $(date -u +%F)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
