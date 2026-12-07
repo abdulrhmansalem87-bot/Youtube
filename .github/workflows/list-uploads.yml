@@ -1,0 +1,68 @@
+name: List newest uploads (read only)
+
+# GET only. Lists the newest N uploads of one channel with their video ids,
+# privacy and publishAt, and commits them to uploader/state/last_uploads.json
+# so a private video's id can be read without the Actions log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "YOUTUBE | BW | CRAFTBITE | SPECSCOPE | CASHCOMPASS | FOCUSLAB | WHYWORKS"
+        required: true
+        default: "CASHCOMPASS"
+        type: string
+      count:
+        description: "how many newest videos"
+        required: false
+        default: "5"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KEY: ${{ inputs.channel }}
+      COUNT: ${{ inputs.count }}
+      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: List
+        run: |
+          set -euo pipefail
+          echo "IiIiUmVhZC1vbmx5OiBsaXN0IHRoZSBuZXdlc3QgdXBsb2FkcyBvZiBvbmUgY2hhbm5lbCB3aXRoIHRoZWlyIGlkcywgcHJpdmFjeSBhbmQgcHVibGlzaEF0LgoKRW52aXJvbm1lbnQ6CiAgS0VZICAgICBjaGFubmVsIGtleTogWU9VVFVCRSB8IEJXIHwgQ1JBRlRCSVRFIHwgU1BFQ1NDT1BFIHwgQ0FTSENPTVBBU1MgfCBGT0NVU0xBQiB8IFdIWVdPUktTCiAgQ09VTlQgICBob3cgbWFueSBuZXdlc3QgdmlkZW9zIChkZWZhdWx0IDUpCiAgQ1JFRF88S0VZPl9JRCAvIF9TRUNSRVQgLyBfUkVGUkVTSCAgIHRoZSBPQXV0aCBjbGllbnQgZm9yIHRoYXQgY2hhbm5lbApXcml0ZXMgdXBsb2FkZXIvc3RhdGUvbGFzdF91cGxvYWRzLmpzb24gYW5kIHByaW50cyB0aGUgc2FtZSBsaXN0LgoiIiIKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmltcG9ydCB1cmxsaWIucGFyc2UKaW1wb3J0IHVybGxpYi5yZXF1ZXN0CgpLRVkgPSAob3MuZW52aXJvbi5nZXQoIktFWSIpIG9yICIiKS5zdHJpcCgpLnVwcGVyKCkKQ09VTlQgPSBpbnQoKG9zLmVudmlyb24uZ2V0KCJDT1VOVCIpIG9yICI1Iikuc3RyaXAoKSkKQVBJID0gImh0dHBzOi8vd3d3Lmdvb2dsZWFwaXMuY29tL3lvdXR1YmUvdjMiCgoKZGVmIGNyZWQoayk6CiAgICByZXR1cm4gKG9zLmVudmlyb24uZ2V0KCJDUkVEXyVzXyVzIiAlIChLRVksIGspKSBvciAiIikuc3RyaXAoKQoKCmRlZiB0b2tlbigpOgogICAgZm9ybSA9IHVybGxpYi5wYXJzZS51cmxlbmNvZGUoewogICAgICAgICJjbGllbnRfaWQiOiBjcmVkKCJJRCIpLAogICAgICAgICJjbGllbnRfc2VjcmV0IjogY3JlZCgiU0VDUkVUIiksCiAgICAgICAgInJlZnJlc2hfdG9rZW4iOiBjcmVkKCJSRUZSRVNIIiksCiAgICAgICAgImdyYW50X3R5cGUiOiAicmVmcmVzaF90b2tlbiIsCiAgICB9KS5lbmNvZGUoKQogICAgcmVxID0gdXJsbGliLnJlcXVlc3QuUmVxdWVzdCgiaHR0cHM6Ly9vYXV0aDIuZ29vZ2xlYXBpcy5jb20vdG9rZW4iLCBkYXRhPWZvcm0pCiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLCB0aW1lb3V0PTYwKSBhcyByOgogICAgICAgIHJldHVybiBqc29uLmxvYWRzKHIucmVhZCgpKVsiYWNjZXNzX3Rva2VuIl0KCgpkZWYgZ2V0KHVybCwgdG9rKToKICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QodXJsLCBoZWFkZXJzPXsiQXV0aG9yaXphdGlvbiI6ICJCZWFyZXIgIiArIHRva30pCiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLCB0aW1lb3V0PTYwKSBhcyByOgogICAgICAgIHJldHVybiBqc29uLmxvYWRzKHIucmVhZCgpKQoKCmRlZiBtYWluKCk6CiAgICB0b2sgPSB0b2tlbigpCiAgICBjaCA9IGdldChBUEkgKyAiL2NoYW5uZWxzP3BhcnQ9Y29udGVudERldGFpbHMmbWluZT10cnVlIiwgdG9rKQogICAgdXBsb2FkcyA9IGNoWyJpdGVtcyJdWzBdWyJjb250ZW50RGV0YWlscyJdWyJyZWxhdGVkUGxheWxpc3RzIl1bInVwbG9hZHMiXQogICAgcGwgPSBnZXQoQVBJICsgIi9wbGF5bGlzdEl0ZW1zP3BhcnQ9Y29udGVudERldGFpbHMmbWF4UmVzdWx0cz0lZCZwbGF5bGlzdElkPSVzIiAlIChDT1VOVCwgdXBsb2FkcyksIHRvaykKICAgIGlkcyA9IFtpWyJjb250ZW50RGV0YWlscyJdWyJ2aWRlb0lkIl0gZm9yIGkgaW4gcGwuZ2V0KCJpdGVtcyIsIFtdKV0KICAgIG91dCA9IFtdCiAgICBpZiBpZHM6CiAgICAgICAgdmlkcyA9IGdldChBUEkgKyAiL3ZpZGVvcz9wYXJ0PXNuaXBwZXQsc3RhdHVzJmlkPSIgKyAiLCIuam9pbihpZHMpLCB0b2spCiAgICAgICAgZm9yIHYgaW4gdmlkcy5nZXQoIml0ZW1zIiwgW10pOgogICAgICAgICAgICBvdXQuYXBwZW5kKHsKICAgICAgICAgICAgICAgICJpZCI6IHZbImlkIl0sCiAgICAgICAgICAgICAgICAidGl0bGUiOiB2WyJzbmlwcGV0Il1bInRpdGxlIl0sCiAgICAgICAgICAgICAgICAicHJpdmFjeSI6IHZbInN0YXR1cyJdWyJwcml2YWN5U3RhdHVzIl0sCiAgICAgICAgICAgICAgICAicHVibGlzaEF0Ijogdlsic3RhdHVzIl0uZ2V0KCJwdWJsaXNoQXQiKSwKICAgICAgICAgICAgICAgICJwdWJsaXNoZWRBdCI6IHZbInNuaXBwZXQiXVsicHVibGlzaGVkQXQiXSwKICAgICAgICAgICAgfSkKICAgIG9zLm1ha2VkaXJzKCJ1cGxvYWRlci9zdGF0ZSIsIGV4aXN0X29rPVRydWUpCiAgICB3aXRoIG9wZW4oInVwbG9hZGVyL3N0YXRlL2xhc3RfdXBsb2Fkcy5qc29uIiwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGpzb24uZHVtcCh7ImtleSI6IEtFWSwgInVwbG9hZHNfcGxheWxpc3QiOiB1cGxvYWRzLCAidmlkZW9zIjogb3V0fSwgZiwgZW5zdXJlX2FzY2lpPUZhbHNlLCBpbmRlbnQ9MSkKICAgIHByaW50KCJLRVkiLCBLRVkpCiAgICBmb3IgdiBpbiBvdXQ6CiAgICAgICAgcHJpbnQoIlZJREVPIiwganNvbi5kdW1wcyh2LCBlbnN1cmVfYXNjaWk9RmFsc2UpKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBtYWluKCkK" | base64 -d > /tmp/list_uploads.py
+          python /tmp/list_uploads.py
+      - name: Commit the list
+        run: |
+          set -euo pipefail
+          git config user.name "list-bot"
+          git config user.email "list-bot@users.noreply.github.com"
+          git add uploader/state/last_uploads.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "List newest uploads (read only)"; git push; fi
