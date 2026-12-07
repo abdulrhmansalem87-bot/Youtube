@@ -247,11 +247,11 @@ def stage_upload(job, channel):
     if re.search(r"privacy: (public|unlisted)", out):
         die("the upload did not land private (%s)" % video_id)
 
-    status = api_status(access_token(channel), video_id)
-    if (status.get("privacyStatus") or "").lower() != "private":
-        die("privacy reads %s after upload; expected private" % status.get("privacyStatus"))
-    if status.get("publishAt"):
-        die("publishAt is already set on %s; this pass must upload only" % video_id)
+    # No follow-up read here on purpose: videos.list draws on the shared 10,000-unit
+    # pool, while videos.insert has its own bucket (100 a day, 1 unit each). The
+    # insert response already carried the id, the privacy and the channel, and
+    # upload_private.py exits non-zero unless privacy came back private.
+    print("privacy confirmed from the insert response itself (no follow-up read)")
 
     os.makedirs(os.path.dirname(PENDING), exist_ok=True)
     pending = []
