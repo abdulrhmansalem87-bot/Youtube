@@ -42,8 +42,12 @@ def api(path, tok, method="GET", body=None, params=None):
 
 def token(prefix):
     get = lambda k: (os.environ.get("CRED_%s_%s" % (prefix, k)) or "").strip()
+    cid, sec = get("ID"), get("SECRET")
+    if prefix == "YOUTUBE" and os.environ.get("OAUTH_CLIENT_ID"):
+        # نجوم's stored token is bound to the OAUTH_* client, not the YOUTUBE_* one
+        cid, sec = os.environ["OAUTH_CLIENT_ID"], os.environ.get("OAUTH_CLIENT_SECRET", "")
     form = urllib.parse.urlencode({
-        "client_id": get("ID"), "client_secret": get("SECRET"),
+        "client_id": cid, "client_secret": sec,
         "refresh_token": get("REFRESH"), "grant_type": "refresh_token"}).encode()
     with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form), timeout=60) as r:
         return json.loads(r.read())["access_token"]
@@ -200,7 +204,11 @@ def main():
     if mode in ("create", "fill") and not title:
         sys.exit("PLAYLIST_TITLE is required for MODE=%s" % mode)
     for p in targets:
-        tok = token(p)
+        try:
+            tok = token(p)
+        except Exception as exc:  # noqa: BLE001 - one dead token must not stop the others
+            print("FAILED %s: token %s" % (p, str(exc)[:120]))
+            continue
         if mode == "status":
             do_status(p, tok)
         elif mode == "list":
