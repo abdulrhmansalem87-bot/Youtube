@@ -1,0 +1,214 @@
+"""List, create and fill one playlist per channel.
+
+Env:
+  CHANNEL_PREFIX  GARAGESENSE | BW | ... or ALL (ALL is allowed for MODE=list only)
+  MODE            list | create | fill
+  PLAYLIST_TITLE  exact title to create / to fill
+  DRY_RUN         "1" prints the plan, "0" writes
+  MAX_ADD         how many videos one fill run may add (default 50)
+
+Reads CRED_<PREFIX>_ID / _SECRET / _REFRESH from the environment, the same names
+every other workflow in this repo uses.
+"""
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+API = "https://www.googleapis.com/youtube/v3"
+PREFIXES = ["YOUTUBE", "BW", "CRAFTBITE", "SPECSCOPE", "CASHCOMPASS", "FOCUSLAB",
+            "WHYWORKS", "GARAGESENSE", "SCRIBBLEPALS"]
+LABEL = {"YOUTUBE": "نجوم", "BW": "ByteWatch", "CRAFTBITE": "CraftBite",
+         "SPECSCOPE": "SpecScope", "CASHCOMPASS": "CashCompass", "FOCUSLAB": "FocusLab",
+         "WHYWORKS": "WhyWorks", "GARAGESENSE": "GarageSense", "SCRIBBLEPALS": "Scribble Pals"}
+
+
+def api(path, tok, method="GET", body=None, params=None):
+    url = API + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method,
+                                 headers={"Authorization": "Bearer " + tok,
+                                          "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit("HTTP %s on %s: %s" % (e.code, path, e.read().decode()[:300]))
+
+
+def token(prefix):
+    get = lambda k: (os.environ.get("CRED_%s_%s" % (prefix, k)) or "").strip()
+    form = urllib.parse.urlencode({
+        "client_id": get("ID"), "client_secret": get("SECRET"),
+        "refresh_token": get("REFRESH"), "grant_type": "refresh_token"}).encode()
+    with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form), timeout=60) as r:
+        return json.loads(r.read())["access_token"]
+
+
+def my_playlists(tok):
+    out, page = [], None
+    while True:
+        p = {"part": "snippet,contentDetails", "mine": "true", "maxResults": 50}
+        if page:
+            p["pageToken"] = page
+        body = api("/playlists", tok, params=p)
+        for it in body.get("items", []):
+            out.append({"id": it["id"], "title": it["snippet"]["title"],
+                        "count": (it.get("contentDetails") or {}).get("itemCount", 0)})
+        page = body.get("nextPageToken")
+        if not page:
+            return out
+
+
+def uploads(tok):
+    ch = api("/channels", tok, params={"part": "contentDetails", "mine": "true"})["items"][0]
+    up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, page = [], None
+    while True:
+        p = {"part": "contentDetails", "playlistId": up, "maxResults": 50}
+        if page:
+            p["pageToken"] = page
+        body = api("/playlistItems", tok, params=p)
+        ids += [i["contentDetails"]["videoId"] for i in body.get("items", [])]
+        page = body.get("nextPageToken")
+        if not page:
+            return ids
+
+
+def statuses(tok, ids):
+    out = {}
+    for i in range(0, len(ids), 50):
+        chunk = ids[i:i + 50]
+        body = api("/videos", tok, params={"part": "status", "id": ",".join(chunk)})
+        for v in body.get("items", []):
+            out[v["id"]] = v["status"]
+    return out
+
+
+def playlist_ids(tok, pl):
+    ids, page = [], None
+    while True:
+        p = {"part": "contentDetails", "playlistId": pl, "maxResults": 50}
+        if page:
+            p["pageToken"] = page
+        body = api("/playlistItems", tok, params=p)
+        ids += [i["contentDetails"]["videoId"] for i in body.get("items", [])]
+        page = body.get("nextPageToken")
+        if not page:
+            return ids
+
+
+def do_list(prefix, tok):
+    pls = my_playlists(tok)
+    print("%-14s %-22s playlists=%d" % (prefix, LABEL.get(prefix, prefix), len(pls)))
+    for p in pls:
+        print("    %-40s id=%s items=%s" % (p["title"][:40], p["id"], p["count"]))
+
+
+def do_create(prefix, tok, title, dry):
+    pls = my_playlists(tok)
+    same = [p for p in pls if p["title"].strip() == title.strip()]
+    if same:
+        print("EXISTS", prefix, "playlist", title, "id=" + same[0]["id"])
+        return
+    if dry:
+        print("PLAN  create playlist", title, "on", prefix)
+        return
+    body = {"snippet": {"title": title, "description": title},
+            "status": {"privacyStatus": "public"}}
+    new = api("/playlists", tok, "POST", body, params={"part": "snippet,status"})
+    print("CREATED", prefix, "playlist", title, "id=" + new["id"])
+
+
+def do_fill(prefix, tok, title, dry, max_add):
+    pls = [p for p in my_playlists(tok) if p["title"].strip() == title.strip()]
+    if not pls:
+        sys.exit("no playlist titled %r on %s (run MODE=create first)" % (title, prefix))
+    pl = pls[0]
+    have = set(playlist_ids(tok, pl["id"]))
+    ups = uploads(tok)
+    st = statuses(tok, [u for u in ups if u not in have])
+    add = [u for u in ups if u not in have
+           and (st.get(u, {}).get("privacyStatus") in ("public", "unlisted") or st.get(u, {}).get("publishAt"))]
+    print("%s playlist=%s id=%s already=%d channel_videos=%d to_add=%d" % (
+        prefix, title, pl["id"], len(have), len(ups), len(add)))
+    if dry:
+        print("PLAN  add", len(add), "videos (dry run)")
+        return
+    added = 0
+    for vid in add[:max_add]:
+        api("/playlistItems", tok, "POST", {"snippet": {"playlistId": pl["id"], "resourceId": {"kind": "youtube#video", "videoId": vid}}},
+            params={"part": "snippet"})
+        added += 1
+    print("ADDED", prefix, added, "left", max(0, len(add) - added))
+
+
+def comments_state(tok, vid):
+    """ok / disabled / other:<code> for one video's comment threads."""
+    try:
+        api("/commentThreads", tok, params={"part": "id", "videoId": vid, "maxResults": 1})
+        return "ok"
+    except SystemExit:
+        return "disabled"
+
+
+def comments_state_soft(tok, vid):
+    url = API + "/commentThreads?" + urllib.parse.urlencode({"part": "id", "videoId": vid, "maxResults": 1})
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        return "ok"
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()
+        if "commentsDisabled" in body:
+            return "disabled"
+        return "http%s" % e.code
+
+
+def do_status(prefix, tok):
+    ch = api("/channels", tok, params={"part": "snippet,status"})["items"][0]
+    st = ch.get("status") or {}
+    print("%-13s %-14s id=%s channel_madeForKids=%s channel_selfDeclared=%s" % (
+        prefix, ch["snippet"]["title"][:14], ch["id"], st.get("madeForKids"), st.get("selfDeclaredMadeForKids")))
+    ups = uploads(tok)
+    newest = ups[:3]
+    if not newest:
+        print("    no uploads")
+        return
+    states = ["%s=%s" % (v, comments_state_soft(tok, v)) for v in newest]
+    print("    comments(newest3): " + ", ".join(states))
+
+
+def main():
+    mode = (os.environ.get("MODE") or "list").strip().lower()
+    prefix = (os.environ.get("CHANNEL_PREFIX") or "").strip().upper()
+    title = (os.environ.get("PLAYLIST_TITLE") or "").strip()
+    dry = (os.environ.get("DRY_RUN", "1").strip() or "1") != "0"
+    max_add = int((os.environ.get("MAX_ADD") or "50").strip() or "50")
+    if not prefix:
+        sys.exit("CHANNEL_PREFIX is required")
+    targets = PREFIXES if prefix == "ALL" else [prefix]
+    if prefix == "ALL" and mode not in ("list", "status"):
+        sys.exit("CHANNEL_PREFIX=ALL is only for MODE=list")
+    if mode in ("create", "fill") and not title:
+        sys.exit("PLAYLIST_TITLE is required for MODE=%s" % mode)
+    for p in targets:
+        tok = token(p)
+        if mode == "status":
+            do_status(p, tok)
+        elif mode == "list":
+            do_list(p, tok)
+        elif mode == "create":
+            do_create(p, tok, title, dry)
+        elif mode == "fill":
+            do_fill(p, tok, title, dry, max_add)
+        else:
+            sys.exit("MODE must be list, create or fill")
+
+
+main()
