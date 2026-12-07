@@ -1,189 +1,124 @@
 {
- "generated_at": "2026-12-07T13:56:55Z",
+ "generated_at": "2026-12-07T14:01:10Z",
  "rows": [
   {
-   "prefix": "BW",
-   "label": "ByteWatch",
-   "channel_id": "UC1mu2hpYay3zg8BrhcfPnOQ",
-   "title": "ByteWatch",
-   "channel_madeForKids": false,
-   "channel_selfDeclaredMadeForKids": false,
-   "videos": 20,
-   "comments_newest3": [
-    {
-     "video": "gpHdlDyCuZs",
-     "state": "disabled"
-    },
-    {
-     "video": "sdtkXrxw0Ms",
-     "state": "disabled"
-    },
-    {
-     "video": "PjWOSqeOPs4",
-     "state": "disabled"
-    }
-   ]
+   "id": "YLR1-lT_3Gg",
+   "title": "٤٠ درجة فهرنهايت: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "٤٠ درجة فهرنهايت: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ\nتلاجتك على كام؟ 40 فهرنهايت أو أقل، يعني حوالي 4 مئوية. الرقم ده مش تفصيلة، ده اللي بيوقف البكتيريا.\nحط ترمومتر جوه التلاجة، لأن الترمومتر اللي على الباب بيقيس هوا مش أكل. ولو الكهربا قطعت والتلاجة رجعت على 40، الأكل سليم. ولو الأكل قعد فوق 40 أكتر من ساعتين، ارميه.\n\nالمصدر: وزارة الزراعة الأمريكية، خدمة سلامة الغذاء — Refrigeration and Food Safety\nhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration\n\n#سلامة_الغذاء #التلاجة #مطبخ_آمن"
   },
   {
-   "prefix": "CRAFTBITE",
-   "label": "CraftBite",
-   "channel_id": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
-   "title": "كرافت بايت",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 17,
-   "comments_newest3": [
-    {
-     "video": "YLR1-lT_3Gg",
-     "state": "http403"
-    },
-    {
-     "video": "SMe8flK4DNY",
-     "state": "http403"
-    },
-    {
-     "video": "7CETIl5Z70A",
-     "state": "http403"
-    }
-   ]
+   "id": "SMe8flK4DNY",
+   "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+   "privacy": "private",
+   "publishAt": "2026-12-08T18:00:00Z",
+   "description": "اللوح اللي اتقطعت عليه لحمة نيئة يتغسل بمية سخنة وصابون.\nوالرخامة كمان، التلوث المتبادل بينقل البكتيريا لأكلك الجاهز.\n\n#كرافت_بايت #سلامة_الغذاء #مطبخ #بكتيريا"
   },
   {
-   "prefix": "SPECSCOPE",
-   "label": "SpecScope",
-   "channel_id": "UCAlm2UMRK0u4BFwCApV6MBA",
-   "title": "SpecScope",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 15,
-   "comments_newest3": [
-    {
-     "video": "CKtcchghRK8",
-     "state": "http403"
-    },
-    {
-     "video": "noxqq8-V0jc",
-     "state": "http403"
-    },
-    {
-     "video": "r6vzcz46-pA",
-     "state": "http403"
-    }
-   ]
+   "id": "7CETIl5Z70A",
+   "title": "ينفع تجمّد الأكل الباقي مرتين؟ المشكلة في التبريد",
+   "privacy": "private",
+   "publishAt": "2026-12-08T12:00:00Z",
+   "description": "التجميد التاني ينفع، بس بشرط تسخين البقايا كلها قبل ما ترجعها الفريزر.\nالمشكلة الحقيقية في التبريد البطيء: علبة مسطحة وكميات صغيرة.\n\n#كرافت_بايت #سلامة_الغذاء #فريزر #بقايا_أكل"
   },
   {
-   "prefix": "CASHCOMPASS",
-   "label": "CashCompass",
-   "channel_id": "UC92ypg2KR1jh7OuVWyKIRpQ",
-   "title": "CashCompass",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 17,
-   "comments_newest3": [
-    {
-     "video": "AtHjT6n9-EA",
-     "state": "http403"
-    },
-    {
-     "video": "0_INnx0X_e8",
-     "state": "http403"
-    },
-    {
-     "video": "frYi5jNUKEw",
-     "state": "http403"
-    }
-   ]
+   "id": "7MO5b23-qkw",
+   "title": "التلاجة عندك باردة كفاية؟ كام درجة الأمان؟",
+   "privacy": "private",
+   "publishAt": "2026-12-08T10:00:00Z",
+   "description": "الأمان أربع درجات مئوية أو أقل في التلاجة، وناقص ثمانتاشر في الفريزر.\nاستخدم ترمومتر للتلاجة، الإحساس بالسواقي مش مقياس.\n\n#كرافت_بايت #سلامة_الغذاء #تلاجة #مطبخ"
   },
   {
-   "prefix": "FOCUSLAB",
-   "label": "FocusLab",
-   "channel_id": "UCl95NhcYMFCBpUFK0c1pdrA",
-   "title": "FocusLab",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 15,
-   "comments_newest3": [
-    {
-     "video": "SxwCGsakhA8",
-     "state": "ok"
-    },
-    {
-     "video": "kec1CBHAeGA",
-     "state": "disabled"
-    },
-    {
-     "video": "XPsAoatXsWc",
-     "state": "disabled"
-    }
-   ]
+   "id": "LvLW0ixy7pU",
+   "title": "ينفع تدوق العجينة النية؟",
+   "privacy": "private",
+   "publishAt": "2026-12-08T02:00:00Z",
+   "description": "الدقيق أكل ني، ومعالجته مبتقتلش البكتيريا.\nالطبخ هو اللي بيأمّن، فمتذوقش العجينة قبل ما تستوي.\n\n#كرافت_بايت #سلامة_الغذاء #عجين #مطبخ"
   },
   {
-   "prefix": "WHYWORKS",
-   "label": "WhyWorks",
-   "channel_id": "UCbv6yKBTDLA10tZucUWXXMA",
-   "title": "WhyWorks",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 15,
-   "comments_newest3": [
-    {
-     "video": "ToHldbTsf1Y",
-     "state": "http403"
-    },
-    {
-     "video": "6yDBsnltSe0",
-     "state": "http403"
-    },
-    {
-     "video": "2NUuEkAbwR0",
-     "state": "http403"
-    }
-   ]
+   "id": "_zD_Ap11tOU",
+   "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس\nطريقة فك التلج في المية ممكن تكون بتكاثر البكتيريا: المية لازم باردة والكيس مقفول، وإلا البكتيريا من برّه تدخل الأكل.\nغيّر المية كل 30 دقيقة عشان تفضل باردة. الرطل بيفك في ساعة أو أقل، والكيس من 3 إلى 4 أرطال بياخد من ساعتين لتلات ساعات، والديك الرومي حوالي 30 دقيقة لكل رطل. ولو فك خلاص اطبخه على طول.\n\nالمصدر: وزارة الزراعة الأمريكية، خدمة سلامة الغذاء — The Big Thaw\nhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods\n\n#سلامة_الغذاء #فك_التلج #مطبخ_آمن"
   },
   {
-   "prefix": "GARAGESENSE",
-   "label": "GarageSense",
-   "channel_id": "UCF25Ed2ke-I5MjZxmAArPiA",
-   "title": "GarageSense",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 3,
-   "comments_newest3": [
-    {
-     "video": "ZL76q4v7MxM",
-     "state": "disabled"
-    },
-    {
-     "video": "QT2VNQESWso",
-     "state": "disabled"
-    },
-    {
-     "video": "PJs-8bu6Kj0",
-     "state": "ok"
-    }
-   ]
+   "id": "gMVnGJ6AQZo",
+   "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص\nبتفك التلج على الرخامة؟ ده مش أسرع، ده أخطر. البكتيريا اللي كانت واقفة في الفريزر بتبدأ تتكاثر أول ما اللحمة تعدي 40 فهرنهايت، وانت مش شايفها ولا شاممها.\nفيه تلات طرق آمنة بس: التلاجة على 40 فهرنهايت أو أقل، أو مية باردة والكيس مقفول، أو المايكروويف وتطبخ على طول بعدها. الرخامة والمية السخنة ممنوعين.\n\nالمصدر: وزارة الزراعة الأمريكية، خدمة سلامة الغذاء — The Big Thaw\nhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods\n\n#سلامة_الغذاء #فك_التلج #مطبخ_آمن"
   },
   {
-   "prefix": "SCRIBBLEPALS",
-   "label": "Scribble Pals",
-   "channel_id": "UCU5Zws0aPi-WxxVCQKLVYHw",
-   "title": "Scribble Pals",
-   "channel_madeForKids": null,
-   "channel_selfDeclaredMadeForKids": null,
-   "videos": 4,
-   "comments_newest3": [
-    {
-     "video": "_4jVOmjsOIE",
-     "state": "disabled"
-    },
-    {
-     "video": "zmFXpZk6bmE",
-     "state": "disabled"
-    },
-    {
-     "video": "yY2kKXp1uLw",
-     "state": "disabled"
-    }
-   ]
+   "id": "EXJ30Vk1Smk",
+   "title": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي",
+   "privacy": "private",
+   "publishAt": "2026-12-07T17:00:00Z",
+   "description": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي\nبتشتري بالتاريخ اللي على العلبة؟ خد بالك: تاريخ البيع مش تاريخ أمان.\nالكانز الحمضي زي الطماطم والفواكه بيفضل بجودة كويسة من 12 إلى 18 شهر، والكانز قليل الحمض زي اللحوم والخضار من سنتين لخمس سنين، والطيور لازم عليها تاريخ تعبئة. وأي علبة منبعجة أو منتفخة أو فيها صدية، ارميها.\n\nالمصدر: وزارة الزراعة الأمريكية، خدمة سلامة الغذاء — Food Product Dating\nhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating\n\n#سلامة_الغذاء #تواريخ_الأكل #مطبخ_آمن"
+  },
+  {
+   "id": "YpRtfhglraE",
+   "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
+   "privacy": "private",
+   "publishAt": "2026-12-07T14:30:00Z",
+   "description": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل\nتلات أرقام بتحمي أكلك: 40 فهرنهايت حرارة التلاجة، و4 أيام أقصى مدة للأكل المطبوخ الباقي، و20 دقيقة هي مدة تضاعف البكتيريا في المنطقة الخطرة.\nالفراخ النية واللحمة المفرومة يوم لاتنين بس، وساعتين بره التلاجة بيفرقوا. عارف أرقامك؟ اكتبهم على باب التلاجة.\n\nالمصدر: وزارة الزراعة الأمريكية، خدمة سلامة الغذاء — Refrigeration and Food Safety\nhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration\n\n#سلامة_الغذاء #التلاجة #مطبخ_آمن"
+  },
+  {
+   "id": "kOc1_yJUldg",
+   "title": "من ٤ إلى ٦٠ درجة مئوية: المنطقة اللي بتخلي الأكل خطر في ساعتين",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "بين ٤ و٦٠ درجة مئوية (٤٠ و١٤٠ فهرنهايت) الأكل في المنطقة الخطرة، والبكتيريا بتتكاثر بسرعة من غير ما تشوفها. وزارة الزراعة الأمريكية بتقول الأكل المطبوخ ما يقعدش برة التلاجة أكتر من ساعتين، وساعة واحدة لو الجو ٣٢ مئوية (٩٠ فهرنهايت)، والساعتين بيبدأوا من لحظة خروجه من النار. المصدر الرسمي: وزارة الزراعة الأمريكية (FSIS) — https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f #سلامة_الغذاء #المنطقة_الخطرة #المطبخ #CraftBite"
+  },
+  {
+   "id": "JJaKuqMAWPg",
+   "title": "البكتيريا مش بتتششم ولا بتتداق: الأرقام الرسمية اللي بتحمي مطبخك",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "البكتيريا الضارة مش بتتشاف ولا بتتششم ولا بتتداق، وده اللي بيخلي العين أسوأ مقياس في المطبخ. الأرقام الرسمية: ١٤٥ للحوم والسمك، ١٦٠ للمفروم والبيض، ١٦٥ للطيور والبقايا، و٣ دقايق راحة للحوم بعد الطهي. المصدر الرسمي: وزارة الزراعة الأمريكية (FSIS) — https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart #سلامة_الغذاء #حرارة_الطبخ #المطبخ #CraftBite"
+  },
+  {
+   "id": "7pH9XCF_8PM",
+   "title": "إيه الرقم اللي بيخلي الأكل آمن؟ ٦٣ و٧١ و٧٤ درجة مئوية",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "الأرقام الرسمية مش رقم واحد: ٦٣ مئوية (١٤٥ فهرنهايت) للحوم والسمك، و٧١ مئوية (١٦٠ فهرنهايت) للحم المفروم والبيض، و٧٤ مئوية (١٦٥ فهرنهايت) للطيور والبقايا. واللحوم ترتاح ٣ دقايق بعد ما تشيلها من النار، والمقياس بيتحط جوه أتخن جزء، مش بالعين. المصدر الرسمي: وزارة الزراعة الأمريكية (FSIS) — https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart #سلامة_الغذاء #حرارة_الطبخ #المطبخ #CraftBite"
+  },
+  {
+   "id": "kztYEma0ozQ",
+   "title": "تلاجتك على كام؟ ٤ مئوية و٤ أيام و٢٠ دقيقة هي الفرق بين أكل سليم وأكل بايت",
+   "privacy": "private",
+   "publishAt": "2026-12-08T07:00:00Z",
+   "description": "رقم واحد في التلاجة بيحمي أغلب الأكل: 40 درجة فهرنهايت، يعني حوالي 4 مئوية أو أقل، وأي حاجة أعلى منه بتدخل الأكل المنطقة الخطرة. والأرقام اللي بتفرق كلها من صفحات وزارة الزراعة الأمريكية: المتبقي المطبوخ 4 أيام، والفراخ النيئة والمفرومة من يوم ليومين، وتضاعف البكتيريا كل 20 دقيقة. المصدر الرسمي: وزارة الزراعة الأمريكية (FSIS) — https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration وhttps://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart #سلامة_الغذاء #التلاجة #المنطقة_الخطرة #CraftBite  **التعليق المثبّت** إنت آخر مرة ظبطت تلاجتك على كام كانت إمتى؟"
+  },
+  {
+   "id": "AK6i3PWBuvM",
+   "title": "ليه الأكل الباقي بيبوظ أسرع في التلاجة؟",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "الأكل الباقي\nالمصدر: http://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety\nمعلومة عامة وليست نصيحة طبية.\n\n#كرافت_بايت #طبخ #وصفات #طعام"
+  },
+  {
+   "id": "kUL_DVYDfA4",
+   "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل\nالمصدر: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety\nالمصدر التاني: https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely شرح تعليمي للتوضيح فقط.\n#مطبخ #حفظ_الأكل #نصائح_المطبخ #التلاجة #CraftBite"
+  },
+  {
+   "id": "NbgTI0GcU9w",
+   "title": "اغسل إيديك قبل الأكل",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "اغسل إيديك قبل الأكل\nالمصدر: https://www.cdc.gov/clean-hands/faq/index.html\nمعلومة عامة وليست نصيحة طبية.\n#سلامة_الغذاء #مطبخ #طبخ"
+  },
+  {
+   "id": "PJhcNgbWFlI",
+   "title": "أربع خطوات تمنع التسمم الغذائي في مطبخك",
+   "privacy": "public",
+   "publishAt": null,
+   "description": "أربع خطوات تمنع التسمم الغذائي في مطبخك\nالمصدر: https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety\nمعلومة عامة للتوعية وليست نصيحة طبية.\n\n#كرافت_بايت #طبخ #وصفات #طعام"
   }
  ]
 }
