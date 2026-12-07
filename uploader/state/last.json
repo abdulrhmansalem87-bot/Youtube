@@ -1,71 +1,44 @@
 {
   "channels": [
     {
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "prefix": "YOUTUBE",
-      "title": "نجوم",
-      "uploadsPlaylist": "UUVblnk8Gg2eWhB5-6KN-RZw"
+      "found": [
+        "MJSjsDrZXY0"
+      ],
+      "prefix": "CASHCOMPASS",
+      "requested": [
+        "MJSjsDrZXY0"
+      ]
     }
   ],
-  "mode": "channel",
+  "mode": "videos",
   "videos": [
     {
-      "categoryId": "25",
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
+      "categoryId": "27",
+      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "channelTitle": "CashCompass",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/SxbIzrnyHjY/default.jpg?sqp=COyr2dgG&rs=AOn4CLCgfDWCfEDjg894-610lOAFT5LVjw",
+      "defaultThumb": "https://i9.ytimg.com/vi/MJSjsDrZXY0/default.jpg?sqp=COyr2dgG&rs=AOn4CLA1WRNVog3ousXc1KaWEPbp84nHGQ",
       "definition": "hd",
-      "descriptionLength": 444,
-      "duration": "PT33S",
+      "descriptionLength": 347,
+      "duration": "PT30S",
       "embeddable": true,
-      "fileSize": "1997305",
+      "fileSize": "3355333",
       "hashtagsInDescription": [
-        "#القاهرة",
-        "#مصر",
-        "#نجوم"
+        "#ائتمان",
+        "#سكور",
+        "#كاش_كومباس"
       ],
-      "id": "SxbIzrnyHjY",
+      "id": "MJSjsDrZXY0",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/SxbIzrnyHjY/maxresdefault.jpg?sqp=COyr2dgG&rs=AOn4CLCmfd8X43W635hCRrvoHNbyaEgPZA",
+      "maxresThumb": "https://i9.ytimg.com/vi/MJSjsDrZXY0/maxresdefault.jpg?sqp=COyr2dgG&rs=AOn4CLCTzhibN7SgdxQ_GYZI6TiYBkeMjg",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T06:47:07Z",
+      "publishAt": "2026-12-07T19:20:00Z",
+      "publishedAt": "2026-12-06T11:42:56Z",
       "tags": [],
-      "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "25",
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/ul2IHKmsUUA/default.jpg?sqp=COyr2dgG&rs=AOn4CLCPNApitjbtkPpYzAOqP5YcXF2tLg",
-      "definition": "hd",
-      "descriptionLength": 533,
-      "duration": "PT35S",
-      "embeddable": true,
-      "fileSize": "2159812",
-      "hashtagsInDescription": [
-        "#مصر",
-        "#أبو_سمبل",
-        "#نجوم"
-      ],
-      "id": "ul2IHKmsUUA",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/ul2IHKmsUUA/maxresdefault.jpg?sqp=COyr2dgG&rs=AOn4CLCamMJ4AdAThaIHphmgKPFT6uuT-w",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T06:42:20Z",
-      "tags": [],
-      "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه",
+      "title": "رقم واحد بيقيس كل حاجة في الائتمان: من ٣٠٠ إلى ٨٥٠ ومفيش درجة واحدة",
       "uploadStatus": "processed",
       "views": "0"
     }
