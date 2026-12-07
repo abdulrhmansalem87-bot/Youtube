@@ -6,6 +6,11 @@ name: Diag creds (read only)
 
 on:
   workflow_dispatch:
+    inputs:
+      ids:
+        description: "comma separated video ids to dump (channel nojoom)"
+        required: false
+        default: "MhtKkWC0TwY,xalj-Cdm6Xs,SBNSqmdOOYk,USFD1PnjYWU"
 
 permissions:
   contents: write
@@ -105,12 +110,46 @@ jobs:
           json.dump(out, open("uploader/state/diag_creds.json","w"), indent=2, ensure_ascii=False)
           print(json.dumps(out, indent=2, ensure_ascii=False))
           PY
+      - name: Dump video status
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          ids = [x.strip() for x in (os.environ.get("IDS") or "").split(",") if x.strip()]
+          out = {"ids": ids}
+          try:
+              from uploader.token_store import access_token
+              tok, err = access_token("nojoom")
+          except Exception as e:
+              tok, err = None, str(e)[:150]
+          if not tok:
+              out["error"] = "no token: %s" % err
+          else:
+              q = "/videos?part=snippet,status,contentDetails,processingDetails&id=" + urllib.parse.quote(",".join(ids))
+              req = urllib.request.Request("https://www.googleapis.com/youtube/v3" + q,
+                                           headers={"Authorization": "Bearer " + tok})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      data = json.loads(r.read())
+                  out["items"] = [{"id": v.get("id"),
+                                   "title": (v.get("snippet") or {}).get("title"),
+                                   "publishedAt": (v.get("snippet") or {}).get("publishedAt"),
+                                   "status": v.get("status"),
+                                   "duration": (v.get("contentDetails") or {}).get("duration"),
+                                   "processing": v.get("processingDetails")} for v in data.get("items", [])]
+              except Exception as e:
+                  out["error"] = str(e)[:300]
+          os.makedirs("uploader/state", exist_ok=True)
+          json.dump(out, open("uploader/state/diag_videos.json","w"), indent=2, ensure_ascii=False)
+          print(json.dumps(out, indent=2, ensure_ascii=False))
+          PY
+        env:
+          IDS: ${{ inputs.ids }}
       - name: Commit result
         if: always()
         run: |
           git config user.name "diag-bot"
           git config user.email "diag-bot@users.noreply.github.com"
-          git add uploader/state/diag_creds.json
+          git add uploader/state/diag_creds.json uploader/state/diag_videos.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "diag creds $(date -u +%FT%TZ)"
           git pull --rebase --autostash origin main
