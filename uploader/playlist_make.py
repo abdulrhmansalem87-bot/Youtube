@@ -229,6 +229,31 @@ def save_state(rows):
     print("state written:", path, "rows", len(rows))
 
 
+def fill_all(prefix, tok, dry, max_add):
+    """Fill the channel's single existing playlist with its public and scheduled videos."""
+    pls = my_playlists(tok)
+    if len(pls) != 1:
+        print("%s: %d playlists, skipped (needs exactly one)" % (prefix, len(pls)))
+        return [{"prefix": prefix, "label": LABEL.get(prefix, prefix), "playlists": pls, "added": 0, "skipped": True}]
+    pl = pls[0]
+    have = set(playlist_ids(tok, pl["id"]))
+    ups = uploads(tok)
+    missing = [u for u in ups if u not in have]
+    st = statuses(tok, missing)
+    add = [u for u in missing
+           if st.get(u, {}).get("privacyStatus") in ("public", "unlisted") or st.get(u, {}).get("publishAt")]
+    print("%s playlist=%s already=%d channel=%d to_add=%d" % (prefix, pl["title"], len(have), len(ups), len(add)))
+    added = 0
+    if not dry:
+        for vid in add[:max_add]:
+            api("/playlistItems", tok, "POST",
+                {"snippet": {"playlistId": pl["id"], "resourceId": {"kind": "youtube#video", "videoId": vid}}},
+                params={"part": "snippet"})
+            added += 1
+    return [{"prefix": prefix, "label": LABEL.get(prefix, prefix), "playlist": pl["title"],
+             "playlist_id": pl["id"], "before": len(have), "added": added, "planned": len(add)}]
+
+
 def main():
     mode = (os.environ.get("MODE") or "list").strip().lower()
     prefix = (os.environ.get("CHANNEL_PREFIX") or "").strip().upper()
@@ -240,7 +265,7 @@ def main():
     if not prefix:
         sys.exit("CHANNEL_PREFIX is required")
     targets = PREFIXES if prefix == "ALL" else [prefix]
-    if prefix == "ALL" and mode not in ("list", "status", "desc"):
+    if prefix == "ALL" and mode not in ("list", "status", "desc", "fill_all"):
         sys.exit("CHANNEL_PREFIX=ALL is only for MODE=list")
     if mode in ("create", "fill") and not title:
         sys.exit("PLAYLIST_TITLE is required for MODE=%s" % mode)
@@ -259,11 +284,13 @@ def main():
             rows += do_list(p, tok)
         elif mode == "create":
             do_create(p, tok, title, dry)
+        elif mode == "fill_all":
+            rows += fill_all(p, tok, dry, max_add)
         elif mode == "fill":
             do_fill(p, tok, title, dry, max_add)
         else:
             sys.exit("MODE must be list, status, create or fill")
-    if mode in ("status", "desc", "list"):
+    if mode in ("status", "desc", "list", "fill_all"):
         save_state(rows)
 
 
