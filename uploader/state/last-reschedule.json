@@ -1,25 +1,232 @@
 {
   "channels": [
     {
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "prefix": "NOJOOM"
+      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
+      "channelTitle": "كرافت بايت",
+      "prefix": "CRAFTBITE"
+    },
+    {
+      "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+      "channelTitle": "SpecScope",
+      "prefix": "SPECSCOPE"
+    },
+    {
+      "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
+      "channelTitle": "FocusLab",
+      "prefix": "FOCUSLAB"
+    },
+    {
+      "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
+      "channelTitle": "WhyWorks",
+      "prefix": "WHYWORKS"
+    },
+    {
+      "prefix": "GARAGESENSE",
+      "skipped": "no credentials"
+    },
+    {
+      "prefix": "SCRIBBLEPALS",
+      "skipped": "no credentials"
     }
   ],
   "dry_run": false,
   "mode": "apply",
-  "plan": "uploader/reschedule_probe.json",
+  "plan": "uploader/reschedule_d8_22.json",
   "videos": [
     {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
       "before": {
         "privacyStatus": "private",
         "publishAt": null,
         "uploadStatus": "processed"
       },
-      "error": "HTTP 400 from /videos: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPubli",
-      "id": "MhtKkWC0TwY",
-      "prefix": "NOJOOM",
-      "publish_at_wanted": "2026-12-20T08:00:00Z"
+      "error": "read-back does not match",
+      "id": "SMe8flK4DNY",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-08T18:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "7CETIl5Z70A",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-08T12:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "7MO5b23-qkw",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-08T10:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "LvLW0ixy7pU",
+      "prefix": "CRAFTBITE",
+      "publish_at_wanted": "2026-12-08T02:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "noxqq8-V0jc",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-08T18:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "r6vzcz46-pA",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-08T10:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "v4MM4fjQcSw",
+      "prefix": "SPECSCOPE",
+      "publish_at_wanted": "2026-12-08T02:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "kec1CBHAeGA",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-08T18:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "XPsAoatXsWc",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-08T10:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "6bcnGAFBVjE",
+      "prefix": "FOCUSLAB",
+      "publish_at_wanted": "2026-12-08T02:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "ToHldbTsf1Y",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-08T18:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "6yDBsnltSe0",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-08T10:00:00Z"
+    },
+    {
+      "after": {
+        "privacyStatus": "private",
+        "publishAt": null
+      },
+      "before": {
+        "privacyStatus": "private",
+        "publishAt": null,
+        "uploadStatus": "processed"
+      },
+      "error": "read-back does not match",
+      "id": "2NUuEkAbwR0",
+      "prefix": "WHYWORKS",
+      "publish_at_wanted": "2026-12-08T02:00:00Z"
     }
   ]
 }
