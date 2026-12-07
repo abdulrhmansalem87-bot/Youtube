@@ -1,5 +1,5 @@
 {
- "plan": 2,
+ "plan": 4,
  "videos": [
   {
    "channel": "nojoom",
@@ -7,11 +7,8 @@
    "wanted": "2026-12-08T11:00:00Z",
    "token_error": null,
    "before_privacy": "private",
-   "before_publish_at": null,
-   "put_status": 200,
-   "after_privacy": "private",
-   "after_publish_at": "2026-12-08T11:00:00Z",
-   "match": true
+   "before_publish_at": "2026-12-08T11:00:00Z",
+   "note": "already correct, nothing sent"
   },
   {
    "channel": "nojoom",
@@ -19,11 +16,26 @@
    "wanted": "2026-12-08T15:00:00Z",
    "token_error": null,
    "before_privacy": "private",
-   "before_publish_at": null,
-   "put_status": 200,
-   "after_privacy": "private",
-   "after_publish_at": "2026-12-08T15:00:00Z",
-   "match": true
+   "before_publish_at": "2026-12-08T15:00:00Z",
+   "note": "already correct, nothing sent"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "frYi5jNUKEw",
+   "wanted": "2026-12-08T08:20:00Z",
+   "token_error": null,
+   "before_privacy": "private",
+   "before_publish_at": "2026-12-08T08:20:00Z",
+   "note": "already correct, nothing sent"
+  },
+  {
+   "channel": "bytewatch",
+   "id": "4F_HrBxsl5Q",
+   "wanted": "2026-12-08T17:10:00Z",
+   "token_error": null,
+   "before_privacy": "private",
+   "before_publish_at": "2026-12-08T17:10:00Z",
+   "note": "already correct, nothing sent"
   }
  ]
 }
