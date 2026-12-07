@@ -1,0 +1,47 @@
+{
+ "plan": "uploader/verify_tags.json",
+ "channels": [
+  {
+   "channel": "nojoom",
+   "token_error": null,
+   "videos": [
+    {
+     "id": "6w1CKLfTEF8",
+     "read_status": 200,
+     "channel_id": "UCVblnk8Gg2eWhB5-6KN-RZw",
+     "privacy": "private",
+     "publish_at": null,
+     "title_len": 44,
+     "desc_len": 1209,
+     "tags": [
+      "WealthRadar",
+      "أخبار اقتصادية",
+      "أخبار المال",
+      "الأسهم",
+      "الأسواق",
+      "الاقتصاد",
+      "سبيسإكس",
+      "طاقة"
+     ],
+     "tag_count": 8
+    },
+    {
+     "id": "SQ3BQ7GuufM",
+     "read_status": 200,
+     "channel_id": "UCVblnk8Gg2eWhB5-6KN-RZw",
+     "privacy": "public",
+     "publish_at": null,
+     "title_len": 42,
+     "desc_len": 503,
+     "tags": [
+      "آثار",
+      "مصر",
+      "معبد",
+      "نجوم"
+     ],
+     "tag_count": 4
+    }
+   ]
+  }
+ ]
+}
