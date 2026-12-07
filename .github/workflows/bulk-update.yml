@@ -56,7 +56,6 @@ jobs:
       CHANGES_FILE: ${{ inputs.changes_file }}
       DRY_RUN: ${{ inputs.dry_run }}
       CHANNEL_PREFIX: ${{ inputs.token_prefix }}
-      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
       MODE: ${{ inputs.mode }}
       PLAYLIST_TITLE: ${{ inputs.playlist_title }}
       MAX_ADD: ${{ inputs.max_add }}
