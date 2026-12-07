@@ -54,7 +54,7 @@ LAM_DIGIT = re.compile(r"لـ\s*[0-9\u0660-\u0669]")
 def creds(prefix):
     cid = os.environ.get("CRED_%s_ID" % prefix, "")
     sec = os.environ.get("CRED_%s_SECRET" % prefix, "")
-    ref = os.environ.get("CRED_%s_REFRESH", "") or os.environ.get("CRED_%s_REFRESH_ALT" % prefix, "")
+    ref = os.environ.get("CRED_%s_REFRESH" % prefix, "") or os.environ.get("CRED_%s_REFRESH_ALT" % prefix, "")
     if not (cid and sec and ref):
         return None
     return cid, sec, ref
