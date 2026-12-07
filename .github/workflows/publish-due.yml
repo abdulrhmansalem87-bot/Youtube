@@ -31,8 +31,9 @@ jobs:
     env:
       FORCE_VIDEO: ${{ inputs.force_video }}
       DRY_RUN: ${{ inputs.dry_run }}
-      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_YOUTUBE_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
       CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
       CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
