@@ -55,6 +55,15 @@ def main():
     except Exception:  # noqa: BLE001
         after = "unparsed: " + b3[:300]
     print("AFTER status=%s tags=%s" % (st3, json.dumps(after, ensure_ascii=False)))
+    out = {"prefix": prefix, "video_id": vid, "token_len": len(tok),
+           "before_tags": sn.get("tags"), "sent_tags": want,
+           "before_status": st, "before_body": body[:1500],
+           "put_status": st2, "put_body": b2[:1500],
+           "after_status": st3, "after_tags": after}
+    os.makedirs("uploader/state", exist_ok=True)
+    with open("uploader/state/probe.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("wrote uploader/state/probe.json")
 
 
 if __name__ == "__main__":
