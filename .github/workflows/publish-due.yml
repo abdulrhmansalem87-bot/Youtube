@@ -63,6 +63,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve stored tokens
+        # نجوم keeps its refresh token in config/tokens/nojoom.enc, not in a plain
+        # secret, so take it from uploader/token_store.py. Never printed.
+        run: |
+          set -euo pipefail
+          tok="$(python3 -c 'from uploader.token_store import load;print(load("nojoom") or "")' 2>/dev/null || true)"
+          if [ -n "$tok" ]; then echo "CRED_YOUTUBE_REFRESH=$tok" >> "$GITHUB_ENV"; fi
       - name: Publish
         run: |
           set -euo pipefail
