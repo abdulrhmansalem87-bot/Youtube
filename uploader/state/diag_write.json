@@ -1,18 +1,13 @@
 {
-  "A_private_only": {
+  "restore": {
     "ok": true,
     "status": {
       "uploadStatus": "processed",
       "privacyStatus": "private",
       "license": "youtube",
-      "embeddable": false,
-      "publicStatsViewable": false,
+      "embeddable": true,
+      "publicStatsViewable": true,
       "selfDeclaredMadeForKids": false
     }
-  },
-  "B_with_made_for_kids": {
-    "ok": false,
-    "http": 400,
-    "body": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid scheduled publishing time.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidPublishAt\",\n        \"location\": \"body.status.publishAt\",\n        \"locationType\": \"other\"\n      }\n    ]\n  }\n}\n"
   }
 }

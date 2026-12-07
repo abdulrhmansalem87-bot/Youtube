@@ -14,8 +14,8 @@
         "uploadStatus": "processed",
         "privacyStatus": "private",
         "license": "youtube",
-        "embeddable": true,
-        "publicStatsViewable": true,
+        "embeddable": false,
+        "publicStatsViewable": false,
         "madeForKids": false,
         "selfDeclaredMadeForKids": false
       },
