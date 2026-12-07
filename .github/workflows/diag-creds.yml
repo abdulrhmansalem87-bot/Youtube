@@ -50,6 +50,41 @@ jobs:
           except Exception as e:
               out["store"]["import"] = str(e)[:200]
               access_token = None
+          def refresh(cid, sec, ref):
+              import urllib.parse
+              form = urllib.parse.urlencode({"client_id": cid, "client_secret": sec,
+                                             "refresh_token": ref, "grant_type": "refresh_token"}).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=form, method="POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return json.loads(r.read())["access_token"], None
+              except urllib.error.HTTPError as e:
+                  return None, "HTTP %s %s" % (e.code, e.read().decode()[:120])
+              except Exception as e:
+                  return None, str(e)[:120]
+          e = os.environ
+          combos = {
+              "nojoom_YOUTUBE": (e.get("YOUTUBE_CLIENT_ID"), e.get("YOUTUBE_CLIENT_SECRET"), e.get("YOUTUBE_REFRESH_TOKEN")),
+              "nojoom_OAUTH": (e.get("OAUTH_CLIENT_ID"), e.get("OAUTH_CLIENT_SECRET"), e.get("YOUTUBE_REFRESH_TOKEN")),
+              "bw_BW": (e.get("BW_YOUTUBE_CLIENT_ID"), e.get("BW_YOUTUBE_CLIENT_SECRET"), e.get("BW_YOUTUBE_REFRESH_TOKEN")),
+          }
+          out["refresh"] = {}
+          for name, (cid, sec, ref) in combos.items():
+              if not (cid and sec and ref):
+                  out["refresh"][name] = {"ok": False, "error": "missing input"}
+                  continue
+              tok, err = refresh(cid, sec, ref)
+              rec = {"ok": bool(tok), "error": err}
+              if tok:
+                  try:
+                      req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                                   headers={"Authorization": "Bearer " + tok})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          it = json.loads(r.read()).get("items", [])
+                      rec["channel"] = it[0]["snippet"]["title"] if it else None
+                  except Exception as ex:
+                      rec["api_error"] = str(ex)[:150]
+              out["refresh"][name] = rec
           for ch in ("nojoom", "bytewatch"):
               if not access_token:
                   break
