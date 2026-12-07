@@ -117,7 +117,7 @@
       "tags": 4,
       "title": "من ٤ إلى ٦٠ درجة مئوية: المنطقة اللي بتخلي الأكل خطر في ساعتين",
       "uploadStatus": "processed",
-      "views": "1"
+      "views": "0"
     },
     {
       "duration": "PT35S",
@@ -143,7 +143,7 @@
       "tags": 4,
       "title": "إيه الرقم اللي بيخلي الأكل آمن؟ ٦٣ و٧١ و٧٤ درجة مئوية",
       "uploadStatus": "processed",
-      "views": "925"
+      "views": "934"
     },
     {
       "duration": "PT3M7S",
@@ -169,7 +169,7 @@
       "tags": 5,
       "title": "ليه الأكل الباقي بيبوظ أسرع في التلاجة؟",
       "uploadStatus": "processed",
-      "views": "1032"
+      "views": "1028"
     },
     {
       "duration": "PT52S",
@@ -182,7 +182,7 @@
       "tags": 8,
       "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
       "uploadStatus": "processed",
-      "views": "172"
+      "views": "171"
     },
     {
       "duration": "PT25S",
@@ -195,7 +195,7 @@
       "tags": 5,
       "title": "اغسل إيديك قبل الأكل",
       "uploadStatus": "processed",
-      "views": "204"
+      "views": "202"
     },
     {
       "duration": "PT35S",
@@ -208,7 +208,20 @@
       "tags": 5,
       "title": "أربع خطوات تمنع التسمم الغذائي في مطبخك",
       "uploadStatus": "processed",
-      "views": "1210"
+      "views": "1209"
+    },
+    {
+      "duration": "PT32S",
+      "id": "Y4yHorxxVUM",
+      "madeForKids": false,
+      "prefix": "SPECSCOPE",
+      "privacyStatus": "public",
+      "publishAt": null,
+      "publishedAt": "2026-12-07T11:40:14Z",
+      "tags": 0,
+      "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
+      "uploadStatus": "processed",
+      "views": "1"
     },
     {
       "duration": "PT30S",
@@ -233,19 +246,6 @@
       "publishedAt": "2026-12-06T23:35:46Z",
       "tags": 0,
       "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "duration": "PT32S",
-      "id": "Y4yHorxxVUM",
-      "madeForKids": false,
-      "prefix": "SPECSCOPE",
-      "privacyStatus": "private",
-      "publishAt": "2026-12-07T11:40:00Z",
-      "publishedAt": "2026-12-06T23:34:54Z",
-      "tags": 0,
-      "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
       "uploadStatus": "processed",
       "views": "0"
     },
@@ -338,7 +338,7 @@
       "tags": 8,
       "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
       "uploadStatus": "processed",
-      "views": "145"
+      "views": "144"
     },
     {
       "duration": "PT26S",
@@ -351,7 +351,7 @@
       "tags": 5,
       "title": "زمن الاستجابة في الشاشة",
       "uploadStatus": "processed",
-      "views": "167"
+      "views": "166"
     },
     {
       "duration": "PT25S",
@@ -416,7 +416,7 @@
       "tags": 6,
       "title": "غلطتين بيخسّروك فلوسك",
       "uploadStatus": "processed",
-      "views": "5"
+      "views": "4"
     },
     {
       "duration": "PT1M11S",
@@ -585,7 +585,7 @@
       "tags": 5,
       "title": "كيف تعمل الفائدة المركبة",
       "uploadStatus": "processed",
-      "views": "7"
+      "views": "6"
     },
     {
       "duration": "PT30S",
@@ -598,7 +598,7 @@
       "tags": 0,
       "title": "إيه الرقم اللي بيتراكم في جسمك؟",
       "uploadStatus": "processed",
-      "views": "0"
+      "views": "21"
     },
     {
       "duration": "PT30S",
@@ -754,7 +754,7 @@
       "tags": 0,
       "title": "الشمس أكبر من الأرض بكام؟ الرقم أكبر من اللي متوقعه بكتير جدًا",
       "uploadStatus": "processed",
-      "views": "99"
+      "views": "100"
     },
     {
       "duration": "PT31S",
@@ -793,7 +793,7 @@
       "tags": 4,
       "title": "الزهرة أسخن كوكب في المجموعة الشمسية رغم إن عطارد أقرب للشمس",
       "uploadStatus": "processed",
-      "views": "284"
+      "views": "280"
     },
     {
       "duration": "PT3M25S",
