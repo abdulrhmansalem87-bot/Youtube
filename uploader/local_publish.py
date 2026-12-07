@@ -23,6 +23,7 @@ Where the token comes from: the token file (TOKENS_FILE, one entry per channel
 with channel_key, channel_id, refresh_token, client_id, client_secret), or
 uploader/token_store.py's own sources.
 """
+import hashlib
 import json
 import os
 import re
@@ -68,6 +69,14 @@ def probe_durations(path):
                 continue
         return None
     return one("v:0"), one("a:0")
+
+
+def sha256_of(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def duration_gate(path):
@@ -217,6 +226,8 @@ def stage_upload(job, channel):
         die("publish_at must look like 2026-12-08T08:20:00Z")
 
     duration_gate(path)
+    digest = sha256_of(path)
+    print("sha256: %s" % digest)
     cid, sec, refresh, source, token_channel_id = token_env(channel)
     print("token for %s from %s" % (channel, source))
 
@@ -250,11 +261,14 @@ def stage_upload(job, channel):
         except Exception:
             pending = []
     pending.append({"channel": channel, "video_id": video_id, "title": title,
-                    "publish_at": publish_at,
+                    "publish_at": publish_at, "sha256": digest,
+                    "video_path": path,
                     "uploaded_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "needs": "%s/frame_match_%s.json" % (QA_DIR, video_id)})
     json.dump(pending, open(PENDING, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("UPLOADED %s (%s), private, no publishAt set" % (video_id, channel))
+    print("sha256 of the file that was uploaded: %s" % digest)
+    print("QA: compare that sha256 with the approved render's sha256, then write the frame_match file")
     print("NEXT: QA must compare the frame on YouTube with the approved render and write")
     print("      %s/frame_match_%s.json  {\"video_id\": \"%s\", \"verdict\": \"match\"}" % (QA_DIR, video_id, video_id))
     print("      then run this script again with stage=schedule and video_id=%s" % video_id)
