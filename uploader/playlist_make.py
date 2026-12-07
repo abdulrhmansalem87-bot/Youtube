@@ -171,7 +171,7 @@ def comments_state_soft(tok, vid):
 
 
 def do_status(prefix, tok):
-    ch = api("/channels", tok, params={"part": "snippet,status"})["items"][0]
+    ch = api("/channels", tok, params={"part": "snippet,status", "mine": "true"})["items"][0]
     st = ch.get("status") or {}
     print("%-13s %-14s id=%s channel_madeForKids=%s channel_selfDeclared=%s" % (
         prefix, ch["snippet"]["title"][:14], ch["id"], st.get("madeForKids"), st.get("selfDeclaredMadeForKids")))
