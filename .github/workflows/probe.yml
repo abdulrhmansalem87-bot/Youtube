@@ -1,0 +1,13 @@
+name: Probe (no inputs)
+
+# Temporary queue probe: proves whether GitHub Actions can start a job at all
+# on this repo right now. Does nothing but echo. Safe to delete.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: echo "probe ok $(date -u +%FT%TZ)"
