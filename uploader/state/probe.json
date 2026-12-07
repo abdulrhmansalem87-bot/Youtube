@@ -1,0 +1,20 @@
+{
+ "video_id": "SQ3BQ7GuufM",
+ "channel": "nojoom",
+ "token_error": null,
+ "token_len": 254,
+ "before_status": 200,
+ "before_body": "{\n  \"kind\": \"youtube#videoListResponse\",\n  \"etag\": \"gC3btypZYp-t3MpOV6QLLcZ20hg\",\n  \"items\": [\n    {\n      \"kind\": \"youtube#video\",\n      \"etag\": \"Rbxk5YPk9VysEq_kbf-ts8VzqbU\",\n      \"id\": \"SQ3BQ7GuufM\",\n      \"snippet\": {\n        \"publishedAt\": \"2026-12-07T14:48:39Z\",\n        \"channelId\": \"UCVblnk8Gg2eWhB5-6KN-RZw\",\n        \"title\": \"أبو سمبل: معبد اتنقل حجر حجر عشان مية السد\",\n        \"description\": \"أبو سمبل: معبد اتنقل حجر حجر عشان مية السد\\nأبو سمبل كان هيغرق بعد بناء السد العالي، واتنقل حجر حجر.\\nفي الفيديو: الحملة الدولية اللي نقلت معبد رمسيس الثاني وفيلة، ومقاسات الموقع اللي بقى عليه.\\n\\n- معبد رمسيس الثاني في أبو سمبل ودار عبادة إيزيس في فيلة اتنقلوا في حملة دولية من 1960 إلى 1980.\\n- سبب النقل مية النيل وبحيرة ناصر بعد السد العالي.\\n- الموقع بقى 10 أجزاء على مساحة 374 هكتار.\\n\\nالمصدر: اليونسكو — Nubian Monuments from Abu Simbel to Philae\\nhttps://whc.unesco.org/en/list/88/\\n\\n#مصر #أبو_سمبل #نجوم\",\n        \"thumbnails\": {\n          \"default\": {\n            \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/default.jpg\",\n            \"width\": 120,\n            \"height\": 90\n          },\n          \"medium\": {\n            \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/mqdefault.jpg\",\n            \"width\": 320,\n            \"height\": 180\n          },\n          \"high\": {\n            \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/hqdefault.jpg\",\n            \"width\": 480,\n            \"height\": 360\n          },\n          \"standard\": {\n            \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/sdde",
+ "before_tags": [],
+ "mode": "video has no tags: sending the plan's tags",
+ "sent_tags": [
+  "نجوم",
+  "معبد",
+  "مصر",
+  "آثار"
+ ],
+ "put_status": 200,
+ "put_body": "{\n  \"kind\": \"youtube#video\",\n  \"etag\": \"XV-5KjXaRVBrpG7jdXkzkS_z4RI\",\n  \"id\": \"SQ3BQ7GuufM\",\n  \"snippet\": {\n    \"publishedAt\": \"2026-12-07T14:48:39Z\",\n    \"channelId\": \"UCVblnk8Gg2eWhB5-6KN-RZw\",\n    \"title\": \"أبو سمبل: معبد اتنقل حجر حجر عشان مية السد\",\n    \"description\": \"أبو سمبل: معبد اتنقل حجر حجر عشان مية السد\\nأبو سمبل كان هيغرق بعد بناء السد العالي، واتنقل حجر حجر.\\nفي الفيديو: الحملة الدولية اللي نقلت معبد رمسيس الثاني وفيلة، ومقاسات الموقع اللي بقى عليه.\\n\\n- معبد رمسيس الثاني في أبو سمبل ودار عبادة إيزيس في فيلة اتنقلوا في حملة دولية من 1960 إلى 1980.\\n- سبب النقل مية النيل وبحيرة ناصر بعد السد العالي.\\n- الموقع بقى 10 أجزاء على مساحة 374 هكتار.\\n\\nالمصدر: اليونسكو — Nubian Monuments from Abu Simbel to Philae\\nhttps://whc.unesco.org/en/list/88/\\n\\n#مصر #أبو_سمبل #نجوم\",\n    \"thumbnails\": {\n      \"default\": {\n        \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/default.jpg\",\n        \"width\": 120,\n        \"height\": 90\n      },\n      \"medium\": {\n        \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/mqdefault.jpg\",\n        \"width\": 320,\n        \"height\": 180\n      },\n      \"high\": {\n        \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/hqdefault.jpg\",\n        \"width\": 480,\n        \"height\": 360\n      },\n      \"standard\": {\n        \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/sddefault.jpg\",\n        \"width\": 640,\n        \"height\": 480\n      },\n      \"maxres\": {\n        \"url\": \"https://i.ytimg.com/vi/SQ3BQ7GuufM/maxresdefault.jpg\",\n        \"width\": 1280,\n        \"height\": 720\n    ",
+ "after_status": 200,
+ "after_tags": null
+}
