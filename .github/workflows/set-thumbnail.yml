@@ -1,0 +1,67 @@
+name: Set a thumbnail on an existing video (from Drive)
+# Sets a custom thumbnail on ONE existing video; the cover image comes from Google Drive
+# as drive-video-reader@youtube-uploader-bot-505619. Never touches title, description,
+# privacy or publishAt. Refuses a video that is not on the expected channel.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "focuslab | craftbite | specscope | cashcompass | whyworks | garagesense | scribblepals | bytewatch"
+        required: true
+        type: string
+      video_id:
+        description: "YouTube video id to set the thumbnail on"
+        required: true
+        type: string
+      image_drive_id:
+        description: "Google Drive file id of the cover image (jpg/png, 1280x720, max 2 MB)"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id the video must belong to"
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: set-thumbnail-${{ inputs.video_id }}
+  cancel-in-progress: false
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      IMAGE_DRIVE_ID: ${{ inputs.image_drive_id }}
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      YT_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Resolve the channel refresh token
+        run: |
+          set -euo pipefail
+          python - >> "$GITHUB_ENV" <<'PY'
+          import os
+          from uploader.token_store import load
+          name = os.environ["CHANNEL"].strip().lower()
+          tok = load(name) or ""
+          if not tok:
+              raise SystemExit("::error::no token in token_store for " + name)
+          print("YT_REFRESH_TOKEN=" + tok)
+          PY
+      - name: Authenticate to Google Cloud (WIF, repo and main only)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/245764526787/locations/global/workloadIdentityPools/github/providers/github-oidc
+          service_account: drive-video-reader@youtube-uploader-bot-505619.iam.gserviceaccount.com
+      - name: Install clients
+        run: pip install --quiet google-auth google-api-python-client
+      - name: Set thumbnail
+        run: python uploader/set_thumbnail_drive.py
