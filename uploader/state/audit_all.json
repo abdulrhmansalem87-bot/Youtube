@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:58:22Z",
+ "generated_at": "2026-12-07T15:14:54Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
@@ -1896,354 +1896,489 @@
   {
    "prefix": "BW",
    "channel": "ByteWatch",
-   "videos": [
-    {
-     "id": "gpHdlDyCuZs",
-     "title": "إيه اللي بيخلي باسورد الراوتر الأصلي خطر؟",
-     "privacy": "private",
-     "publishAt": "2026-12-08T18:00:00Z",
-     "publishedAt": "2026-12-07T13:04:05Z",
-     "desc_len": 149,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "desc_short",
-      "no_tags",
-      "private",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "sdtkXrxw0Ms",
-     "title": "ليه التطبيق بيطلب كل الصلاحيات؟",
-     "privacy": "private",
-     "publishAt": "2026-12-08T10:00:00Z",
-     "publishedAt": "2026-12-07T13:03:42Z",
-     "desc_len": 171,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "desc_short",
-      "no_tags",
-      "private",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "PjWOSqeOPs4",
-     "title": "إيه اللي بيرجّع ملفاتك لو حصل هجوم فدية؟",
-     "privacy": "private",
-     "publishAt": "2026-12-08T02:00:00Z",
-     "publishedAt": "2026-12-07T13:03:17Z",
-     "desc_len": 179,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "desc_short",
-      "no_tags",
-      "private"
-     ]
-    },
-    {
-     "id": "15hrhj-Now8",
-     "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-12-07T08:09:33Z",
-     "desc_len": 308,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "no_tags",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "h9ViMqyRNBU",
-     "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-12-07T06:50:08Z",
-     "desc_len": 43,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "desc_short",
-      "no_tags",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "9pnEs_fq_zA",
-     "title": "ما هو الذكاء التوليدي؟",
-     "privacy": "public",
-     "publishAt": null,
-     "publishedAt": "2026-12-05T17:10:28Z",
-     "desc_len": 258,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "no_tags"
-     ]
-    },
-    {
-     "id": "4F_HrBxsl5Q",
-     "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه",
-     "privacy": "private",
-     "publishAt": "2026-12-08T17:10:00Z",
-     "publishedAt": "2026-12-05T12:07:22Z",
-     "desc_len": 302,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "no_tags",
-      "private",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "YjcZVg9HTiY",
-     "title": "رسالتك لا يستطيع أحد قراءتها",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-12-04T11:53:10Z",
-     "desc_len": 138,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "desc_short",
-      "no_tags",
-      "private"
-     ]
-    },
-    {
-     "id": "swtJAW1ddiU",
-     "title": "ما هو نموذج اللغة",
-     "privacy": "public",
-     "publishAt": null,
-     "publishedAt": "2026-12-03T10:30:28Z",
-     "desc_len": 197,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "desc_short",
-      "no_tags"
-     ]
-    },
-    {
-     "id": "UWSoX0OHCXc",
-     "title": "ما هو نموذج اللغة؟",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-12-03T10:28:36Z",
-     "desc_len": 193,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "desc_short",
-      "no_tags",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "jHouGmkg3o0",
-     "title": "iCloud Keychain من آبل: تشفير 256-bit وحماية",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T15:07:00Z",
-     "desc_len": 1561,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_latin_digits",
-      "title_no_question",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "-JIYm-Lco0I",
-     "title": "تحديث GTA VI من روكستار يصلح مشكلة الإطارات",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T15:04:58Z",
-     "desc_len": 1642,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "Jo9m0sBEwgA",
-     "title": "تحديث ضخم لـ GTA VI من… | وأهم أخبار التقنية اليوم",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T15:02:56Z",
-     "desc_len": 2217,
-     "tags": 8,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "5ZXI8qWecTQ",
-     "title": "طريقة بسيطة لنسخ ملفات iPhone و iPad إلى USB",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T14:39:12Z",
-     "desc_len": 1597,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "yQOAF6ik1is",
-     "title": "طريقة بسيطة لنسخ ملفات iPhone و… | التفاصيل التي تهمك",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T14:37:10Z",
-     "desc_len": 1872,
-     "tags": 8,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "q7_IOHS8lns",
-     "title": "بدائل للمتصفح: 5 خيارات بديلة عن Google Chrome",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T14:08:26Z",
-     "desc_len": 1552,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_latin_digits",
-      "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "-jRlnZMQkiE",
-     "title": "بدائل للمتصفح: 5 خيارات بديلة عن… | التفاصيل التي تهمك",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T14:06:24Z",
-     "desc_len": 1871,
-     "tags": 7,
-     "views": null,
-     "flags": [
-      "title_latin_digits",
-      "title_no_question",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "i10VdCOxWWQ",
-     "title": "أمازون تطلق تطبيقات مكتبية بالذكاء الاصطناعي",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T13:45:00Z",
-     "desc_len": 1947,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "RfMAEVQOOcY",
-     "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T13:42:58Z",
-     "desc_len": 1568,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_latin_digits",
-      "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "PcuFNMC2ZIc",
-     "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-30T13:40:56Z",
-     "desc_len": 2702,
-     "tags": 8,
-     "views": null,
-     "flags": [
-      "title_latin_digits",
-      "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    }
-   ],
+   "videos": [],
    "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
    "channelTitle": "ByteWatch",
-   "playlists": 1,
-   "total": 20
+   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   },
   {
    "prefix": "CASHCOMPASS",
    "channel": "CashCompass",
    "videos": [],
-   "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+   "channelTitle": "CashCompass",
+   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   },
   {
    "prefix": "CRAFTBITE",
    "channel": "CraftBite",
-   "videos": [],
+   "videos": [
+    {
+     "id": "YpRtfhglraE",
+     "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T14:30:22Z",
+     "desc_len": 542,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "YLR1-lT_3Gg",
+     "title": "٤ درجات مئوية: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:00:00Z",
+     "desc_len": 532,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "SMe8flK4DNY",
+     "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T18:00:00Z",
+     "publishedAt": "2026-12-07T12:38:06Z",
+     "desc_len": 159,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "7CETIl5Z70A",
+     "title": "ينفع تجمّد الأكل الباقي مرتين؟ المشكلة في التبريد",
+     "privacy": "private",
+     "publishAt": "2026-12-08T12:00:00Z",
+     "publishedAt": "2026-12-07T12:37:39Z",
+     "desc_len": 176,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "7MO5b23-qkw",
+     "title": "التلاجة عندك باردة كفاية؟ كام درجة الأمان؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T10:00:00Z",
+     "publishedAt": "2026-12-07T12:37:18Z",
+     "desc_len": 160,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "LvLW0ixy7pU",
+     "title": "ينفع تدوق العجينة النية؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T02:00:00Z",
+     "publishedAt": "2026-12-07T12:36:52Z",
+     "desc_len": 133,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "_zD_Ap11tOU",
+     "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T11:30:00Z",
+     "desc_len": 593,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "gMVnGJ6AQZo",
+     "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T09:30:17Z",
+     "desc_len": 583,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags"
+     ]
+    },
+    {
+     "id": "EXJ30Vk1Smk",
+     "title": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي",
+     "privacy": "private",
+     "publishAt": "2026-12-07T17:00:00Z",
+     "publishedAt": "2026-12-06T22:30:17Z",
+     "desc_len": 568,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "kOc1_yJUldg",
+     "title": "من ٤ إلى ٦٠ درجة مئوية: المنطقة اللي بتخلي الأكل خطر في ساعتين",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T19:30:19Z",
+     "desc_len": 451,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "JJaKuqMAWPg",
+     "title": "البكتيريا مش بتتششم ولا بتتداق: الأرقام الرسمية اللي بتحمي مطبخك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T17:00:08Z",
+     "desc_len": 408,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question"
+     ]
+    },
+    {
+     "id": "7pH9XCF_8PM",
+     "title": "إيه الرقم اللي بيخلي الأكل آمن؟ ٦٣ و٧١ و٧٤ درجة مئوية",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T14:30:25Z",
+     "desc_len": 404,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags"
+     ]
+    },
+    {
+     "id": "kztYEma0ozQ",
+     "title": "تلاجتك على كام؟ ٤ مئوية و٤ أيام و٢٠ دقيقة هي الفرق بين أكل سليم وأكل بايت",
+     "privacy": "private",
+     "publishAt": "2026-12-08T07:00:00Z",
+     "publishedAt": "2026-12-06T12:36:15Z",
+     "desc_len": 636,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "AK6i3PWBuvM",
+     "title": "ليه الأكل الباقي بيبوظ أسرع في التلاجة؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T11:30:13Z",
+     "desc_len": 198,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "desc_short"
+     ]
+    },
+    {
+     "id": "kUL_DVYDfA4",
+     "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T08:30:23Z",
+     "desc_len": 362,
+     "tags": 8,
+     "views": null,
+     "flags": []
+    },
+    {
+     "id": "NbgTI0GcU9w",
+     "title": "اغسل إيديك قبل الأكل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T18:00:20Z",
+     "desc_len": 130,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    },
+    {
+     "id": "PJhcNgbWFlI",
+     "title": "أربع خطوات تمنع التسمم الغذائي في مطبخك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T12:57:54Z",
+     "desc_len": 181,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    }
+   ],
    "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
    "channelTitle": "كرافت بايت",
-   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "playlists": 0,
+   "total": 17
   },
   {
    "prefix": "SPECSCOPE",
    "channel": "SpecScope",
-   "videos": [],
-   "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "videos": [
+    {
+     "id": "CKtcchghRK8",
+     "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:10:15Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "noxqq8-V0jc",
+     "title": "فوق كام درجة البطارية بتتضرر؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T18:00:00Z",
+     "publishedAt": "2026-12-07T12:39:27Z",
+     "desc_len": 181,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "r6vzcz46-pA",
+     "title": "إيه الجديد في واي فاي ٦ لو الراوتر الجديد مش باين فرق؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T10:00:00Z",
+     "publishedAt": "2026-12-07T12:39:01Z",
+     "desc_len": 155,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "v4MM4fjQcSw",
+     "title": "البلوتوث بيمشي قد إيه؟ الرقم بيعتمد على إيه؟",
+     "privacy": "private",
+     "publishAt": "2026-12-08T02:00:00Z",
+     "publishedAt": "2026-12-07T12:34:47Z",
+     "desc_len": 166,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "Y4yHorxxVUM",
+     "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T11:40:14Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "hTUptywH0Vg",
+     "title": "٣٥ درجة مئوية: الرقم اللي يقتل بطارية موبايلك على المدى الطويل",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T09:40:27Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "Gyfl0f0DrlE",
+     "title": "٨٠ جيجابت على كابل Type-C: الرقم اللي USB4 بيوصله والكابل المعتمد",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T19:40:06Z",
+     "desc_len": 291,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question"
+     ]
+    },
+    {
+     "id": "4eGgfHdok-8",
+     "title": "السرعة زادت ٣٧ في المية والإنتاجية ٤ أضعاف: ده الفرق الحقيقي",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T17:10:33Z",
+     "desc_len": 300,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question"
+     ]
+    },
+    {
+     "id": "t1-KpwuBCp0",
+     "title": "الواي فاي الجديد أسرع ولا أوفر؟ الرقم اللي بيوضح الفرق الحقيقي في شبكتك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T14:40:37Z",
+     "desc_len": 342,
+     "tags": 4,
+     "views": null,
+     "flags": []
+    },
+    {
+     "id": "F5qhuGleI70",
+     "title": "فولت متغير بين ١٥ و٢٤٠: إزاي شاحنك بيطلب القدرة اللي يحتاجها",
+     "privacy": "private",
+     "publishAt": "2026-12-08T07:00:00Z",
+     "publishedAt": "2026-12-06T11:58:28Z",
+     "desc_len": 295,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private"
+     ]
+    },
+    {
+     "id": "taRaeMB761A",
+     "title": "٢٤٠ واط بفولتات ٢٨ و٣٦ و٤٨: اعرف قدرة شاحنك قبل ما تشتري كابل جديد",
+     "privacy": "private",
+     "publishAt": "2026-12-08T13:30:00Z",
+     "publishedAt": "2026-12-06T11:58:02Z",
+     "desc_len": 283,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private"
+     ]
+    },
+    {
+     "id": "h5xQVqIsg6E",
+     "title": "جهاز قديم بيهبط بالسرعة: إزاي USB4 بيوصل لأفضل قدرة مشتركة",
+     "privacy": "private",
+     "publishAt": "2026-12-08T16:00:00Z",
+     "publishedAt": "2026-12-06T11:29:51Z",
+     "desc_len": 312,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "no_tags",
+      "private"
+     ]
+    },
+    {
+     "id": "t5zynrqON3I",
+     "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-06T08:40:09Z",
+     "desc_len": 270,
+     "tags": 8,
+     "views": null,
+     "flags": []
+    },
+    {
+     "id": "pY0Cae1XsxU",
+     "title": "زمن الاستجابة في الشاشة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T10:00:03Z",
+     "desc_len": 116,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short"
+     ]
+    },
+    {
+     "id": "pgB7n-5lNJM",
+     "title": "الفرق بين شاشة إل سي دي وأو إل إي دي",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:33:07Z",
+     "desc_len": 216,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question"
+     ]
+    }
+   ],
+   "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
+   "channelTitle": "SpecScope",
+   "playlists": 1,
+   "total": 15
   },
   {
    "prefix": "FOCUSLAB",
    "channel": "FocusLab",
    "videos": [],
-   "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
-   "channelTitle": "FocusLab",
-   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   },
   {
    "prefix": "WHYWORKS",
@@ -2477,46 +2612,107 @@
   {
    "prefix": "SCRIBBLEPALS",
    "channel": "Scribble Pals",
-   "videos": [],
+   "videos": [
+    {
+     "id": "_4jVOmjsOIE",
+     "title": "تقدر توصّل النقط؟ (صامت)",
+     "privacy": "private",
+     "publishAt": "2026-12-08T10:00:00Z",
+     "publishedAt": "2026-12-07T12:42:25Z",
+     "desc_len": 114,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "made_for_kids",
+      "private",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "zmFXpZk6bmE",
+     "title": "مين المختلف؟ (صامت)",
+     "privacy": "private",
+     "publishAt": "2026-12-08T02:00:00Z",
+     "publishedAt": "2026-12-07T12:42:06Z",
+     "desc_len": 124,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "made_for_kids",
+      "private",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "yY2kKXp1uLw",
+     "title": "ارسم المربع بخط واحد من غير ما ترفع القلم",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T10:07:49Z",
+     "desc_len": 177,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "made_for_kids",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "Z3ln8BGG_e4",
+     "title": "لغز المتاهة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:43:29Z",
+     "desc_len": 124,
+     "tags": 4,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "made_for_kids",
+      "comments_disabled"
+     ]
+    }
+   ],
    "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
    "channelTitle": "Scribble Pals",
-   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "playlists": 1,
+   "total": 4
   }
  ],
  "summary": {
-  "title_no_question": 134,
-  "private": 118,
-  "not_in_playlist": 110,
-  "comments_disabled": 100,
-  "title_latin_digits": 65,
-  "no_tags": 27,
-  "desc_short": 14,
-  "desc_empty": 5
+  "title_no_question": 141,
+  "private": 115,
+  "not_in_playlist": 98,
+  "comments_disabled": 95,
+  "title_latin_digits": 62,
+  "no_tags": 36,
+  "desc_short": 25,
+  "desc_empty": 5,
+  "made_for_kids": 4
  },
  "errors": [
   {
-   "channel": "CashCompass",
-   "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
-  },
-  {
-   "channel": "CraftBite",
+   "channel": "ByteWatch",
    "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   },
   {
-   "channel": "SpecScope",
-   "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "channel": "CashCompass",
+   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   },
   {
    "channel": "FocusLab",
-   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
+   "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   },
   {
    "channel": "GarageSense",
    "error": "channels HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
-  },
-  {
-   "channel": "Scribble Pals",
-   "error": "playlistItems HTTP 403: {\"error\": {\"code\": 403, \"message\": \"The request cannot be completed because you have exceeded your <a href=\\\"/youtube/data/getting-started#quota\\\">quota</a>.\", \"errors\": [{\"message\": \"The request cann"
   }
  ]
 }
