@@ -65,6 +65,8 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -73,6 +75,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Resolve stored tokens
+        # نجوم keeps its refresh token in config/tokens/nojoom.enc, issued to the OAUTH client,
+        # so the plain YOUTUBE_* secret pair cannot refresh it (401 unauthorized_client).
+        run: |
+          set -euo pipefail
+          tok="$(python3 -c 'from uploader.token_store import load;print(load("nojoom") or "")' 2>/dev/null || true)"
+          if [ -z "$tok" ]; then echo "::error::no stored nojoom token"; exit 1; fi
+          {
+            echo "YT_CLIENT_ID=$OAUTH_CLIENT_ID"
+            echo "YT_CLIENT_SECRET=$OAUTH_CLIENT_SECRET"
+            echo "YT_REFRESH_TOKEN=$tok"
+          } >> "$GITHUB_ENV"
 
       - name: Decode the description exactly
         run: |
