@@ -61,12 +61,17 @@ jobs:
       CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
       CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
       CRED_WHYWORKS_REFRESH_ALT: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH }}
-      CRED_NOJOOM_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      CRED_NOJOOM_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_NOJOOM_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      CRED_NOJOOM_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
       CRED_NOJOOM_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       CRED_NOJOOM_REFRESH_ALT: ${{ secrets.YOUTUBE_REFRESH }}
       CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
       CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_REFRESH_ALT: ${{ secrets.BW_YOUTUBE_REFRESH }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
