@@ -32,8 +32,8 @@ jobs:
       MODE: ${{ inputs.mode }}
       CHANNEL: ${{ inputs.channel }}
       OAUTH_CODE: ${{ inputs.code != '' && inputs.code || secrets.OAUTH_CODE }}
-      OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
       TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
     steps:
       - uses: actions/checkout@v4
