@@ -1,0 +1,31 @@
+{
+  "present": {
+    "YOUTUBE_CLIENT_ID": true,
+    "YOUTUBE_CLIENT_SECRET": true,
+    "YOUTUBE_REFRESH_TOKEN": true,
+    "YOUTUBE_REFRESH": false,
+    "OAUTH_CLIENT_ID": true,
+    "OAUTH_CLIENT_SECRET": true,
+    "TOKEN_STORE_KEY": true,
+    "BW_YOUTUBE_CLIENT_ID": true,
+    "BW_YOUTUBE_CLIENT_SECRET": true,
+    "BW_YOUTUBE_REFRESH_TOKEN": true,
+    "BW_YOUTUBE_REFRESH": false,
+    "NOJOOM_YOUTUBE_CLIENT_ID": false,
+    "NOJOOM_YOUTUBE_CLIENT_SECRET": false,
+    "NOJOOM_YOUTUBE_REFRESH_TOKEN": false,
+    "CASHCOMPASS_YOUTUBE_CLIENT_ID": true
+  },
+  "store": {
+    "nojoom": {
+      "ok": true,
+      "error": null,
+      "channel": "نجوم",
+      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw"
+    },
+    "bytewatch": {
+      "ok": false,
+      "error": "no token for bytewatch (no bytewatch.enc and no BW_YOUTUBE_REFRESH)"
+    }
+  }
+}
