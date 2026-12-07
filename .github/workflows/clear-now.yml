@@ -60,7 +60,7 @@ jobs:
           import json
           p = "uploader/schedule_table.json"
           t = json.load(open(p, encoding="utf-8"))
-          drop = {"xalj-Cdm6Xs", "SBSNqmdOOYk", "USFD1PnjYWU"}
+          drop = {"xalj-Cdm6Xs", "SBSNqmdOOYk", "USFD1PnjYWU", "SBNSqmdOOYk"}
           before = len(t["videos"])
           t["videos"] = [r for r in t["videos"] if r.get("video_id") not in drop]
           json.dump(t, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
