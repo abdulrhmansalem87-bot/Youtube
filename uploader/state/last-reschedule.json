@@ -1,19 +1,14 @@
 {
   "channels": [
     {
-      "channelId": "UCF25Ed2ke-I5MjZxmAArPiA",
-      "channelTitle": "GarageSense",
-      "prefix": "GARAGESENSE"
-    },
-    {
-      "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
-      "channelTitle": "Scribble Pals",
-      "prefix": "SCRIBBLEPALS"
+      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+      "channelTitle": "ByteWatch",
+      "prefix": "BW"
     }
   ],
   "dry_run": false,
   "mode": "apply",
-  "plan": "uploader/reschedule_d8_4.json",
+  "plan": "uploader/reschedule_d8_bw.json",
   "videos": [
     {
       "after": {
@@ -26,23 +21,8 @@
         "uploadStatus": "processed"
       },
       "error": "read-back does not match",
-      "id": "ZL76q4v7MxM",
-      "prefix": "GARAGESENSE",
-      "publish_at_wanted": "2026-12-08T10:00:00Z"
-    },
-    {
-      "after": {
-        "privacyStatus": "private",
-        "publishAt": null
-      },
-      "before": {
-        "privacyStatus": "private",
-        "publishAt": null,
-        "uploadStatus": "processed"
-      },
-      "error": "read-back does not match",
-      "id": "QT2VNQESWso",
-      "prefix": "GARAGESENSE",
+      "id": "PjWOSqeOPs4",
+      "prefix": "BW",
       "publish_at_wanted": "2026-12-08T02:00:00Z"
     },
     {
@@ -56,8 +36,8 @@
         "uploadStatus": "processed"
       },
       "error": "read-back does not match",
-      "id": "_4jVOmjsOIE",
-      "prefix": "SCRIBBLEPALS",
+      "id": "sdtkXrxw0Ms",
+      "prefix": "BW",
       "publish_at_wanted": "2026-12-08T10:00:00Z"
     },
     {
@@ -71,9 +51,9 @@
         "uploadStatus": "processed"
       },
       "error": "read-back does not match",
-      "id": "zmFXpZk6bmE",
-      "prefix": "SCRIBBLEPALS",
-      "publish_at_wanted": "2026-12-08T02:00:00Z"
+      "id": "gpHdlDyCuZs",
+      "prefix": "BW",
+      "publish_at_wanted": "2026-12-08T18:00:00Z"
     }
   ]
 }
