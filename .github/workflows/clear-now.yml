@@ -18,7 +18,7 @@ jobs:
     env:
       CHANNEL: nojoom
       EXPECTED_CHANNEL_ID: UCVblnk8Gg2eWhB5-6KN-RZw
-      VIDEO_IDS: xalj-Cdm6Xs,SBNSqmdOOYk,USFD1PnjYWU
+      VIDEO_IDS: 6w1CKLfTEF8
       CRED_NOJOOM_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CRED_NOJOOM_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
       TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
@@ -60,7 +60,7 @@ jobs:
           import json
           p = "uploader/schedule_table.json"
           t = json.load(open(p, encoding="utf-8"))
-          drop = {"xalj-Cdm6Xs", "SBSNqmdOOYk", "USFD1PnjYWU", "SBNSqmdOOYk"}
+          drop = {"xalj-Cdm6Xs", "SBSNqmdOOYk", "USFD1PnjYWU", "SBSNqmdOOYk", "6w1CKLfTEF8"}
           before = len(t["videos"])
           t["videos"] = [r for r in t["videos"] if r.get("video_id") not in drop]
           json.dump(t, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
