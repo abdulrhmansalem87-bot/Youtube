@@ -63,7 +63,13 @@ def main():
             out["channels"].append(row)
             if not tok:
                 continue
-            for vid in group.get("ids") or []:
+            ids = list(group.get("ids") or [])
+            if group.get("from_schedule"):
+                # take every video id the publish table lists for that channel code
+                table = json.load(open("uploader/schedule_table.json", encoding="utf-8"))
+                code = group["from_schedule"]
+                ids += [r["video_id"] for r in table.get("videos", []) if r.get("channel") == code]
+            for vid in ids:
                 v = {"id": vid}
                 row["videos"].append(v)
                 for attempt in range(TRIES):
