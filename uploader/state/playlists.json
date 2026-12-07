@@ -1,93 +1,77 @@
 {
- "generated_at": "2026-12-07T14:16:13Z",
+ "generated_at": "2026-12-07T14:18:36Z",
  "rows": [
   {
    "prefix": "BW",
    "label": "ByteWatch",
-   "playlists": [
-    {
-     "id": "PLMmWardI6U3k",
-     "title": "يفكر إزاي؟",
-     "count": 2
-    }
-   ]
+   "playlist": "يفكر إزاي؟",
+   "playlist_id": "PLMmWardI6U3k",
+   "before": 2,
+   "added": 5,
+   "planned": 5
   },
   {
    "prefix": "CRAFTBITE",
    "label": "CraftBite",
-   "playlists": [
-    {
-     "id": "PLWbhZsa3jlGs",
-     "title": "مطبخ آمن",
-     "count": 3
-    }
-   ]
+   "playlist": "مطبخ آمن",
+   "playlist_id": "PLWbhZsa3jlGs",
+   "before": 3,
+   "added": 14,
+   "planned": 14
   },
   {
    "prefix": "SPECSCOPE",
    "label": "SpecScope",
-   "playlists": [
-    {
-     "id": "PLGkGRvyY40C0",
-     "title": "مقابل",
-     "count": 2
-    }
-   ]
+   "playlist": "مقابل",
+   "playlist_id": "PLGkGRvyY40C0",
+   "before": 2,
+   "added": 13,
+   "planned": 13
   },
   {
    "prefix": "CASHCOMPASS",
    "label": "CashCompass",
-   "playlists": [
-    {
-     "id": "PLF3d1gjsPoZs",
-     "title": "أساسيات الفلوس",
-     "count": 2
-    }
-   ]
+   "playlist": "أساسيات الفلوس",
+   "playlist_id": "PLF3d1gjsPoZs",
+   "before": 2,
+   "added": 14,
+   "planned": 14
   },
   {
    "prefix": "FOCUSLAB",
    "label": "FocusLab",
-   "playlists": [
-    {
-     "id": "PLE-gPExnpONY",
-     "title": "تحدي تركيز",
-     "count": 2
-    }
-   ]
+   "playlist": "تحدي تركيز",
+   "playlist_id": "PLE-gPExnpONY",
+   "before": 2,
+   "added": 13,
+   "planned": 13
   },
   {
    "prefix": "WHYWORKS",
    "label": "WhyWorks",
-   "playlists": [
-    {
-     "id": "PLWtke8L_O4h0",
-     "title": "لماذا يحدث ذلك؟",
-     "count": 2
-    }
-   ]
+   "playlist": "لماذا يحدث ذلك؟",
+   "playlist_id": "PLWtke8L_O4h0",
+   "before": 2,
+   "added": 11,
+   "planned": 11
   },
   {
    "prefix": "GARAGESENSE",
    "label": "GarageSense",
-   "playlists": [
-    {
-     "id": "PLBRKoU8lprfk",
-     "title": "عَرَض وحل",
-     "count": 1
-    }
-   ]
+   "playlist": "عَرَض وحل",
+   "playlist_id": "PLBRKoU8lprfk",
+   "before": 1,
+   "added": 2,
+   "planned": 2
   },
   {
    "prefix": "SCRIBBLEPALS",
    "label": "Scribble Pals",
-   "playlists": [
-    {
-     "id": "PLDkfoz9cBmT0",
-     "title": "ليمو وغيمة",
-     "count": 1
-    }
-   ]
+   "playlist": "ليمو وغيمة",
+   "playlist_id": "PLDkfoz9cBmT0",
+   "before": 1,
+   "added": 2,
+   "planned": 2
   }
  ]
 }
