@@ -1,0 +1,43 @@
+name: Thumbnail eligibility probe (read only, sets nothing)
+# Probes every channel with a 1x1 png: 403 forbidden = the channel cannot set custom
+# thumbnails, 400 = it can (the 1x1 was refused as too small). Nothing is changed.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CRAFTBITE_YOUTUBE_CLIENT_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRAFTBITE_YOUTUBE_CLIENT_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRAFTBITE_YOUTUBE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      SPECSCOPE_YOUTUBE_CLIENT_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      SPECSCOPE_YOUTUBE_CLIENT_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      SPECSCOPE_YOUTUBE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CASHCOMPASS_YOUTUBE_CLIENT_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CASHCOMPASS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CASHCOMPASS_YOUTUBE_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      FOCUSLAB_YOUTUBE_CLIENT_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      FOCUSLAB_YOUTUBE_CLIENT_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      FOCUSLAB_YOUTUBE_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      WHYWORKS_YOUTUBE_CLIENT_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_YOUTUBE_CLIENT_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_YOUTUBE_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      GARAGESENSE_YOUTUBE_CLIENT_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      GARAGESENSE_YOUTUBE_CLIENT_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      GARAGESENSE_YOUTUBE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      SCRIBBLEPALS_YOUTUBE_CLIENT_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      SCRIBBLEPALS_YOUTUBE_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe
+        run: python uploader/thumb_eligibility.py
