@@ -30,16 +30,18 @@
   },
   "refresh": {
     "nojoom_YOUTUBE": {
-      "ok": false,
-      "error": "HTTP 401 {\n  \"error\": \"unauthorized_client\",\n  \"error_description\": \"Unauthorized\"\n}"
+      "ok": true,
+      "error": null,
+      "channel": "نجوم"
     },
     "nojoom_OAUTH": {
       "ok": false,
       "error": "HTTP 401 {\n  \"error\": \"unauthorized_client\",\n  \"error_description\": \"Unauthorized\"\n}"
     },
     "bw_BW": {
-      "ok": false,
-      "error": "HTTP 400 {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}"
+      "ok": true,
+      "error": null,
+      "channel": "ByteWatch"
     }
   }
 }
