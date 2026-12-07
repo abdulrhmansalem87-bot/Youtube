@@ -1,46 +1,70 @@
 {
   "channels": [
     {
-      "found": [
-        "MJSjsDrZXY0"
-      ],
-      "prefix": "CASHCOMPASS",
-      "requested": [
-        "MJSjsDrZXY0"
-      ]
+      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+      "prefix": "BW",
+      "title": "ByteWatch",
+      "uploadsPlaylist": "UU1mu2hpYay3zg8BrhcfPnOQ"
     }
   ],
-  "mode": "videos",
+  "mode": "channel",
   "videos": [
     {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
+      "categoryId": "26",
+      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+      "channelTitle": "ByteWatch",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/MJSjsDrZXY0/default.jpg?sqp=COyr2dgG&rs=AOn4CLA1WRNVog3ousXc1KaWEPbp84nHGQ",
+      "defaultThumb": "https://i9.ytimg.com/vi/h9ViMqyRNBU/default.jpg?sqp=CJiu2dgG&rs=AOn4CLBbOgpzz7Mus7T8QBKpUYc91PP85Q",
       "definition": "hd",
-      "descriptionLength": 347,
-      "duration": "PT30S",
+      "descriptionLength": 43,
+      "duration": "PT38S",
       "embeddable": true,
-      "fileSize": "3355333",
-      "hashtagsInDescription": [
-        "#ائتمان",
-        "#سكور",
-        "#كاش_كومباس"
-      ],
-      "id": "MJSjsDrZXY0",
+      "fileSize": "2257405",
+      "hashtagsInDescription": [],
+      "id": "h9ViMqyRNBU",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/MJSjsDrZXY0/maxresdefault.jpg?sqp=COyr2dgG&rs=AOn4CLCTzhibN7SgdxQ_GYZI6TiYBkeMjg",
+      "maxresThumb": "https://i9.ytimg.com/vi/h9ViMqyRNBU/maxresdefault.jpg?sqp=CJiu2dgG&rs=AOn4CLDMFtZslW4hMYQDsG6JX8B09yTjfA",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
-      "publishAt": "2026-12-07T19:20:00Z",
-      "publishedAt": "2026-12-06T11:42:56Z",
+      "publishAt": null,
+      "publishedAt": "2026-12-07T06:50:08Z",
       "tags": [],
-      "title": "رقم واحد بيقيس كل حاجة في الائتمان: من ٣٠٠ إلى ٨٥٠ ومفيش درجة واحدة",
+      "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
       "uploadStatus": "processed",
       "views": "0"
+    },
+    {
+      "categoryId": "28",
+      "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+      "channelTitle": "ByteWatch",
+      "comments": "0",
+      "defaultThumb": "https://i.ytimg.com/vi/9pnEs_fq_zA/default.jpg",
+      "definition": "hd",
+      "descriptionLength": 258,
+      "duration": "PT24S",
+      "embeddable": true,
+      "fileSize": "1127002",
+      "hashtagsInDescription": [
+        "#بايت_واتش",
+        "#ذكاء_اصطناعي",
+        "#تقنية",
+        "#شرح_مبسط"
+      ],
+      "id": "9pnEs_fq_zA",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i.ytimg.com/vi/9pnEs_fq_zA/maxresdefault.jpg",
+      "privacyStatus": "public",
+      "processingStatus": "succeeded",
+      "publishAt": null,
+      "publishedAt": "2026-12-05T17:10:28Z",
+      "tags": [],
+      "title": "ما هو الذكاء التوليدي؟",
+      "uploadStatus": "processed",
+      "views": "81"
     }
   ]
 }
