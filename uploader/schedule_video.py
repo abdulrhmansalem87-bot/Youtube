@@ -16,6 +16,7 @@ Environment:
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -87,8 +88,14 @@ def main():
         print("dry run, nothing sent. Would set:", json.dumps(status))
         return
     call(API + "/videos?part=status", token, method="PUT", body=body)
-    after = call(API + "/videos?part=status&id=" + urllib.parse.quote(video_id), token)["items"][0]["status"]
-    print("read back: privacy=%s publishAt=%s" % (after.get("privacyStatus"), after.get("publishAt")))
+    after = {}
+    for attempt in range(1, 4):
+        after = call(API + "/videos?part=status&id=" + urllib.parse.quote(video_id), token)["items"][0]["status"]
+        print("read back (attempt %d): privacy=%s publishAt=%s" % (attempt, after.get("privacyStatus"), after.get("publishAt")))
+        if after.get("privacyStatus") == "private" and after.get("publishAt"):
+            break
+        if attempt < 3:
+            time.sleep(5)
     if after.get("privacyStatus") != "private" or not after.get("publishAt"):
         sys.exit("read-back does not show a private video with a publish time")
     print("ok: %s is scheduled for %s" % (video_id, after["publishAt"]))
