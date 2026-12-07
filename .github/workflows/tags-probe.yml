@@ -1,8 +1,10 @@
 name: Tags probe (one video, prints the raw API answer)
 
 # Runs uploader/tags_probe.py with fixed values so a single click is enough:
-# no inputs to fill, nothing to get wrong. Sends ONE tags update and commits
-# uploader/state/probe.json with the raw request and response bodies.
+# no inputs to fill, nothing to get wrong. Sends ONE tags update (or resends the
+# tags the video already has, when it has some) and commits
+# uploader/state/probe.json with the raw request and response bodies, including
+# the error when the run fails.
 
 on:
   workflow_dispatch:
@@ -16,20 +18,14 @@ jobs:
     timeout-minutes: 10
     env:
       CHANGES_FILE: uploader/probe_tags.json
-      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-      YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
       TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Resolve stored tokens
-        run: |
-          set -euo pipefail
-          tok="$(python3 -c 'from uploader.token_store import load;print(load("nojoom") or "")' 2>/dev/null || true)"
-          if [ -n "$tok" ]; then echo "YOUTUBE_REFRESH=$tok" >> "$GITHUB_ENV"; fi
       - name: Probe
         run: python uploader/tags_probe.py
       - name: Save the state
@@ -42,5 +38,6 @@ jobs:
             echo "no state change"
           else
             git commit -m "probe state $(date -u +%FT%TZ)"
+            git pull --rebase --autostash origin main
             git push
           fi
