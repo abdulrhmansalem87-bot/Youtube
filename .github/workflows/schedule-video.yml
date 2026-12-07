@@ -104,3 +104,7 @@ jobs:
 
       - name: Set the publish time
         run: python3 uploader/schedule_video.py
+
+      - name: Publish anything already due
+        if: always()
+        run: python3 uploader/publish_due.py
