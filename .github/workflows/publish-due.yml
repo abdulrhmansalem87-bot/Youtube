@@ -75,3 +75,5 @@ jobs:
           git config user.email "publish-bot@users.noreply.github.com"
           git add uploader/state/publish_log.json
           if git diff --cached --quiet; then echo "no change"; else git commit -m "Publish log"; git push; fi
+
+concurrency: {group: state-commit, cancel-in-progress: false}
