@@ -1,0 +1,71 @@
+name: Publish due videos
+
+# Every 10 minutes: read uploader/schedule_table.json and set any video whose
+# publish_at has passed to public. A video YouTube already published (via
+# publishAt) is logged as "already public" and skipped, so the two never fight.
+# Every attempt is appended to uploader/state/publish_log.json and committed.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_video:
+        description: "optional video id to process now regardless of its time"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "true = report what it would do, change nothing"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FORCE_VIDEO: ${{ inputs.force_video }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish
+        run: |
+          set -euo pipefail
+          echo "IiIiUHVibGlzaCBhbnkgdmlkZW8gd2hvc2Ugc2NoZWR1bGVkIHRpbWUgaGFzIHBhc3NlZC4KClJlYWRzIHVwbG9hZGVyL3NjaGVkdWxlX3RhYmxlLmpzb24gKGEgbGlzdCBvZiB7Y2hhbm5lbCwgdmlkZW9faWQsIHB1Ymxpc2hfYXR9KSwKYW5kIGZvciBldmVyeSBlbnRyeSB3aG9zZSBwdWJsaXNoX2F0IGlzIG5vdyBvciBpbiB0aGUgcGFzdCwgc2V0cyB0aGUgdmlkZW8gdG8KcHVibGljIHRocm91Z2ggdGhlIFlvdVR1YmUgQVBJLiBBIHZpZGVvIHRoYXQgaXMgYWxyZWFkeSBwdWJsaWMgaXMgbG9nZ2VkIGFuZApza2lwcGVkLCBzbyB0aGlzIG5ldmVyIGZpZ2h0cyBhIHB1Ymxpc2hBdCB0aGF0IFlvdVR1YmUgYWxyZWFkeSBob25vdXJlZC4KCkVudmlyb25tZW50OgogIENSRURfPEtFWT5fSUQgLyBfU0VDUkVUIC8gX1JFRlJFU0ggICBPQXV0aCBjbGllbnQgcGVyIGNoYW5uZWwga2V5CiAgRk9SQ0VfVklERU8gICBvcHRpb25hbCB2aWRlbyBpZCB0byBwdWJsaXNoIG5vdyByZWdhcmRsZXNzIG9mIGl0cyB0aW1lCldyaXRlcyB1cGxvYWRlci9zdGF0ZS9wdWJsaXNoX2xvZy5qc29uIGFuZCBwcmludHMgb25lIGxpbmUgcGVyIHZpZGVvLgoiIiIKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmltcG9ydCB1cmxsaWIuZXJyb3IKaW1wb3J0IHVybGxpYi5wYXJzZQppbXBvcnQgdXJsbGliLnJlcXVlc3QKZnJvbSBkYXRldGltZSBpbXBvcnQgZGF0ZXRpbWUsIHRpbWV6b25lCgpBUEkgPSAiaHR0cHM6Ly93d3cuZ29vZ2xlYXBpcy5jb20veW91dHViZS92MyIKVEFCTEUgPSAidXBsb2FkZXIvc2NoZWR1bGVfdGFibGUuanNvbiIKTE9HID0gInVwbG9hZGVyL3N0YXRlL3B1Ymxpc2hfbG9nLmpzb24iCgoKZGVmIGNyZWQoa2V5LCBrKToKICAgIHJldHVybiAob3MuZW52aXJvbi5nZXQoIkNSRURfJXNfJXMiICUgKGtleSwgaykpIG9yICIiKS5zdHJpcCgpCgoKZGVmIHRva2VuKGtleSk6CiAgICBmb3JtID0gdXJsbGliLnBhcnNlLnVybGVuY29kZSh7CiAgICAgICAgImNsaWVudF9pZCI6IGNyZWQoa2V5LCAiSUQiKSwgImNsaWVudF9zZWNyZXQiOiBjcmVkKGtleSwgIlNFQ1JFVCIpLAogICAgICAgICJyZWZyZXNoX3Rva2VuIjogY3JlZChrZXksICJSRUZSRVNIIiksICJncmFudF90eXBlIjogInJlZnJlc2hfdG9rZW4ifSkuZW5jb2RlKCkKICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoImh0dHBzOi8vb2F1dGgyLmdvb2dsZWFwaXMuY29tL3Rva2VuIiwgZGF0YT1mb3JtKQogICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD02MCkgYXMgcjoKICAgICAgICByZXR1cm4ganNvbi5sb2FkcyhyLnJlYWQoKSlbImFjY2Vzc190b2tlbiJdCgoKZGVmIGNhbGwodXJsLCB0b2ssIG1ldGhvZD0iR0VUIiwgYm9keT1Ob25lKToKICAgIGhlYWRlcnMgPSB7IkF1dGhvcml6YXRpb24iOiAiQmVhcmVyICIgKyB0b2t9CiAgICBkYXRhID0gTm9uZQogICAgaWYgYm9keSBpcyBub3QgTm9uZToKICAgICAgICBkYXRhID0ganNvbi5kdW1wcyhib2R5KS5lbmNvZGUoKQogICAgICAgIGhlYWRlcnNbIkNvbnRlbnQtVHlwZSJdID0gImFwcGxpY2F0aW9uL2pzb24iCiAgICByZXEgPSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KHVybCwgZGF0YT1kYXRhLCBoZWFkZXJzPWhlYWRlcnMsIG1ldGhvZD1tZXRob2QpCiAgICB3aXRoIHVybGxpYi5yZXF1ZXN0LnVybG9wZW4ocmVxLCB0aW1lb3V0PTYwKSBhcyByOgogICAgICAgIHJldHVybiBqc29uLmxvYWRzKHIucmVhZCgpKQoKCmRlZiBtYWluKCk6CiAgICBub3cgPSBkYXRldGltZS5ub3codGltZXpvbmUudXRjKQogICAgZm9yY2UgPSAob3MuZW52aXJvbi5nZXQoIkZPUkNFX1ZJREVPIikgb3IgIiIpLnN0cmlwKCkKICAgIHdpdGggb3BlbihUQUJMRSwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgICAgICB0YWJsZSA9IGpzb24ubG9hZChmKQogICAgZW50cmllcyA9IHRhYmxlLmdldCgidmlkZW9zIiwgdGFibGUpIGlmIGlzaW5zdGFuY2UodGFibGUsIGRpY3QpIGVsc2UgdGFibGUKICAgIHRyeToKICAgICAgICB3aXRoIG9wZW4oTE9HLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgICAgICBsb2cgPSBqc29uLmxvYWQoZikKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgbG9nID0gW10KICAgIGNoYW5nZWQgPSBGYWxzZQogICAgZm9yIGUgaW4gZW50cmllczoKICAgICAgICB2aWQgPSBlWyJ2aWRlb19pZCJdCiAgICAgICAga2V5ID0gKGUuZ2V0KCJjaGFubmVsIikgb3IgIiIpLnN0cmlwKCkudXBwZXIoKQogICAgICAgIHdoZW4gPSBlWyJwdWJsaXNoX2F0Il0KICAgICAgICBkdWUgPSB3aGVuIDw9IG5vdy5zdHJmdGltZSgiJVktJW0tJWRUJUg6JU06JVNaIikKICAgICAgICBpZiBmb3JjZSBhbmQgZm9yY2UgIT0gdmlkOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlmIG5vdCBkdWUgYW5kIG5vdCBmb3JjZToKICAgICAgICAgICAgY29udGludWUKICAgICAgICByb3cgPSB7InRzIjogbm93LnN0cmZ0aW1lKCIlWS0lbS0lZFQlSDolTTolU1oiKSwgInZpZGVvX2lkIjogdmlkLAogICAgICAgICAgICAgICAiY2hhbm5lbCI6IGtleSwgInB1Ymxpc2hfYXQiOiB3aGVuLCAiZm9yY2VkIjogYm9vbChmb3JjZSl9CiAgICAgICAgdHJ5OgogICAgICAgICAgICB0b2sgPSB0b2tlbihrZXkpCiAgICAgICAgICAgIGl0ZW0gPSBjYWxsKEFQSSArICIvdmlkZW9zP3BhcnQ9c3RhdHVzJmlkPSIgKyB1cmxsaWIucGFyc2UucXVvdGUodmlkKSwgdG9rKVsiaXRlbXMiXVswXQogICAgICAgICAgICBzdCA9IGl0ZW1bInN0YXR1cyJdCiAgICAgICAgICAgIGlmIChvcy5lbnZpcm9uLmdldCgiRFJZX1JVTiIpIG9yICIiKS5zdHJpcCgpLmxvd2VyKCkgPT0gInRydWUiOgogICAgICAgICAgICAgICAgcm93WyJyZXN1bHQiXSA9ICJkcnkgcnVuOiB3b3VsZCBwdWJsaXNoIChjdXJyZW50bHkgJXMpIiAlIHN0LmdldCgicHJpdmFjeVN0YXR1cyIpCiAgICAgICAgICAgIGVsaWYgc3QuZ2V0KCJwcml2YWN5U3RhdHVzIikgPT0gInB1YmxpYyI6CiAgICAgICAgICAgICAgICByb3dbInJlc3VsdCJdID0gImFscmVhZHkgcHVibGljIgogICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgYm9keSA9IHsiaWQiOiB2aWQsICJzdGF0dXMiOiB7azogc3Rba10gZm9yIGsgaW4gKCJlbWJlZGRhYmxlIiwgImxpY2Vuc2UiLCAicHVibGljU3RhdHNWaWV3YWJsZSIsICJzZWxmRGVjbGFyZWRNYWRlRm9yS2lkcyIpIGlmIGsgaW4gc3R9fQogICAgICAgICAgICAgICAgYm9keVsic3RhdHVzIl1bInByaXZhY3lTdGF0dXMiXSA9ICJwdWJsaWMiCiAgICAgICAgICAgICAgICBjYWxsKEFQSSArICIvdmlkZW9zP3BhcnQ9c3RhdHVzIiwgdG9rLCBtZXRob2Q9IlBVVCIsIGJvZHk9Ym9keSkKICAgICAgICAgICAgICAgIGFmdGVyID0gY2FsbChBUEkgKyAiL3ZpZGVvcz9wYXJ0PXN0YXR1cyZpZD0iICsgdXJsbGliLnBhcnNlLnF1b3RlKHZpZCksIHRvaylbIml0ZW1zIl1bMF1bInN0YXR1cyJdCiAgICAgICAgICAgICAgICByb3dbInJlc3VsdCJdID0gInB1Ymxpc2hlZCIgaWYgYWZ0ZXIuZ2V0KCJwcml2YWN5U3RhdHVzIikgPT0gInB1YmxpYyIgZWxzZSAic3RpbGwgIiArIHN0cihhZnRlci5nZXQoInByaXZhY3lTdGF0dXMiKSkKICAgICAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGV4YzogICMgbm9xYTogQkxFMDAxCiAgICAgICAgICAgIHJvd1sicmVzdWx0Il0gPSAiZXJyb3I6ICVzIiAlIHN0cihleGMpWzozMDBdCiAgICAgICAgcHJpbnQoIlBVQkxJU0giLCBqc29uLmR1bXBzKHJvdywgZW5zdXJlX2FzY2lpPUZhbHNlKSkKICAgICAgICBsb2cuYXBwZW5kKHJvdykKICAgICAgICBjaGFuZ2VkID0gVHJ1ZQogICAgaWYgY2hhbmdlZDoKICAgICAgICBvcy5tYWtlZGlycyhvcy5wYXRoLmRpcm5hbWUoTE9HKSwgZXhpc3Rfb2s9VHJ1ZSkKICAgICAgICB3aXRoIG9wZW4oTE9HLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgICAgIGpzb24uZHVtcChsb2csIGYsIGVuc3VyZV9hc2NpaT1GYWxzZSwgaW5kZW50PTEpCiAgICBlbHNlOgogICAgICAgIHByaW50KCJub3RoaW5nIGR1ZSIpCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1haW4oKQo=" | base64 -d > /tmp/publish_due.py
+          python /tmp/publish_due.py
+      - name: Commit the log
+        run: |
+          set -euo pipefail
+          git config user.name "publish-bot"
+          git config user.email "publish-bot@users.noreply.github.com"
+          git add uploader/state/publish_log.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Publish log"; git push; fi
