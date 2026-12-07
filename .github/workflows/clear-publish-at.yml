@@ -90,4 +90,13 @@ jobs:
           echo "credentials loaded for $CHANNEL"
 
       - name: Clear publish time
-        run: python uploader/clear_publish_at.py
+        run: |
+          set +e
+          out="$(python uploader/clear_publish_at.py 2>&1)"
+          code=$?
+          printf '%s\n' "$out"
+          if [ "$code" -ne 0 ]; then
+            reason="$(printf '%s\n' "$out" | tail -n 4 | tr '\n' ' ' | cut -c1-900)"
+            echo "::error::clear_publish_at failed (exit $code): $reason"
+            exit "$code"
+          fi
