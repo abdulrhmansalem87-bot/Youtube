@@ -61,27 +61,27 @@
   "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
   "privacy_write": "200",
   "private_7d_scheduled": 3,
-  "private_7d_unscheduled": 5,
-  "total": 15,
+  "private_7d_unscheduled": 6,
+  "total": 16,
   "public": 7,
-  "private": 8,
+  "private": 9,
   "unlisted": 0,
   "scheduled": 3,
-  "private_last_7d": 8
+  "private_last_7d": 9
  },
  {
   "channel": "FocusLab",
   "prefix": "FOCUSLAB",
   "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
   "privacy_write": "200",
-  "private_7d_scheduled": 2,
+  "private_7d_scheduled": 1,
   "private_7d_unscheduled": 4,
   "total": 12,
-  "public": 6,
-  "private": 6,
+  "public": 7,
+  "private": 5,
   "unlisted": 0,
-  "scheduled": 2,
-  "private_last_7d": 6
+  "scheduled": 1,
+  "private_last_7d": 5
  },
  {
   "channel": "GarageSense",
@@ -93,14 +93,14 @@
   "prefix": "WHYWORKS",
   "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
   "privacy_write": "200",
-  "private_7d_scheduled": 1,
+  "private_7d_scheduled": 0,
   "private_7d_unscheduled": 6,
   "total": 12,
-  "public": 5,
-  "private": 7,
+  "public": 6,
+  "private": 6,
   "unlisted": 0,
-  "scheduled": 1,
-  "private_last_7d": 7
+  "scheduled": 0,
+  "private_last_7d": 6
  },
  {
   "channel": "Scribble Pals",
