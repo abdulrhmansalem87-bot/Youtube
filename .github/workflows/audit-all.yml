@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      CRED_YOUTUBE_ID: ${{ secrets.OAUTH_CLIENT_ID }}
-      CRED_YOUTUBE_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
       CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       CRED_YOUTUBE_REFRESH_ALT: ${{ secrets.YOUTUBE_REFRESH }}
