@@ -27,5 +27,19 @@
       "ok": false,
       "error": "no token for bytewatch (no bytewatch.enc and no BW_YOUTUBE_REFRESH)"
     }
+  },
+  "refresh": {
+    "nojoom_YOUTUBE": {
+      "ok": false,
+      "error": "HTTP 401 {\n  \"error\": \"unauthorized_client\",\n  \"error_description\": \"Unauthorized\"\n}"
+    },
+    "nojoom_OAUTH": {
+      "ok": false,
+      "error": "HTTP 401 {\n  \"error\": \"unauthorized_client\",\n  \"error_description\": \"Unauthorized\"\n}"
+    },
+    "bw_BW": {
+      "ok": false,
+      "error": "HTTP 400 {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}"
+    }
   }
 }
