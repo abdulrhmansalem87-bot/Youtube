@@ -7,6 +7,9 @@ name: Set the scheduled time on uploaded videos (no inputs)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - uploader/publish_at_plan.json
 
 permissions:
   contents: write
