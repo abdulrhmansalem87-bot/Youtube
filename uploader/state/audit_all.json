@@ -1,10 +1,42 @@
 {
- "generated_at": "2026-12-07T12:55:21Z",
+ "generated_at": "2026-12-07T12:59:04Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
    "channel": "نجوم",
    "videos": [
+    {
+     "id": "gpyWrfSep60",
+     "title": "إيه أقدم مدينة إسلامية لسه واقفة في مصر؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:57:42Z",
+     "desc_len": 382,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "Dayx8W5QJYA",
+     "title": "قناة السويس اتفتحت سنة كام؟ والأرقام اللي هيئة القناة بتقولها",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:57:18Z",
+     "desc_len": 411,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
     {
      "id": "SxbIzrnyHjY",
      "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة",
@@ -793,6 +825,21 @@
      ]
     },
     {
+     "id": "GLsUAuqExVY",
+     "title": "عيار 21 للذهب يخسر 25 جنيهًا في 3 ديسمبر",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T08:02:14Z",
+     "desc_len": 386,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "not_in_playlist"
+     ]
+    },
+    {
      "id": "6w1CKLfTEF8",
      "title": "سبيس إكس تختار بلوم إنرجي لتزويد 4.3 جيجاواط",
      "privacy": "private",
@@ -810,34 +857,19 @@
      ]
     },
     {
-     "id": "MhtKkWC0TwY",
-     "title": "إيلون ماسك يَعِد كل طفل أمريكي بسهمين من سبيس إكس",
+     "id": "mrLwsbA66H0",
+     "title": "لاغارد مرشحة لرئاسة المنتدى الاقتصادي العالمي",
      "privacy": "private",
      "publishAt": null,
-     "publishedAt": "2026-12-01T17:49:42Z",
-     "desc_len": 811,
-     "tags": 5,
+     "publishedAt": "2026-12-01T13:38:23Z",
+     "desc_len": 721,
+     "tags": 8,
      "views": null,
      "flags": [
       "title_no_question",
       "private",
       "not_in_playlist",
       "comments_disabled"
-     ]
-    },
-    {
-     "id": "GLsUAuqExVY",
-     "title": "عيار 21 للذهب يخسر 25 جنيهًا في 3 ديسمبر",
-     "privacy": "public",
-     "publishAt": null,
-     "publishedAt": "2026-12-03T08:02:14Z",
-     "desc_len": 386,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_latin_digits",
-      "title_no_question",
-      "not_in_playlist"
      ]
     },
     {
@@ -1583,28 +1615,12 @@
      ]
     },
     {
-     "id": "NixzjvdOkBU",
-     "title": "البنك المركزي النيجيري يخطط لإطلاق سوق الريبو ومقايضات…",
+     "id": "vNjMJvjlh8I",
+     "title": "تحديثات اليوم: 104 غارات والدولار 54.78 جنيه",
      "privacy": "private",
      "publishAt": null,
-     "publishedAt": "2026-11-28T21:12:38Z",
-     "desc_len": 2017,
-     "tags": 5,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "JyLwX5h0Bq0",
-     "title": "سعر الدولار في مصر يثبت عند 54.78 جنيه",
-     "privacy": "private",
-     "publishAt": null,
-     "publishedAt": "2026-11-28T08:36:20Z",
-     "desc_len": 3567,
+     "publishedAt": "2026-11-28T21:18:19Z",
+     "desc_len": 3749,
      "tags": 8,
      "views": null,
      "flags": [
@@ -1689,6 +1705,23 @@
      "publishAt": null,
      "publishedAt": "2026-11-28T08:35:40Z",
      "desc_len": 1686,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "DLrS8Jdx_rs",
+     "title": "السعودية تعترض صاروخًا وتشن 104 غارات على اليمن",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-28T08:35:28Z",
+     "desc_len": 1611,
      "tags": 5,
      "views": null,
      "flags": [
@@ -1881,13 +1914,294 @@
    "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
    "channelTitle": "نجوم",
    "playlists": 10,
-   "total": 116
+   "total": 118
   },
   {
    "prefix": "BW",
    "channel": "ByteWatch",
-   "videos": [],
-   "error": "HTTP Error 401: Unauthorized"
+   "videos": [
+    {
+     "id": "15hrhj-Now8",
+     "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T08:09:33Z",
+     "desc_len": 308,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "h9ViMqyRNBU",
+     "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T06:50:08Z",
+     "desc_len": 43,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "9pnEs_fq_zA",
+     "title": "ما هو الذكاء التوليدي؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-05T17:10:28Z",
+     "desc_len": 258,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "4F_HrBxsl5Q",
+     "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه",
+     "privacy": "private",
+     "publishAt": "2026-12-08T17:10:00Z",
+     "publishedAt": "2026-12-05T12:07:22Z",
+     "desc_len": 302,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "YjcZVg9HTiY",
+     "title": "رسالتك لا يستطيع أحد قراءتها",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-04T11:53:10Z",
+     "desc_len": 138,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags",
+      "private",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "swtJAW1ddiU",
+     "title": "ما هو نموذج اللغة",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:30:28Z",
+     "desc_len": 197,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags"
+     ]
+    },
+    {
+     "id": "UWSoX0OHCXc",
+     "title": "ما هو نموذج اللغة؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-03T10:28:36Z",
+     "desc_len": 193,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "jHouGmkg3o0",
+     "title": "iCloud Keychain من آبل: تشفير 256-bit وحماية",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T15:07:00Z",
+     "desc_len": 1561,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "-JIYm-Lco0I",
+     "title": "تحديث GTA VI من روكستار يصلح مشكلة الإطارات",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T15:04:58Z",
+     "desc_len": 1642,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "Jo9m0sBEwgA",
+     "title": "تحديث ضخم لـ GTA VI من… | وأهم أخبار التقنية اليوم",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T15:02:56Z",
+     "desc_len": 2217,
+     "tags": 8,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "5ZXI8qWecTQ",
+     "title": "طريقة بسيطة لنسخ ملفات iPhone و iPad إلى USB",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T14:39:12Z",
+     "desc_len": 1597,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "yQOAF6ik1is",
+     "title": "طريقة بسيطة لنسخ ملفات iPhone و… | التفاصيل التي تهمك",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T14:37:10Z",
+     "desc_len": 1872,
+     "tags": 8,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "q7_IOHS8lns",
+     "title": "بدائل للمتصفح: 5 خيارات بديلة عن Google Chrome",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T14:08:26Z",
+     "desc_len": 1552,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "-jRlnZMQkiE",
+     "title": "بدائل للمتصفح: 5 خيارات بديلة عن… | التفاصيل التي تهمك",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T14:06:24Z",
+     "desc_len": 1871,
+     "tags": 7,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "i10VdCOxWWQ",
+     "title": "أمازون تطلق تطبيقات مكتبية بالذكاء الاصطناعي",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T13:45:00Z",
+     "desc_len": 1947,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "RfMAEVQOOcY",
+     "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T13:42:58Z",
+     "desc_len": 1568,
+     "tags": 5,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "PcuFNMC2ZIc",
+     "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-11-30T13:40:56Z",
+     "desc_len": 2702,
+     "tags": 8,
+     "views": null,
+     "flags": [
+      "title_latin_digits",
+      "title_no_question",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    }
+   ],
+   "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
+   "channelTitle": "ByteWatch",
+   "playlists": 1,
+   "total": 17
   },
   {
    "prefix": "CASHCOMPASS",
@@ -3258,20 +3572,15 @@
   }
  ],
  "summary": {
-  "not_in_playlist": 189,
-  "title_no_question": 159,
-  "private": 136,
-  "comments_disabled": 105,
-  "title_latin_digits": 61,
-  "no_tags": 53,
-  "desc_short": 32,
+  "not_in_playlist": 206,
+  "title_no_question": 171,
+  "private": 153,
+  "comments_disabled": 122,
+  "title_latin_digits": 67,
+  "no_tags": 62,
+  "desc_short": 36,
   "desc_empty": 5,
   "made_for_kids": 5
  },
- "errors": [
-  {
-   "channel": "ByteWatch",
-   "error": "HTTP Error 401: Unauthorized"
-  }
- ]
+ "errors": []
 }
