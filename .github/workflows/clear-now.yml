@@ -1,0 +1,78 @@
+name: Clear publish time now (3 نجوم videos, no inputs)
+
+# One click, no inputs to fill. Removes publishAt from the three scheduled
+# videos on نجوم (they stay private, no scheduled time) and drops their rows
+# from uploader/schedule_table.json so publish-due can never publish them.
+# Safe to re-run: it refuses anything that is not private.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: nojoom
+      EXPECTED_CHANNEL_ID: UCVblnk8Gg2eWhB5-6KN-RZw
+      VIDEO_IDS: xalj-Cdm6Xs,SBSNqmdOOYk,USFD1PnjYWU
+      CRED_NOJOOM_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      CRED_NOJOOM_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Resolve this channel's credentials
+        run: |
+          set -euo pipefail
+          key="$(printf '%s' "$CHANNEL" | tr '[:lower:]' '[:upper:]')"
+          id_var="CRED_${key}_ID"
+          secret_var="CRED_${key}_SECRET"
+          client_id="${!id_var:-}"
+          client_secret="${!secret_var:-}"
+          refresh_token=""
+          if [ -f "config/tokens/${CHANNEL}.enc" ]; then
+            refresh_token="$(openssl enc -d -aes-256-cbc -pbkdf2 -salt -base64 -A -pass env:TOKEN_STORE_KEY -in "config/tokens/${CHANNEL}.enc")"
+          fi
+          if [ -z "$client_id" ] || [ -z "$client_secret" ] || [ -z "$refresh_token" ]; then
+            echo "::error::No credentials for '$CHANNEL'."
+            exit 1
+          fi
+          {
+            echo "YT_CLIENT_ID=$client_id"
+            echo "YT_CLIENT_SECRET=$client_secret"
+            echo "YT_REFRESH_TOKEN=$refresh_token"
+          } >> "$GITHUB_ENV"
+          echo "credentials loaded for $CHANNEL"
+      - name: Clear publish time
+        run: python uploader/clear_publish_at.py
+      - name: Drop them from the schedule table
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          p = "uploader/schedule_table.json"
+          t = json.load(open(p, encoding="utf-8"))
+          drop = {"xalj-Cdm6Xs", "SBSNqmdOOYk", "USFD1PnjYWU"}
+          before = len(t["videos"])
+          t["videos"] = [r for r in t["videos"] if r.get("video_id") not in drop]
+          json.dump(t, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("removed", before - len(t["videos"]), "rows; now", len(t["videos"]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/schedule_table.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "remove the three foreign videos from the نجوم schedule"
+            git pull --rebase --autostash origin main
+            git push
+          fi
