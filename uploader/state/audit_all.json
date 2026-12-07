@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:09:46Z",
+ "generated_at": "2026-12-07T14:29:38Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
@@ -1933,7 +1933,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -1950,7 +1949,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -1967,7 +1965,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -2014,8 +2011,7 @@
      "tags": 0,
      "views": null,
      "flags": [
-      "no_tags",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -2030,7 +2026,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -2259,6 +2254,20 @@
    "channel": "CashCompass",
    "videos": [
     {
+     "id": "km0E7jCAEqE",
+     "title": "الرقم اللي بيفرحك مش هو اللي في جيبك",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T14:20:23Z",
+     "desc_len": 332,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "no_tags"
+     ]
+    },
+    {
      "id": "AtHjT6n9-EA",
      "title": "ليه طبق الكشري بقى مؤشر على الأسعار؟",
      "privacy": "private",
@@ -2269,8 +2278,7 @@
      "views": null,
      "flags": [
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2297,14 +2305,13 @@
      "views": null,
      "flags": [
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
      "id": "Wd0EexHWc0I",
      "title": "غلطتين بيخسّروك فلوسك",
-     "privacy": "public",
+     "privacy": "unlisted",
      "publishAt": null,
      "publishedAt": "2026-12-07T05:20:02Z",
      "desc_len": 440,
@@ -2312,7 +2319,7 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "not_in_playlist"
+      "unlisted"
      ]
     },
     {
@@ -2325,8 +2332,7 @@
      "tags": 6,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -2339,8 +2345,7 @@
      "tags": 8,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -2352,9 +2357,7 @@
      "desc_len": 341,
      "tags": 6,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "E2OL6aGr3J8",
@@ -2365,9 +2368,7 @@
      "desc_len": 647,
      "tags": 6,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "LkjhHv74QfI",
@@ -2380,8 +2381,7 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2395,8 +2395,7 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2411,8 +2410,7 @@
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2427,8 +2425,7 @@
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2457,24 +2454,7 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "private",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "km0E7jCAEqE",
-     "title": "الرقم اللي بيفرحك مش هو اللي في جيبك",
-     "privacy": "private",
-     "publishAt": "2026-12-07T14:20:00Z",
-     "publishedAt": "2026-12-05T18:53:00Z",
-     "desc_len": 332,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2486,9 +2466,7 @@
      "desc_len": 223,
      "tags": 6,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "5j8BlNMMxpc",
@@ -2515,17 +2493,16 @@
    "videos": [
     {
      "id": "YLR1-lT_3Gg",
-     "title": "٤٠ درجة فهرنهايت: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
+     "title": "٤ درجات مئوية: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
      "privacy": "public",
      "publishAt": null,
      "publishedAt": "2026-12-07T13:00:00Z",
-     "desc_len": 561,
+     "desc_len": 532,
      "tags": 0,
      "views": null,
      "flags": [
       "title_no_question",
-      "no_tags",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -2540,8 +2517,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2556,8 +2532,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2572,8 +2547,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2588,8 +2562,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2603,22 +2576,21 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "no_tags",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
      "id": "gMVnGJ6AQZo",
      "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
-     "privacy": "public",
+     "privacy": "unlisted",
      "publishAt": null,
      "publishedAt": "2026-12-07T09:30:17Z",
-     "desc_len": 591,
+     "desc_len": 583,
      "tags": 0,
      "views": null,
      "flags": [
       "no_tags",
-      "not_in_playlist"
+      "unlisted"
      ]
     },
     {
@@ -2633,8 +2605,7 @@
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2643,14 +2614,13 @@
      "privacy": "private",
      "publishAt": "2026-12-07T14:30:00Z",
      "publishedAt": "2026-12-06T22:28:01Z",
-     "desc_len": 546,
+     "desc_len": 542,
      "tags": 0,
      "views": null,
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2659,12 +2629,12 @@
      "privacy": "public",
      "publishAt": null,
      "publishedAt": "2026-12-06T19:30:19Z",
-     "desc_len": 484,
-     "tags": 4,
+     "desc_len": 451,
+     "tags": 0,
      "views": null,
      "flags": [
       "title_no_question",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -2677,8 +2647,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -2687,11 +2656,11 @@
      "privacy": "public",
      "publishAt": null,
      "publishedAt": "2026-12-06T14:30:25Z",
-     "desc_len": 449,
-     "tags": 4,
+     "desc_len": 404,
+     "tags": 0,
      "views": null,
      "flags": [
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -2700,13 +2669,12 @@
      "privacy": "private",
      "publishAt": "2026-12-08T07:00:00Z",
      "publishedAt": "2026-12-06T12:36:15Z",
-     "desc_len": 665,
+     "desc_len": 636,
      "tags": 0,
      "views": null,
      "flags": [
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2731,9 +2699,7 @@
      "desc_len": 362,
      "tags": 8,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "NbgTI0GcU9w",
@@ -2774,6 +2740,21 @@
    "channel": "SpecScope",
    "videos": [
     {
+     "id": "CKtcchghRK8",
+     "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:10:15Z",
+     "desc_len": 11,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "title_no_question",
+      "desc_short",
+      "no_tags"
+     ]
+    },
+    {
      "id": "noxqq8-V0jc",
      "title": "فوق كام درجة البطارية بتتضرر؟",
      "privacy": "private",
@@ -2785,8 +2766,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2801,8 +2781,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2817,8 +2796,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2832,8 +2810,7 @@
      "views": null,
      "flags": [
       "desc_short",
-      "no_tags",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -2848,25 +2825,7 @@
      "flags": [
       "title_no_question",
       "desc_short",
-      "no_tags",
-      "not_in_playlist"
-     ]
-    },
-    {
-     "id": "CKtcchghRK8",
-     "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
-     "privacy": "private",
-     "publishAt": "2026-12-07T13:10:00Z",
-     "publishedAt": "2026-12-06T23:35:46Z",
-     "desc_len": 11,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "title_no_question",
-      "desc_short",
-      "no_tags",
-      "private",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -2880,8 +2839,7 @@
      "views": null,
      "flags": [
       "title_latin_digits",
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -2894,8 +2852,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -2907,9 +2864,7 @@
      "desc_len": 342,
      "tags": 4,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "F5qhuGleI70",
@@ -2922,8 +2877,7 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2937,8 +2891,7 @@
      "views": null,
      "flags": [
       "title_no_question",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2954,8 +2907,7 @@
       "title_latin_digits",
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -2967,9 +2919,7 @@
      "desc_len": 270,
      "tags": 8,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "pY0Cae1XsxU",
@@ -3009,6 +2959,19 @@
    "channel": "FocusLab",
    "videos": [
     {
+     "id": "SxwCGsakhA8",
+     "title": "الرياضة قد إيه في الأسبوع؟",
+     "privacy": "public",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:20:10Z",
+     "desc_len": 375,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags"
+     ]
+    },
+    {
      "id": "kec1CBHAeGA",
      "title": "كام مليجرام كافيين في اليوم من غير أضرار؟",
      "privacy": "private",
@@ -3020,7 +2983,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3037,7 +2999,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3054,7 +3015,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3068,8 +3028,7 @@
      "tags": 0,
      "views": null,
      "flags": [
-      "no_tags",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -3082,8 +3041,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -3096,8 +3054,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -3109,9 +3066,7 @@
      "desc_len": 375,
      "tags": 4,
      "views": null,
-     "flags": [
-      "not_in_playlist"
-     ]
+     "flags": []
     },
     {
      "id": "jszhYM2JTu4",
@@ -3123,8 +3078,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -3140,7 +3094,6 @@
       "title_no_question",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3156,7 +3109,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3172,7 +3124,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3188,23 +3139,6 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist",
-      "comments_disabled"
-     ]
-    },
-    {
-     "id": "SxwCGsakhA8",
-     "title": "الرياضة قد إيه في الأسبوع؟",
-     "privacy": "private",
-     "publishAt": "2026-12-07T13:20:00Z",
-     "publishedAt": "2026-12-06T11:18:05Z",
-     "desc_len": 375,
-     "tags": 0,
-     "views": null,
-     "flags": [
-      "no_tags",
-      "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3257,8 +3191,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3273,8 +3206,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3289,8 +3221,7 @@
      "flags": [
       "desc_short",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3304,8 +3235,7 @@
      "views": null,
      "flags": [
       "desc_short",
-      "no_tags",
-      "not_in_playlist"
+      "no_tags"
      ]
     },
     {
@@ -3318,8 +3248,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -3332,8 +3261,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -3346,8 +3274,7 @@
      "tags": 4,
      "views": null,
      "flags": [
-      "title_no_question",
-      "not_in_playlist"
+      "title_no_question"
      ]
     },
     {
@@ -3362,8 +3289,7 @@
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3377,8 +3303,7 @@
      "views": null,
      "flags": [
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3393,8 +3318,7 @@
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3409,8 +3333,7 @@
      "flags": [
       "title_no_question",
       "no_tags",
-      "private",
-      "not_in_playlist"
+      "private"
      ]
     },
     {
@@ -3494,7 +3417,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3511,7 +3433,6 @@
       "desc_short",
       "no_tags",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3527,9 +3448,7 @@
      "flags": [
       "title_no_question",
       "desc_short",
-      "no_tags",
-      "made_for_kids",
-      "comments_disabled"
+      "no_tags"
      ]
     }
    ],
@@ -3556,7 +3475,6 @@
       "no_tags",
       "made_for_kids",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3574,7 +3492,6 @@
       "no_tags",
       "made_for_kids",
       "private",
-      "not_in_playlist",
       "comments_disabled"
      ]
     },
@@ -3622,15 +3539,16 @@
   }
  ],
  "summary": {
-  "not_in_playlist": 209,
   "title_no_question": 171,
-  "private": 155,
-  "comments_disabled": 125,
+  "private": 152,
+  "not_in_playlist": 135,
+  "comments_disabled": 123,
+  "no_tags": 67,
   "title_latin_digits": 67,
-  "no_tags": 65,
   "desc_short": 39,
   "desc_empty": 5,
-  "made_for_kids": 5
+  "made_for_kids": 4,
+  "unlisted": 2
  },
  "errors": []
 }
