@@ -170,10 +170,11 @@ jobs:
                       return {"ok": False, "http": e.code, "body": e.read().decode()[:500]}
                   except Exception as e:
                       return {"ok": False, "error": str(e)[:200]}
-              out["A_private_only"] = put("MhtKkWC0TwY", {"privacyStatus": "private"})
-              out["B_with_made_for_kids"] = put("yS2V-eCuteo", {"privacyStatus": "private",
-                                                               "publishAt": "2026-12-20T09:00:00Z",
-                                                               "selfDeclaredMadeForKids": False})
+              out["restore"] = put("MhtKkWC0TwY", {"privacyStatus": "private",
+                                                   "license": "youtube",
+                                                   "embeddable": True,
+                                                   "publicStatsViewable": True,
+                                                   "selfDeclaredMadeForKids": False})
           os.makedirs("uploader/state", exist_ok=True)
           json.dump(out, open("uploader/state/diag_write.json","w"), indent=2, ensure_ascii=False)
           print(json.dumps(out, indent=2, ensure_ascii=False))
