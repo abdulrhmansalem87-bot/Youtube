@@ -90,12 +90,18 @@ def main():
         print("PUBLISH", json.dumps(row, ensure_ascii=False))
         log.append(row)
         changed = True
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    bad = [r for r in log if r.get("ts") == stamp and
+           (str(r.get("result", "")).startswith("error") or str(r.get("result", "")).startswith("still"))]
     if changed:
         os.makedirs(os.path.dirname(LOG), exist_ok=True)
         with open(LOG, "w", encoding="utf-8") as f:
             json.dump(log, f, ensure_ascii=False, indent=1)
     else:
         print("nothing due")
+    if bad:
+        print("ALERT overdue-slot-failed", json.dumps(bad, ensure_ascii=False))
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
