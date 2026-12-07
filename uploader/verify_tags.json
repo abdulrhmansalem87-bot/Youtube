@@ -1,1 +1,9 @@
-[{"channel": "nojoom", "ids": ["JBACIU2ru8I", "JE7bphMJk38", "6w1CKLfTEF8"]}]
+[{"channel": "nojoom", "from_schedule": "YOUTUBE", "ids": []},
+ {"channel": "craftbite", "from_schedule": "CRAFTBITE", "ids": []},
+ {"channel": "specscope", "from_schedule": "SPECSCOPE", "ids": []},
+ {"channel": "cashcompass", "from_schedule": "CASHCOMPASS", "ids": []},
+ {"channel": "focuslab", "from_schedule": "FOCUSLAB", "ids": []},
+ {"channel": "bytewatch", "from_schedule": "BW", "ids": []},
+ {"channel": "scribblepals", "from_schedule": "SCRIBBLEPALS", "ids": []},
+ {"channel": "whyworks", "from_schedule": "WHYWORKS", "ids": []},
+ {"channel": "garagesense", "from_schedule": "GARAGESENSE", "ids": []}]
