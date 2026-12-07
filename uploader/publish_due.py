@@ -59,7 +59,9 @@ def main():
         log = []
     changed = False
     for e in entries:
-        vid = e["video_id"]
+        vid = (e.get("video_id") or "").strip()
+        if len(vid) < 11:  # skip rows with no video id yet
+            continue
         key = (e.get("channel") or "").strip().upper()
         when = e["publish_at"]
         due = when <= now.strftime("%Y-%m-%dT%H:%M:%SZ")
