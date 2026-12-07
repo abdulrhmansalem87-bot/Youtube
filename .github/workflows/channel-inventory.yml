@@ -1,0 +1,58 @@
+name: Channel inventory (read only)
+
+# Per channel: total uploads, public / private / unlisted, scheduled (publishAt),
+# and how many private uploads are from the last 7 days. Paginates every page.
+# GET only. Writes uploader/state/inventory.json.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CRED_YOUTUBE_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CRED_YOUTUBE_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      CRED_YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      CRED_BW_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      CRED_BW_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      CRED_BW_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_GARAGESENSE_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      CRED_GARAGESENSE_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      CRED_GARAGESENSE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Inventory
+        run: python uploader/channel_inventory.py
+      - name: Commit the inventory
+        run: |
+          set -euo pipefail
+          git config user.name "inventory-bot"
+          git config user.email "inventory-bot@users.noreply.github.com"
+          git add uploader/state/inventory.json
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Channel inventory (read only)"; git push; fi
