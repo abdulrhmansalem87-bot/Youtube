@@ -1,44 +1,21 @@
 {
   "channels": [
     {
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
+      "found": [
+        "0dgPVXA_hOg",
+        "UYjquZ3XshE",
+        "SQ3BQ7GuufM"
+      ],
       "prefix": "YOUTUBE",
-      "title": "نجوم",
-      "uploadsPlaylist": "UUVblnk8Gg2eWhB5-6KN-RZw"
+      "requested": [
+        "0dgPVXA_hOg",
+        "UYjquZ3XshE",
+        "SQ3BQ7GuufM"
+      ]
     }
   ],
-  "mode": "channel",
+  "mode": "videos",
   "videos": [
-    {
-      "categoryId": "25",
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/ul2IHKmsUUA/default.jpg?sqp=CMCp2dgG&rs=AOn4CLBdAsubYGrTb1UomJ7dpZZ7boYZ1A",
-      "definition": "hd",
-      "descriptionLength": 533,
-      "duration": "PT35S",
-      "embeddable": true,
-      "fileSize": "2159812",
-      "hashtagsInDescription": [
-        "#مصر",
-        "#أبو_سمبل",
-        "#نجوم"
-      ],
-      "id": "ul2IHKmsUUA",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/ul2IHKmsUUA/maxresdefault.jpg?sqp=CMCp2dgG&rs=AOn4CLCy9Tp3hj4CFAxfXsM9NhxyE2sqDg",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T06:42:20Z",
-      "tags": [],
-      "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
     {
       "categoryId": "25",
       "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
@@ -96,6 +73,36 @@
       "publishedAt": "2026-12-06T22:42:24Z",
       "tags": [],
       "title": "القاهرة القديمة: عمرها أكتر من ألف سنة والحكاية بدأت قبل كده",
+      "uploadStatus": "processed",
+      "views": "0"
+    },
+    {
+      "categoryId": "25",
+      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
+      "channelTitle": "نجوم",
+      "comments": "0",
+      "defaultThumb": "https://i9.ytimg.com/vi/SQ3BQ7GuufM/default.jpg?sqp=CMCp2dgG&rs=AOn4CLAfqH4pwOLMSWcHGnZfWGviYHe7AA",
+      "definition": "hd",
+      "descriptionLength": 503,
+      "duration": "PT34S",
+      "embeddable": true,
+      "fileSize": "2089939",
+      "hashtagsInDescription": [
+        "#مصر",
+        "#أبو_سمبل",
+        "#نجوم"
+      ],
+      "id": "SQ3BQ7GuufM",
+      "license": "youtube",
+      "likes": "0",
+      "madeForKids": false,
+      "maxresThumb": "https://i9.ytimg.com/vi/SQ3BQ7GuufM/maxresdefault.jpg?sqp=CMCp2dgG&rs=AOn4CLB6yHVP-oEMhC-l0iiPfh0TcEJhBg",
+      "privacyStatus": "private",
+      "processingStatus": "succeeded",
+      "publishAt": null,
+      "publishedAt": "2026-12-06T22:40:55Z",
+      "tags": [],
+      "title": "أبو سمبل: معبد اتنقل حجر حجر عشان مية السد",
       "uploadStatus": "processed",
       "views": "0"
     }
