@@ -174,18 +174,35 @@ def comments_state_soft(tok, vid):
         return "http%s" % e.code
 
 
-def do_status(prefix, tok):
+def collect_status(prefix, tok):
     ch = api("/channels", tok, params={"part": "snippet,status", "mine": "true"})["items"][0]
     st = ch.get("status") or {}
-    print("%-13s %-14s id=%s channel_madeForKids=%s channel_selfDeclared=%s" % (
-        prefix, ch["snippet"]["title"][:14], ch["id"], st.get("madeForKids"), st.get("selfDeclaredMadeForKids")))
     ups = uploads(tok)
     newest = ups[:3]
-    if not newest:
-        print("    no uploads")
-        return
-    states = ["%s=%s" % (v, comments_state_soft(tok, v)) for v in newest]
-    print("    comments(newest3): " + ", ".join(states))
+    comments = [{"video": v, "state": comments_state_soft(tok, v)} for v in newest]
+    row = {"prefix": prefix, "label": LABEL.get(prefix, prefix), "channel_id": ch["id"],
+           "title": ch["snippet"]["title"],
+           "channel_madeForKids": st.get("madeForKids"),
+           "channel_selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids"),
+           "videos": len(ups), "comments_newest3": comments}
+    print("%-13s %-14s id=%s channel_madeForKids=%s channel_selfDeclared=%s videos=%d comments=%s" % (
+        prefix, ch["snippet"]["title"][:14], ch["id"], st.get("madeForKids"),
+        st.get("selfDeclaredMadeForKids"), len(ups),
+        ", ".join("%s=%s" % (c["video"], c["state"]) for c in comments)))
+    return [row]
+
+
+STATE = "uploader/state/playlists.json"
+
+
+def save_state(rows):
+    import datetime
+    path = STATE
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "rows": rows}, f, ensure_ascii=False, indent=1)
+    print("state written:", path, "rows", len(rows))
 
 
 def main():
@@ -203,6 +220,7 @@ def main():
         sys.exit("CHANNEL_PREFIX=ALL is only for MODE=list")
     if mode in ("create", "fill") and not title:
         sys.exit("PLAYLIST_TITLE is required for MODE=%s" % mode)
+    rows = []
     for p in targets:
         try:
             tok = token(p)
@@ -210,7 +228,7 @@ def main():
             print("FAILED %s: token %s" % (p, str(exc)[:120]))
             continue
         if mode == "status":
-            do_status(p, tok)
+            rows += collect_status(p, tok)
         elif mode == "list":
             do_list(p, tok)
         elif mode == "create":
@@ -218,7 +236,9 @@ def main():
         elif mode == "fill":
             do_fill(p, tok, title, dry, max_add)
         else:
-            sys.exit("MODE must be list, create or fill")
+            sys.exit("MODE must be list, status, create or fill")
+    if mode == "status":
+        save_state(rows)
 
 
 main()
