@@ -2,59 +2,25 @@
   "channels": [
     {
       "found": [
-        "gMVnGJ6AQZo",
         "_zD_Ap11tOU"
       ],
       "prefix": "CRAFTBITE",
       "requested": [
-        "gMVnGJ6AQZo",
         "_zD_Ap11tOU"
       ]
     },
     {
       "found": [
-        "0_INnx0X_e8",
         "Wd0EexHWc0I"
       ],
       "prefix": "CASHCOMPASS",
       "requested": [
-        "0_INnx0X_e8",
         "Wd0EexHWc0I"
       ]
     }
   ],
   "mode": "videos",
   "videos": [
-    {
-      "categoryId": "26",
-      "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
-      "channelTitle": "كرافت بايت",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/gMVnGJ6AQZo/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 583,
-      "duration": "PT33S",
-      "embeddable": true,
-      "fileSize": "1923170",
-      "hashtagsInDescription": [
-        "#سلامة_الغذاء",
-        "#فك_التلج",
-        "#مطبخ_آمن"
-      ],
-      "id": "gMVnGJ6AQZo",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/gMVnGJ6AQZo/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T09:30:17Z",
-      "tags": [],
-      "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
-      "uploadStatus": "processed",
-      "views": "1"
-    },
     {
       "categoryId": "26",
       "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
@@ -76,48 +42,14 @@
       "likes": "0",
       "madeForKids": false,
       "maxresThumb": "https://i.ytimg.com/vi/_zD_Ap11tOU/maxresdefault.jpg",
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "processingStatus": "succeeded",
       "publishAt": null,
       "publishedAt": "2026-12-07T11:30:00Z",
       "tags": [],
       "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
       "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/0_INnx0X_e8/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 139,
-      "duration": "PT27S",
-      "embeddable": true,
-      "fileSize": "2004338",
-      "hashtagsInDescription": [
-        "#تعليم_مالي",
-        "#استثمار",
-        "#ادخار"
-      ],
-      "id": "0_INnx0X_e8",
-      "license": "youtube",
-      "likes": "2",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/0_INnx0X_e8/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T11:20:04Z",
-      "tags": [
-        "ادخار",
-        "استثمار",
-        "تعليم_مالي"
-      ],
-      "title": "يعني إيه تضخم؟",
-      "uploadStatus": "processed",
-      "views": "60"
+      "views": "116"
     },
     {
       "categoryId": "27",
@@ -136,7 +68,7 @@
       "likes": "0",
       "madeForKids": false,
       "maxresThumb": "https://i.ytimg.com/vi/Wd0EexHWc0I/maxresdefault.jpg",
-      "privacyStatus": "public",
+      "privacyStatus": "unlisted",
       "processingStatus": "succeeded",
       "publishAt": null,
       "publishedAt": "2026-12-07T05:20:02Z",
