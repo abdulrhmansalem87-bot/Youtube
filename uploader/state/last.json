@@ -1,78 +1,41 @@
 {
   "channels": [
     {
-      "found": [
-        "0dgPVXA_hOg",
-        "UYjquZ3XshE",
-        "SQ3BQ7GuufM"
-      ],
+      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
       "prefix": "YOUTUBE",
-      "requested": [
-        "0dgPVXA_hOg",
-        "UYjquZ3XshE",
-        "SQ3BQ7GuufM"
-      ]
+      "title": "نجوم",
+      "uploadsPlaylist": "UUVblnk8Gg2eWhB5-6KN-RZw"
     }
   ],
-  "mode": "videos",
+  "mode": "channel",
   "videos": [
     {
       "categoryId": "25",
       "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
       "channelTitle": "نجوم",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/0dgPVXA_hOg/default.jpg?sqp=CMCp2dgG&rs=AOn4CLBg0v4fI10ADplAi_iIiRtpd6a0Ag",
+      "defaultThumb": "https://i9.ytimg.com/vi/SxbIzrnyHjY/default.jpg?sqp=COyr2dgG&rs=AOn4CLCgfDWCfEDjg894-610lOAFT5LVjw",
       "definition": "hd",
-      "descriptionLength": 474,
-      "duration": "PT30S",
+      "descriptionLength": 444,
+      "duration": "PT33S",
       "embeddable": true,
-      "fileSize": "1892000",
-      "hashtagsInDescription": [
-        "#الأهرامات",
-        "#الجيزة",
-        "#نجوم"
-      ],
-      "id": "0dgPVXA_hOg",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/0dgPVXA_hOg/maxresdefault.jpg?sqp=CMCp2dgG&rs=AOn4CLBDs6mkSo5GriXpYDTAa5AqX-nrVQ",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-06T22:46:43Z",
-      "tags": [],
-      "title": "أهرامات الجيزة: ٢٥٨٩ قبل الميلاد و١٤٦٫٥ متر و٣٨٠٠ سنة أطول مبنى في العالم",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "25",
-      "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
-      "channelTitle": "نجوم",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/UYjquZ3XshE/default.jpg?sqp=CMCp2dgG&rs=AOn4CLAbI7FcRyA2ZhBMfAEqc7fjJhnJ-g",
-      "definition": "hd",
-      "descriptionLength": 443,
-      "duration": "PT32S",
-      "embeddable": true,
-      "fileSize": "1950033",
+      "fileSize": "1997305",
       "hashtagsInDescription": [
         "#القاهرة",
         "#مصر",
         "#نجوم"
       ],
-      "id": "UYjquZ3XshE",
+      "id": "SxbIzrnyHjY",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/UYjquZ3XshE/maxresdefault.jpg?sqp=CMCp2dgG&rs=AOn4CLCB1uFhN3cf3Ld_RtCelLfcMadYwg",
+      "maxresThumb": "https://i9.ytimg.com/vi/SxbIzrnyHjY/maxresdefault.jpg?sqp=COyr2dgG&rs=AOn4CLCmfd8X43W635hCRrvoHNbyaEgPZA",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-06T22:42:24Z",
+      "publishedAt": "2026-12-07T06:47:07Z",
       "tags": [],
-      "title": "القاهرة القديمة: عمرها أكتر من ألف سنة والحكاية بدأت قبل كده",
+      "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة",
       "uploadStatus": "processed",
       "views": "0"
     },
@@ -81,28 +44,28 @@
       "channelId": "UCVblnk8Gg2eWhB5-6KN-RZw",
       "channelTitle": "نجوم",
       "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/SQ3BQ7GuufM/default.jpg?sqp=CMCp2dgG&rs=AOn4CLAfqH4pwOLMSWcHGnZfWGviYHe7AA",
+      "defaultThumb": "https://i9.ytimg.com/vi/ul2IHKmsUUA/default.jpg?sqp=COyr2dgG&rs=AOn4CLCPNApitjbtkPpYzAOqP5YcXF2tLg",
       "definition": "hd",
-      "descriptionLength": 503,
-      "duration": "PT34S",
+      "descriptionLength": 533,
+      "duration": "PT35S",
       "embeddable": true,
-      "fileSize": "2089939",
+      "fileSize": "2159812",
       "hashtagsInDescription": [
         "#مصر",
         "#أبو_سمبل",
         "#نجوم"
       ],
-      "id": "SQ3BQ7GuufM",
+      "id": "ul2IHKmsUUA",
       "license": "youtube",
       "likes": "0",
       "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/SQ3BQ7GuufM/maxresdefault.jpg?sqp=CMCp2dgG&rs=AOn4CLB6yHVP-oEMhC-l0iiPfh0TcEJhBg",
+      "maxresThumb": "https://i9.ytimg.com/vi/ul2IHKmsUUA/maxresdefault.jpg?sqp=COyr2dgG&rs=AOn4CLCamMJ4AdAThaIHphmgKPFT6uuT-w",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
       "publishAt": null,
-      "publishedAt": "2026-12-06T22:40:55Z",
+      "publishedAt": "2026-12-07T06:42:20Z",
       "tags": [],
-      "title": "أبو سمبل: معبد اتنقل حجر حجر عشان مية السد",
+      "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه",
       "uploadStatus": "processed",
       "views": "0"
     }
