@@ -1,13 +1,16 @@
 {
   "channels": [
     {
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
+      "found": [
+        "AtHjT6n9-EA"
+      ],
       "prefix": "CASHCOMPASS",
-      "title": "CashCompass",
-      "uploadsPlaylist": "UU92ypg2KR1jh7OuVWyKIRpQ"
+      "requested": [
+        "AtHjT6n9-EA"
+      ]
     }
   ],
-  "mode": "channel",
+  "mode": "videos",
   "videos": [
     {
       "categoryId": "26",
@@ -33,140 +36,10 @@
       "maxresThumb": "https://i9.ytimg.com/vi/AtHjT6n9-EA/maxresdefault.jpg?sqp=CLix2tgG&rs=AOn4CLANzjss_ALBOlqbiWTMle_SJq_14A",
       "privacyStatus": "private",
       "processingStatus": "succeeded",
-      "publishAt": null,
+      "publishAt": "2026-12-08T14:00:00Z",
       "publishedAt": "2026-12-07T11:28:50Z",
       "tags": [],
       "title": "ليه طبق الكشري بقى مؤشر على الأسعار؟",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/0_INnx0X_e8/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 139,
-      "duration": "PT27S",
-      "embeddable": true,
-      "fileSize": "2004338",
-      "hashtagsInDescription": [
-        "#تعليم_مالي",
-        "#استثمار",
-        "#ادخار"
-      ],
-      "id": "0_INnx0X_e8",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/0_INnx0X_e8/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T11:20:04Z",
-      "tags": [
-        "ادخار",
-        "استثمار",
-        "تعليم_مالي"
-      ],
-      "title": "يعني إيه تضخم؟",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "26",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "comments": "0",
-      "defaultThumb": "https://i9.ytimg.com/vi/frYi5jNUKEw/default.jpg?sqp=CLix2tgG&rs=AOn4CLB92W_whNXAptw47P7eOIt-f8IbVw",
-      "definition": "hd",
-      "descriptionLength": 415,
-      "duration": "PT33S",
-      "embeddable": true,
-      "fileSize": "1827915",
-      "hashtagsInDescription": [
-        "#اقتصاد",
-        "#الدولار",
-        "#كاش_كومباس"
-      ],
-      "id": "frYi5jNUKEw",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i9.ytimg.com/vi/frYi5jNUKEw/maxresdefault.jpg?sqp=CLix2tgG&rs=AOn4CLB4YQ6pjKIpWwR1GtMiY6E_KjiWXw",
-      "privacyStatus": "private",
-      "processingStatus": "succeeded",
-      "publishAt": "2026-12-08T08:20:00Z",
-      "publishedAt": "2026-12-07T08:48:45Z",
-      "tags": [],
-      "title": "الدولار بكام؟ أرقام البنك المركزي المصري ٦ ديسمبر",
-      "uploadStatus": "processed",
-      "views": "0"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/Wd0EexHWc0I/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 440,
-      "duration": "PT1M27S",
-      "embeddable": true,
-      "fileSize": "14078789",
-      "hashtagsInDescription": [],
-      "id": "Wd0EexHWc0I",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/Wd0EexHWc0I/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-07T05:20:02Z",
-      "tags": [
-        "أخطاء مالية",
-        "إدارة الفلوس",
-        "الادخار",
-        "التضخم",
-        "كاش كومباس",
-        "ميزانية"
-      ],
-      "title": "غلطتين بيخسّروك فلوسك",
-      "uploadStatus": "processed",
-      "views": "4"
-    },
-    {
-      "categoryId": "27",
-      "channelId": "UC92ypg2KR1jh7OuVWyKIRpQ",
-      "channelTitle": "CashCompass",
-      "comments": "0",
-      "defaultThumb": "https://i.ytimg.com/vi/bG1SzeHkWL0/default.jpg",
-      "definition": "hd",
-      "descriptionLength": 332,
-      "duration": "PT1M11S",
-      "embeddable": true,
-      "fileSize": "14266587",
-      "hashtagsInDescription": [],
-      "id": "bG1SzeHkWL0",
-      "license": "youtube",
-      "likes": "0",
-      "madeForKids": false,
-      "maxresThumb": "https://i.ytimg.com/vi/bG1SzeHkWL0/maxresdefault.jpg",
-      "privacyStatus": "public",
-      "processingStatus": "succeeded",
-      "publishAt": null,
-      "publishedAt": "2026-12-06T21:34:20Z",
-      "tags": [
-        "الاستثمار",
-        "التخطيط المالي",
-        "المخاطر",
-        "خطوات الاستثمار",
-        "كاش كومباس",
-        "نصيحة مالية"
-      ],
-      "title": "تلات خطوات قبل أي استثمار وأشهر غلطة",
       "uploadStatus": "processed",
       "views": "0"
     }
