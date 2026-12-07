@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T13:01:38Z",
+ "generated_at": "2026-12-07T13:05:25Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
@@ -1921,6 +1921,57 @@
    "channel": "ByteWatch",
    "videos": [
     {
+     "id": "gpHdlDyCuZs",
+     "title": "إيه اللي بيخلي باسورد الراوتر الأصلي خطر؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:04:05Z",
+     "desc_len": 149,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "sdtkXrxw0Ms",
+     "title": "ليه التطبيق بيطلب كل الصلاحيات؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:03:42Z",
+     "desc_len": 171,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "PjWOSqeOPs4",
+     "title": "إيه اللي بيرجّع ملفاتك لو حصل هجوم فدية؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T13:03:17Z",
+     "desc_len": 179,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
      "id": "15hrhj-Now8",
      "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
      "privacy": "private",
@@ -2201,7 +2252,7 @@
    "channelId": "UC1mu2hpYay3zg8BrhcfPnOQ",
    "channelTitle": "ByteWatch",
    "playlists": 1,
-   "total": 17
+   "total": 20
   },
   {
    "prefix": "CASHCOMPASS",
@@ -3571,13 +3622,13 @@
   }
  ],
  "summary": {
-  "not_in_playlist": 206,
+  "not_in_playlist": 209,
   "title_no_question": 171,
-  "private": 152,
-  "comments_disabled": 122,
+  "private": 155,
+  "comments_disabled": 125,
   "title_latin_digits": 67,
-  "no_tags": 62,
-  "desc_short": 36,
+  "no_tags": 65,
+  "desc_short": 39,
   "desc_empty": 5,
   "made_for_kids": 5
  },
