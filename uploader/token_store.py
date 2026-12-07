@@ -29,6 +29,8 @@ CHANNELS = {
     "focuslab": "FOCUSLAB_YOUTUBE",
     "specscope": "SPECSCOPE_YOUTUBE",
     "whyworks": "WHYWORKS_YOUTUBE",
+    "garagesense": "GARAGESENSE_YOUTUBE",
+    "scribblepals": "SCRIBBLEPALS_YOUTUBE",
 }
 
 TOKENS_DIR = Path(__file__).resolve().parent.parent / "config" / "tokens"
