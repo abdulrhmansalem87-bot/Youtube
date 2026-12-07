@@ -1,0 +1,139 @@
+name: Set a video title (keeps every other snippet field)
+
+# Titles are edited by reading the whole snippet first and sending every field back.
+# A videos.update that leaves a snippet field out CLEARS it, so tags/languages are
+# always echoed. Privacy and publishAt are never touched. Nothing is printed except
+# lengths and a match flag, so a private video's text never lands in a public log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "craftbite | specscope | cashcompass | focuslab | garagesense | whyworks | scribblepals"
+        required: true
+        type: string
+      expected_channel_id:
+        description: "The UC... id the videos must belong to"
+        required: true
+        type: string
+      items_json:
+        description: 'JSON map, one line: {"VIDEOID": {"title": "new title"}} (description optional)'
+        required: true
+        type: string
+      dry_run:
+        description: "true = read only, change nothing"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
+      ITEMS_JSON: ${{ inputs.items_json }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CRED_CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRED_CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRED_CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      CRED_SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      CRED_SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+      CRED_CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
+      CRED_CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      CRED_FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      CRED_FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      CRED_GARAGESENSE_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      CRED_GARAGESENSE_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      CRED_GARAGESENSE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      CRED_WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      CRED_WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      CRED_WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      CRED_SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      CRED_SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      CRED_SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Resolve this channel's credentials
+        run: |
+          set -euo pipefail
+          key="$(printf '%s' "$CHANNEL" | tr '[:lower:]' '[:upper:]')"
+          id_var="CRED_${key}_ID"
+          secret_var="CRED_${key}_SECRET"
+          refresh_var="CRED_${key}_REFRESH"
+          client_id="${!id_var:-}"
+          client_secret="${!secret_var:-}"
+          refresh_token="${!refresh_var:-}"
+          if [ -z "$client_id" ] || [ -z "$client_secret" ] || [ -z "$refresh_token" ]; then
+            echo "::error::No credentials for '$CHANNEL'."
+            exit 1
+          fi
+          {
+            echo "YT_CLIENT_ID=$client_id"
+            echo "YT_CLIENT_SECRET=$client_secret"
+            echo "YT_REFRESH_TOKEN=$refresh_token"
+          } >> "$GITHUB_ENV"
+          echo "credentials loaded for $CHANNEL"
+      - name: Apply titles
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+
+          def api(path, token, method="GET", body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request("https://www.googleapis.com/youtube/v3/" + path, data=data, method=method,
+                                           headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      return json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  sys.exit("HTTP %s on %s: %s" % (e.code, path, e.read().decode()[:400]))
+
+          def token():
+              form = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+                                             "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+              with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form)) as r:
+                  return json.loads(r.read())["access_token"]
+
+          items = json.loads(os.environ["ITEMS_JSON"])
+          if not isinstance(items, dict) or not items:
+              sys.exit("items_json must be a non-empty object")
+          expected = os.environ["EXPECTED_CHANNEL_ID"]
+          dry = (os.environ.get("DRY_RUN") or "false").lower() == "true"
+          keep = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
+          tok = token()
+          for vid, patch in items.items():
+              cur = api("videos?part=snippet,status&id=" + vid, tok)
+              if not cur.get("items"):
+                  sys.exit("no video " + vid)
+              item = cur["items"][0]
+              snip = item["snippet"]
+              if snip["channelId"] != expected:
+                  sys.exit("channel mismatch on %s" % vid)
+              body = {"id": vid, "snippet": {k: snip[k] for k in keep if k in snip}}
+              if patch.get("title"):
+                  body["snippet"]["title"] = patch["title"]
+              if patch.get("description") is not None:
+                  body["snippet"]["description"] = patch["description"]
+              print("BEFORE", vid, "privacy", item["status"]["privacyStatus"],
+                    "title_len", len(snip["title"]), "desc_len", len(snip.get("description", "")),
+                    "tags", len(snip.get("tags", [])))
+              if dry:
+                  print("DRY", vid, "would set title_len", len(body["snippet"]["title"]))
+                  continue
+              api("videos?part=snippet", tok, "PUT", body)
+              back = api("videos?part=snippet&id=" + vid, tok)["items"][0]["snippet"]
+              print("AFTER", vid, "title_len", len(back.get("title", "")), "desc_len", len(back.get("description", "")),
+                    "tags", len(back.get("tags", [])), "title_match", back.get("title") == body["snippet"]["title"],
+                    "tags_kept", len(back.get("tags", [])) == len(body["snippet"].get("tags", [])))
+          PY
