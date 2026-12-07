@@ -42,13 +42,19 @@ def api(path, tok, method="GET", body=None, params=None):
 
 def token(prefix):
     get = lambda k: (os.environ.get("CRED_%s_%s" % (prefix, k)) or "").strip()
-    cid, sec = get("ID"), get("SECRET")
+    cid, sec, ref = get("ID"), get("SECRET"), get("REFRESH")
+    if not (cid and sec and ref):
+        # the <PREFIX>_YOUTUBE_* names the rest of the workflows in this repo use
+        alt = lambda k: (os.environ.get("%s_YOUTUBE_%s" % (prefix, k)) or "").strip()
+        cid, sec, ref = alt("CLIENT_ID"), alt("CLIENT_SECRET"), alt("REFRESH_TOKEN")
     if prefix == "YOUTUBE" and os.environ.get("OAUTH_CLIENT_ID"):
         # نجوم's stored token is bound to the OAUTH_* client, not the YOUTUBE_* one
         cid, sec = os.environ["OAUTH_CLIENT_ID"], os.environ.get("OAUTH_CLIENT_SECRET", "")
+    if not (cid and sec and ref):
+        raise RuntimeError("no credentials in the environment for %s" % prefix)
     form = urllib.parse.urlencode({
         "client_id": cid, "client_secret": sec,
-        "refresh_token": get("REFRESH"), "grant_type": "refresh_token"}).encode()
+        "refresh_token": ref, "grant_type": "refresh_token"}).encode()
     with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=form), timeout=60) as r:
         return json.loads(r.read())["access_token"]
 
