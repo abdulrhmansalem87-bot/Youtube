@@ -1,0 +1,65 @@
+name: Remove WealthRadar rows from the نجوم schedule (no inputs)
+
+# Reads the tags already recorded in uploader/state/tags_verify.json and drops
+# every نجوم row whose video carries the WealthRadar tag out of
+# uploader/schedule_table.json, so publish-due can never publish another
+# channel's content on نجوم. The removed rows are written to
+# uploader/wr_removed_from_nojoom.json so nothing is lost.
+# Safe to re-run: with nothing to remove it changes nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Drop the WealthRadar rows
+        run: |
+          python3 - <<'PY'
+          import json
+
+          state = json.load(open("uploader/state/tags_verify.json", encoding="utf-8"))
+          videos = [v for ch in state.get("channels", []) for v in ch.get("videos", [])]
+          wr = {v["id"] for v in videos
+                if any(str(t).strip().lower() == "wealthradar" for t in (v.get("tags") or []))}
+          print("videos tagged WealthRadar in the state file:", len(wr))
+
+          path = "uploader/schedule_table.json"
+          table = json.load(open(path, encoding="utf-8"))
+          removed, kept = [], []
+          for row in table.get("videos", []):
+              if row.get("channel") == "YOUTUBE" and row.get("video_id") in wr:
+                  removed.append(row)
+              else:
+                  kept.append(row)
+          table["videos"] = kept
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(table, f, ensure_ascii=False, indent=1)
+          with open("uploader/wr_removed_from_nojoom.json", "w", encoding="utf-8") as f:
+              json.dump({"note": "WealthRadar videos taken off the نجوم schedule on 2026-12-07; "
+                                 "they stay private on the channel. They belong to another channel and "
+                                 "would have to be re-uploaded there, not scheduled here.",
+                         "removed": removed}, f, ensure_ascii=False, indent=1)
+          print("removed", len(removed), "rows; table now", len(kept))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/schedule_table.json uploader/wr_removed_from_nojoom.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "remove WealthRadar rows from the نجوم schedule"
+            git pull --rebase --autostash origin main
+            git push
+          fi
