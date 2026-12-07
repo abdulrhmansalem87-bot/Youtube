@@ -1,0 +1,82 @@
+name: Diag creds (read only)
+
+# Read-only diagnostic: which credential names are actually present, and whether
+# uploader/token_store.py can mint a token for nojoom / bytewatch. Never prints a
+# secret value, only whether it is non-empty. Writes uploader/state/diag_creds.json.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_REFRESH: ${{ secrets.YOUTUBE_REFRESH }}
+      OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+      OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
+      BW_YOUTUBE_CLIENT_ID: ${{ secrets.BW_YOUTUBE_CLIENT_ID }}
+      BW_YOUTUBE_CLIENT_SECRET: ${{ secrets.BW_YOUTUBE_CLIENT_SECRET }}
+      BW_YOUTUBE_REFRESH_TOKEN: ${{ secrets.BW_YOUTUBE_REFRESH_TOKEN }}
+      BW_YOUTUBE_REFRESH: ${{ secrets.BW_YOUTUBE_REFRESH }}
+      NOJOOM_YOUTUBE_CLIENT_ID: ${{ secrets.NOJOOM_YOUTUBE_CLIENT_ID }}
+      NOJOOM_YOUTUBE_CLIENT_SECRET: ${{ secrets.NOJOOM_YOUTUBE_CLIENT_SECRET }}
+      NOJOOM_YOUTUBE_REFRESH_TOKEN: ${{ secrets.NOJOOM_YOUTUBE_REFRESH_TOKEN }}
+      CASHCOMPASS_YOUTUBE_CLIENT_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          NAMES = ["YOUTUBE_CLIENT_ID","YOUTUBE_CLIENT_SECRET","YOUTUBE_REFRESH_TOKEN","YOUTUBE_REFRESH",
+                   "OAUTH_CLIENT_ID","OAUTH_CLIENT_SECRET","TOKEN_STORE_KEY",
+                   "BW_YOUTUBE_CLIENT_ID","BW_YOUTUBE_CLIENT_SECRET","BW_YOUTUBE_REFRESH_TOKEN","BW_YOUTUBE_REFRESH",
+                   "NOJOOM_YOUTUBE_CLIENT_ID","NOJOOM_YOUTUBE_CLIENT_SECRET","NOJOOM_YOUTUBE_REFRESH_TOKEN",
+                   "CASHCOMPASS_YOUTUBE_CLIENT_ID"]
+          out = {"present": {n: bool((os.environ.get(n) or "").strip()) for n in NAMES}, "store": {}}
+          try:
+              from uploader.token_store import access_token
+          except Exception as e:
+              out["store"]["import"] = str(e)[:200]
+              access_token = None
+          for ch in ("nojoom", "bytewatch"):
+              if not access_token:
+                  break
+              tok, err = access_token(ch)
+              rec = {"ok": bool(tok), "error": err}
+              if tok:
+                  try:
+                      req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                                   headers={"Authorization": "Bearer " + tok})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          it = json.loads(r.read()).get("items", [])
+                      rec["channel"] = it[0]["snippet"]["title"] if it else None
+                      rec["channelId"] = it[0]["id"] if it else None
+                  except Exception as e:
+                      rec["api_error"] = str(e)[:200]
+              out["store"][ch] = rec
+          os.makedirs("uploader/state", exist_ok=True)
+          json.dump(out, open("uploader/state/diag_creds.json","w"), indent=2, ensure_ascii=False)
+          print(json.dumps(out, indent=2, ensure_ascii=False))
+          PY
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "diag-bot"
+          git config user.email "diag-bot@users.noreply.github.com"
+          git add uploader/state/diag_creds.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "diag creds $(date -u +%FT%TZ)"
+          git pull --rebase --autostash origin main
+          git push
