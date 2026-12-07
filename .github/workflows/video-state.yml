@@ -92,4 +92,4 @@ jobs:
           git pull --rebase --autostash origin main
           git push
 
-concurrency: {group: state-commit, cancel-in-progress: false}
+# concurrency: {group: state-commit, cancel-in-progress: false}
