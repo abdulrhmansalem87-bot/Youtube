@@ -42,7 +42,7 @@ on:
         default: "50"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   bulk:
@@ -107,3 +107,15 @@ jobs:
           PY
       - name: Bulk update
         run: python "uploader/${{ inputs.script }}"
+      - name: Save the state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/state/playlists.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no state change"
+          else
+            git commit -m "playlists state $(date -u +%FT%TZ)"
+            git push
+          fi
