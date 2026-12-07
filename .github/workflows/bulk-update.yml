@@ -56,6 +56,7 @@ jobs:
       CHANGES_FILE: ${{ inputs.changes_file }}
       DRY_RUN: ${{ inputs.dry_run }}
       CHANNEL_PREFIX: ${{ inputs.token_prefix }}
+      TOKEN_STORE_KEY: ${{ secrets.TOKEN_STORE_KEY }}
       MODE: ${{ inputs.mode }}
       PLAYLIST_TITLE: ${{ inputs.playlist_title }}
       MAX_ADD: ${{ inputs.max_add }}
@@ -105,6 +106,12 @@ jobs:
               pass
           print("BW_YOUTUBE_REFRESH=" + (tok or os.environ.get("BW_SECRET_FALLBACK") or ""))
           PY
+      - name: Resolve stored tokens
+        # نجوم keeps its refresh token in config/tokens/nojoom.enc, not in a plain secret.
+        run: |
+          set -euo pipefail
+          tok="$(python3 -c 'from uploader.token_store import load;print(load("nojoom") or "")' 2>/dev/null || true)"
+          if [ -n "$tok" ]; then echo "YOUTUBE_YOUTUBE_REFRESH=$tok" >> "$GITHUB_ENV"; fi
       - name: Bulk update
         run: python "uploader/${{ inputs.script }}"
       - name: Save the state
