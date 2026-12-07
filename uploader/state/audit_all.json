@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T12:24:47Z",
+ "generated_at": "2026-12-07T12:43:51Z",
  "channels": [
   {
    "prefix": "YOUTUBE",
@@ -11,7 +11,7 @@
    "prefix": "BW",
    "channel": "ByteWatch",
    "videos": [],
-   "error": "HTTP Error 400: Bad Request"
+   "error": "HTTP Error 401: Unauthorized"
   },
   {
    "prefix": "CASHCOMPASS",
@@ -273,6 +273,70 @@
    "channel": "CraftBite",
    "videos": [
     {
+     "id": "SMe8flK4DNY",
+     "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:38:06Z",
+     "desc_len": 159,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "7CETIl5Z70A",
+     "title": "ينفع تجمّد الأكل الباقي مرتين؟ المشكلة في التبريد",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:37:39Z",
+     "desc_len": 176,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "7MO5b23-qkw",
+     "title": "التلاجة عندك باردة كفاية؟ كام درجة الأمان؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:37:18Z",
+     "desc_len": 160,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "LvLW0ixy7pU",
+     "title": "ينفع تدوق العجينة النية؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:36:52Z",
+     "desc_len": 133,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
      "id": "_zD_Ap11tOU",
      "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
      "privacy": "public",
@@ -463,12 +527,60 @@
    "channelId": "UCwNnH4H7Z7Hd3S_pSzmNHvw",
    "channelTitle": "كرافت بايت",
    "playlists": 1,
-   "total": 13
+   "total": 17
   },
   {
    "prefix": "SPECSCOPE",
    "channel": "SpecScope",
    "videos": [
+    {
+     "id": "noxqq8-V0jc",
+     "title": "فوق كام درجة البطارية بتتضرر؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:39:27Z",
+     "desc_len": 181,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "r6vzcz46-pA",
+     "title": "إيه الجديد في واي فاي ٦ لو الراوتر الجديد مش باين فرق؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:39:01Z",
+     "desc_len": 155,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "v4MM4fjQcSw",
+     "title": "البلوتوث بيمشي قد إيه؟ الرقم بيعتمد على إيه؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:34:47Z",
+     "desc_len": 166,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
     {
      "id": "Y4yHorxxVUM",
      "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
@@ -650,12 +762,62 @@
    "channelId": "UCAlm2UMRK0u4BFwCApV6MBA",
    "channelTitle": "SpecScope",
    "playlists": 1,
-   "total": 12
+   "total": 15
   },
   {
    "prefix": "FOCUSLAB",
    "channel": "FocusLab",
    "videos": [
+    {
+     "id": "kec1CBHAeGA",
+     "title": "كام مليجرام كافيين في اليوم من غير أضرار؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:40:09Z",
+     "desc_len": 204,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "XPsAoatXsWc",
+     "title": "كام ساعة نوم كفاية للبالغين؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:39:45Z",
+     "desc_len": 141,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "6bcnGAFBVjE",
+     "title": "بترمش كام مرة في الدقيقة قدام الشاشة؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:35:22Z",
+     "desc_len": 152,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
     {
      "id": "SZpMxDserAs",
      "title": "إيه الرقم اللي بيتراكم في جسمك؟",
@@ -738,7 +900,8 @@
       "title_no_question",
       "no_tags",
       "private",
-      "not_in_playlist"
+      "not_in_playlist",
+      "comments_disabled"
      ]
     },
     {
@@ -753,7 +916,8 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist"
+      "not_in_playlist",
+      "comments_disabled"
      ]
     },
     {
@@ -768,7 +932,8 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist"
+      "not_in_playlist",
+      "comments_disabled"
      ]
     },
     {
@@ -783,7 +948,8 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist"
+      "not_in_playlist",
+      "comments_disabled"
      ]
     },
     {
@@ -798,7 +964,8 @@
      "flags": [
       "no_tags",
       "private",
-      "not_in_playlist"
+      "not_in_playlist",
+      "comments_disabled"
      ]
     },
     {
@@ -832,12 +999,60 @@
    "channelId": "UCl95NhcYMFCBpUFK0c1pdrA",
    "channelTitle": "FocusLab",
    "playlists": 1,
-   "total": 12
+   "total": 15
   },
   {
    "prefix": "WHYWORKS",
    "channel": "WhyWorks",
    "videos": [
+    {
+     "id": "ToHldbTsf1Y",
+     "title": "ليه المريخ أحمر؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:40:58Z",
+     "desc_len": 119,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "6yDBsnltSe0",
+     "title": "ليه فيه فصول؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:40:29Z",
+     "desc_len": 133,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
+    {
+     "id": "2NUuEkAbwR0",
+     "title": "ليه السما زرقا؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:32:04Z",
+     "desc_len": 144,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist"
+     ]
+    },
     {
      "id": "XOAsVGYm_Bk",
      "title": "الشمس أكبر من الأرض بكام؟ الرقم أكبر من اللي متوقعه بكتير جدًا",
@@ -1020,12 +1235,46 @@
    "channelId": "UCbv6yKBTDLA10tZucUWXXMA",
    "channelTitle": "WhyWorks",
    "playlists": 1,
-   "total": 12
+   "total": 15
   },
   {
    "prefix": "GARAGESENSE",
    "channel": "GarageSense",
    "videos": [
+    {
+     "id": "ZL76q4v7MxM",
+     "title": "القهوة كفاية لو حسّيت بنعاس وانت سايق؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:38:41Z",
+     "desc_len": 150,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "QT2VNQESWso",
+     "title": "قراية رسالة وانت سايق بتاخد كام ثانية؟",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:38:20Z",
+     "desc_len": 146,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
     {
      "id": "PJs-8bu6Kj0",
      "title": "كم مرة تفحص ضغط الإطارات",
@@ -1047,12 +1296,48 @@
    "channelId": "UCF25Ed2ke-I5MjZxmAArPiA",
    "channelTitle": "GarageSense",
    "playlists": 1,
-   "total": 1
+   "total": 3
   },
   {
    "prefix": "SCRIBBLEPALS",
    "channel": "Scribble Pals",
    "videos": [
+    {
+     "id": "_4jVOmjsOIE",
+     "title": "تقدر توصّل النقط؟ (صامت)",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:42:25Z",
+     "desc_len": 114,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "made_for_kids",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
+    {
+     "id": "zmFXpZk6bmE",
+     "title": "مين المختلف؟ (صامت)",
+     "privacy": "private",
+     "publishAt": null,
+     "publishedAt": "2026-12-07T12:42:06Z",
+     "desc_len": 124,
+     "tags": 0,
+     "views": null,
+     "flags": [
+      "desc_short",
+      "no_tags",
+      "made_for_kids",
+      "private",
+      "not_in_playlist",
+      "comments_disabled"
+     ]
+    },
     {
      "id": "yY2kKXp1uLw",
      "title": "ارسم المربع بخط واحد من غير ما ترفع القلم",
@@ -1093,17 +1378,17 @@
    "channelId": "UCU5Zws0aPi-WxxVCQKLVYHw",
    "channelTitle": "Scribble Pals",
    "playlists": 1,
-   "total": 2
+   "total": 4
   }
  ],
  "summary": {
-  "not_in_playlist": 56,
+  "not_in_playlist": 73,
+  "no_tags": 48,
+  "private": 46,
   "title_no_question": 45,
-  "no_tags": 31,
-  "private": 29,
-  "desc_short": 15,
-  "made_for_kids": 3,
-  "comments_disabled": 3,
+  "desc_short": 31,
+  "comments_disabled": 15,
+  "made_for_kids": 5,
   "title_latin_digits": 2
  },
  "errors": [
@@ -1113,7 +1398,7 @@
   },
   {
    "channel": "ByteWatch",
-   "error": "HTTP Error 400: Bad Request"
+   "error": "HTTP Error 401: Unauthorized"
   }
  ]
 }
