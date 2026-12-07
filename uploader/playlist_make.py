@@ -181,6 +181,22 @@ def comments_state_soft(tok, vid):
         return "http%s" % e.code
 
 
+def collect_desc(prefix, tok):
+    """id, title, privacy and the full description of every video on the channel."""
+    ups = uploads(tok)
+    out = []
+    for i in range(0, len(ups), 50):
+        body = api("/videos", tok, params={"part": "snippet,status", "id": ",".join(ups[i:i + 50])})
+        for v in body.get("items", []):
+            out.append({"id": v["id"], "title": v["snippet"]["title"],
+                        "privacy": v["status"].get("privacyStatus"),
+                        "publishAt": v["status"].get("publishAt"),
+                        "description": v["snippet"].get("description", "")})
+    for r in out:
+        print("%s %-9s %s" % (r["id"], r["privacy"], r["title"][:50]))
+    return out
+
+
 def collect_status(prefix, tok):
     ch = api("/channels", tok, params={"part": "snippet,status", "mine": "true"})["items"][0]
     st = ch.get("status") or {}
@@ -223,7 +239,7 @@ def main():
     if not prefix:
         sys.exit("CHANNEL_PREFIX is required")
     targets = PREFIXES if prefix == "ALL" else [prefix]
-    if prefix == "ALL" and mode not in ("list", "status"):
+    if prefix == "ALL" and mode not in ("list", "status", "desc"):
         sys.exit("CHANNEL_PREFIX=ALL is only for MODE=list")
     if mode in ("create", "fill") and not title:
         sys.exit("PLAYLIST_TITLE is required for MODE=%s" % mode)
@@ -236,6 +252,8 @@ def main():
             continue
         if mode == "status":
             rows += collect_status(p, tok)
+        elif mode == "desc":
+            rows += collect_desc(p, tok)
         elif mode == "list":
             do_list(p, tok)
         elif mode == "create":
@@ -244,7 +262,7 @@ def main():
             do_fill(p, tok, title, dry, max_add)
         else:
             sys.exit("MODE must be list, status, create or fill")
-    if mode == "status":
+    if mode in ("status", "desc"):
         save_state(rows)
 
 
