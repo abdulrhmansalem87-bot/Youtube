@@ -1,77 +1,149 @@
 {
- "generated_at": "2026-12-07T14:18:36Z",
+ "generated_at": "2026-12-07T14:28:20Z",
  "rows": [
+  {
+   "prefix": "YOUTUBE",
+   "label": "نجوم",
+   "playlists": [
+    {
+     "id": "PLLHpSfQbTUL0",
+     "title": "وصل حديثا",
+     "count": 0
+    },
+    {
+     "id": "PLD-8F-z7OCSY",
+     "title": "خارج المنزل",
+     "count": 0
+    },
+    {
+     "id": "PLAbVnPIdXCHM",
+     "title": "أناقة الرجل",
+     "count": 0
+    },
+    {
+     "id": "PLHYLXsZ3vPiI",
+     "title": "روتين العناية",
+     "count": 0
+    },
+    {
+     "id": "PLDtePpMsb0Fs",
+     "title": "بيت هادئ",
+     "count": 0
+    },
+    {
+     "id": "PLZGPmcke6jMU",
+     "title": "هدية في عشر ثوان",
+     "count": 0
+    },
+    {
+     "id": "PLDHKY4DifHFM",
+     "title": "أقل سعر",
+     "count": 0
+    },
+    {
+     "id": "PLOnQtRbu49-I",
+     "title": "مطبخ آمن",
+     "count": 1
+    },
+    {
+     "id": "PLqf1KCUNtm22NfgJh5QZI_H8RnKgLeh98",
+     "title": "قراءن",
+     "count": 1
+    },
+    {
+     "id": "PLqf1KCUNtm23rcP8a6QUERabqBxwjB_xt",
+     "title": "sax",
+     "count": 4
+    }
+   ]
+  },
   {
    "prefix": "BW",
    "label": "ByteWatch",
-   "playlist": "يفكر إزاي؟",
-   "playlist_id": "PLMmWardI6U3k",
-   "before": 2,
-   "added": 5,
-   "planned": 5
+   "playlists": [
+    {
+     "id": "PLMmWardI6U3k",
+     "title": "يفكر إزاي؟",
+     "count": 7
+    }
+   ]
   },
   {
    "prefix": "CRAFTBITE",
    "label": "CraftBite",
-   "playlist": "مطبخ آمن",
-   "playlist_id": "PLWbhZsa3jlGs",
-   "before": 3,
-   "added": 14,
-   "planned": 14
+   "playlists": [
+    {
+     "id": "PLWbhZsa3jlGs",
+     "title": "مطبخ آمن",
+     "count": 17
+    }
+   ]
   },
   {
    "prefix": "SPECSCOPE",
    "label": "SpecScope",
-   "playlist": "مقابل",
-   "playlist_id": "PLGkGRvyY40C0",
-   "before": 2,
-   "added": 13,
-   "planned": 13
+   "playlists": [
+    {
+     "id": "PLGkGRvyY40C0",
+     "title": "مقابل",
+     "count": 15
+    }
+   ]
   },
   {
    "prefix": "CASHCOMPASS",
    "label": "CashCompass",
-   "playlist": "أساسيات الفلوس",
-   "playlist_id": "PLF3d1gjsPoZs",
-   "before": 2,
-   "added": 14,
-   "planned": 14
+   "playlists": [
+    {
+     "id": "PLF3d1gjsPoZs",
+     "title": "أساسيات الفلوس",
+     "count": 16
+    }
+   ]
   },
   {
    "prefix": "FOCUSLAB",
    "label": "FocusLab",
-   "playlist": "تحدي تركيز",
-   "playlist_id": "PLE-gPExnpONY",
-   "before": 2,
-   "added": 13,
-   "planned": 13
+   "playlists": [
+    {
+     "id": "PLE-gPExnpONY",
+     "title": "تحدي تركيز",
+     "count": 15
+    }
+   ]
   },
   {
    "prefix": "WHYWORKS",
    "label": "WhyWorks",
-   "playlist": "لماذا يحدث ذلك؟",
-   "playlist_id": "PLWtke8L_O4h0",
-   "before": 2,
-   "added": 11,
-   "planned": 11
+   "playlists": [
+    {
+     "id": "PLWtke8L_O4h0",
+     "title": "لماذا يحدث ذلك؟",
+     "count": 13
+    }
+   ]
   },
   {
    "prefix": "GARAGESENSE",
    "label": "GarageSense",
-   "playlist": "عَرَض وحل",
-   "playlist_id": "PLBRKoU8lprfk",
-   "before": 1,
-   "added": 2,
-   "planned": 2
+   "playlists": [
+    {
+     "id": "PLBRKoU8lprfk",
+     "title": "عَرَض وحل",
+     "count": 3
+    }
+   ]
   },
   {
    "prefix": "SCRIBBLEPALS",
    "label": "Scribble Pals",
-   "playlist": "ليمو وغيمة",
-   "playlist_id": "PLDkfoz9cBmT0",
-   "before": 1,
-   "added": 2,
-   "planned": 2
+   "playlists": [
+    {
+     "id": "PLDkfoz9cBmT0",
+     "title": "ليمو وغيمة",
+     "count": 3
+    }
+   ]
   }
  ]
 }
