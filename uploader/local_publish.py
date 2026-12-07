@@ -82,7 +82,42 @@ def duration_gate(path):
     print("duration gate ok: video %.2fs, audio %.2fs" % (video, audio))
 
 
+def token_from_file(channel, path):
+    """One entry from the token file the consent flow wrote (youtube_tokens.json).
+
+    Keys it understands, per entry: channel_key, channel_id, refresh_token,
+    client_id, and client_secret when the file carries it.
+    """
+    data = json.load(open(path, encoding="utf-8"))
+    entries = data.get("tokens") if isinstance(data, dict) else data
+    if not isinstance(entries, list):
+        die("%s does not hold a list of tokens" % path)
+    want = channel.strip().lower()
+    for entry in entries:
+        key = str(entry.get("channel_key") or "").strip().lower()
+        if key == want:
+            return entry
+    for entry in entries:
+        key = str(entry.get("channel_key") or "").strip().lower()
+        if want in key or key in want:
+            return entry
+    die("no token entry for %s in %s (found %s)"
+        % (channel, path, ", ".join(str(e.get("channel_key")) for e in entries)))
+
+
 def token_env(channel):
+    tokens_file = (os.environ.get("TOKENS_FILE") or "").strip()
+    if tokens_file:
+        entry = token_from_file(channel, tokens_file)
+        refresh = str(entry.get("refresh_token") or "").strip()
+        cid = str(entry.get("client_id") or "").strip()
+        sec = (str(entry.get("client_secret") or "").strip()
+               or (os.environ.get("OAUTH_CLIENT_SECRET") or "").strip())
+        if not refresh or not cid:
+            die("the token entry for %s is missing refresh_token or client_id" % channel)
+        if not sec:
+            die("no client secret: put client_secret in the token file or OAUTH_CLIENT_SECRET in the environment")
+        return cid, sec, refresh, "tokens file", str(entry.get("channel_id") or "").strip()
     from token_store import CHANNELS, _refresh_and_source  # noqa: WPS433
     refresh, source = _refresh_and_source(channel)
     if not refresh:
@@ -98,7 +133,7 @@ def token_env(channel):
         sec = (os.environ.get(prefix + "_CLIENT_SECRET") or "").strip()
         if not cid or not sec:
             die("no client id/secret for " + prefix)
-    return cid, sec, refresh, source
+    return cid, sec, refresh, source, ""
 
 
 def run(cmd, env, label):
@@ -171,13 +206,13 @@ def main():
         die("publish_at must look like 2026-12-08T08:20:00Z")
 
     duration_gate(path)
-    cid, sec, refresh, source = token_env(channel)
+    cid, sec, refresh, source, token_channel_id = token_env(channel)
     print("token for %s from %s" % (channel, source))
 
     env = dict(os.environ)
     env.update({"YT_CLIENT_ID": cid, "YT_CLIENT_SECRET": sec, "YT_REFRESH_TOKEN": refresh,
                 "TITLE": title, "DESCRIPTION": description, "VIDEO_PATH": path,
-                "CHANNEL": channel, "EXPECTED_CHANNEL_ID": job.get("expected_channel_id", "")})
+                "CHANNEL": channel, "EXPECTED_CHANNEL_ID": job.get("expected_channel_id") or token_channel_id})
     if not env["EXPECTED_CHANNEL_ID"]:
         env.pop("EXPECTED_CHANNEL_ID")
 
