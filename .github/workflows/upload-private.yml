@@ -33,6 +33,10 @@ on:
         description: "Description, exactly as QA passed it, source line and hashtags included"
         required: true
         type: string
+      description_b64:
+        description: "Optional: base64 of the exact multi-line description; overrides description when set"
+        required: false
+        default: ""
       expected_channel_id:
         description: "The UC... id this upload must land on"
         required: true
@@ -67,6 +71,7 @@ jobs:
       EXPECTED_CHANNEL_ID: ${{ inputs.expected_channel_id }}
       TITLE: ${{ inputs.title }}
       DESCRIPTION: ${{ inputs.description }}
+      DESCRIPTION_B64: ${{ inputs.description_b64 }}
       CATEGORY_ID: ${{ inputs.category_id }}
       DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
       FETCH_ONLY: ${{ inputs.fetch_only }}
@@ -124,6 +129,26 @@ jobs:
             echo "YT_REFRESH_TOKEN=$refresh_token"
           } >> "$GITHUB_ENV"
           echo "credentials loaded for $CHANNEL"
+
+      - name: Decode the exact description (when description_b64 is set)
+        run: |
+          set -euo pipefail
+          if [ -z "${DESCRIPTION_B64:-}" ]; then
+            echo "no description_b64 supplied; using the single-line description input"
+            exit 0
+          fi
+          printf '%s' "$DESCRIPTION_B64" | base64 -d > /tmp/description_exact.txt
+          if [ ! -s /tmp/description_exact.txt ]; then
+            echo "::error::description_b64 decoded to an empty description"
+            exit 1
+          fi
+          {
+            echo "DESCRIPTION<<__DESC_EOF__"
+            cat /tmp/description_exact.txt
+            echo
+            echo "__DESC_EOF__"
+          } >> "$GITHUB_ENV"
+          echo "exact description loaded: $(wc -c < /tmp/description_exact.txt) bytes"
 
       - name: Authenticate to Google Cloud (WIF, repo and main only)
         uses: google-github-actions/auth@v2
