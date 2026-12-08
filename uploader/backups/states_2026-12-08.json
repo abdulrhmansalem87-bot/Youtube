@@ -1,0 +1,734 @@
+{
+ "taken_at": "2026-12-08T07:18:39Z",
+ "channels": {
+  "bytewatch": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "cashcompass": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "craftbite": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "focuslab": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "garagesense": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "nojoom": {
+   "count": 100,
+   "videos": [
+    {
+     "video_id": "xeEU2ECIPVA",
+     "title": "طيبة: مدينة مصرية ممكن كان سكانها ٥٠ ألف سنة ١٥٠٠ قبل الميلاد",
+     "published_at": "2026-12-07T20:54:57Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "SQ3BQ7GuufM",
+     "title": "أبو سمبل: معبد اتنقل حجر حجر عشان مية السد",
+     "published_at": "2026-12-07T14:48:39Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "gpyWrfSep60",
+     "title": "إيه أقدم مدينة إسلامية لسه واقفة في مصر؟",
+     "published_at": "2026-12-07T12:57:42Z",
+     "privacy": "private",
+     "publish_at": "2026-12-08T11:00:00Z"
+    },
+    {
+     "video_id": "Dayx8W5QJYA",
+     "title": "قناة السويس اتفتحت سنة كام؟ والأرقام اللي هيئة القناة بتقولها",
+     "published_at": "2026-12-07T12:57:18Z",
+     "privacy": "private",
+     "publish_at": "2026-12-08T15:00:00Z"
+    },
+    {
+     "video_id": "SxbIzrnyHjY",
+     "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة",
+     "published_at": "2026-12-07T06:47:07Z",
+     "privacy": "private",
+     "publish_at": "2026-12-18T19:00:00Z"
+    },
+    {
+     "video_id": "ul2IHKmsUUA",
+     "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه",
+     "published_at": "2026-12-07T06:42:20Z",
+     "privacy": "private",
+     "publish_at": "2026-12-18T16:30:00Z"
+    },
+    {
+     "video_id": "0dgPVXA_hOg",
+     "title": "أهرامات الجيزة: ٢٥٨٩ قبل الميلاد و١٤٦٫٥ متر و٣٨٠٠ سنة أطول مبنى في العالم",
+     "published_at": "2026-12-06T22:46:43Z",
+     "privacy": "private",
+     "publish_at": "2026-12-18T08:00:00Z"
+    },
+    {
+     "video_id": "UYjquZ3XshE",
+     "title": "القاهرة القديمة: عمرها أكتر من ألف سنة والحكاية بدأت قبل كده",
+     "published_at": "2026-12-06T22:42:24Z",
+     "privacy": "private",
+     "publish_at": "2026-12-17T19:00:00Z"
+    },
+    {
+     "video_id": "_4LFxkNxGJk",
+     "title": "وادي الحيتان: تراث عالمي منذ ٢٠٠٥ من يونسكو",
+     "published_at": "2026-12-05T17:10:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "USFD1PnjYWU",
+     "title": "مواصفات سماعة سوني WH-1000XM6",
+     "published_at": "2026-12-05T07:18:38Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "SBNSqmdOOYk",
+     "title": "٣ خطوات صباحية للعناية بالبشرة من كليفلاند كلينك",
+     "published_at": "2026-12-05T07:04:16Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "xalj-Cdm6Xs",
+     "title": "نقطتان لعناية سوار سيكو",
+     "published_at": "2026-12-05T06:53:16Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "lmPdsVGoIak",
+     "title": "٣ لقطات هادئة من بيكسابي",
+     "published_at": "2026-12-04T22:17:00Z",
+     "privacy": "private",
+     "publish_at": "2026-12-17T08:00:00Z"
+    },
+    {
+     "video_id": "Sr8xBeA819o",
+     "title": "وصل حديثا: سماعة سوني WH-1000XM6",
+     "published_at": "2026-12-04T18:07:27Z",
+     "privacy": "private",
+     "publish_at": "2026-12-16T19:00:00Z"
+    },
+    {
+     "video_id": "rrnw0R3VLLk",
+     "title": "تفصيل السوار في ٢ خامات من سيكو",
+     "published_at": "2026-12-04T17:37:16Z",
+     "privacy": "private",
+     "publish_at": "2026-12-16T16:30:00Z"
+    },
+    {
+     "video_id": "VsmZInM-AX4",
+     "title": "٣ خطوات للعناية بالبشرة من كليفلاند كلينك",
+     "published_at": "2026-12-04T17:23:23Z",
+     "privacy": "private",
+     "publish_at": "2026-12-16T08:00:00Z"
+    },
+    {
+     "video_id": "Q0vMtUfVaYA",
+     "title": "٣ لقطات هادئة من بيكسابي",
+     "published_at": "2026-12-04T17:04:59Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "axFb7nNNcfE",
+     "title": "سماعات لاسلكية بأقل من 1500 جنيه على جوميا مصر",
+     "published_at": "2026-12-04T16:37:26Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T19:00:00Z"
+    },
+    {
+     "video_id": "GSb3OepUqPE",
+     "title": "سعر سامسونج مصر الرسمي: 9270 جنيهًا (ديسمبر 2026)",
+     "published_at": "2026-12-04T16:10:39Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T16:30:00Z"
+    },
+    {
+     "video_id": "WIFJc85DkKs",
+     "title": "5 nojoom lane1 v5 youtube",
+     "published_at": "2026-12-04T15:54:20Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "pYLEHKXJZCM",
+     "title": "4 nojoom lane1 v5",
+     "published_at": "2026-12-04T15:53:04Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "aXjxqSfER64",
+     "title": "2 nojoom lane1 v5",
+     "published_at": "2026-12-04T15:50:38Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "fLAiBiCvhkE",
+     "title": "1 nojoom lane1 v5",
+     "published_at": "2026-12-04T15:49:34Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "UufcoDbeqes",
+     "title": "احتياطيات مصر الدولية",
+     "published_at": "2026-12-04T11:28:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "UJnrbME7L0k",
+     "title": "حقك في شكوى البنك: الرد خلال ١٥ يوم عمل غالباً",
+     "published_at": "2026-12-04T08:48:58Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Hiwbsru2CKA",
+     "title": "طريقة عمل أذون الخزانة المصرية",
+     "published_at": "2026-12-03T11:01:44Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "iv0wvEJ7oYM",
+     "title": "ضريبة عوائد أذون الخزانة",
+     "published_at": "2026-12-03T10:57:06Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "A61jdwbtSKs",
+     "title": "معنى التضخم اقتصاديًا",
+     "published_at": "2026-12-03T09:13:41Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "GLsUAuqExVY",
+     "title": "عيار 21 للذهب يخسر 25 جنيهًا في 3 ديسمبر",
+     "published_at": "2026-12-03T08:02:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ZVuED6ZbFwk",
+     "title": "اعتقال سيدة باراغواي الأولى السابقة 350000 دولار",
+     "published_at": "2026-12-03T08:01:56Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "rTGmzW_pNZo",
+     "title": "قرار روزبانك يُؤجل إلى اليوم 2027",
+     "published_at": "2026-12-03T07:43:50Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "b-EOt4eaCQM",
+     "title": "الدولار يتراجع 24 قرشاً إلى 53.88 جنيه",
+     "published_at": "2026-12-03T07:43:21Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "PIqi_OMu7dQ",
+     "title": "بريطانيا تؤجل قرار حقل روزبانك النفطي إلى 2027 | BBC",
+     "published_at": "2026-12-03T07:43:07Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "etmadIom0P8",
+     "title": "غوغل تستثمر 17 مليار دولار في جورجيا",
+     "published_at": "2026-12-03T07:42:53Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "ffjhLgXZDj8",
+     "title": "ترامب يمنح عفواً كاملاً للملاكم لويس",
+     "published_at": "2026-12-03T07:42:34Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "BOhAKYjM1P0",
+     "title": "سبيس إكس تختار بلوم إنرجي لتزويد 4.3 جيجاواط لمركزها…",
+     "published_at": "2026-12-02T17:35:03Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "4HtRB7EEwJE",
+     "title": "الدولار ينهى تعاملات اليوم بتراجع 53.85 جنيه",
+     "published_at": "2026-12-02T17:34:08Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "aK63g94x_o8",
+     "title": "خسارة الاتحاد الإنجليزي للرجبي 12.8 مليون",
+     "published_at": "2026-12-02T17:34:00Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "gnQog4_CQDw",
+     "title": "الدولار ينخفض إلى 53.85 جنيه 53.85 جنيه للشراء",
+     "published_at": "2026-12-02T17:33:51Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "jSP8s_ZzPPM",
+     "title": "اعتقال سيدة باراغواي الأولى السابقة 350000",
+     "published_at": "2026-12-02T17:33:35Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "aX-Hs5usr4c",
+     "title": "وزير الذكاء الاصطناعي ينصح بحساب بنكي ثانٍ",
+     "published_at": "2026-12-02T17:33:07Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "TAuAuFLnFgg",
+     "title": "انكماش الاقتصاد البرازيلي 0.4 في المئة",
+     "published_at": "2026-12-02T17:32:56Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "Iw-71dvLIMw",
+     "title": "انخفاض الدولار بمتوسط 24 قرش",
+     "published_at": "2026-12-02T17:32:41Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "jdclemqic8g",
+     "title": "الدولار يتراجع 24 قرشاً إلى 53.88 جنيه 24 قرشاً",
+     "published_at": "2026-12-02T17:32:30Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "Qit_BxiVtFw",
+     "title": "الدولار يستقر عند 53.85 جنيه 53.85 جنيه للشراء",
+     "published_at": "2026-12-02T17:32:14Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "rDVzJtNtU_U",
+     "title": "إيلون ماسك يَعِد أسهم سبيس إكس للأطفال",
+     "published_at": "2026-12-02T15:14:28Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "JE7bphMJk38",
+     "title": "سعر جرام عيار 21 يصل 5770 جنيه",
+     "published_at": "2026-12-02T14:34:20Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "JBACIU2ru8I",
+     "title": "مؤشر ستوكس 600 يرتفع 0.2% إلى 650.23 نقطة",
+     "published_at": "2026-12-02T14:34:17Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "8nZqoVk7HRI",
+     "title": "دودلي من فرانكلين تمبلتون تتوقع عامًا قويًا للأسهم في 2027",
+     "published_at": "2026-12-02T14:04:57Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "FjUMAUsCNK8",
+     "title": "أمازون تُطلق نموذج إيرغو للذكاء الاصطناعي ورقاقة ترينيوم…",
+     "published_at": "2026-12-02T00:50:14Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "GLsUAuqExVY",
+     "title": "عيار 21 للذهب يخسر 25 جنيهًا في 3 ديسمبر",
+     "published_at": "2026-12-03T08:02:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "6w1CKLfTEF8",
+     "title": "سبيس إكس تختار بلوم إنرجي لتزويد 4.3 جيجاواط",
+     "published_at": "2026-12-01T17:49:43Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "MhtKkWC0TwY",
+     "title": "إيلون ماسك يَعِد كل طفل أمريكي بسهمين من سبيس إكس",
+     "published_at": "2026-12-01T17:49:42Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "mrLwsbA66H0",
+     "title": "لاغارد مرشحة لرئاسة المنتدى الاقتصادي العالمي",
+     "published_at": "2026-12-01T13:38:23Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "2cOSdJCI6Yo",
+     "title": "تضخم منطقة اليورو ينخفض إلى 3.7% في نوفمبر",
+     "published_at": "2026-12-01T12:26:45Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "uEkdzTQTTcg",
+     "title": "انخفاض التضخم في منطقة اليورو إلى 3.7%",
+     "published_at": "2026-12-01T11:52:06Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "QG-0kHFMiJk",
+     "title": "متتبع التضخم وأسعار الفائدة: قارن دولتك",
+     "published_at": "2026-12-01T10:44:36Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "-8QNQh2u1SA",
+     "title": "متتبع التضخم وأسعار الفائدة: قارن دولتك",
+     "published_at": "2026-12-01T10:42:34Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "te4Lh1Bmwj8",
+     "title": "العنقود النقابي يرفض عروض الأجور المتدنية",
+     "published_at": "2026-12-01T10:05:53Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "IL5E9eqq7WU",
+     "title": "عصام النجار: الاعتراف المتبادل بشهادات المطابقة مع تونس",
+     "published_at": "2026-12-01T10:03:50Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "nUNR2O-vzi4",
+     "title": "العرض الحكومي لزيادة الأجور 2.3% إلى 2.4%",
+     "published_at": "2026-12-01T09:47:14Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "tF1kmNnj_kM",
+     "title": "إنفيديا تصل إلى قيمة سوقية 5 تريليون دولار",
+     "published_at": "2026-12-01T09:45:13Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "VAeY1TW1GN0",
+     "title": "استقرار سعر الدولار في مصر عند 54.36 جنيه للشراء",
+     "published_at": "2026-12-01T09:43:11Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "QWpyudJTTlQ",
+     "title": "استقرار سعر الدولار في مصر عند 54.36 جنيه للشراء",
+     "published_at": "2026-12-01T09:41:10Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "GqlWAn9MCR4",
+     "title": "اليوورو الرقمي يبدأ تجريبه في سبتمبر 2027",
+     "published_at": "2026-12-01T09:09:44Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "CughsqeP5LM",
+     "title": "الدولار يستقر عند 54.36 جنيه للشراء في مصر",
+     "published_at": "2026-12-01T09:07:41Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "Ll4ZFaoYAqU",
+     "title": "الدولار يستقر عند 54.36 جنيه للشراء في مصر",
+     "published_at": "2026-12-01T09:05:39Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "IrvYhzqfxFw",
+     "title": "الأسهم الجنوب أفريقية تتفوق على نظرائها في نوفمبر",
+     "published_at": "2026-12-01T08:30:31Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "dKnIbPzJxeA",
+     "title": "الهند تقلل نافذة الدولار الطارئة للمصافي النفطية",
+     "published_at": "2026-12-01T08:28:30Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "fAREVopSl4Q",
+     "title": "جولدمان: اليورو سيتراجع مع تشدد الفيدرالي ومخاطر فرنسا",
+     "published_at": "2026-12-01T08:26:28Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "UwA7LpqKEug",
+     "title": "سعر الدولار اليوم في مصر بعد انخفاض الجنيه",
+     "published_at": "2026-12-01T08:24:26Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "ixiskKOvGYs",
+     "title": "ملخص أخبار الأسواق العالمية 1 ديسمبر 2026",
+     "published_at": "2026-12-01T08:22:24Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "eOLhOU_ScXE",
+     "title": "أسواق المال ببساطة | WealthRadar",
+     "published_at": "2026-11-30T14:43:56Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "GCizuENjHM8",
+     "title": "6 post1 short",
+     "published_at": "2026-11-30T14:41:20Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "iArB-0RDREQ",
+     "title": "سهم توزيعات الأرباح المدعوم من وارن بافيت",
+     "published_at": "2026-11-30T14:31:35Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "nkGVPwQUjr4",
+     "title": "سهم توزيعات أرباح من وارن بافيت في تقرير الموتلي فول",
+     "published_at": "2026-11-30T14:31:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "bhDLFPtn3uE",
+     "title": "السندات تنتظر بيانات التوظيف لتحديد مسار الفائدة",
+     "published_at": "2026-11-29T21:32:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "R6S96LPdos4",
+     "title": "متداولو السندات ينتظرون بيانات التوظيف لمسار رفع الفائدة",
+     "published_at": "2026-11-29T21:31:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "uERZAdF52bc",
+     "title": "غرفة تجارة القاهرة تتبرع بسبعة ملايين جنيه لضحايا الوراق",
+     "published_at": "2026-11-29T21:12:34Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "etNvBZ1DqlY",
+     "title": "سعر جرام الذهب عيار 21 في مصر 5800 جنيه",
+     "published_at": "2026-11-29T18:49:07Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ul1xhqady6A",
+     "title": "أوبك+ يقرر تثبيت إنتاج النفط",
+     "published_at": "2026-11-29T18:48:53Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "DlHMhL9HA8c",
+     "title": "سعر جرام الذهب عيار 21 في مصر 5800 جنيه",
+     "published_at": "2026-11-29T18:48:42Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "hu9VPA8aFhA",
+     "title": "سعر الذهب عيار 21 يبقى عند 5800 جنيه",
+     "published_at": "2026-11-29T18:48:25Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "fVIaP1qng9E",
+     "title": "عودة جينسن هوانغ تكشف تكلفة الذكاء الاصطناعي الأمريكية",
+     "published_at": "2026-11-29T18:48:08Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "lZbHgxqaTsQ",
+     "title": "جوجل قد يوسع عقده مع سبيس إكس إلى 920 مليون دولار شهريًا",
+     "published_at": "2026-11-29T18:47:58Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "K1MPclqO8EI",
+     "title": "فيوتشرز داو جونز تنتظر ارتفاعًا بعد انتعاش كبير",
+     "published_at": "2026-11-29T18:47:49Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "vNjMJvjlh8I",
+     "title": "تحديثات اليوم: 104 غارات والدولار 54.78 جنيه",
+     "published_at": "2026-11-28T21:18:19Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "SBeM5At4hSU",
+     "title": "ملخص 28 نوفمبر 2026: الدولار والذهب وطرح التأمين",
+     "published_at": "2026-11-28T21:17:21Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "4t-g01Xx3tM",
+     "title": "سعر الدولار مقابل الجنيه في البنك المركزي 54.77 جنيه",
+     "published_at": "2026-11-28T21:17:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "aP-YTL9LXLI",
+     "title": "موسك يعلن اهتمام جوجل بزيادة سعة الحوسبة من سبيس إكس",
+     "published_at": "2026-11-28T21:17:03Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "VYJGW-1gHWk",
+     "title": "الدينار الكويتي يساوي 177.5 جنيه للبيع في البنك الأهلي",
+     "published_at": "2026-11-28T21:16:55Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "czKfjhofD_k",
+     "title": "سعر جرام الذهب عيار 24 يصل إلى 6604 جنيه",
+     "published_at": "2026-11-28T21:16:46Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "KNerIGR5X70",
+     "title": "سعر الدولار في مصر يثبت عند 54.78 جنيه للشراء",
+     "published_at": "2026-11-28T21:16:37Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "XGWvmLgxoWQ",
+     "title": "الدولار يتداول عند 54.78 جنيه للشراء في مصر",
+     "published_at": "2026-11-28T21:16:25Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "RLZovvKM4Io",
+     "title": "مصر لتأمينات الحياة تحدد 12.80 جنيه سعر الطرح",
+     "published_at": "2026-11-28T21:14:38Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "irFAoOk1Mz4",
+     "title": "انخفاض أسعار الوقود العالمي يخفف ضغط السائقين",
+     "published_at": "2026-11-28T21:14:25Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "HLplE8ZxrGY",
+     "title": "رفض محكمة دولية طلب الأرجنتين لإيقاف حفر النفط في فالكندز",
+     "published_at": "2026-11-28T21:14:09Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WyvIlqkjVd8",
+     "title": "تقنية الدادي جي بي تي: شركات التقنية تستهدف رعاية الأطفال…",
+     "published_at": "2026-11-28T21:14:01Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "3661FnzD-Ss",
+     "title": "خسائر الاحتيال في جيرزي تتجاوز 5.7 مليون جنيه إسترليني",
+     "published_at": "2026-11-28T21:13:45Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "NYRgOiR6Tqo",
+     "title": "موسك يؤكد اهتمام جوجل باستئجار سعة حوسبة إضافية من سبيس إكس",
+     "published_at": "2026-11-28T21:13:38Z",
+     "privacy": "private",
+     "publish_at": null
+    }
+   ]
+  },
+  "scribblepals": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "specscope": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  "whyworks": {
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  }
+ }
+}
