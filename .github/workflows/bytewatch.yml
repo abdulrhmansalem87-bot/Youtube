@@ -143,7 +143,7 @@ jobs:
           git checkout --orphan bw-qa-${{ github.run_number }}
           git rm -rf --cached . >/dev/null 2>&1 || true
           git add -f "$Q"
-          git commit -m "QA bundle run ${{ github.run_number }}" >/dev/null
+          git commit -m "[skip ci] QA bundle run ${{ github.run_number }}" >/dev/null
           git push origin HEAD:bw-qa-${{ github.run_number }}
       - name: Upload generated files
         if: always()
