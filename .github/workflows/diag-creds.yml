@@ -186,6 +186,6 @@ jobs:
           git config user.email "diag-bot@users.noreply.github.com"
           git add uploader/state/diag_creds.json uploader/state/diag_videos.json uploader/state/diag_write.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "diag creds $(date -u +%FT%TZ)"
+          git commit -m "[skip ci] diag creds $(date -u +%FT%TZ)"
           git pull --rebase --autostash origin main
           git push
