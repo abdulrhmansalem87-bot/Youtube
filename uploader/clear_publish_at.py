@@ -66,3 +66,8 @@ for vid in ids:
         print("FALLBACK", vid, "privacy", back.get("privacyStatus"), "scheduled_time", back.get("publishAt") or "none")
     else:
         print("AFTER", vid, "privacy", back.get("privacyStatus"), "scheduled_time none")
+    try:
+        from uploader.schedule_register import clear as clear_register
+        clear_register(vid)
+    except Exception as exc:  # the register must never break the caller
+        print("register: WARN %s" % exc)
