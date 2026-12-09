@@ -81,8 +81,9 @@ def main():
     title = os.environ.get("TITLE", "").strip()
     expected = os.environ.get("EXPECTED_CHANNEL_ID", "").strip()
     image_path = os.environ.get("THUMBNAIL_PATH", "").strip()
-    if not title:
-        die("TITLE is empty")
+    video_id_env = os.environ.get("VIDEO_ID", "").strip()
+    if not title and not video_id_env:
+        die("TITLE is empty and VIDEO_ID is not set")
     if not image_path:
         die("THUMBNAIL_PATH is empty; nothing to set")
     if not os.path.exists(image_path):
@@ -97,35 +98,45 @@ def main():
 
     token = access_token()
 
-    st, ch = call("channels?part=contentDetails,snippet&mine=true", token)
-    if st != 200 or not ch.get("items"):
-        die("cannot read own channel: HTTP %s %s" % (st, ch.get("msg", "")))
-    me = ch["items"][0]
-    channel_id = me["id"]
-    if expected and channel_id != expected:
-        die("token belongs to %s, expected %s; refusing" % (channel_id, expected))
-    uploads = me["contentDetails"]["relatedPlaylists"]["uploads"]
+    if video_id_env:
+        # The upload step already printed this id from the videos.insert response, and
+        # that response's channelId was checked against EXPECTED_CHANNEL_ID there. Using
+        # it skips channels.list + playlistItems.list + videos.list: 3 units of the shared
+        # 10,000-unit pool per video, for an id we already hold.
+        vid = video_id_env
+        before = {}
+        print("video: %s (id from the upload step; no lookup)" % vid)
+        print("thumbnail before: (not read; skipped to save pool units)")
+    else:
+        st, ch = call("channels?part=contentDetails,snippet&mine=true", token)
+        if st != 200 or not ch.get("items"):
+            die("cannot read own channel: HTTP %s %s" % (st, ch.get("msg", "")))
+        me = ch["items"][0]
+        channel_id = me["id"]
+        if expected and channel_id != expected:
+            die("token belongs to %s, expected %s; refusing" % (channel_id, expected))
+        uploads = me["contentDetails"]["relatedPlaylists"]["uploads"]
 
-    st, pl = call("playlistItems?part=contentDetails&maxResults=5&playlistId=" + uploads, token)
-    if st != 200:
-        die("cannot list uploads: HTTP %s %s" % (st, pl.get("msg", "")))
-    ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
-    if not ids:
-        die("no uploads on %s" % channel_id)
+        st, pl = call("playlistItems?part=contentDetails&maxResults=5&playlistId=" + uploads, token)
+        if st != 200:
+            die("cannot list uploads: HTTP %s %s" % (st, pl.get("msg", "")))
+        ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+        if not ids:
+            die("no uploads on %s" % channel_id)
 
-    st, vids = call("videos?part=snippet&id=" + ",".join(ids), token)
-    if st != 200:
-        die("cannot read recent videos: HTTP %s %s" % (st, vids.get("msg", "")))
-    matches = [v for v in vids.get("items", []) if v["snippet"].get("title", "").strip() == title]
-    if len(matches) != 1:
-        titles = [v["snippet"].get("title", "") for v in vids.get("items", [])]
-        die("expected exactly one recent video titled %r, found %d. Recent titles: %s"
-            % (title, len(matches), titles))
-    video = matches[0]
-    vid = video["id"]
-    before = (video["snippet"].get("thumbnails") or {})
-    print("video: %s" % vid)
-    print("thumbnail before: %s" % json.dumps({k: v.get("url") for k, v in before.items()}, ensure_ascii=False))
+        st, vids = call("videos?part=snippet&id=" + ",".join(ids), token)
+        if st != 200:
+            die("cannot read recent videos: HTTP %s %s" % (st, vids.get("msg", "")))
+        matches = [v for v in vids.get("items", []) if v["snippet"].get("title", "").strip() == title]
+        if len(matches) != 1:
+            titles = [v["snippet"].get("title", "") for v in vids.get("items", [])]
+            die("expected exactly one recent video titled %r, found %d. Recent titles: %s"
+                % (title, len(matches), titles))
+        video = matches[0]
+        vid = video["id"]
+        before = (video["snippet"].get("thumbnails") or {})
+        print("video: %s" % vid)
+        print("thumbnail before: %s" % json.dumps({k: v.get("url") for k, v in before.items()}, ensure_ascii=False))
 
     st, res = call("thumbnails/set?videoId=" + vid, token, "POST", raw=image, content_type=mime)
     print("thumbnails.set HTTP %s %s" % (st, res.get("msg", "")))
@@ -137,9 +148,12 @@ def main():
         die("cannot read the video back: HTTP %s" % st)
     after = (after_v["items"][0]["snippet"].get("thumbnails") or {})
     print("thumbnail after: %s" % json.dumps({k: v.get("url") for k, v in after.items()}, ensure_ascii=False))
-    before_urls = {v.get("url") for v in before.values()}
-    after_urls = {v.get("url") for v in after.values()}
-    print("changed:", before_urls != after_urls)
+    if before:
+        before_urls = {v.get("url") for v in before.values()}
+        after_urls = {v.get("url") for v in after.values()}
+        print("changed:", before_urls != after_urls)
+    else:
+        print("changed: (before not read)")
 
 
 if __name__ == "__main__":
