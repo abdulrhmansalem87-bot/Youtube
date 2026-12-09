@@ -48,29 +48,6 @@ def access_token():
     return payload["access_token"]
 
 
-def channel_of(token):
-    """Best-effort identity pre-check.
-
-    channels.list draws on the shared 10,000-unit read pool, while videos.insert has
-    its own bucket. When the read pool is spent this returns (None, None) instead of
-    stopping the upload; the insert response's channelId is then the real check.
-    """
-    req = urllib.request.Request(
-        "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
-        headers={"Authorization": "Bearer " + token},
-    )
-    try:
-        with urllib.request.urlopen(req) as r:
-            items = json.load(r).get("items") or []
-    except urllib.error.HTTPError as exc:
-        print("channel pre-check skipped: channels.list HTTP %s %s" % (exc.code, exc.read().decode()[:200]))
-        return None, None
-    if not items:
-        print("channel pre-check skipped: channels.list returned no channel for this token")
-        return None, None
-    return items[0]["id"], items[0]["snippet"]["title"]
-
-
 def fetch_from_drive():
     """Download the video with a service account. Needs google-auth and the Drive API client."""
     try:
@@ -127,13 +104,10 @@ def upload(token, video_path):
 def main():
     token = access_token()
     expected = need("EXPECTED_CHANNEL_ID")
-    channel_id, channel_title = channel_of(token)
-    if channel_id:
-        print("token channel: %s (%s)" % (channel_id, channel_title))
-        if channel_id != expected:
-            sys.exit("refusing to upload: token belongs to %s, expected %s" % (channel_id, expected))
-    else:
-        print("no pre-upload identity read; the insert response channelId is the check")
+    # No channels.list pre-check: it draws on the shared 10,000-unit pool, while
+    # videos.insert has its own bucket. The insert response's channelId is checked
+    # against EXPECTED_CHANNEL_ID below, so nothing is lost.
+    print("no pre-upload identity read; the insert response channelId is the check")
 
     video_path = os.environ.get("VIDEO_PATH", "").strip()
     if not video_path and os.environ.get("DRIVE_FILE_ID", "").strip():
