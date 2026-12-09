@@ -92,6 +92,13 @@ def main():
             row["match"] = after.get("publishAt") == want
             if row["match"]:
                 break
+        if row.get("match"):
+            try:
+                from uploader.schedule_register import record as record_schedule
+                record_schedule(vid, channel, "", want,
+                                "uploader/set_publish_at.py (set-publish-at.yml)")
+            except Exception as exc:  # the register must never break a schedule
+                print("register: WARN %s" % exc)
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
