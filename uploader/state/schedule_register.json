@@ -1,0 +1,619 @@
+{
+ "version": 1,
+ "created_at": "2026-12-09T10:05:00Z",
+ "source": "YouTube read (dump-schedule.yml run #2) 2026-12-09T10:04Z",
+ "rule": "كل جدولة جديدة لازم تتضاف هنا: video_id, channel, publish_at_utc, publish_at_cairo, scheduled_by, recorded_at",
+ "count": 61,
+ "entries": [
+  {
+   "video_id": "7YVKBhwJPd8",
+   "channel": "YOUTUBE",
+   "title": "طيبة: مدينة مصرية ممكن سكانها ٥٠ ألف سنة ١٥٠٠ قبل الميلاد",
+   "publish_at_utc": "2026-12-09T11:00:00Z",
+   "publish_at_cairo": "2026-12-09T13:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "u9L9ju2WI9g",
+   "channel": "BW",
+   "title": "إيه أسهل خطوة بتحمي حسابك لو الباسورد اتسرق؟",
+   "publish_at_utc": "2026-12-09T12:00:00Z",
+   "publish_at_cairo": "2026-12-09T14:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "Iu3vpVI_OFg",
+   "channel": "SPECSCOPE",
+   "title": "البلوتوث بيمشي قد إيه؟ أقل من متر ولا أكتر من كيلومتر؟",
+   "publish_at_utc": "2026-12-09T12:00:00Z",
+   "publish_at_cairo": "2026-12-09T14:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "Gt71qQn6PT0",
+   "channel": "WHYWORKS",
+   "title": "كام يبعد القمر عن الأرض؟ ٣٨٤ ألف كيلومتر",
+   "publish_at_utc": "2026-12-09T12:00:00Z",
+   "publish_at_cairo": "2026-12-09T14:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "KomyBwqit9E",
+   "channel": "CRAFTBITE",
+   "title": "بتغسل الفراخ قبل ما تطبخها؟ إيه اللي بيحصل؟",
+   "publish_at_utc": "2026-12-09T13:00:00Z",
+   "publish_at_cairo": "2026-12-09T15:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "Gp1V8ZQuyoU",
+   "channel": "CASHCOMPASS",
+   "title": "رسوم الصندوق بتتخصم من فلوسك إزاي؟",
+   "publish_at_utc": "2026-12-09T13:00:00Z",
+   "publish_at_cairo": "2026-12-09T15:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "Qy_YlAS4fWk",
+   "channel": "SPECSCOPE",
+   "title": "إيه اللي بيزحم الواي فاي في البيت؟",
+   "publish_at_utc": "2026-12-09T14:00:00Z",
+   "publish_at_cairo": "2026-12-09T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "ttNGeNMipxY",
+   "channel": "WHYWORKS",
+   "title": "زحل لو حطيته في مية هيعوم؟",
+   "publish_at_utc": "2026-12-09T14:00:00Z",
+   "publish_at_cairo": "2026-12-09T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "h0WBgjGmPdY",
+   "channel": "YOUTUBE",
+   "title": "ليه جدة التاريخية اتسمّت بوابة مكة؟",
+   "publish_at_utc": "2026-12-09T15:00:00Z",
+   "publish_at_cairo": "2026-12-09T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "JurVvvCwFtM",
+   "channel": "CRAFTBITE",
+   "title": "هتتبّل اللحمة وتسيبها فين؟",
+   "publish_at_utc": "2026-12-09T15:00:00Z",
+   "publish_at_cairo": "2026-12-09T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "vPISEtRekpU",
+   "channel": "CASHCOMPASS",
+   "title": "مين بيحمي فلوسك لو البنك اتعرقل؟",
+   "publish_at_utc": "2026-12-09T15:00:00Z",
+   "publish_at_cairo": "2026-12-09T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "_rXPsyYKNrA",
+   "channel": "YOUTUBE",
+   "title": "أقدم دير مسيحي لسه شغال فين؟",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "VfbTctyv5Fc",
+   "channel": "BW",
+   "title": "جهازك فيه برامج مش بتستخدمها؟ إيه خطرها؟",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "2BJudCDItYo",
+   "channel": "CRAFTBITE",
+   "title": "علبة منتفخة أو منبعجة؟ متاكلهاش",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "gBwRV9tduFo",
+   "channel": "SPECSCOPE",
+   "title": "ليه سماعة البلوتوث بتفضل أيام بنفس البطارية؟",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "TSso5bWvXjc",
+   "channel": "CASHCOMPASS",
+   "title": "يعني إيه سند؟ لما تقرض جهة مقابل فايدة ثابتة",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "jEdjGPIM2U8",
+   "channel": "FOCUSLAB",
+   "title": "المسافة الصح بينك وبين الشاشة قد إيه؟",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "weu6ZDkTHwQ",
+   "channel": "WHYWORKS",
+   "title": "ليه فيه ليل ونهار؟",
+   "publish_at_utc": "2026-12-09T18:00:00Z",
+   "publish_at_cairo": "2026-12-09T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "E-kdiSQN67A",
+   "channel": "BW",
+   "title": "جاتلك مرفق من صاحبك؟ تفتحه ولا لأ؟",
+   "publish_at_utc": "2026-12-10T02:00:00Z",
+   "publish_at_cairo": "2026-12-10T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "iOjkUf1g2Wo",
+   "channel": "CRAFTBITE",
+   "title": "ريحة الأكل لسه كويسة؟ يعني إنه آمن؟",
+   "publish_at_utc": "2026-12-10T02:00:00Z",
+   "publish_at_cairo": "2026-12-10T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "AqyXsOATcRU",
+   "channel": "SPECSCOPE",
+   "title": "باسورد الواي فاي بيتخمّن؟ إيه اللي بيحميك؟",
+   "publish_at_utc": "2026-12-10T02:00:00Z",
+   "publish_at_cairo": "2026-12-10T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "cDk8DRjk99Q",
+   "channel": "CASHCOMPASS",
+   "title": "الفايدة يعني إيه بالظبط؟",
+   "publish_at_utc": "2026-12-10T02:00:00Z",
+   "publish_at_cairo": "2026-12-10T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "os1kwECYd9U",
+   "channel": "FOCUSLAB",
+   "title": "مش قادر تركّز؟ إيه اللي حركة قصيرة بتعمله؟",
+   "publish_at_utc": "2026-12-10T02:00:00Z",
+   "publish_at_cairo": "2026-12-10T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "agi4JJXeggw",
+   "channel": "WHYWORKS",
+   "title": "النجمة اللي بتجري في السما نجمة فعلاً؟",
+   "publish_at_utc": "2026-12-10T02:00:00Z",
+   "publish_at_cairo": "2026-12-10T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "CK-Oe1lJ668",
+   "channel": "CASHCOMPASS",
+   "title": "يعني إيه صندوق استثمار؟ مين بياخد القرار؟",
+   "publish_at_utc": "2026-12-10T10:00:00Z",
+   "publish_at_cairo": "2026-12-10T12:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "remJ6Fx4dzM",
+   "channel": "WHYWORKS",
+   "title": "إيه اللي بيحوّل حديد المريخ لصدأ؟",
+   "publish_at_utc": "2026-12-10T16:00:00Z",
+   "publish_at_cairo": "2026-12-10T18:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "WXqIueX-osE",
+   "channel": "CASHCOMPASS",
+   "title": "إيه الصندوق المتداول وبيشتري إيه بفلوسك؟",
+   "publish_at_utc": "2026-12-11T10:00:00Z",
+   "publish_at_cairo": "2026-12-11T12:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "yCTBkQiUNys",
+   "channel": "BW",
+   "title": "ليه النموذج بيقسّم كلامك قطع صغيرة؟",
+   "publish_at_utc": "2026-12-11T14:00:00Z",
+   "publish_at_cairo": "2026-12-11T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "UJx3VbATm_A",
+   "channel": "CRAFTBITE",
+   "title": "بتعرف إن البرجر استوى من لونه؟ الرقم اللي يفرق ٧١ مئوية",
+   "publish_at_utc": "2026-12-12T12:00:00Z",
+   "publish_at_cairo": "2026-12-12T14:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "mYznRH-VId0",
+   "channel": "WHYWORKS",
+   "title": "كام ساعة في يوم المشتري؟ أقصر يوم في المجموعة الشمسية",
+   "publish_at_utc": "2026-12-12T12:00:00Z",
+   "publish_at_cairo": "2026-12-12T14:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "qDvdVOvXuJg",
+   "channel": "BW",
+   "title": "كلمة السر لوحدها مش كفاية",
+   "publish_at_utc": "2026-12-12T14:00:00Z",
+   "publish_at_cairo": "2026-12-12T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "2QaJTgyD7cs",
+   "channel": "CRAFTBITE",
+   "title": "لوح تقطيع واحد لكل حاجة؟ ده اللي بينقل البكتيريا",
+   "publish_at_utc": "2026-12-12T14:00:00Z",
+   "publish_at_cairo": "2026-12-12T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "RRgDZqIBXvk",
+   "channel": "FOCUSLAB",
+   "title": "محتاج كام ساعة نوم؟ الرقم بيتغير",
+   "publish_at_utc": "2026-12-12T14:00:00Z",
+   "publish_at_cairo": "2026-12-12T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "D0kVBFaSJy8",
+   "channel": "YOUTUBE",
+   "title": "مروي: قلب مملكة كوش في السودان",
+   "publish_at_utc": "2026-12-12T15:00:00Z",
+   "publish_at_cairo": "2026-12-12T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "c4Gw9gXPzrE",
+   "channel": "CASHCOMPASS",
+   "title": "كارت الائتمان ضاع؟ أقصى حاجة تدفعها كام؟",
+   "publish_at_utc": "2026-12-12T15:00:00Z",
+   "publish_at_cairo": "2026-12-12T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "ThtUKQsnkts",
+   "channel": "CASHCOMPASS",
+   "title": "تقريرك الائتماني مش هو درجتك",
+   "publish_at_utc": "2026-12-13T02:00:00Z",
+   "publish_at_cairo": "2026-12-13T04:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "C2UP9hGuGcI",
+   "channel": "YOUTUBE",
+   "title": "قصر عمرة: قلعة فيها رسومات أموية",
+   "publish_at_utc": "2026-12-13T11:00:00Z",
+   "publish_at_cairo": "2026-12-13T13:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "N6WaX-nux1A",
+   "channel": "BW",
+   "title": "رسالة من بنكك فيها لينك؟ متدوسش",
+   "publish_at_utc": "2026-12-13T14:00:00Z",
+   "publish_at_cairo": "2026-12-13T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "0MRdx9W1APU",
+   "channel": "YOUTUBE",
+   "title": "منف: مدينة الأهرامات من الجيزة لدهشور",
+   "publish_at_utc": "2026-12-13T15:00:00Z",
+   "publish_at_cairo": "2026-12-13T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "xk5fGSSFIL4",
+   "channel": "BW",
+   "title": "إزاي بيتأكدوا إن الذكاء الاصطناعي شغال صح؟",
+   "publish_at_utc": "2026-12-14T15:00:00Z",
+   "publish_at_cairo": "2026-12-14T17:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "rEMEObZCJgQ",
+   "channel": "YOUTUBE",
+   "title": "عنجر: مدينة بناها خليفة أموي",
+   "publish_at_utc": "2026-12-15T11:00:00Z",
+   "publish_at_cairo": "2026-12-15T13:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "IIiAGqoD0Wo",
+   "channel": "YOUTUBE",
+   "title": "قرطاج: مدينة تحدّت روما",
+   "publish_at_utc": "2026-12-15T13:00:00Z",
+   "publish_at_cairo": "2026-12-15T15:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "jg9Rt6yu6GY",
+   "channel": "BW",
+   "title": "رسالة تصيّد وصلتك؟ بلّغ عنها",
+   "publish_at_utc": "2026-12-15T14:00:00Z",
+   "publish_at_cairo": "2026-12-15T16:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "GSb3OepUqPE",
+   "channel": "YOUTUBE",
+   "title": "سعر سامسونج مصر الرسمي: 9270 جنيهًا (ديسمبر 2026)",
+   "publish_at_utc": "2026-12-15T16:30:00Z",
+   "publish_at_cairo": "2026-12-15T18:30:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "lF1ufTR9-NA",
+   "channel": "BW",
+   "title": "إزاي تعرف إن اللي بيكلمك نصّاب؟",
+   "publish_at_utc": "2026-12-15T18:00:00Z",
+   "publish_at_cairo": "2026-12-15T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "axFb7nNNcfE",
+   "channel": "YOUTUBE",
+   "title": "سماعات لاسلكية بأقل من 1500 جنيه على جوميا مصر",
+   "publish_at_utc": "2026-12-15T19:00:00Z",
+   "publish_at_cairo": "2026-12-15T21:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "VsmZInM-AX4",
+   "channel": "YOUTUBE",
+   "title": "٣ خطوات للعناية بالبشرة من كليفلاند كلينك",
+   "publish_at_utc": "2026-12-16T08:00:00Z",
+   "publish_at_cairo": "2026-12-16T10:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "rrnw0R3VLLk",
+   "channel": "YOUTUBE",
+   "title": "تفصيل السوار في ٢ خامات من سيكو",
+   "publish_at_utc": "2026-12-16T16:30:00Z",
+   "publish_at_cairo": "2026-12-16T18:30:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "Sr8xBeA819o",
+   "channel": "YOUTUBE",
+   "title": "وصل حديثا: سماعة سوني WH-1000XM6",
+   "publish_at_utc": "2026-12-16T19:00:00Z",
+   "publish_at_cairo": "2026-12-16T21:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "lmPdsVGoIak",
+   "channel": "YOUTUBE",
+   "title": "٣ لقطات هادئة من بيكسابي",
+   "publish_at_utc": "2026-12-17T08:00:00Z",
+   "publish_at_cairo": "2026-12-17T10:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "UYjquZ3XshE",
+   "channel": "YOUTUBE",
+   "title": "القاهرة القديمة: عمرها أكتر من ألف سنة والحكاية بدأت قبل كده",
+   "publish_at_utc": "2026-12-17T19:00:00Z",
+   "publish_at_cairo": "2026-12-17T21:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "0dgPVXA_hOg",
+   "channel": "YOUTUBE",
+   "title": "أهرامات الجيزة: ٢٥٨٩ قبل الميلاد و١٤٦٫٥ متر و٣٨٠٠ سنة أطول م",
+   "publish_at_utc": "2026-12-18T08:00:00Z",
+   "publish_at_cairo": "2026-12-18T10:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "ul2IHKmsUUA",
+   "channel": "YOUTUBE",
+   "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه",
+   "publish_at_utc": "2026-12-18T16:30:00Z",
+   "publish_at_cairo": "2026-12-18T18:30:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "mAkwHvtJnbE",
+   "channel": "CASHCOMPASS",
+   "title": "الصندوق بياخد منك كام؟",
+   "publish_at_utc": "2026-12-18T18:00:00Z",
+   "publish_at_cairo": "2026-12-18T20:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "SxbIzrnyHjY",
+   "channel": "YOUTUBE",
+   "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة",
+   "publish_at_utc": "2026-12-18T19:00:00Z",
+   "publish_at_cairo": "2026-12-18T21:00:00+02:00",
+   "scheduled_by": "uploader/schedule_table.json (lane-publish upload)",
+   "in_schedule_table": true,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "3fsXhNLVutA",
+   "channel": "WHYWORKS",
+   "title": "المريخ اسمه جاي منين؟",
+   "publish_at_utc": "2026-12-19T10:00:00Z",
+   "publish_at_cairo": "2026-12-19T12:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "dI-uSXj-kNI",
+   "channel": "FOCUSLAB",
+   "title": "إزاي تعرف إنك فاهم فعلًا؟",
+   "publish_at_utc": "2026-12-23T10:00:00Z",
+   "publish_at_cairo": "2026-12-23T12:00:00+02:00",
+   "scheduled_by": "غير معروف — قبل إنشاء السجل",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "USFD1PnjYWU",
+   "channel": "YOUTUBE",
+   "title": "مواصفات سماعة سوني WH-1000XM6",
+   "publish_at_utc": "2030-01-01T00:00:00Z",
+   "publish_at_cairo": "2030-01-01T02:00:00+02:00",
+   "scheduled_by": "parked — publishAt=2030-01-01 (private)",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "SMe8flK4DNY",
+   "channel": "CRAFTBITE",
+   "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+   "publish_at_utc": "2030-01-01T00:00:00Z",
+   "publish_at_cairo": "2030-01-01T02:00:00+02:00",
+   "scheduled_by": "parked — publishAt=2030-01-01 (private)",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "noxqq8-V0jc",
+   "channel": "SPECSCOPE",
+   "title": "فوق كام درجة البطارية بتتضرر؟",
+   "publish_at_utc": "2030-01-01T00:00:00Z",
+   "publish_at_cairo": "2030-01-01T02:00:00+02:00",
+   "scheduled_by": "parked — publishAt=2030-01-01 (private)",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  },
+  {
+   "video_id": "ToHldbTsf1Y",
+   "channel": "WHYWORKS",
+   "title": "ليه المريخ أحمر؟",
+   "publish_at_utc": "2030-01-01T00:00:00Z",
+   "publish_at_cairo": "2030-01-01T02:00:00+02:00",
+   "scheduled_by": "parked — publishAt=2030-01-01 (private)",
+   "in_schedule_table": false,
+   "recorded_at": "2026-12-09T10:05:00Z"
+  }
+ ]
+}
