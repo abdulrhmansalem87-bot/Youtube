@@ -142,6 +142,12 @@ def main():
     if a["status"]["privacyStatus"] != "private" or not a["status"].get("publishAt"):
         sys.exit("read-back does not show private plus publish time")
     print("ok: scheduled for %s" % a["status"]["publishAt"])
+    try:
+        from uploader.schedule_register import record as record_schedule
+        record_schedule(vid, ch["snippet"]["title"], a["snippet"].get("title", ""),
+                        a["status"]["publishAt"], "uploader/verify_fix_schedule.py (verify-fix-schedule.yml)")
+    except Exception as exc:  # the register must never break a schedule
+        print("register: WARN %s" % exc)
 
 
 if __name__ == "__main__":
