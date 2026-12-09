@@ -41,7 +41,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "no state change"
           else
-            git commit -m "whyworks titles $(date -u +%FT%TZ)"
+            git commit -m "[skip ci] whyworks titles $(date -u +%FT%TZ)"
             git pull --rebase --autostash origin main
             git push
           fi
