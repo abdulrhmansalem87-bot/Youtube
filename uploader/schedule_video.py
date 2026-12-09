@@ -99,6 +99,12 @@ def main():
     if after.get("privacyStatus") != "private" or not after.get("publishAt"):
         sys.exit("read-back does not show a private video with a publish time")
     print("ok: %s is scheduled for %s" % (video_id, after["publishAt"]))
+    try:
+        from uploader.schedule_register import record as record_schedule
+        record_schedule(video_id, chan["snippet"]["title"], video["snippet"].get("title", ""),
+                        after["publishAt"], "uploader/schedule_video.py (schedule-nojoom.yml)")
+    except Exception as exc:  # the register must never break a schedule
+        print("register: WARN %s" % exc)
 
 
 if __name__ == "__main__":
