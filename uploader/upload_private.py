@@ -15,15 +15,76 @@ Environment:
   FETCH_ONLY=true                                     stop after the fetch, upload nothing
 """
 
+import hashlib
 import json
 import os
 import sys
+from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
 
 SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+
+# Pre-insert duplicate guard (zero API cost). Every successful insert is recorded
+# here, so re-running this workflow after a later step failed refuses to create a
+# second copy of the same video. ALLOW_DUPLICATE=true overrides it deliberately.
+LEDGER = "uploader/state/upload_ledger.json"
+
+
+def sha256_of(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def norm_title(text):
+    return " ".join((text or "").split()).strip().lower()
+
+
+def ledger_load():
+    try:
+        with open(LEDGER, encoding="utf-8") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        return []
+    except Exception as exc:  # a broken ledger must stop the upload, not be ignored
+        sys.exit("ledger unreadable (%s); refusing to upload without the duplicate guard" % exc)
+    rows = data.get("uploads", data) if isinstance(data, dict) else data
+    return rows if isinstance(rows, list) else []
+
+
+def check_duplicate(channel, digest, title):
+    channel = (channel or "").strip().lower()
+    if (os.environ.get("ALLOW_DUPLICATE") or "").strip().lower() == "true":
+        print("ALLOW_DUPLICATE=true: duplicate guard skipped on purpose")
+        return
+    want = norm_title(title)
+    for row in ledger_load():
+        if row.get("sha256") == digest:
+            sys.exit("duplicate: this exact file was already uploaded as %s (%s, %s); "
+                     "set ALLOW_DUPLICATE=true only if a second copy is intended"
+                     % (row.get("video_id"), row.get("channel"), row.get("ts")))
+        if want and (row.get("channel") or "").strip().lower() == channel \
+                and norm_title(row.get("title")) == want:
+            sys.exit("duplicate: %s already has %r uploaded as %s (%s); "
+                     "set ALLOW_DUPLICATE=true only if a second copy is intended"
+                     % (channel, title, row.get("video_id"), row.get("ts")))
+    print("duplicate guard: no earlier upload matches this file or title")
+
+
+def ledger_append(channel, digest, title, video_id):
+    rows = ledger_load()
+    rows.append({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "channel": channel, "video_id": video_id,
+                 "title": title, "sha256": digest})
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(LEDGER, "w", encoding="utf-8") as f:
+        json.dump({"uploads": rows}, f, ensure_ascii=False, indent=1)
+    print("ledger: recorded %s" % video_id)
 
 
 def need(name):
@@ -118,6 +179,11 @@ def main():
         print("fetch only: stopping before upload; nothing was sent to YouTube")
         return
 
+    channel_key = (os.environ.get("CHANNEL") or "").strip().lower()
+    title = os.environ.get("TITLE", "")
+    digest = sha256_of(video_path)
+    check_duplicate(channel_key, digest, title)
+
     result = upload(token, video_path)
     video_id = result.get("id")
     status = (result.get("status") or {}).get("privacyStatus")
@@ -125,6 +191,8 @@ def main():
     print("video id: %s" % video_id)
     print("privacy: %s" % status)
     print("channel: %s" % landed)
+    if video_id:
+        ledger_append(channel_key, digest, title, video_id)
     if landed and landed != expected:
         sys.exit("upload landed on %s but %s was expected" % (landed, expected))
     if status != "private":
