@@ -57,5 +57,5 @@ jobs:
           git checkout --orphan wr-gold-preview-${{ github.run_number }}
           git rm -rf --cached . >/dev/null 2>&1
           git add -f "$Q"
-          git commit -m "Gold preview bundle run ${{ github.run_number }}" >/dev/null
+          git commit -m "[skip ci] Gold preview bundle run ${{ github.run_number }}" >/dev/null
           git push origin HEAD:wr-gold-preview-${{ github.run_number }}
