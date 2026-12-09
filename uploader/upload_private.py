@@ -158,6 +158,14 @@ def main():
     if landed != expected:
         sys.exit("uploaded to %s, expected %s" % (landed, expected))
     print("ok: https://youtube.com/shorts/%s" % video_id)
+    publish_at = (os.environ.get("PUBLISH_AT") or "").strip()
+    if publish_at:
+        try:
+            from uploader.schedule_register import record as record_schedule
+            record_schedule(video_id, os.environ.get("CHANNEL", ""), os.environ.get("TITLE", ""), publish_at,
+                            "uploader/upload_private.py (upload + PUBLISH_AT)")
+        except Exception as exc:  # the register must never break an upload
+            print("register: WARN %s" % exc)
 
 
 if __name__ == "__main__":
