@@ -160,7 +160,12 @@ jobs:
         run: pip install --quiet google-auth google-api-python-client
 
       - name: Upload as private
-        run: python uploader/upload_private.py
+        run: |
+          set -euo pipefail
+          python uploader/upload_private.py | tee /tmp/upload.out
+          vid="$(sed -n 's/^video id: //p' /tmp/upload.out | head -1)"
+          if [ -z "$vid" ]; then echo "::error::upload printed no video id"; exit 1; fi
+          echo "VIDEO_ID=$vid" >> "$GITHUB_ENV"
 
       - name: Set custom thumbnail
         if: ${{ inputs.thumbnail_path != '' }}
