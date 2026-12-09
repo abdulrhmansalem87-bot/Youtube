@@ -8,3 +8,4 @@ output/
 
 # schedule state that carries private titles and video ids — never in a public repo
 uploader/state/schedule_register.json
+uploader/state/scheduled_all.json
