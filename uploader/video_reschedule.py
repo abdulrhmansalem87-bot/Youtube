@@ -254,6 +254,13 @@ def do_apply():
             rec["after"] = {"privacyStatus": got.get("privacyStatus"), "publishAt": got.get("publishAt")}
             if (got.get("publishAt") or "") != want or got.get("privacyStatus") != "private":
                 rec["error"] = "read-back does not match"
+            if not rec.get("error"):
+                try:
+                    from uploader.schedule_register import record as record_schedule
+                    record_schedule(vid, prefix, (item.get("snippet") or {}).get("title", ""), want,
+                                    "uploader/video_reschedule.py (video-reschedule.yml apply)")
+                except Exception as exc:  # the register must never break a reschedule
+                    print("register: WARN %s" % exc)
             out["videos"].append(rec)
     return out
 
