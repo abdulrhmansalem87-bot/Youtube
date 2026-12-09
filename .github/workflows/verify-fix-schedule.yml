@@ -32,7 +32,7 @@ on:
         default: "false"
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 concurrency:
@@ -119,3 +119,16 @@ jobs:
 
       - name: Verify, fix description, schedule
         run: python uploader/verify_fix_schedule.py
+      - name: Save the register
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/state/schedule_register.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no register change"
+          else
+            git commit -m "schedule register $(date -u +%FT%TZ)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
