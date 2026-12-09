@@ -20,7 +20,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   clear:
@@ -99,4 +99,17 @@ jobs:
             reason="$(printf '%s\n' "$out" | tail -n 4 | tr '\n' ' ' | cut -c1-900)"
             echo "::error::clear_publish_at failed (exit $code): $reason"
             exit "$code"
+          fi
+      - name: Save the register
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploader/state/schedule_register.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no register change"
+          else
+            git commit -m "schedule register $(date -u +%FT%TZ)"
+            git pull --rebase --autostash origin main
+            git push
           fi
