@@ -65,3 +65,30 @@ def record(video_id, channel, title, publish_at, scheduled_by):
     except Exception as exc:  # never let the register break an upload or a reschedule
         print("register: WARN could not write (%s); the action itself is unaffected" % exc)
         return False
+
+
+def clear(video_id):
+    """Drop one entry after its publishAt was removed. Never raises."""
+    try:
+        if not video_id:
+            return False
+        try:
+            with open(PATH, encoding="utf-8") as handle:
+                reg = json.load(handle)
+        except Exception:
+            return False
+        entries = [e for e in reg.get("entries", []) if e.get("video_id") != video_id]
+        if len(entries) == len(reg.get("entries", [])):
+            return False
+        reg["entries"] = entries
+        reg["count"] = len(entries)
+        reg["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        temp = PATH + ".tmp"
+        with open(temp, "w", encoding="utf-8") as handle:
+            json.dump(reg, handle, ensure_ascii=False, indent=1)
+        os.replace(temp, PATH)
+        print("register: cleared %s" % video_id)
+        return True
+    except Exception as exc:  # never let the register break the caller
+        print("register: WARN could not clear (%s)" % exc)
+        return False
