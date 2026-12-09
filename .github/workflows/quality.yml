@@ -3,8 +3,18 @@ name: Quality checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "uploader/state/**"
+      - "**.md"
+      - "config/**"
+      - "docs/**"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "uploader/state/**"
+      - "**.md"
+      - "config/**"
+      - "docs/**"
 
 permissions:
   contents: read
