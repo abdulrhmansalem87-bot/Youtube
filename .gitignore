@@ -5,3 +5,6 @@ __pycache__/
 output/
 .cache/
 .DS_Store
+
+# schedule state that carries private titles and video ids — never in a public repo
+uploader/state/schedule_register.json
