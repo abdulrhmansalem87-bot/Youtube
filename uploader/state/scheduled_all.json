@@ -1,122 +1,430 @@
 {
  "scheduled": [
   {
-   "channel": "CRAFTBITE",
-   "video_id": "gMVnGJ6AQZo",
-   "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
-   "publish_at": "2026-12-07T09:30:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "SPECSCOPE",
-   "video_id": "hTUptywH0Vg",
-   "title": "٣٥ درجة مئوية: الرقم اللي يقتل بطارية موبايلك على المدى الطويل",
-   "publish_at": "2026-12-07T09:40:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CASHCOMPASS",
-   "video_id": "0_INnx0X_e8",
-   "title": "يعني إيه تضخم؟",
-   "publish_at": "2026-12-07T11:20:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CRAFTBITE",
-   "video_id": "_zD_Ap11tOU",
-   "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
-   "publish_at": "2026-12-07T11:30:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "SPECSCOPE",
-   "video_id": "Y4yHorxxVUM",
-   "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
-   "publish_at": "2026-12-07T11:40:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CRAFTBITE",
-   "video_id": "YLR1-lT_3Gg",
-   "title": "٤٠ درجة فهرنهايت: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
-   "publish_at": "2026-12-07T13:00:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "SPECSCOPE",
-   "video_id": "CKtcchghRK8",
-   "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
-   "publish_at": "2026-12-07T13:10:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "FOCUSLAB",
-   "video_id": "SxwCGsakhA8",
-   "title": "الرياضة قد إيه في الأسبوع؟",
-   "publish_at": "2026-12-07T13:20:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CASHCOMPASS",
-   "video_id": "km0E7jCAEqE",
-   "title": "الرقم اللي بيفرحك مش هو اللي في جيبك",
-   "publish_at": "2026-12-07T14:20:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CRAFTBITE",
-   "video_id": "YpRtfhglraE",
-   "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
-   "publish_at": "2026-12-07T14:30:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CASHCOMPASS",
-   "video_id": "wr5mLNGqDF0",
-   "title": "٧ عوامل بتحدد درجتك الائتمانية: اعرفهم واحد واحد قبل ما تطلب قرض",
-   "publish_at": "2026-12-07T16:50:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CRAFTBITE",
-   "video_id": "EXJ30Vk1Smk",
-   "title": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي",
-   "publish_at": "2026-12-07T17:00:00Z",
-   "privacy": "private"
-  },
-  {
    "channel": "YOUTUBE",
-   "video_id": "xalj-Cdm6Xs",
-   "title": "نقطتان لعناية سوار سيكو",
-   "publish_at": "2026-12-07T17:10:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "CASHCOMPASS",
-   "video_id": "frYi5jNUKEw",
-   "title": "الدولار بكام؟ أرقام البنك المركزي المصري ٦ ديسمبر",
-   "publish_at": "2026-12-08T08:20:00Z",
-   "privacy": "private"
-  },
-  {
-   "channel": "YOUTUBE",
-   "video_id": "SBNSqmdOOYk",
-   "title": "٣ خطوات صباحية للعناية بالبشرة من كليفلاند كلينك",
-   "publish_at": "2026-12-08T17:10:00Z",
+   "video_id": "7YVKBhwJPd8",
+   "title": "طيبة: مدينة مصرية ممكن سكانها ٥٠ ألف سنة ١٥٠٠ قبل الميلاد",
+   "publish_at": "2026-12-09T11:00:00Z",
    "privacy": "private"
   },
   {
    "channel": "BW",
-   "video_id": "4F_HrBxsl5Q",
-   "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه",
-   "publish_at": "2026-12-08T17:10:00Z",
+   "video_id": "u9L9ju2WI9g",
+   "title": "إيه أسهل خطوة بتحمي حسابك لو الباسورد اتسرق؟",
+   "publish_at": "2026-12-09T12:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "SPECSCOPE",
+   "video_id": "Iu3vpVI_OFg",
+   "title": "البلوتوث بيمشي قد إيه؟ أقل من متر ولا أكتر من كيلومتر؟",
+   "publish_at": "2026-12-09T12:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "Gt71qQn6PT0",
+   "title": "كام يبعد القمر عن الأرض؟ ٣٨٤ ألف كيلومتر",
+   "publish_at": "2026-12-09T12:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "KomyBwqit9E",
+   "title": "بتغسل الفراخ قبل ما تطبخها؟ إيه اللي بيحصل؟",
+   "publish_at": "2026-12-09T13:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "Gp1V8ZQuyoU",
+   "title": "رسوم الصندوق بتتخصم من فلوسك إزاي؟",
+   "publish_at": "2026-12-09T13:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "SPECSCOPE",
+   "video_id": "Qy_YlAS4fWk",
+   "title": "إيه اللي بيزحم الواي فاي في البيت؟",
+   "publish_at": "2026-12-09T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "ttNGeNMipxY",
+   "title": "زحل لو حطيته في مية هيعوم؟",
+   "publish_at": "2026-12-09T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "h0WBgjGmPdY",
+   "title": "ليه جدة التاريخية اتسمّت بوابة مكة؟",
+   "publish_at": "2026-12-09T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "JurVvvCwFtM",
+   "title": "هتتبّل اللحمة وتسيبها فين؟",
+   "publish_at": "2026-12-09T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "vPISEtRekpU",
+   "title": "مين بيحمي فلوسك لو البنك اتعرقل؟",
+   "publish_at": "2026-12-09T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "_rXPsyYKNrA",
+   "title": "أقدم دير مسيحي لسه شغال فين؟",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "VfbTctyv5Fc",
+   "title": "جهازك فيه برامج مش بتستخدمها؟ إيه خطرها؟",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "2BJudCDItYo",
+   "title": "علبة منتفخة أو منبعجة؟ متاكلهاش",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "SPECSCOPE",
+   "video_id": "gBwRV9tduFo",
+   "title": "ليه سماعة البلوتوث بتفضل أيام بنفس البطارية؟",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "TSso5bWvXjc",
+   "title": "يعني إيه سند؟ لما تقرض جهة مقابل فايدة ثابتة",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "FOCUSLAB",
+   "video_id": "jEdjGPIM2U8",
+   "title": "المسافة الصح بينك وبين الشاشة قد إيه؟",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "weu6ZDkTHwQ",
+   "title": "ليه فيه ليل ونهار؟",
+   "publish_at": "2026-12-09T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "E-kdiSQN67A",
+   "title": "جاتلك مرفق من صاحبك؟ تفتحه ولا لأ؟",
+   "publish_at": "2026-12-10T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "iOjkUf1g2Wo",
+   "title": "ريحة الأكل لسه كويسة؟ يعني إنه آمن؟",
+   "publish_at": "2026-12-10T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "SPECSCOPE",
+   "video_id": "AqyXsOATcRU",
+   "title": "باسورد الواي فاي بيتخمّن؟ إيه اللي بيحميك؟",
+   "publish_at": "2026-12-10T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "cDk8DRjk99Q",
+   "title": "الفايدة يعني إيه بالظبط؟",
+   "publish_at": "2026-12-10T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "FOCUSLAB",
+   "video_id": "os1kwECYd9U",
+   "title": "مش قادر تركّز؟ إيه اللي حركة قصيرة بتعمله؟",
+   "publish_at": "2026-12-10T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "agi4JJXeggw",
+   "title": "النجمة اللي بتجري في السما نجمة فعلاً؟",
+   "publish_at": "2026-12-10T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "CK-Oe1lJ668",
+   "title": "يعني إيه صندوق استثمار؟ مين بياخد القرار؟",
+   "publish_at": "2026-12-10T10:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "remJ6Fx4dzM",
+   "title": "إيه اللي بيحوّل حديد المريخ لصدأ؟",
+   "publish_at": "2026-12-10T16:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "WXqIueX-osE",
+   "title": "إيه الصندوق المتداول وبيشتري إيه بفلوسك؟",
+   "publish_at": "2026-12-11T10:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "yCTBkQiUNys",
+   "title": "ليه النموذج بيقسّم كلامك قطع صغيرة؟",
+   "publish_at": "2026-12-11T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "UJx3VbATm_A",
+   "title": "بتعرف إن البرجر استوى من لونه؟ الرقم اللي يفرق ٧١ مئوية",
+   "publish_at": "2026-12-12T12:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "mYznRH-VId0",
+   "title": "كام ساعة في يوم المشتري؟ أقصر يوم في المجموعة الشمسية",
+   "publish_at": "2026-12-12T12:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "qDvdVOvXuJg",
+   "title": "كلمة السر لوحدها مش كفاية",
+   "publish_at": "2026-12-12T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "2QaJTgyD7cs",
+   "title": "لوح تقطيع واحد لكل حاجة؟ ده اللي بينقل البكتيريا",
+   "publish_at": "2026-12-12T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "FOCUSLAB",
+   "video_id": "RRgDZqIBXvk",
+   "title": "محتاج كام ساعة نوم؟ الرقم بيتغير",
+   "publish_at": "2026-12-12T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "D0kVBFaSJy8",
+   "title": "مروي: قلب مملكة كوش في السودان",
+   "publish_at": "2026-12-12T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "c4Gw9gXPzrE",
+   "title": "كارت الائتمان ضاع؟ أقصى حاجة تدفعها كام؟",
+   "publish_at": "2026-12-12T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "ThtUKQsnkts",
+   "title": "تقريرك الائتماني مش هو درجتك",
+   "publish_at": "2026-12-13T02:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "C2UP9hGuGcI",
+   "title": "قصر عمرة: قلعة فيها رسومات أموية",
+   "publish_at": "2026-12-13T11:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "N6WaX-nux1A",
+   "title": "رسالة من بنكك فيها لينك؟ متدوسش",
+   "publish_at": "2026-12-13T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "0MRdx9W1APU",
+   "title": "منف: مدينة الأهرامات من الجيزة لدهشور",
+   "publish_at": "2026-12-13T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "xk5fGSSFIL4",
+   "title": "إزاي بيتأكدوا إن الذكاء الاصطناعي شغال صح؟",
+   "publish_at": "2026-12-14T15:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "rEMEObZCJgQ",
+   "title": "عنجر: مدينة بناها خليفة أموي",
+   "publish_at": "2026-12-15T11:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "IIiAGqoD0Wo",
+   "title": "قرطاج: مدينة تحدّت روما",
+   "publish_at": "2026-12-15T13:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "jg9Rt6yu6GY",
+   "title": "رسالة تصيّد وصلتك؟ بلّغ عنها",
+   "publish_at": "2026-12-15T14:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "GSb3OepUqPE",
+   "title": "سعر سامسونج مصر الرسمي: 9270 جنيهًا (ديسمبر 2026)",
+   "publish_at": "2026-12-15T16:30:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "BW",
+   "video_id": "lF1ufTR9-NA",
+   "title": "إزاي تعرف إن اللي بيكلمك نصّاب؟",
+   "publish_at": "2026-12-15T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "axFb7nNNcfE",
+   "title": "سماعات لاسلكية بأقل من 1500 جنيه على جوميا مصر",
+   "publish_at": "2026-12-15T19:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "VsmZInM-AX4",
+   "title": "٣ خطوات للعناية بالبشرة من كليفلاند كلينك",
+   "publish_at": "2026-12-16T08:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "rrnw0R3VLLk",
+   "title": "تفصيل السوار في ٢ خامات من سيكو",
+   "publish_at": "2026-12-16T16:30:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "Sr8xBeA819o",
+   "title": "وصل حديثا: سماعة سوني WH-1000XM6",
+   "publish_at": "2026-12-16T19:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "lmPdsVGoIak",
+   "title": "٣ لقطات هادئة من بيكسابي",
+   "publish_at": "2026-12-17T08:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "UYjquZ3XshE",
+   "title": "القاهرة القديمة: عمرها أكتر من ألف سنة والحكاية بدأت قبل كده",
+   "publish_at": "2026-12-17T19:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "0dgPVXA_hOg",
+   "title": "أهرامات الجيزة: ٢٥٨٩ قبل الميلاد و١٤٦٫٥ متر و٣٨٠٠ سنة أطول مبنى في العالم",
+   "publish_at": "2026-12-18T08:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "ul2IHKmsUUA",
+   "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه",
+   "publish_at": "2026-12-18T16:30:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CASHCOMPASS",
+   "video_id": "mAkwHvtJnbE",
+   "title": "الصندوق بياخد منك كام؟",
+   "publish_at": "2026-12-18T18:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "YOUTUBE",
+   "video_id": "SxbIzrnyHjY",
+   "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة",
+   "publish_at": "2026-12-18T19:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "3fsXhNLVutA",
+   "title": "المريخ اسمه جاي منين؟",
+   "publish_at": "2026-12-19T10:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "FOCUSLAB",
+   "video_id": "dI-uSXj-kNI",
+   "title": "إزاي تعرف إنك فاهم فعلًا؟",
+   "publish_at": "2026-12-23T10:00:00Z",
    "privacy": "private"
   },
   {
    "channel": "YOUTUBE",
    "video_id": "USFD1PnjYWU",
    "title": "مواصفات سماعة سوني WH-1000XM6",
-   "publish_at": "2026-12-11T17:10:00Z",
+   "publish_at": "2030-01-01T00:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "CRAFTBITE",
+   "video_id": "SMe8flK4DNY",
+   "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+   "publish_at": "2030-01-01T00:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "SPECSCOPE",
+   "video_id": "noxqq8-V0jc",
+   "title": "فوق كام درجة البطارية بتتضرر؟",
+   "publish_at": "2030-01-01T00:00:00Z",
+   "privacy": "private"
+  },
+  {
+   "channel": "WHYWORKS",
+   "video_id": "ToHldbTsf1Y",
+   "title": "ليه المريخ أحمر؟",
+   "publish_at": "2030-01-01T00:00:00Z",
    "privacy": "private"
   }
  ],
