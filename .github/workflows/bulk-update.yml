@@ -123,6 +123,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "no state change"
           else
-            git commit -m "playlists state $(date -u +%FT%TZ)"
+            git commit -m "[skip ci] playlists state $(date -u +%FT%TZ)"
             git push
           fi
