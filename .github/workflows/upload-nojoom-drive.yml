@@ -43,7 +43,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write   # the upload ledger is committed back
   id-token: write
 
 concurrency:
@@ -111,3 +111,22 @@ jobs:
       - name: Set custom thumbnail
         if: ${{ inputs.thumbnail_path != '' }}
         run: python uploader/set_thumbnail.py
+
+      - name: Commit the upload ledger
+        # The duplicate guard reads uploader/state/upload_ledger.json. A runner is
+        # thrown away after every job, so an uncommitted ledger would forget the
+        # upload and let the next run create a second copy of the same video.
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          git config user.name "upload-bot"
+          git config user.email "upload-bot@users.noreply.github.com"
+          git add uploader/state/upload_ledger.json
+          if git diff --cached --quiet; then echo "ledger unchanged"; exit 0; fi
+          git commit -m "[skip ci] upload ledger: $CHANNEL"
+          for attempt in 1 2 3; do
+            if git push; then echo "ledger pushed"; exit 0; fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          done
+          echo "::error::the ledger commit could not be pushed; the duplicate guard is now stale"
+          exit 1
