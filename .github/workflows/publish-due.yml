@@ -1,13 +1,13 @@
 name: Publish due videos
 
-# Every 5 minutes: read uploader/schedule_table.json and set any video whose
+# Hourly at :17: read uploader/schedule_table.json and set any video whose
 # publish_at has passed to public. A video YouTube already published (via
 # publishAt) is logged as "already public" and skipped, so the two never fight.
 # Every attempt is appended to uploader/state/publish_log.json and committed.
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       force_video:
