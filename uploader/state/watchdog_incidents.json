@@ -21,5 +21,18 @@
    "why": "Late, not early. Reads as a YouTube processing delay, not a bug of ours.",
    "reopen_if": "Two or more late publishes on the same channel."
   }
- ]
+ ],
+ "monitoring_note": "Uploads run outside GitHub Actions: the publishing agents upload locally with the same Google Cloud project, so no upload workflow appears in Actions. On 2026-12-10 Actions showed 30 runs and zero uploads while the project quota page showed 37 uploads used. Any monitor built only on Actions run history misses most of the work; read the project's quota page or YouTube itself for upload counts.",
+ "quota_measurement": {
+  "observed_on": "2026-12-10",
+  "queries_used": 5329,
+  "queries_limit": 10000,
+  "uploads_used": 37,
+  "uploads_limit": 100,
+  "per_upload_queries": 144.0,
+  "code_derived_per_video": 106,
+  "unexplained": 38,
+  "how": "5329 / 37. The window also carried watchdog runs and other reads, so the upload share is slightly lower than 144; subtracting the known Actions traffic gives about 138.",
+  "settle_with": "Read the quota page, wait, read again, and use the delta only when the upload counter went up by exactly one. Five lines work on the same project at once, so a window with two uploads cannot be separated."
+ }
 }
