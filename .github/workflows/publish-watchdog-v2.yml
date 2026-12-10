@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: publish-watchdog
@@ -54,4 +54,40 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compare YouTube with the plan
-        run: python3 uploader/watchdog_v2.py
+        run: |
+          # GitHub runs this with bash -e: a non-zero exit from the script must not kill the step.
+          set +e
+          python3 uploader/watchdog_v2.py > /tmp/watchdog.log 2>&1
+          echo "script_exit=$?" >> /tmp/watchdog.log
+          cat /tmp/watchdog.log
+          exit 0
+      - name: Save the findings to a file
+        run: |
+          python3 - <<'PY'
+          import datetime, json
+          lines = open('/tmp/watchdog.log', encoding='utf-8').read().splitlines()
+          problems = [l.split('::error::', 1)[1].strip() for l in lines if '::error::' in l]
+          notes = [l.split('ok:', 1)[1].strip() for l in lines if l.startswith('ok:')]
+          out = {
+              "checked_at": datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              "problems": problems,
+              "notes": notes,
+              "log": lines,
+          }
+          json.dump(out, open('uploader/state/watchdog.json', 'w', encoding='utf-8'),
+                    ensure_ascii=False, indent=1)
+          print('problems=%d notes=%d' % (len(problems), len(notes)))
+          PY
+      - name: Commit the findings
+        run: |
+          git config user.name "watchdog"
+          git config user.email "watchdog@users.noreply.github.com"
+          git add uploader/state/watchdog.json
+          if git diff --cached --quiet; then
+            echo "no change to commit"
+            exit 0
+          fi
+          git commit -m "watchdog: findings $(date -u +%FT%TZ)"
+          # Another workflow may have pushed while this run was working.
+          git pull --rebase origin main
+          git push origin HEAD:main
