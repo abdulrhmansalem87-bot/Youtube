@@ -414,5 +414,141 @@
   "publish_at": "2026-12-07T14:30:00Z",
   "forced": false,
   "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "gMVnGJ6AQZo",
+  "channel": "CRAFTBITE",
+  "publish_at": "2026-12-07T09:30:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "hTUptywH0Vg",
+  "channel": "SPECSCOPE",
+  "publish_at": "2026-12-07T09:40:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "0_INnx0X_e8",
+  "channel": "CASHCOMPASS",
+  "publish_at": "2026-12-07T11:20:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "_zD_Ap11tOU",
+  "channel": "CRAFTBITE",
+  "publish_at": "2026-12-07T11:30:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "Y4yHorxxVUM",
+  "channel": "SPECSCOPE",
+  "publish_at": "2026-12-07T11:40:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "YLR1-lT_3Gg",
+  "channel": "CRAFTBITE",
+  "publish_at": "2026-12-07T13:00:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "CKtcchghRK8",
+  "channel": "SPECSCOPE",
+  "publish_at": "2026-12-07T13:10:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "SxwCGsakhA8",
+  "channel": "FOCUSLAB",
+  "publish_at": "2026-12-07T13:20:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "km0E7jCAEqE",
+  "channel": "CASHCOMPASS",
+  "publish_at": "2026-12-07T14:20:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "YpRtfhglraE",
+  "channel": "CRAFTBITE",
+  "publish_at": "2026-12-07T14:30:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "wr5mLNGqDF0",
+  "channel": "CASHCOMPASS",
+  "publish_at": "2026-12-07T16:50:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "EXJ30Vk1Smk",
+  "channel": "CRAFTBITE",
+  "publish_at": "2026-12-07T17:00:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "frYi5jNUKEw",
+  "channel": "CASHCOMPASS",
+  "publish_at": "2026-12-08T08:20:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "4F_HrBxsl5Q",
+  "channel": "BW",
+  "publish_at": "2026-12-08T17:10:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "SQ3BQ7GuufM",
+  "channel": "YOUTUBE",
+  "publish_at": "2026-12-07T14:30:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "gpyWrfSep60",
+  "channel": "YOUTUBE",
+  "publish_at": "2026-12-08T11:00:00Z",
+  "forced": false,
+  "result": "already public"
+ },
+ {
+  "ts": "2026-12-10T09:39:47Z",
+  "video_id": "Dayx8W5QJYA",
+  "channel": "YOUTUBE",
+  "publish_at": "2026-12-08T15:00:00Z",
+  "forced": false,
+  "result": "already public"
  }
 ]
