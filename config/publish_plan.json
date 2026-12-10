@@ -1,41 +1,47 @@
 {
- "note": "Publish plan checked by publish-watchdog. Times are UTC (19:10 Cairo in winter / 19:00 for cashcompass). Update when a video is scheduled.",
+ "note": "Checked by publish-watchdog. Times are UTC. Generated 2026-12-10 from uploader/schedule_table.json (rows that already carry a video_id).",
  "videos": [
   {
-   "channel": "nojoom",
-   "id": "_4LFxkNxGJk",
-   "publish_at": "2026-12-05T17:10:00Z",
-   "title": "وادي الحيتان"
+   "channel": "cashcompass",
+   "id": "0_INnx0X_e8",
+   "publish_at": "2026-12-07T11:20:00Z",
+   "title": "يعني إيه تضخم؟"
   },
   {
-   "channel": "bytewatch",
-   "id": "9pnEs_fq_zA",
-   "publish_at": "2026-12-05T17:10:00Z",
-   "title": "ما هو الذكاء التوليدي؟"
-  },
-  {
-   "channel": "nojoom",
-   "id": "lmPdsVGoIak",
-   "publish_at": "2026-12-06T17:10:00Z",
-   "title": "٣ لقطات هادئة من بيكسابي"
+   "channel": "cashcompass",
+   "id": "km0E7jCAEqE",
+   "publish_at": "2026-12-07T14:20:00Z",
+   "title": "الرقم اللي بيفرحك مش هو اللي في جيبك"
   },
   {
    "channel": "nojoom",
-   "id": "xalj-Cdm6Xs",
-   "publish_at": "2026-12-07T17:10:00Z",
-   "title": "نقطتان لعناية سوار سيكو"
+   "id": "SQ3BQ7GuufM",
+   "publish_at": "2026-12-07T14:30:00Z",
+   "title": "أبو سمبل: معبد اتنقل حجر حجر عشان مية السد"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "wr5mLNGqDF0",
+   "publish_at": "2026-12-07T16:50:00Z",
+   "title": "٧ عوامل بتحدد درجتك الائتمانية: اعرفهم واحد واحد قبل ما تطلب قرض"
+  },
+  {
+   "channel": "cashcompass",
+   "id": "frYi5jNUKEw",
+   "publish_at": "2026-12-08T08:20:00Z",
+   "title": "الدولار بكام؟ أرقام البنك المركزي المصري ٦ ديسمبر"
   },
   {
    "channel": "nojoom",
-   "id": "SBNSqmdOOYk",
-   "publish_at": "2026-12-08T17:10:00Z",
-   "title": "٣ خطوات صباحية للعناية بالبشرة"
+   "id": "gpyWrfSep60",
+   "publish_at": "2026-12-08T11:00:00Z",
+   "title": "قناة السويس اتفتحت سنة كام؟ والأرقام اللي هيئة القناة بتقولها"
   },
   {
    "channel": "nojoom",
-   "id": "USFD1PnjYWU",
-   "publish_at": "2026-12-11T17:10:00Z",
-   "title": "مواصفات سماعة سوني WH-1000XM6"
+   "id": "Dayx8W5QJYA",
+   "publish_at": "2026-12-08T15:00:00Z",
+   "title": "إيه أقدم مدينة إسلامية لسه واقفة في مصر؟"
   },
   {
    "channel": "bytewatch",
@@ -44,58 +50,64 @@
    "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه"
   },
   {
-   "channel": "cashcompass",
-   "id": "euI4QBnIAl0",
-   "publish_at": "2026-12-07T17:00:00Z",
-   "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪"
+   "channel": "nojoom",
+   "id": "GSb3OepUqPE",
+   "publish_at": "2026-12-15T16:30:00Z",
+   "title": "سعر سامسونج مصر الرسمي: 9270 جنيهًا (ديسمبر 2026)"
   },
   {
-   "channel": "cashcompass",
-   "id": "E2OL6aGr3J8",
-   "publish_at": "2026-12-08T17:00:00Z",
-   "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟"
+   "channel": "nojoom",
+   "id": "axFb7nNNcfE",
+   "publish_at": "2026-12-15T19:00:00Z",
+   "title": "سماعات لاسلكية بأقل من 1500 جنيه على جوميا مصر"
   },
   {
-   "channel": "cashcompass",
-   "id": "EpHhXiM9GU4",
-   "publish_at": "2026-12-09T17:00:00Z",
-   "title": "عندك صندوق طوارئ؟"
+   "channel": "nojoom",
+   "id": "VsmZInM-AX4",
+   "publish_at": "2026-12-16T08:00:00Z",
+   "title": "٣ خطوات للعناية بالبشرة من كليفلاند كلينك"
   },
   {
-   "channel": "cashcompass",
-   "id": "WSpgy7fSwps",
-   "publish_at": "2026-12-10T17:00:00Z",
-   "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك"
+   "channel": "nojoom",
+   "id": "rrnw0R3VLLk",
+   "publish_at": "2026-12-16T16:30:00Z",
+   "title": "تفصيل السوار في ٢ خامات من سيكو"
   },
   {
-   "channel": "cashcompass",
-   "id": "bG1SzeHkWL0",
-   "publish_at": "2026-12-11T17:00:00Z",
-   "title": "تلات خطوات قبل أي استثمار وأشهر غلطة"
+   "channel": "nojoom",
+   "id": "Sr8xBeA819o",
+   "publish_at": "2026-12-16T19:00:00Z",
+   "title": "وصل حديثا: سماعة سوني WH-1000XM6"
   },
   {
-   "channel": "cashcompass",
-   "id": "Wd0EexHWc0I",
-   "publish_at": "2026-12-12T17:00:00Z",
-   "title": "غلطتين بيخسّروك فلوسك"
+   "channel": "nojoom",
+   "id": "lmPdsVGoIak",
+   "publish_at": "2026-12-17T08:00:00Z",
+   "title": "٣ لقطات هادئة من بيكسابي"
   },
   {
-   "channel": "cashcompass",
-   "id": "qH9zpZC2xk0",
-   "publish_at": "2026-12-13T17:00:00Z",
-   "title": "الترتيب الصح: طوارئ، تعلم، استثمار"
+   "channel": "nojoom",
+   "id": "UYjquZ3XshE",
+   "publish_at": "2026-12-17T19:00:00Z",
+   "title": "القاهرة القديمة: عمرها أكتر من ألف سنة والحكاية بدأت قبل كده"
   },
   {
-   "channel": "cashcompass",
-   "id": "0_INnx0X_e8",
-   "publish_at": "2026-12-14T17:00:00Z",
-   "title": "يعني إيه تضخم؟"
+   "channel": "nojoom",
+   "id": "0dgPVXA_hOg",
+   "publish_at": "2026-12-18T08:00:00Z",
+   "title": "أهرامات الجيزة: ٢٥٨٩ قبل الميلاد و١٤٦٫٥ متر و٣٨٠٠ سنة أطول مبنى في العالم"
   },
   {
-   "channel": "cashcompass",
-   "id": "7nfGI7c4zUM",
-   "publish_at": "2026-12-05T17:55:02Z",
-   "title": "فلوسك في الدرج آمنة؟ ١٠٠ جنيه بقوا ٨٩"
+   "channel": "nojoom",
+   "id": "ul2IHKmsUUA",
+   "publish_at": "2026-12-18T16:30:00Z",
+   "title": "أبو سمبل اتنقل إمتى؟ من ١٩٦٠ إلى ١٩٨٠ قبل ما المية تغرقه"
+  },
+  {
+   "channel": "nojoom",
+   "id": "SxbIzrnyHjY",
+   "publish_at": "2026-12-18T19:00:00Z",
+   "title": "القاهرة اتأسست سنة كام؟ ٩٦٩ للمدينة و١١٧٦ للقلعة"
   }
  ]
 }
