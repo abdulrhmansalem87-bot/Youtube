@@ -1,9 +1,8 @@
 name: Publish watchdog v2 (read-only)
 
 # Reads YouTube (GET only) and compares it with config/publish_plan.json.
-# Never uploads, edits, schedules, deletes or changes visibility.
-# The result is committed to uploader/state/watchdog.json and the run always
-# succeeds: a daily red run nobody reads is worse than no alarm at all.
+# Fails the run when a planned video missed its publish time or lost its schedule,
+# so GitHub's own failure notice fires. Never uploads, edits, schedules or deletes.
 on:
   schedule:
     # 19:30 UTC = 21:30 Cairo in winter (after the 19:10 publish slot), 22:30 in summer.
@@ -11,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: publish-watchdog
@@ -31,46 +30,28 @@ jobs:
       CASHCOMPASS_ID: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_ID }}
       CASHCOMPASS_SECRET: ${{ secrets.CASHCOMPASS_YOUTUBE_CLIENT_SECRET }}
       CASHCOMPASS_REFRESH: ${{ secrets.CASHCOMPASS_YOUTUBE_REFRESH_TOKEN }}
+      CRAFTBITE_ID: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_ID }}
+      CRAFTBITE_SECRET: ${{ secrets.CRAFTBITE_YOUTUBE_CLIENT_SECRET }}
+      CRAFTBITE_REFRESH: ${{ secrets.CRAFTBITE_YOUTUBE_REFRESH_TOKEN }}
+      FOCUSLAB_ID: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_ID }}
+      FOCUSLAB_SECRET: ${{ secrets.FOCUSLAB_YOUTUBE_CLIENT_SECRET }}
+      FOCUSLAB_REFRESH: ${{ secrets.FOCUSLAB_YOUTUBE_REFRESH_TOKEN }}
+      SPECSCOPE_ID: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_ID }}
+      SPECSCOPE_SECRET: ${{ secrets.SPECSCOPE_YOUTUBE_CLIENT_SECRET }}
+      SPECSCOPE_REFRESH: ${{ secrets.SPECSCOPE_YOUTUBE_REFRESH_TOKEN }}
+      WHYWORKS_ID: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_ID }}
+      WHYWORKS_SECRET: ${{ secrets.WHYWORKS_YOUTUBE_CLIENT_SECRET }}
+      WHYWORKS_REFRESH: ${{ secrets.WHYWORKS_YOUTUBE_REFRESH_TOKEN }}
+      GARAGESENSE_ID: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_ID }}
+      GARAGESENSE_SECRET: ${{ secrets.GARAGESENSE_YOUTUBE_CLIENT_SECRET }}
+      GARAGESENSE_REFRESH: ${{ secrets.GARAGESENSE_YOUTUBE_REFRESH_TOKEN }}
+      SCRIBBLEPALS_ID: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_ID }}
+      SCRIBBLEPALS_SECRET: ${{ secrets.SCRIBBLEPALS_YOUTUBE_CLIENT_SECRET }}
+      SCRIBBLEPALS_REFRESH: ${{ secrets.SCRIBBLEPALS_YOUTUBE_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Compare YouTube with the plan
-        run: |
-          # GitHub runs this with bash -e: a non-zero exit from the script must not kill the step.
-          set +e
-          python3 uploader/watchdog_v2.py > /tmp/watchdog.log 2>&1
-          echo "script_exit=$?" >> /tmp/watchdog.log
-          cat /tmp/watchdog.log
-          exit 0
-      - name: Save the findings to a file
-        run: |
-          python3 - <<'PY'
-          import datetime, json
-          lines = open('/tmp/watchdog.log', encoding='utf-8').read().splitlines()
-          problems = [l.split('::error::', 1)[1].strip() for l in lines if '::error::' in l]
-          notes = [l.split('ok:', 1)[1].strip() for l in lines if l.startswith('ok:')]
-          out = {
-              "checked_at": datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-              "problems": problems,
-              "notes": notes,
-              "log": lines,
-          }
-          json.dump(out, open('uploader/state/watchdog.json', 'w', encoding='utf-8'),
-                    ensure_ascii=False, indent=1)
-          print('problems=%d notes=%d' % (len(problems), len(notes)))
-          PY
-      - name: Commit the findings
-        run: |
-          git config user.name "watchdog"
-          git config user.email "watchdog@users.noreply.github.com"
-          git add uploader/state/watchdog.json
-          if git diff --cached --quiet; then
-            echo "no change to commit"
-            exit 0
-          fi
-          git commit -m "watchdog: findings $(date -u +%FT%TZ)"
-          # Another workflow may have pushed while this run was working.
-          git pull --rebase origin main
-          git push origin HEAD:main
+        run: python3 uploader/watchdog_v2.py
