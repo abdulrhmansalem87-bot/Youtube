@@ -1,8 +1,9 @@
 name: Publish watchdog v2 (read-only)
 
 # Reads YouTube (GET only) and compares it with config/publish_plan.json.
-# Fails the run when a planned video missed its publish time or lost its schedule,
-# so GitHub's own failure notice fires. Never uploads, edits, schedules or deletes.
+# Never uploads, edits, schedules, deletes or changes visibility.
+# The result is committed to uploader/state/watchdog.json and the run always
+# succeeds: a daily red run nobody reads is worse than no alarm at all.
 on:
   schedule:
     # 19:30 UTC = 21:30 Cairo in winter (after the 19:10 publish slot), 22:30 in summer.
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: publish-watchdog
@@ -36,4 +37,31 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compare YouTube with the plan
-        run: python3 uploader/watchdog_v2.py
+        run: |
+          python3 uploader/watchdog_v2.py > /tmp/watchdog.log 2>&1
+          echo "script_exit=$?" >> /tmp/watchdog.log
+          cat /tmp/watchdog.log
+      - name: Save the findings to a file
+        run: |
+          python3 - <<'PY'
+          import datetime, json
+          lines = open('/tmp/watchdog.log', encoding='utf-8').read().splitlines()
+          problems = [l.split('::error::', 1)[1].strip() for l in lines if '::error::' in l]
+          notes = [l.split('ok:', 1)[1].strip() for l in lines if l.startswith('ok:')]
+          out = {
+              "checked_at": datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              "problems": problems,
+              "notes": notes,
+              "log": lines,
+          }
+          json.dump(out, open('uploader/state/watchdog.json', 'w', encoding='utf-8'),
+                    ensure_ascii=False, indent=1)
+          print('problems=%d notes=%d' % (len(problems), len(notes)))
+          PY
+      - name: Commit the findings
+        run: |
+          git config user.name "watchdog"
+          git config user.email "watchdog@users.noreply.github.com"
+          git add uploader/state/watchdog.json
+          git diff --cached --quiet || git commit -m "watchdog: findings $(date -u +%FT%TZ)"
+          git push
