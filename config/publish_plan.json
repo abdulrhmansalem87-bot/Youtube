@@ -1,5 +1,5 @@
 {
- "note": "Checked by publish-watchdog. Times are UTC. Generated 2026-12-10 from uploader/schedule_table.json (rows that already carry a video_id).",
+ "note": "Checked by publish-watchdog. Times are UTC. Built 2026-12-10 from uploader/schedule_table.json (rows that already carry a video_id) plus the two newest public videos on each channel that has nothing in the table, so all nine channels are read.",
  "videos": [
   {
    "channel": "craftbite",
@@ -102,6 +102,42 @@
    "id": "4F_HrBxsl5Q",
    "publish_at": "2026-12-08T17:10:00Z",
    "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه"
+  },
+  {
+   "channel": "garagesense",
+   "id": "LGBb1_jNPms",
+   "publish_at": "2026-12-09T18:00:01Z",
+   "title": "ينفع تسيب طفل دقيقة في العربية؟"
+  },
+  {
+   "channel": "scribblepals",
+   "id": "zSr_-wB9fTY",
+   "publish_at": "2026-12-09T18:00:23Z",
+   "title": "عودين كبريت: حرّكهم يبقى المربع بره"
+  },
+  {
+   "channel": "whyworks",
+   "id": "weu6ZDkTHwQ",
+   "publish_at": "2026-12-09T18:00:28Z",
+   "title": "ليه فيه ليل ونهار؟"
+  },
+  {
+   "channel": "scribblepals",
+   "id": "iLHGxSV40nw",
+   "publish_at": "2026-12-10T02:00:03Z",
+   "title": "كوباية لبن وكوباية قهوة: إيه اللي يحصل؟"
+  },
+  {
+   "channel": "whyworks",
+   "id": "agi4JJXeggw",
+   "publish_at": "2026-12-10T02:00:04Z",
+   "title": "النجمة اللي بتجري في السما نجمة فعلاً؟"
+  },
+  {
+   "channel": "garagesense",
+   "id": "TW0SadFHOS8",
+   "publish_at": "2026-12-10T02:00:17Z",
+   "title": "الإيربيج كفاية لوحده؟"
   },
   {
    "channel": "nojoom",
