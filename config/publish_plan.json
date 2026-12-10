@@ -2,16 +2,64 @@
  "note": "Checked by publish-watchdog. Times are UTC. Generated 2026-12-10 from uploader/schedule_table.json (rows that already carry a video_id).",
  "videos": [
   {
+   "channel": "craftbite",
+   "id": "gMVnGJ6AQZo",
+   "publish_at": "2026-12-07T09:30:00Z",
+   "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص"
+  },
+  {
+   "channel": "specscope",
+   "id": "hTUptywH0Vg",
+   "publish_at": "2026-12-07T09:40:00Z",
+   "title": "٣٥ درجة مئوية: الرقم اللي يقتل بطارية موبايلك على المدى الطويل"
+  },
+  {
    "channel": "cashcompass",
    "id": "0_INnx0X_e8",
    "publish_at": "2026-12-07T11:20:00Z",
    "title": "يعني إيه تضخم؟"
   },
   {
+   "channel": "craftbite",
+   "id": "_zD_Ap11tOU",
+   "publish_at": "2026-12-07T11:30:00Z",
+   "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس"
+  },
+  {
+   "channel": "specscope",
+   "id": "Y4yHorxxVUM",
+   "publish_at": "2026-12-07T11:40:00Z",
+   "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟"
+  },
+  {
+   "channel": "craftbite",
+   "id": "YLR1-lT_3Gg",
+   "publish_at": "2026-12-07T13:00:00Z",
+   "title": "٤٠ درجة فهرنهايت: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ"
+  },
+  {
+   "channel": "specscope",
+   "id": "CKtcchghRK8",
+   "publish_at": "2026-12-07T13:10:00Z",
+   "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية"
+  },
+  {
+   "channel": "focuslab",
+   "id": "SxwCGsakhA8",
+   "publish_at": "2026-12-07T13:20:00Z",
+   "title": "الرياضة قد إيه في الأسبوع؟"
+  },
+  {
    "channel": "cashcompass",
    "id": "km0E7jCAEqE",
    "publish_at": "2026-12-07T14:20:00Z",
    "title": "الرقم اللي بيفرحك مش هو اللي في جيبك"
+  },
+  {
+   "channel": "craftbite",
+   "id": "YpRtfhglraE",
+   "publish_at": "2026-12-07T14:30:00Z",
+   "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل"
   },
   {
    "channel": "nojoom",
@@ -24,6 +72,12 @@
    "id": "wr5mLNGqDF0",
    "publish_at": "2026-12-07T16:50:00Z",
    "title": "٧ عوامل بتحدد درجتك الائتمانية: اعرفهم واحد واحد قبل ما تطلب قرض"
+  },
+  {
+   "channel": "craftbite",
+   "id": "EXJ30Vk1Smk",
+   "publish_at": "2026-12-07T17:00:00Z",
+   "title": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي"
   },
   {
    "channel": "cashcompass",
