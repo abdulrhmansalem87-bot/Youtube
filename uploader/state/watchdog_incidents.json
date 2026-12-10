@@ -1,0 +1,25 @@
+{
+ "note": "Hand-maintained. One entry per publish-time anomaly. The daily watchdog overwrites uploader/state/watchdog.json, so anything that must survive belongs here.",
+ "incidents": [
+  {
+   "video_id": "4F_HrBxsl5Q",
+   "channel": "bytewatch",
+   "planned": "2026-12-08T17:10:00Z",
+   "actual": "2026-12-08T16:00:03Z",
+   "delta_minutes": -70.0,
+   "status": "closed as a one-off on 2026-12-10",
+   "why": "The only automated publisher in this repo compares publish_at <= now, both as UTC strings, so it cannot publish early. No workflow run exists between 14:00Z and 18:00Z on Dec 8. The video's own publishAt was 17:10Z with privacy private before it went public. The remaining explanation is a manual publish in YouTube Studio, which cannot be proven after the fact.",
+   "reopen_if": "Another video goes public more than 5 minutes before its planned time before 2027-01-09. That kills the manual hypothesis and this needs a real investigation."
+  },
+  {
+   "video_id": "SQ3BQ7GuufM",
+   "channel": "nojoom",
+   "planned": "2026-12-07T14:30:00Z",
+   "actual": "2026-12-07T14:48:39Z",
+   "delta_minutes": 18.6,
+   "status": "watch",
+   "why": "Late, not early. Reads as a YouTube processing delay, not a bug of ours.",
+   "reopen_if": "Two or more late publishes on the same channel."
+  }
+ ]
+}
