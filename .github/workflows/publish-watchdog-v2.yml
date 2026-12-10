@@ -38,9 +38,12 @@ jobs:
           python-version: "3.11"
       - name: Compare YouTube with the plan
         run: |
+          # GitHub runs this with bash -e: a non-zero exit from the script must not kill the step.
+          set +e
           python3 uploader/watchdog_v2.py > /tmp/watchdog.log 2>&1
           echo "script_exit=$?" >> /tmp/watchdog.log
           cat /tmp/watchdog.log
+          exit 0
       - name: Save the findings to a file
         run: |
           python3 - <<'PY'
