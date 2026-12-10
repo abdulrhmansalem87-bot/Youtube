@@ -27,6 +27,12 @@ CHANNELS = {
     "nojoom": ("UCVblnk8Gg2eWhB5-6KN-RZw", "NOJOOM"),
     "bytewatch": ("UC1mu2hpYay3zg8BrhcfPnOQ", "BW"),
     "cashcompass": ("UC92ypg2KR1jh7OuVWyKIRpQ", "CASHCOMPASS"),
+    "craftbite": ("UCwNnH4H7Z7Hd3S_pSzmNHvw", "CRAFTBITE"),
+    "focuslab": ("UCl95NhcYMFCBpUFK0c1pdrA", "FOCUSLAB"),
+    "specscope": ("UCAlm2UMRK0u4BFwCApV6MBA", "SPECSCOPE"),
+    "whyworks": ("UCbv6yKBTDLA10tZucUWXXMA", "WHYWORKS"),
+    "garagesense": ("UCF25Ed2ke-I5MjZxmAArPiA", "GARAGESENSE"),
+    "scribblepals": ("UCU5Zws0aPi-WxxVCQKLVYHw", "SCRIBBLEPALS"),
 }
 
 UNPLANNED_WINDOW_HOURS = 26
