@@ -1,4 +1,5 @@
 """Publish any video whose scheduled time has passed.
+اتوقفت 11 ديسمبر لأنها بتنشر من غير أي بوابة — النشر بقى بالـpublishAt في الـinsert.
 
 Reads uploader/schedule_table.json (a list of {channel, video_id, publish_at}),
 and for every entry whose publish_at is now or in the past, sets the video to
