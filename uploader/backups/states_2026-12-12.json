@@ -1,0 +1,2232 @@
+{
+ "taken_at": "2026-12-12T11:32:17Z",
+ "channels": {
+  "bytewatch": {
+   "count": 49,
+   "videos": [
+    {
+     "video_id": "i10VdCOxWWQ",
+     "title": "أمازون تطلق تطبيقات مكتبية بالذكاء الاصطناعي",
+     "published_at": "2026-12-12T10:43:47Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "5ZXI8qWecTQ",
+     "title": "طريقة بسيطة لنسخ ملفات iPhone و iPad إلى USB",
+     "published_at": "2026-12-12T10:43:45Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "15hrhj-Now8",
+     "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
+     "published_at": "2026-12-12T10:43:43Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "UYH2tSeWW8o",
+     "title": "رسالة من بنكك فيها لينك؟ متدوسش: افتح الموقع بنفسك من المتصفح",
+     "published_at": "2026-12-12T10:18:16Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T14:00:00Z"
+    },
+    {
+     "video_id": "Avvy6eRbZYY",
+     "title": "اتصال شكله رسمي؟ إزاي تعرف إن الرقم مزوّر قبل ما ترد وتقول أي حاجة",
+     "published_at": "2026-12-12T10:07:50Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T02:00:00Z"
+    },
+    {
+     "video_id": "F8wQS_C_Tj8",
+     "title": "بتختار ذكّرني بعدين؟ إيه اللي بيخليه خطر؟",
+     "published_at": "2026-12-12T10:00:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "PKJh0330ZlM",
+     "title": "كلمة سرك لوحدها مش كفاية: إيه الخطوة التانية؟",
+     "published_at": "2026-12-12T07:40:28Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "3ep4TWgFOSY",
+     "title": "حسابك بباسورد بس؟ إيه الخطوة التانية؟",
+     "published_at": "2026-12-12T02:00:24Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "FSnjNuQsHvc",
+     "title": "جهازك من غير جدار حماية؟ إيه اللي بيمنعه؟",
+     "published_at": "2026-12-11T18:00:34Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "yCTBkQiUNys",
+     "title": "ليه النموذج بيقسّم كلامك قطع صغيرة؟",
+     "published_at": "2026-12-11T14:00:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "YjcZVg9HTiY",
+     "title": "رسالتك لا يستطيع أحد قراءتها",
+     "published_at": "2026-12-11T10:43:32Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "jHouGmkg3o0",
+     "title": "iCloud Keychain من آبل: تشفير 256-bit وحماية",
+     "published_at": "2026-12-11T10:43:20Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Jo9m0sBEwgA",
+     "title": "تحديث ضخم لـ GTA VI من… | وأهم أخبار التقنية اليوم",
+     "published_at": "2026-12-11T10:43:09Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "nYmavtjwdg4",
+     "title": "كارت ائتمان ولا خصم؟",
+     "published_at": "2026-12-11T10:00:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "fDRLF-GIHz4",
+     "title": "حسابك بباسورد بس؟ إيه الخطوة التانية؟",
+     "published_at": "2026-12-11T09:22:44Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "1g3ChKJDEc8",
+     "title": "وصلك عرض في إيميل؟ تدوس على اللينك؟",
+     "published_at": "2026-12-11T02:00:36Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "jxRRuqk0Q_0",
+     "title": "بتنشر جدولك على السوشيال؟ إيه اللي بيخليك هدف أسهل؟",
+     "published_at": "2026-12-10T18:00:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "sp7a54gpjho",
+     "title": "إيه اللي بيخلي باسورد الراوتر الأصلي خطر؟",
+     "published_at": "2026-12-10T15:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "csM8O6cApRA",
+     "title": "عندك أجهزة ذكية في البيت؟ أمّنتها إزاي؟",
+     "published_at": "2026-12-10T10:00:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "E-kdiSQN67A",
+     "title": "جاتلك مرفق من صاحبك؟ تفتحه ولا لأ؟",
+     "published_at": "2026-12-10T02:00:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "VfbTctyv5Fc",
+     "title": "جهازك فيه برامج مش بتستخدمها؟ إيه خطرها؟",
+     "published_at": "2026-12-09T18:00:24Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "kmzX5BsO250",
+     "title": "كلمة سرك لوحدها مش كفاية: إيه الخطوة التانية؟",
+     "published_at": "2026-12-09T15:39:06Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "IHzSerD8Uf8",
+     "title": "بنكك وإيميلك فيهم تحقق بخطوتين؟ لو لأ، تسألهم ليه؟",
+     "published_at": "2026-12-09T14:34:38Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "u9L9ju2WI9g",
+     "title": "إيه أسهل خطوة بتحمي حسابك لو الباسورد اتسرق؟",
+     "published_at": "2026-12-09T12:00:15Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "0ikwSG_Q7cg",
+     "title": "هتحمّل تطبيق من لينك؟ منين تحمّله بأمان؟",
+     "published_at": "2026-12-09T10:00:07Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "83SJncDa-gs",
+     "title": "واي فاي من غير باسورد؟ إيه اللي بيحصل؟",
+     "published_at": "2026-12-09T02:00:21Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "gpHdlDyCuZs",
+     "title": "إيه اللي بيخلي باسورد الراوتر الأصلي خطر؟",
+     "published_at": "2026-12-08T18:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "4F_HrBxsl5Q",
+     "title": "محامي سأل الشات بوت: الحكم ده حقيقي؟ قاله أيوه",
+     "published_at": "2026-12-08T16:00:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "aQdbgvMbpjo",
+     "title": "ليه التطبيق بيطلب كل الصلاحيات؟",
+     "published_at": "2026-12-08T10:10:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "sdtkXrxw0Ms",
+     "title": "ليه التطبيق بيطلب كل الصلاحيات؟",
+     "published_at": "2026-12-08T10:00:32Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "jg9Rt6yu6GY",
+     "title": "رسالة تصيّد وصلتك؟ بلّغ عنها",
+     "published_at": "2026-12-08T09:14:14Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T14:00:00Z"
+    },
+    {
+     "video_id": "lF1ufTR9-NA",
+     "title": "إزاي تعرف إن اللي بيكلمك نصّاب؟",
+     "published_at": "2026-12-08T09:11:07Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T18:00:00Z"
+    },
+    {
+     "video_id": "xk5fGSSFIL4",
+     "title": "إزاي بيتأكدوا إن الذكاء الاصطناعي شغال صح؟ إجابة حلوة مرة مش دليل",
+     "published_at": "2026-12-08T08:53:40Z",
+     "privacy": "private",
+     "publish_at": "2026-12-14T15:00:00Z"
+    },
+    {
+     "video_id": "N6WaX-nux1A",
+     "title": "رسالة من بنكك فيها لينك؟ متدوسش: افتح الموقع بنفسك من المتصفح",
+     "published_at": "2026-12-08T08:31:36Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "PjWOSqeOPs4",
+     "title": "إيه اللي بيرجّع ملفاتك لو حصل هجوم فدية؟",
+     "published_at": "2026-12-08T02:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WbytIXJdmOE",
+     "title": "إيه اللي بيرجّع ملفاتك لو حصل هجوم فدية؟",
+     "published_at": "2026-12-07T21:21:43Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "XeNsvZknsZk",
+     "title": "إيه اللي بيخلي باسورد الراوتر الأصلي خطر",
+     "published_at": "2026-12-07T21:17:36Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "HafSQl2RyE8",
+     "title": "ليه التطبيق بيطلب كل الصلاحيات؟",
+     "published_at": "2026-12-07T21:17:34Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "UXyvidfUIeM",
+     "title": "إيه اللي بيرجّع ملفاتك لو حصل هجوم فدية؟",
+     "published_at": "2026-12-07T21:17:32Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "h9ViMqyRNBU",
+     "title": "إيه أغلى نوع نصب إلكتروني في أمريكا؟ ٦٫٥٧ مليار دولار في سنة واحدة",
+     "published_at": "2026-12-07T06:50:08Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "9pnEs_fq_zA",
+     "title": "ما هو الذكاء التوليدي؟",
+     "published_at": "2026-12-05T17:10:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "swtJAW1ddiU",
+     "title": "ما هو نموذج اللغة",
+     "published_at": "2026-12-03T10:30:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "UWSoX0OHCXc",
+     "title": "ما هو نموذج اللغة؟",
+     "published_at": "2026-12-03T10:28:36Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "-JIYm-Lco0I",
+     "title": "تحديث GTA VI من روكستار يصلح مشكلة الإطارات",
+     "published_at": "2026-11-30T15:04:58Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "yQOAF6ik1is",
+     "title": "طريقة بسيطة لنسخ ملفات iPhone و… | التفاصيل التي تهمك",
+     "published_at": "2026-11-30T14:37:10Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "q7_IOHS8lns",
+     "title": "بدائل للمتصفح: 5 خيارات بديلة عن Google Chrome",
+     "published_at": "2026-11-30T14:08:26Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "-jRlnZMQkiE",
+     "title": "بدائل للمتصفح: 5 خيارات بديلة عن… | التفاصيل التي تهمك",
+     "published_at": "2026-11-30T14:06:24Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "RfMAEVQOOcY",
+     "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
+     "published_at": "2026-11-30T13:42:58Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "PcuFNMC2ZIc",
+     "title": "عروض Cyber Monday شاشات OLED تبدأ من 300 دولار",
+     "published_at": "2026-11-30T13:40:56Z",
+     "privacy": "private",
+     "publish_at": null
+    }
+   ]
+  },
+  "cashcompass": {
+   "count": 41,
+   "videos": [
+    {
+     "video_id": "c19lnDqxgxs",
+     "title": "نفسك تدّخر ومش بتلتزم؟",
+     "published_at": "2026-12-12T10:00:20Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "jvZBhL9B6ew",
+     "title": "كل فلوسك في استثمار واحد؟ إيه خطرها؟",
+     "published_at": "2026-12-12T07:42:42Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "66nyz6NfKsw",
+     "title": "معاك مبلغ للطوارئ؟",
+     "published_at": "2026-12-12T02:00:04Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "8TpCm2MWg2E",
+     "title": "إيه الفرق بين تقريرك الائتماني ودرجتك؟",
+     "published_at": "2026-12-11T20:16:00Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T02:00:00Z"
+    },
+    {
+     "video_id": "RJmcIIMxve0",
+     "title": "إيه الفرق بين تقريرك الائتماني ودرجتك؟",
+     "published_at": "2026-12-11T19:33:07Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "_tcM5Qxgucs",
+     "title": "تقدر تسحب فلوسك من الصندوق إمتى؟",
+     "published_at": "2026-12-11T16:00:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "aQJ4HGN2oIA",
+     "title": "إزاي تلاقي غلط في تقريرك الائتماني؟",
+     "published_at": "2026-12-11T15:00:36Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "9VazFetuzGc",
+     "title": "كارت الائتمان ضاع؟ أقصى حاجة تدفعها كام؟",
+     "published_at": "2026-12-11T10:43:37Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "nF92jhmBDOo",
+     "title": "إيه الصندوق المتداول وبيشتري إيه بفلوسك؟",
+     "published_at": "2026-12-11T10:00:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "t0NeKMJjhl0",
+     "title": "نفسك تدّخر ومش بتلتزم؟",
+     "published_at": "2026-12-11T09:18:57Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "UvYttUyjJzQ",
+     "title": "كل فلوسك في استثمار واحد؟ إيه خطرها؟",
+     "published_at": "2026-12-11T09:18:14Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "QbF6Kg3-278",
+     "title": "تقرير الائتمان المجاني منين؟ وإزاي تعرف الموقع الرسمي؟",
+     "published_at": "2026-12-11T02:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "bRfBeWnQTvo",
+     "title": "القرض فايدته قليلة؟ إيه اللي بيخلي تمنه أكبر؟",
+     "published_at": "2026-12-10T18:00:25Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "e8odCiNrB6g",
+     "title": "صندوق بيتبع المؤشر ولا مدير بيشتري؟",
+     "published_at": "2026-12-10T16:00:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "CK-Oe1lJ668",
+     "title": "يعني إيه صندوق استثمار؟ مين بياخد القرار؟",
+     "published_at": "2026-12-10T10:00:32Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "cDk8DRjk99Q",
+     "title": "الفايدة يعني إيه بالظبط؟",
+     "published_at": "2026-12-10T02:00:17Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "TSso5bWvXjc",
+     "title": "يعني إيه سند؟ لما تقرض جهة مقابل فايدة ثابتة",
+     "published_at": "2026-12-09T18:00:30Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "vPISEtRekpU",
+     "title": "مين بيحمي فلوسك لو البنك اتعرقل؟",
+     "published_at": "2026-12-09T15:00:39Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Gp1V8ZQuyoU",
+     "title": "رسوم الصندوق بتتخصم من فلوسك إزاي؟",
+     "published_at": "2026-12-09T13:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "u2LWnLsAEkM",
+     "title": "فلوسك بتروح فين؟ إزاي تبدأ ميزانية؟",
+     "published_at": "2026-12-09T10:00:30Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "mAkwHvtJnbE",
+     "title": "الصندوق بياخد منك كام؟",
+     "published_at": "2026-12-09T09:19:51Z",
+     "privacy": "private",
+     "publish_at": "2026-12-18T18:00:00Z"
+    },
+    {
+     "video_id": "emmRWIvV77Q",
+     "title": "التضخم في مصر: أرقام البنك المركزي لأكتوبر ٢٠٢٦ وأرقامك انت في السوق",
+     "published_at": "2026-12-09T07:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "LkjhHv74QfI",
+     "title": "التضخم السنوي ١٢.٧ في المية في أكتوبر ٢٠٢٦: الرقم الرسمي كامل",
+     "published_at": "2026-12-08T17:00:30Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "AtHjT6n9-EA",
+     "title": "ليه طبق الكشري بقى مؤشر على الأسعار؟",
+     "published_at": "2026-12-08T14:00:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "MJSjsDrZXY0",
+     "title": "رقم واحد بيقيس كل حاجة في الائتمان: من ٣٠٠ إلى ٨٥٠ ومفيش درجة واحدة",
+     "published_at": "2026-12-08T10:00:04Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WXqIueX-osE",
+     "title": "إيه الصندوق المتداول وبيشتري إيه بفلوسك؟",
+     "published_at": "2026-12-08T08:56:10Z",
+     "privacy": "private",
+     "publish_at": "2027-12-11T10:00:00Z"
+    },
+    {
+     "video_id": "ThtUKQsnkts",
+     "title": "تقريرك الائتماني مش هو درجتك: التقرير تاريخ والدرجة رقم محسوب",
+     "published_at": "2026-12-08T08:53:40Z",
+     "privacy": "unlisted",
+     "publish_at": null
+    },
+    {
+     "video_id": "c4Gw9gXPzrE",
+     "title": "كارت الائتمان ضاع؟ أقصى حاجة تدفعها كام؟",
+     "published_at": "2026-12-08T08:28:22Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T15:00:00Z"
+    },
+    {
+     "video_id": "frYi5jNUKEw",
+     "title": "الدولار بكام؟ أرقام البنك المركزي المصري ٦ ديسمبر",
+     "published_at": "2026-12-08T08:20:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "qH9zpZC2xk0",
+     "title": "الترتيب الصح: طوارئ، تعلم، استثمار",
+     "published_at": "2026-12-08T07:00:24Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "wr5mLNGqDF0",
+     "title": "٧ عوامل بتحدد درجتك الائتمانية: اعرفهم واحد واحد قبل ما تطلب قرض",
+     "published_at": "2026-12-07T16:50:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "km0E7jCAEqE",
+     "title": "الرقم اللي بيفرحك مش هو اللي في جيبك",
+     "published_at": "2026-12-07T14:20:23Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "0_INnx0X_e8",
+     "title": "يعني إيه تضخم؟",
+     "published_at": "2026-12-07T11:20:04Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Wd0EexHWc0I",
+     "title": "غلطتين بيخسّروك فلوسك",
+     "published_at": "2026-12-07T05:20:02Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "bG1SzeHkWL0",
+     "title": "تلات خطوات قبل أي استثمار وأشهر غلطة",
+     "published_at": "2026-12-06T21:34:20Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WSpgy7fSwps",
+     "title": "الاسمي بيفرحك، الحقيقي هو اللي في جيبك",
+     "published_at": "2026-12-06T19:20:17Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "EpHhXiM9GU4",
+     "title": "عندك صندوق طوارئ؟",
+     "published_at": "2026-12-06T16:50:13Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "E2OL6aGr3J8",
+     "title": "الفايدة ١٨٫٨٥٪ والتضخم ١٢٫٧٪: انت كسبان؟",
+     "published_at": "2026-12-06T14:20:12Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "euI4QBnIAl0",
+     "title": "طبق الكشري زاد ٢٥٪ وتضخم الحضر حوالي ١٣٪",
+     "published_at": "2026-12-06T11:20:31Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "7nfGI7c4zUM",
+     "title": "فلوسك في الدرج آمنة؟ ١٠٠ جنيه بقوا ٨٩",
+     "published_at": "2026-12-05T17:55:02Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "5j8BlNMMxpc",
+     "title": "كيف تعمل الفائدة المركبة",
+     "published_at": "2026-12-03T10:38:26Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  },
+  "craftbite": {
+   "count": 50,
+   "videos": [
+    {
+     "video_id": "Xyy8GSUqkIA",
+     "title": "ينفع تجمّد الأكل الباقي مرتين؟ المشكلة في التبريد",
+     "published_at": "2026-12-12T10:43:48Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "tjliqH9dDcI",
+     "title": "حلة الشوربة الكبيرة هتبرد بسرعة؟",
+     "published_at": "2026-12-12T10:00:25Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ILis_OmZv3U",
+     "title": "بتشتري المبرّد في آخر المشوار؟ الترتيب ده بيفرق في سلامة أكل بيتك",
+     "published_at": "2026-12-12T09:32:33Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T10:00:00Z"
+    },
+    {
+     "video_id": "Fpp-BJmAB3o",
+     "title": "إزاي تعرف إن السمك طازة؟",
+     "published_at": "2026-12-12T09:30:09Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T02:00:00Z"
+    },
+    {
+     "video_id": "mjb0oEm4EMw",
+     "title": "الأكل المطبوخ يفضل برّه قد إيه؟",
+     "published_at": "2026-12-12T02:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "IbQ0YPVmuyo",
+     "title": "بتسخّن أكل من غير غطا؟ إيه اللي بيفرق؟",
+     "published_at": "2026-12-11T18:00:13Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "qePszkxdoBM",
+     "title": "الأكل شكله كويس؟ ممكن يبقى مضر؟",
+     "published_at": "2026-12-11T14:00:02Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "BZRn0Vt3JKY",
+     "title": "بتشتري المبرّد في آخر المشوار؟ الترتيب ده بيفرق في سلامة أكل بيتك",
+     "published_at": "2026-12-11T13:01:37Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "x3Elt2IX1cU",
+     "title": "أربع خطوات بتحمي أكلك من البكتيريا: من إيديك للترمومتر للتبريد",
+     "published_at": "2026-12-11T12:59:50Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T02:00:00Z"
+    },
+    {
+     "video_id": "txVu3Pzr8g0",
+     "title": "بتاكل سوشي أو سمك نيّ؟ التجميد بيقتل الطفيليات والطبخ أأمن",
+     "published_at": "2026-12-11T12:34:15Z",
+     "privacy": "private",
+     "publish_at": "2026-12-14T02:00:00Z"
+    },
+    {
+     "video_id": "FAOP5fwswRY",
+     "title": "فريزرك بيوقف البكتيريا ومش بيقتلها: إيه اللي بيحصل بعد التدويب؟",
+     "published_at": "2026-12-11T12:30:35Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "ynUxgXkRpMk",
+     "title": "بتغسل البيض قبل ما تحطه في التلاجة؟",
+     "published_at": "2026-12-11T12:00:39Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "fRGAo6xdB7w",
+     "title": "التلاجة عندك باردة كفاية؟ كام درجة الأمان؟",
+     "published_at": "2026-12-11T12:00:19Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "PewRT-tg34o",
+     "title": "أكلك سخن من برّه بس؟ ليه لازم تقلّبه؟",
+     "published_at": "2026-12-11T12:00:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WqNen_3pNQg",
+     "title": "قطّعت لحمة نيئة على اللوح؟ مية سخنة وصابون وملعقة كلور مخففة",
+     "published_at": "2026-12-11T11:56:29Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "Pl7AttBCVkE",
+     "title": "الأكل الباقي يتحفظ قد إيه؟",
+     "published_at": "2026-12-11T09:24:40Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "eCNkGfudkKI",
+     "title": "الطباخ البطيء آمن؟ إيه اللي لازم تعمله الأول؟",
+     "published_at": "2026-12-11T02:00:13Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "yWiy3Lkgrh8",
+     "title": "لحمة نية في التلاجة؟ ليه لازم تلفّها؟",
+     "published_at": "2026-12-10T18:00:19Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "UflnlEVuJ6g",
+     "title": "التلاجة مليانة لآخرها؟ ده بيأثر على الأكل؟",
+     "published_at": "2026-12-10T14:00:38Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "eVrFWDyNGDM",
+     "title": "بتحط اللحمة النية فوق الخضار في التلاجة؟",
+     "published_at": "2026-12-10T12:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "0lkoRReGozk",
+     "title": "الفراخ في التلاجة كام يوم؟",
+     "published_at": "2026-12-10T10:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Azu_uA77Ddo",
+     "title": "بتسخّن أكل من غير غطا؟ إيه اللي بيفرق؟",
+     "published_at": "2026-12-10T08:21:18Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "fm5W8Qy0tQE",
+     "title": "الأكل شكله كويس؟ ممكن يبقى مضر؟",
+     "published_at": "2026-12-10T08:19:59Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "fAnlqh4aYPo",
+     "title": "أكلك سخن من برّه بس؟ ليه لازم تقلّبه؟",
+     "published_at": "2026-12-10T08:18:02Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "iOjkUf1g2Wo",
+     "title": "ريحة الأكل لسه كويسة؟ يعني إنه آمن؟",
+     "published_at": "2026-12-10T02:00:27Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "2BJudCDItYo",
+     "title": "علبة منتفخة أو منبعجة؟ متاكلهاش",
+     "published_at": "2026-12-09T18:00:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "JurVvvCwFtM",
+     "title": "هتتبّل اللحمة وتسيبها فين؟",
+     "published_at": "2026-12-09T15:00:34Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "KomyBwqit9E",
+     "title": "بتغسل الفراخ قبل ما تطبخها؟ إيه اللي بيحصل؟",
+     "published_at": "2026-12-09T13:00:19Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "JxbFXQqeo24",
+     "title": "البرجر استوى؟ عند كام درجة؟",
+     "published_at": "2026-12-09T10:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "2QaJTgyD7cs",
+     "title": "لوح تقطيع واحد لكل حاجة؟ ده اللي بينقل البكتيريا",
+     "published_at": "2026-12-09T09:27:28Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "tdAF5E9VYDI",
+     "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+     "published_at": "2026-12-08T14:10:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "7CETIl5Z70A",
+     "title": "ينفع تجمّد الأكل الباقي مرتين؟ الشرط ٧٤ مئوية",
+     "published_at": "2026-12-08T12:10:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "7MO5b23-qkw",
+     "title": "التلاجة عندك باردة كفاية؟ كام درجة الأمان؟",
+     "published_at": "2026-12-08T10:00:23Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "UJx3VbATm_A",
+     "title": "بتعرف إن البرجر استوى من لونه؟ الرقم اللي يفرق ٧١ مئوية",
+     "published_at": "2026-12-08T08:25:24Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T12:00:00Z"
+    },
+    {
+     "video_id": "kztYEma0ozQ",
+     "title": "تلاجتك على كام؟ ٤ مئوية و٤ أيام و٢٠ دقيقة هي الفرق بين أكل سليم وأكل بايت",
+     "published_at": "2026-12-08T07:00:39Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "LvLW0ixy7pU",
+     "title": "ينفع تدوق العجينة النية؟",
+     "published_at": "2026-12-08T02:00:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "RqE3jopnog0",
+     "title": "ينفع تدوق العجينة النية؟",
+     "published_at": "2026-12-07T21:16:13Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "EXJ30Vk1Smk",
+     "title": "بص على تاريخ التعبئة مش تاريخ الصلاحية: ١٢ إلى ١٨ شهر للكانز الحمضي",
+     "published_at": "2026-12-07T17:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "YpRtfhglraE",
+     "title": "تلات أرقام بتحمي تلاجتك: ٤٠ درجة و٤ أيام و٢٠ دقيقة، اعرفهم قبل ما تاكل",
+     "published_at": "2026-12-07T14:30:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "YLR1-lT_3Gg",
+     "title": "٤ درجات مئوية: الرقم اللي بيحدد إذا كان أكلك في التلاجة سليم ولا لأ",
+     "published_at": "2026-12-07T13:00:00Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "SMe8flK4DNY",
+     "title": "قطّعت لحمة نيئة على اللوح؟ تغسله إزاي؟",
+     "published_at": "2026-12-07T12:38:06Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "_zD_Ap11tOU",
+     "title": "طريقة فك التلج بتاعتك ممكن تكون بتكاثر البكتيريا: ٣ طرق آمنة بس",
+     "published_at": "2026-12-07T11:30:00Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "gMVnGJ6AQZo",
+     "title": "بتفك التلج إزاي؟ ٣ طرق آمنة وواحدة بتعملها كل يوم ومينفعش خالص",
+     "published_at": "2026-12-07T09:30:17Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "kOc1_yJUldg",
+     "title": "من ٤ إلى ٦٠ درجة مئوية: المنطقة اللي بتخلي الأكل خطر في ساعتين",
+     "published_at": "2026-12-06T19:30:19Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "JJaKuqMAWPg",
+     "title": "البكتيريا مش بتتششم ولا بتتداق: الأرقام الرسمية اللي بتحمي مطبخك",
+     "published_at": "2026-12-06T17:00:08Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "7pH9XCF_8PM",
+     "title": "إيه الرقم اللي بيخلي الأكل آمن؟ ٦٣ و٧١ و٧٤ درجة مئوية",
+     "published_at": "2026-12-06T14:30:25Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "AK6i3PWBuvM",
+     "title": "ليه الأكل الباقي بيبوظ أسرع في التلاجة؟",
+     "published_at": "2026-12-06T11:30:13Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "kUL_DVYDfA4",
+     "title": "ليه الحلة الكبيرة في التلاجة بتخلي الأكل يبوظ أسرع؟ الحل أسهل مما تتخيل",
+     "published_at": "2026-12-06T08:30:23Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "NbgTI0GcU9w",
+     "title": "اغسل إيديك قبل الأكل",
+     "published_at": "2026-12-05T18:00:20Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "PJhcNgbWFlI",
+     "title": "أربع خطوات تمنع التسمم الغذائي في مطبخك",
+     "published_at": "2026-12-03T12:57:54Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  },
+  "focuslab": {
+   "count": 37,
+   "videos": [
+    {
+     "video_id": "e9FxuQk0N0E",
+     "title": "بتلخّص المادة كلها في ورق؟ اقفل المصدر واكتب من دماغك، دي الأقوى",
+     "published_at": "2026-12-12T10:16:38Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T10:00:00Z"
+    },
+    {
+     "video_id": "HE0E4iXcE84",
+     "title": "بتذاكر موضوع لآخره؟ التبديل بين المواضيع بيساعدك تفرّق بين المسائل",
+     "published_at": "2026-12-12T10:10:06Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T02:00:00Z"
+    },
+    {
+     "video_id": "HUeUY1Y9fCo",
+     "title": "بتحس إنك فاهم لما تقرا؟ جرّب تقفل الكتاب",
+     "published_at": "2026-12-12T10:00:39Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "2ClBp9MgIIU",
+     "title": "بتراجع بتقرأ الدرس تاني وتظلّل؟ دي من أقل الطرق فايدة",
+     "published_at": "2026-12-12T02:00:15Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Irl6fNv2hss",
+     "title": "متوتر ومش عارف تعمل إيه؟",
+     "published_at": "2026-12-11T18:00:07Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ijX78CloLvI",
+     "title": "بترمش كام مرة في الدقيقة قدام الشاشة؟",
+     "published_at": "2026-12-11T13:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "4a3xwarZSqk",
+     "title": "توتر ولا قلق؟",
+     "published_at": "2026-12-11T10:00:36Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "X2w5e1DDkjk",
+     "title": "بتذاكر المنهج كله ليلة الامتحان؟ إيه اللي بيحصل",
+     "published_at": "2026-12-11T09:22:33Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "bzDlsDpwKr0",
+     "title": "مخك مش صافي؟ ممكن تكون عطشان؟",
+     "published_at": "2026-12-11T02:00:17Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "R35sV25vsEk",
+     "title": "مش رياضي ومفيش وقت؟ أي حركة بتنفع؟",
+     "published_at": "2026-12-10T18:00:34Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "n4aG-18Waw4",
+     "title": "الشاشة بتبوّظ العين؟",
+     "published_at": "2026-12-10T10:00:37Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "os1kwECYd9U",
+     "title": "مش قادر تركّز؟ إيه اللي حركة قصيرة بتعمله؟",
+     "published_at": "2026-12-10T02:00:34Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "jEdjGPIM2U8",
+     "title": "المسافة الصح بينك وبين الشاشة قد إيه؟",
+     "published_at": "2026-12-09T18:00:24Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "rtP62Of2ZzU",
+     "title": "بتذاكر بالكلام بس؟ الرسمة بتفرق في الفهم",
+     "published_at": "2026-12-09T15:57:38Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T18:00:00Z"
+    },
+    {
+     "video_id": "elcmrR3dTco",
+     "title": "بتلخّص المادة كلها في ورق؟ اقفل المصدر واكتب من دماغك، دي الأقوى",
+     "published_at": "2026-12-09T15:55:20Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "71G32Uha_F8",
+     "title": "بتذاكر موضوع لآخره؟ التبديل بين المواضيع بيساعدك تفرّق بين المسائل",
+     "published_at": "2026-12-09T15:53:36Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "S-vZsIO2Z24",
+     "title": "محتاج كام ساعة نوم؟ الرقم بيتغير",
+     "published_at": "2026-12-09T15:35:05Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "_EMKThuE-Y8",
+     "title": "شاشتك منورة أكتر من الأوضة؟ إيه اللي بيتعب عينك؟",
+     "published_at": "2026-12-09T10:00:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "dI-uSXj-kNI",
+     "title": "إزاي تعرف إنك فاهم فعلًا؟",
+     "published_at": "2026-12-09T09:33:06Z",
+     "privacy": "private",
+     "publish_at": "2026-12-23T10:00:00Z"
+    },
+    {
+     "video_id": "sJzB6eqbgX8",
+     "title": "كام ساعة نوم صح؟",
+     "published_at": "2026-12-09T06:30:00Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "_NZMeYyRFkk",
+     "title": "عينك بتتعب من الشاشة؟ إمتى ترفع عينك؟",
+     "published_at": "2026-12-09T02:00:25Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "kec1CBHAeGA",
+     "title": "كام مليجرام كافيين في اليوم من غير أضرار؟",
+     "published_at": "2026-12-08T18:00:24Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "AgQewTL0tLs",
+     "title": "بتبعد عن الشاشة قد إيه؟",
+     "published_at": "2026-12-08T15:30:15Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ZP4S0QTs0Tw",
+     "title": "بتقفل عينك كام مرة قدام الشاشة؟",
+     "published_at": "2026-12-08T13:00:09Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "XPsAoatXsWc",
+     "title": "كام ساعة نوم كفاية للبالغين؟",
+     "published_at": "2026-12-08T10:00:08Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "V3drwIsJc9U",
+     "title": "٧ إلى ٨ ساعات للبالغين و٨ إلى ١٠ للمراهقين: جدول النوم الرسمي حسب العمر",
+     "published_at": "2026-12-08T06:30:12Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "6bcnGAFBVjE",
+     "title": "بترمش كام مرة في الدقيقة قدام الشاشة؟",
+     "published_at": "2026-12-08T02:00:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "atlt6CaIxT0",
+     "title": "كام مليجرام كافيين في اليوم من غير أضرار",
+     "published_at": "2026-12-07T21:17:41Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "V_4aI-de-Wo",
+     "title": "كام ساعة نوم كفاية للبالغين؟",
+     "published_at": "2026-12-07T21:17:39Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T12:00:00Z"
+    },
+    {
+     "video_id": "SxwCGsakhA8",
+     "title": "الرياضة قد إيه في الأسبوع؟",
+     "published_at": "2026-12-07T13:20:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "SZpMxDserAs",
+     "title": "إيه الرقم اللي بيتراكم في جسمك؟",
+     "published_at": "2026-12-07T08:50:29Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "GPuXnfvjHMQ",
+     "title": "١٥ رمشة في الدقيقة بتنزل إلى ٥: حكاية عينك قدام الشاشة الطويلة",
+     "published_at": "2026-12-06T21:40:36Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "7al8t6ujN2Y",
+     "title": "ابعد عن الشاشة طول دراعك: ٦٣ سنتيمتر والرمش بينزل من ١٥ إلى ٥ في الدقيقة",
+     "published_at": "2026-12-06T19:50:20Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Tc1rqdftivQ",
+     "title": "الرياضة قد إيه في الأسبوع؟ الأرقام الرسمية لكل عمر ومش رقم واحد",
+     "published_at": "2026-12-06T17:20:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "jszhYM2JTu4",
+     "title": "١٥٠ دقيقة في الأسبوع مش هدف كبير: الأرقام الرسمية للحركة اليومية",
+     "published_at": "2026-12-06T14:50:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "n6ZS51ahCiE",
+     "title": "نومك وتركيزك",
+     "published_at": "2026-12-05T18:00:41Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "fTWli2nGMk0",
+     "title": "قاعدة عشرين عشرين عشرين لعينيك",
+     "published_at": "2026-12-03T10:35:16Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  },
+  "garagesense": {
+   "count": 23,
+   "videos": [
+    {
+     "video_id": "NbQoWRnnuEA",
+     "title": "مداس الكاوتش بيبقى خطر عند ٢ من ٣٢ من البوصة: الفحص بياخد دقيقة",
+     "published_at": "2026-12-12T10:12:23Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T02:00:00Z"
+    },
+    {
+     "video_id": "WkKeRD4F_dQ",
+     "title": "كام واحد مات في أمريكا ٢٠٢٤ بسبب سواقين مشتتين؟",
+     "published_at": "2026-12-12T10:00:29Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "OWH56fNFS-A",
+     "title": "رسالة وانت سايق بتشيل عينك كام ثانية؟",
+     "published_at": "2026-12-12T02:00:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "AfiJlaADxn8",
+     "title": "مشوار طويل في الحر؟ إيه اللي بيحصل للإطار؟",
+     "published_at": "2026-12-11T18:00:21Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "MDSv-xHONTI",
+     "title": "إيه أول حاجة تعلّمها لابنك قبل السواقة؟",
+     "published_at": "2026-12-11T12:00:11Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "qRnWcJdRlYA",
+     "title": "إيه أول حاجة تعلّمها لابنك قبل السواقة؟",
+     "published_at": "2026-12-11T12:00:02Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "bBBQ6QVQQKk",
+     "title": "عربيتك فيها استدعاء؟ إزاي تفحص؟",
+     "published_at": "2026-12-11T09:23:38Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "_nsJXi20oU0",
+     "title": "الأرقام والحروف على جنب الإطار معناها إيه؟",
+     "published_at": "2026-12-11T02:00:08Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "hCE-0Iv-K1c",
+     "title": "شربت حاجة وهتسوق؟ إيه اللي بيحصل؟",
+     "published_at": "2026-12-10T18:00:35Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "pspvKKdKjko",
+     "title": "بتلزق في العربية اللي قدامك؟",
+     "published_at": "2026-12-10T12:00:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "PhiSr2FpOA4",
+     "title": "بتعدّي الشارع إزاي بأمان؟",
+     "published_at": "2026-12-10T10:00:09Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "1bDgjMndhhE",
+     "title": "إيه أول حاجة تعلّمها لابنك قبل السواقة؟",
+     "published_at": "2026-12-10T08:18:01Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "TW0SadFHOS8",
+     "title": "الإيربيج كفاية لوحده؟",
+     "published_at": "2026-12-10T02:00:17Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "LGBb1_jNPms",
+     "title": "ينفع تسيب طفل دقيقة في العربية؟",
+     "published_at": "2026-12-09T18:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "7bwt_fgnhiM",
+     "title": "الاستبن بتاعك بيقدم وهو مركون: آخر مرة بصّيت عليه إمتى؟",
+     "published_at": "2026-12-09T15:37:10Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "l8PoH4jP8b8",
+     "title": "طفلك في الكرسي الصح؟ إزاي تختاره؟",
+     "published_at": "2026-12-09T10:00:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "UcOkHFhlK-U",
+     "title": "إزاي تعرف إن عربيتك عليها استدعاء؟",
+     "published_at": "2026-12-09T02:00:20Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "fnc9VWYGShM",
+     "title": "السرعة طرف في كام من وفيات الطرق؟",
+     "published_at": "2026-12-08T13:30:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ZL76q4v7MxM",
+     "title": "القهوة كفاية لو حسّيت بنعاس وانت سايق؟",
+     "published_at": "2026-12-08T10:00:21Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "QT2VNQESWso",
+     "title": "قراية رسالة وانت سايق بتاخد كام ثانية؟",
+     "published_at": "2026-12-08T02:00:30Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "_qadAPonsZU",
+     "title": "القهوة كفاية لو حسّيت بنعاس وانت سايق؟",
+     "published_at": "2026-12-07T21:16:24Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T13:00:00Z"
+    },
+    {
+     "video_id": "FeN0rvXGoFY",
+     "title": "قراية رسالة وانت سايق بتاخد كام ثانية؟",
+     "published_at": "2026-12-07T21:16:21Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "PJs-8bu6Kj0",
+     "title": "كم مرة تفحص ضغط الإطارات",
+     "published_at": "2026-12-03T10:39:42Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  },
+  "nojoom": {
+   "error": "token HTTP 400 {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n}"
+  },
+  "scribblepals": {
+   "count": 33,
+   "videos": [
+    {
+     "video_id": "J6MWhnkKOE8",
+     "title": "تقدر توصّل النقط من غير ما ترفع إيدك؟",
+     "published_at": "2026-12-12T10:00:30Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "_ov8UBgsNAQ",
+     "title": "تقدر تلاقي الشكل المختلف قبل ما الوقت يخلص؟",
+     "published_at": "2026-12-12T02:00:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Y943wn8vOD8",
+     "title": "قدامك ٤ مفاتيح وباب واحد: كام محاولة تكفي في أسوأ حالة؟",
+     "published_at": "2026-12-11T18:39:49Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T10:00:00Z"
+    },
+    {
+     "video_id": "8L4bGsRuonk",
+     "title": "خمس قبعات وتلات أشخاص: مين يعرف لونه؟",
+     "published_at": "2026-12-11T18:00:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "vH3VOaBqKlw",
+     "title": "أنهي كوباية بتاخد أكتر: الطويلة الرفيعة ولا القصيرة العريضة؟",
+     "published_at": "2026-12-11T16:00:29Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "KwF9Pk23p-k",
+     "title": "تلات أرقام مجموعهم اتناشر؟",
+     "published_at": "2026-12-11T16:00:22Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ykNN0kGwxKw",
+     "title": "واحدة بس من الأربع جمل عن الشقة غلط — تقدر تلاقيها؟",
+     "published_at": "2026-12-11T14:32:58Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "iSb1Wbpj_hQ",
+     "title": "مين التوأم؟",
+     "published_at": "2026-12-11T12:00:17Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "OlM8FYLthbI",
+     "title": "الأب ضعف ابنه: بعد كام سنة؟",
+     "published_at": "2026-12-11T10:00:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "RJAfgIw_YVM",
+     "title": "كلمة تتقرا من الاتنين: إيه هي؟",
+     "published_at": "2026-12-11T02:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "1OpN0s2YtbI",
+     "title": "مين أصغر واحدة فيهم؟",
+     "published_at": "2026-12-10T16:00:31Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "I2wYH7t7d4M",
+     "title": "قدامك ٤ جمل عن فاتورة واحدة: واحدة بس غلط",
+     "published_at": "2026-12-10T15:19:49Z",
+     "privacy": "private",
+     "publish_at": "2026-12-16T14:00:00Z"
+    },
+    {
+     "video_id": "8dj1RoPzKqU",
+     "title": "قدامك ٤ مهام قبل النوم: إيه اللي يستنى؟",
+     "published_at": "2026-12-10T15:17:02Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "IJkwlhgNlTE",
+     "title": "قدامك ٤ مهام قبل النوم: إيه اللي يستنى؟",
+     "published_at": "2026-12-10T15:16:54Z",
+     "privacy": "private",
+     "publish_at": "2027-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "3I1pg-Z0wkk",
+     "title": "قدامك ٤ مهام و٣ أيام: إيه اللي يستنى؟",
+     "published_at": "2026-12-10T15:00:32Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T14:00:00Z"
+    },
+    {
+     "video_id": "OD_mgZOBl8s",
+     "title": "أرز في تلات أكياس: أنهي واحد أرخص؟",
+     "published_at": "2026-12-10T14:58:50Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "6jQzEfnqvuI",
+     "title": "قدامك ٤ جمل عن شقة واحدة: واحدة بس غلط",
+     "published_at": "2026-12-10T14:25:05Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "YrusEk8GfFs",
+     "title": "فين التيشيرت الناقص في الترتيب؟",
+     "published_at": "2026-12-10T12:00:36Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "iLHGxSV40nw",
+     "title": "كوباية لبن وكوباية قهوة: إيه اللي يحصل؟",
+     "published_at": "2026-12-10T02:00:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "zSr_-wB9fTY",
+     "title": "عودين كبريت: حرّكهم يبقى المربع بره",
+     "published_at": "2026-12-09T18:00:23Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "FnjGBrQMUQQ",
+     "title": "تلات صناديق: فين الكنز؟",
+     "published_at": "2026-12-09T14:08:49Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "LLxSrmEKKsY",
+     "title": "الشمس فين؟ الظل بيقولك",
+     "published_at": "2026-12-09T12:00:12Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "QGnsXz-UnGY",
+     "title": "تلات أطفال وترتيب الجري: مين الأول؟",
+     "published_at": "2026-12-09T10:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "OzjlPurYQW8",
+     "title": "كام رحلة يحتاج القارب؟",
+     "published_at": "2026-12-09T08:16:30Z",
+     "privacy": "private",
+     "publish_at": "2026-12-21T10:00:00Z"
+    },
+    {
+     "video_id": "n_FhJ6BEzHs",
+     "title": "تقدر تلاقي الكلمة المخفية في الخطوط؟",
+     "published_at": "2026-12-09T08:16:30Z",
+     "privacy": "private",
+     "publish_at": "2026-12-18T10:00:00Z"
+    },
+    {
+     "video_id": "tM5VQV_isM4",
+     "title": "إيه اللي بياكل وبيكبر، وبيشرب مياه وبيموت؟",
+     "published_at": "2026-12-09T08:16:30Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T02:00:00Z"
+    },
+    {
+     "video_id": "H05veKURhn0",
+     "title": "تقدر تختار الباب الصح؟",
+     "published_at": "2026-12-09T02:00:13Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "_4jVOmjsOIE",
+     "title": "تقدر توصّل النقط؟",
+     "published_at": "2026-12-08T10:00:07Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "zmFXpZk6bmE",
+     "title": "مين المختلف؟",
+     "published_at": "2026-12-08T02:00:26Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "3Ppt2ZXMLi0",
+     "title": "تقدر توصّل النقط؟",
+     "published_at": "2026-12-07T21:17:45Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "49G-s7hec3o",
+     "title": "مين المختلف؟",
+     "published_at": "2026-12-07T21:17:43Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "yY2kKXp1uLw",
+     "title": "ارسم المربع بخط واحد من غير ما ترفع القلم",
+     "published_at": "2026-12-07T10:07:49Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "Z3ln8BGG_e4",
+     "title": "لغز المتاهة",
+     "published_at": "2026-12-03T10:43:29Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  },
+  "specscope": {
+   "count": 37,
+   "videos": [
+    {
+     "video_id": "FUQWhVofS-Q",
+     "title": "التنبيه الغريب على موبايلك في أمريكا: تنبيه طوارئ رسمي لخطر وشيك",
+     "published_at": "2026-12-12T10:14:30Z",
+     "privacy": "private",
+     "publish_at": "2026-12-13T02:00:00Z"
+    },
+    {
+     "video_id": "WsTHEI3eyyo",
+     "title": "موبايل جيل خامس ومفيش تغطية؟ هيشتغل؟",
+     "published_at": "2026-12-12T10:00:31Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "2H-iw2gdACE",
+     "title": "الجيل الخامس أسرع؟",
+     "published_at": "2026-12-12T02:00:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "oOfQNB3f00w",
+     "title": "عايز تسمع نفس الصوت مع ناس؟ إيه اللي ينفع؟",
+     "published_at": "2026-12-11T18:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Tpqmq9MVuSw",
+     "title": "قناة ١٦٠ ميجاهرتز بتفرق في إيه؟",
+     "published_at": "2026-12-11T14:00:16Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "7rbLZM8L3oE",
+     "title": "ليه شحن موبايلك بيقف عند تمانين؟",
+     "published_at": "2026-12-11T13:13:42Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "q1lUicPE_Os",
+     "title": "موبايل جيل خامس ومفيش تغطية؟ هيشتغل؟",
+     "published_at": "2026-12-11T10:41:03Z",
+     "privacy": "private",
+     "publish_at": "2027-12-31T00:00:00Z"
+    },
+    {
+     "video_id": "6HXotaSFtHc",
+     "title": "أجهزتك الذكية مش بتتفاهم؟ إيه الحل؟",
+     "published_at": "2026-12-11T10:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "qqR9qhDsv4g",
+     "title": "موبايل مفتوح الشبكات؟ هيشتغل على أي شركة؟",
+     "published_at": "2026-12-11T09:20:40Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "2n3e1-GcBsU",
+     "title": "موبايل جيل خامس ومفيش تغطية؟ هيشتغل؟",
+     "published_at": "2026-12-11T09:20:05Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "syA8mdXCReQ",
+     "title": "شريحة موبايل من غير كارت؟ إزاي بتشتغل؟",
+     "published_at": "2026-12-11T02:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WVKVOAo8xFY",
+     "title": "سلك واحد يشحن ويوصّل شاشة؟ إيه اللي تتأكد منه؟",
+     "published_at": "2026-12-10T18:00:29Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "NPHGBxNiHho",
+     "title": "الراوتر بيوجّه الإشارة ناحية جهازك؟",
+     "published_at": "2026-12-10T14:00:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "DzVITrLJLKI",
+     "title": "شبكة واي فاي من غير باسورد آمنة؟",
+     "published_at": "2026-12-10T10:00:19Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "AqyXsOATcRU",
+     "title": "باسورد الواي فاي بيتخمّن؟ إيه اللي بيحميك؟",
+     "published_at": "2026-12-10T02:00:08Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "gBwRV9tduFo",
+     "title": "ليه سماعة البلوتوث بتفضل أيام بنفس البطارية؟",
+     "published_at": "2026-12-09T18:00:35Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Qy_YlAS4fWk",
+     "title": "إيه اللي بيزحم الواي فاي في البيت؟",
+     "published_at": "2026-12-09T14:00:29Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Iu3vpVI_OFg",
+     "title": "البلوتوث بيمشي قد إيه؟ أقل من متر ولا أكتر من كيلومتر؟",
+     "published_at": "2026-12-09T12:00:38Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "4bOtMwZS-FY",
+     "title": "ليه موبايلك بيسخن على الشاحن اللاسلكي؟",
+     "published_at": "2026-12-09T10:00:32Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "_hceHzhFxRo",
+     "title": "إزاي الدفع بالتلامس بيأمّن فلوسك؟",
+     "published_at": "2026-12-09T02:00:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "f06h2gP5iO8",
+     "title": "فوق كام درجة البطارية بتتضرر؟",
+     "published_at": "2026-12-08T18:00:11Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "h5xQVqIsg6E",
+     "title": "جهاز قديم بيهبط بالسرعة: إزاي USB4 بيوصل لأفضل قدرة مشتركة",
+     "published_at": "2026-12-08T17:30:30Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "taRaeMB761A",
+     "title": "٢٤٠ واط بفولتات ٢٨ و٣٦ و٤٨: اعرف قدرة شاحنك قبل ما تشتري كابل جديد",
+     "published_at": "2026-12-08T13:30:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "2sCxL3itLgA",
+     "title": "إيه الجديد في واي فاي ٦ لو الراوتر الجديد مش باين فرق؟",
+     "published_at": "2026-12-08T10:10:10Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "r6vzcz46-pA",
+     "title": "إيه الجديد في واي فاي ٦ لو الراوتر الجديد مش باين فرق؟",
+     "published_at": "2026-12-08T10:00:38Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "F5qhuGleI70",
+     "title": "فولت متغير بين ١٥ و٢٤٠: إزاي شاحنك بيطلب القدرة اللي يحتاجها",
+     "published_at": "2026-12-08T07:00:25Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "v4MM4fjQcSw",
+     "title": "البلوتوث بيمشي قد إيه؟ الرقم بيعتمد على إيه؟",
+     "published_at": "2026-12-08T02:00:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "CKtcchghRK8",
+     "title": "حط موبايلك في ١٦ إلى ٢٢ درجة: الحرارة اللي أبل بتقول إنها الأفضل للبطارية",
+     "published_at": "2026-12-07T13:10:15Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "noxqq8-V0jc",
+     "title": "فوق كام درجة البطارية بتتضرر؟",
+     "published_at": "2026-12-07T12:39:27Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "Y4yHorxxVUM",
+     "title": "ليه اللابتوب بيسخن أكتر من الموبايل وهو بيشحن بنفس الشاحن ده؟",
+     "published_at": "2026-12-07T11:40:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "hTUptywH0Vg",
+     "title": "٣٥ درجة مئوية: الرقم اللي يقتل بطارية موبايلك على المدى الطويل",
+     "published_at": "2026-12-07T09:40:27Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Gyfl0f0DrlE",
+     "title": "٨٠ جيجابت على كابل Type-C: الرقم اللي USB4 بيوصله والكابل المعتمد",
+     "published_at": "2026-12-06T19:40:06Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "4eGgfHdok-8",
+     "title": "السرعة زادت ٣٧ في المية والإنتاجية ٤ أضعاف: ده الفرق الحقيقي",
+     "published_at": "2026-12-06T17:10:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "t1-KpwuBCp0",
+     "title": "الواي فاي الجديد أسرع ولا أوفر؟ الرقم اللي بيوضح الفرق الحقيقي في شبكتك",
+     "published_at": "2026-12-06T14:40:37Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "t5zynrqON3I",
+     "title": "ليه موبايلك بيسخن وهو بيشحن؟ الحرارة هي اللي بتاكل بطاريتك مش الشاحن",
+     "published_at": "2026-12-06T08:40:09Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "pY0Cae1XsxU",
+     "title": "زمن الاستجابة في الشاشة",
+     "published_at": "2026-12-05T10:00:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "pgB7n-5lNJM",
+     "title": "الفرق بين شاشة إل سي دي وأو إل إي دي",
+     "published_at": "2026-12-03T10:33:07Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  },
+  "whyworks": {
+   "count": 42,
+   "videos": [
+    {
+     "video_id": "6PKjeMCPkvU",
+     "title": "ليه مفيش كسوف كل شهر؟",
+     "published_at": "2026-12-12T10:00:23Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "zCUsgFer6Co",
+     "title": "ليه المياه مش شفافة زي ما بنفتكر؟",
+     "published_at": "2026-12-12T06:46:55Z",
+     "privacy": "private",
+     "publish_at": "2026-12-15T02:00:00Z"
+    },
+    {
+     "video_id": "0nZc_6X_MUs",
+     "title": "إيه اللي بيحجب الشمس؟",
+     "published_at": "2026-12-12T02:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Kd6YdRqyGBw",
+     "title": "الزهرة أسخن كوكب في المجموعة الشمسية رغم إن عطارد أقرب للشمس",
+     "published_at": "2026-12-11T19:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "HZpRatjhYn8",
+     "title": "حلقات زحل من إيه؟",
+     "published_at": "2026-12-11T18:00:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "WTWy0Tavl5o",
+     "title": "ليه القمر بيبان أكبر وهو طالع؟ الخداع اللي في مخك",
+     "published_at": "2026-12-11T16:56:46Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T14:00:00Z"
+    },
+    {
+     "video_id": "-8u-HyvyuHM",
+     "title": "ليه الزهرة أصعب مكان تنزل فيه؟",
+     "published_at": "2026-12-11T14:00:27Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Zx6G6b_-R70",
+     "title": "إيه هو المذنب؟",
+     "published_at": "2026-12-11T12:00:18Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "wDHE9Abn1Cw",
+     "title": "الثقب الأسود ثقب فعلاً؟",
+     "published_at": "2026-12-11T09:26:19Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T18:00:00Z"
+    },
+    {
+     "video_id": "3PXUQMhjIgg",
+     "title": "إيه الأضواء الملونة اللي بتظهر في السما؟",
+     "published_at": "2026-12-11T02:00:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "hPfK7z-PTMk",
+     "title": "الموج بينقل إيه؟",
+     "published_at": "2026-12-10T18:00:00Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "remJ6Fx4dzM",
+     "title": "إيه اللي بيحوّل حديد المريخ لصدأ؟",
+     "published_at": "2026-12-10T16:00:04Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "snqtwD5xfsQ",
+     "title": "إيه اللي بيعمل أطوار القمر؟",
+     "published_at": "2026-12-10T14:00:25Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "KoaPCY7RBfY",
+     "title": "أسخن كوكب في المجموعة الشمسية إيه؟",
+     "published_at": "2026-12-10T10:00:08Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "aJiyPyJKDsA",
+     "title": "حلقات زحل من إيه؟",
+     "published_at": "2026-12-10T08:21:18Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "rTWRSZd7PUA",
+     "title": "ليه الزهرة أصعب مكان تنزل فيه؟",
+     "published_at": "2026-12-10T08:19:59Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "9AsNSQ9GiLY",
+     "title": "إيه هو المذنب؟",
+     "published_at": "2026-12-10T08:18:35Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "agi4JJXeggw",
+     "title": "النجمة اللي بتجري في السما نجمة فعلاً؟",
+     "published_at": "2026-12-10T02:00:04Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "weu6ZDkTHwQ",
+     "title": "ليه فيه ليل ونهار؟",
+     "published_at": "2026-12-09T18:00:28Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "L5LS53wd8FY",
+     "title": "كام ساعة في يوم المشتري؟ أقصر يوم في المجموعة الشمسية",
+     "published_at": "2026-12-09T15:43:42Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T12:00:00Z"
+    },
+    {
+     "video_id": "ttNGeNMipxY",
+     "title": "زحل لو حطيته في مية هيعوم؟",
+     "published_at": "2026-12-09T14:00:36Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Gt71qQn6PT0",
+     "title": "كام يبعد القمر عن الأرض؟ ٣٨٤ ألف كيلومتر",
+     "published_at": "2026-12-09T12:00:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Fs4nGd-UyEM",
+     "title": "لماذا يطفو الجليد على الماء؟ تفسير بسيط للكثافة",
+     "published_at": "2026-12-09T10:00:13Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "3fsXhNLVutA",
+     "title": "المريخ اسمه جاي منين؟",
+     "published_at": "2026-12-09T09:33:06Z",
+     "privacy": "private",
+     "publish_at": "2026-12-19T10:00:00Z"
+    },
+    {
+     "video_id": "l8tyE6mJR2g",
+     "title": "١٠٠٠ أرض جوه المشتري: أكبر كوكب في المجموعة وأقدمهم ويومه ٩.٩ ساعة",
+     "published_at": "2026-12-09T07:30:31Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "R1Dll4xYowQ",
+     "title": "ليه النجوم بتلمع؟",
+     "published_at": "2026-12-09T02:00:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "B-40EQRfdh4",
+     "title": "تلات أرقام عن المشتري: ٩.٩ ساعة في اليوم و١٢ سنة في السنة و١١٥ قمر",
+     "published_at": "2026-12-08T17:30:16Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "IiATkJ0AwHA",
+     "title": "ليه المريخ أحمر؟",
+     "published_at": "2026-12-08T15:30:19Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "dk8LD2-g3AI",
+     "title": "الزهرة أسخن من عطارد مع إنها أبعد عن الشمس؟ الأرقام بتفسر المفاجأة",
+     "published_at": "2026-12-08T13:30:02Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "Rqpv1NYB3q0",
+     "title": "ليه فيه فصول؟",
+     "published_at": "2026-12-08T10:10:01Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "6yDBsnltSe0",
+     "title": "ليه فيه فصول؟",
+     "published_at": "2026-12-08T10:00:37Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "7_VzaXRP-84",
+     "title": "ليه السما زرقا؟",
+     "published_at": "2026-12-08T08:12:58Z",
+     "privacy": "private",
+     "publish_at": null
+    },
+    {
+     "video_id": "OakzT7ZuRtE",
+     "title": "زحل: حلقات بعرض ٢٨٢ ألف كيلومتر وسُمك ١٠ متر بس، و٢٧٤ قمر حواليه",
+     "published_at": "2026-12-08T07:30:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "2NUuEkAbwR0",
+     "title": "ليه السما زرقا؟ تفسير بسيط لسبب لون السماء",
+     "published_at": "2026-12-08T02:00:05Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "ToHldbTsf1Y",
+     "title": "ليه المريخ أحمر؟",
+     "published_at": "2026-12-07T12:40:58Z",
+     "privacy": "private",
+     "publish_at": "2030-01-01T00:00:00Z"
+    },
+    {
+     "video_id": "XOAsVGYm_Bk",
+     "title": "الشمس أكبر من الأرض بكام؟ الرقم أكبر من اللي متوقعه بكتير جدًا",
+     "published_at": "2026-12-07T09:00:33Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "IQWaxPoZ7ws",
+     "title": "طبقات الغلاف الجوي: ٦ إلى ١٩ كيلومتر و٥٠ كيلومتر والأوزون اللي بيحميك منها",
+     "published_at": "2026-12-06T20:00:00Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "FSg7taLEdv0",
+     "title": "٦ كيلومتر عند القطبين و٢٠٠٠ درجة فوق: طبقات الجو اللي فوق دماغك",
+     "published_at": "2026-12-06T17:30:26Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "86BQ_Rmqtv0",
+     "title": "الزهرة أسخن كوكب في المجموعة الشمسية رغم إن عطارد أقرب للشمس",
+     "published_at": "2026-12-06T15:00:03Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "43UU-poux5g",
+     "title": "الزهرة أسخن من عطارد مع إنها أبعد عن الشمس؟ الأرقام بتفسر المفاجأة",
+     "published_at": "2026-12-06T11:23:17Z",
+     "privacy": "private",
+     "publish_at": "2026-12-12T19:00:00Z"
+    },
+    {
+     "video_id": "JsCvgVj2_ko",
+     "title": "إزاي بيتكون قوس قزح؟",
+     "published_at": "2026-12-05T17:00:14Z",
+     "privacy": "public",
+     "publish_at": null
+    },
+    {
+     "video_id": "sG5W7LyZ0IE",
+     "title": "لماذا السماء زرقاء",
+     "published_at": "2026-12-03T10:41:50Z",
+     "privacy": "public",
+     "publish_at": null
+    }
+   ]
+  }
+ }
+}
