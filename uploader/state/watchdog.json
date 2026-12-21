@@ -1,15 +1,12 @@
 {
- "checked_at": "2026-12-20T22:44:33Z",
+ "checked_at": "2026-12-21T17:52:00Z",
  "problems": [],
  "notes": [],
  "log": [
-  "HTTP 403 from https://www.googleapis.com/youtube/v3/videos: {",
-  "  \"error\": {",
-  "    \"code\": 403,",
-  "    \"message\": \"The request cannot be completed because you have exceeded your \\u003ca href=\\\"/youtube/data/getting-started#quota\\\"\\u003equota\\u003c/a\\u003e.\",",
-  "    \"errors\": [",
-  "      {",
-  "        \"message\": \"The request cannot be completed because you have exceeded your \\",
+  "HTTP 400 from https://oauth2.googleapis.com/token: {",
+  "  \"error\": \"invalid_grant\",",
+  "  \"error_description\": \"Token has been expired or revoked.\"",
+  "}",
   "script_exit=1"
  ]
 }
