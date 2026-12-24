@@ -1,15 +1,12 @@
 {
- "checked_at": "2026-12-23T23:50:34Z",
+ "checked_at": "2026-12-24T15:39:24Z",
  "problems": [],
  "notes": [],
  "log": [
-  "HTTP 403 from https://www.googleapis.com/youtube/v3/channels: {",
-  "  \"error\": {",
-  "    \"code\": 403,",
-  "    \"message\": \"The request cannot be completed because you have exceeded your \\u003ca href=\\\"/youtube/data/getting-started#quota\\\"\\u003equota\\u003c/a\\u003e.\",",
-  "    \"errors\": [",
-  "      {",
-  "        \"message\": \"The request cannot be completed because you have exceeded your \\",
+  "HTTP 400 from https://oauth2.googleapis.com/token: {",
+  "  \"error\": \"invalid_grant\",",
+  "  \"error_description\": \"Bad Request\"",
+  "}",
   "script_exit=1"
  ]
 }
