@@ -1,9 +1,9 @@
 {
- "checked_at": "2026-12-25T15:40:03Z",
+ "checked_at": "2026-12-25T23:32:03Z",
  "problems": [],
  "notes": [],
  "log": [
-  "HTTP 403 from https://www.googleapis.com/youtube/v3/videos: {",
+  "HTTP 403 from https://www.googleapis.com/youtube/v3/channels: {",
   "  \"error\": {",
   "    \"code\": 403,",
   "    \"message\": \"The request cannot be completed because you have exceeded your \\u003ca href=\\\"/youtube/data/getting-started#quota\\\"\\u003equota\\u003c/a\\u003e.\",",
